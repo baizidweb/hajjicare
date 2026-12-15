@@ -1,0 +1,68 @@
+name: Regenerate Mongoose 9 lockfile
+
+on:
+  push:
+    branches:
+      - security/mongoose-9-upgrade
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Upgrade Mongoose and regenerate lockfile
+        run: npm install --save-exact mongoose@9.13.5
+
+      - name: Audit dependency tree
+        run: npm audit --audit-level=high
+
+      - name: Start MongoDB replica set
+        run: |
+          docker run -d --name hajjicare-mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.adminCommand('ping').ok" | grep -q 1; then break; fi
+            sleep 2
+          done
+          docker exec hajjicare-mongodb mongosh --quiet --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]})"
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true; then exit 0; fi
+            sleep 2
+          done
+          echo "MongoDB replica set did not become primary in time."
+          exit 1
+
+      - name: Run automated tests
+        run: npm test
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run production build
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+      - name: Commit verified dependency files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "fix: upgrade mongoose and mongodb driver security"
+          git push origin HEAD
