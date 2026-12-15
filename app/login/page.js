@@ -1,8 +1,7 @@
-
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useSyncExternalStore } from "react";
 
 import { loginAction } from "@/app/actions/authActions";
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
@@ -26,26 +25,33 @@ const googleErrorMessages = {
   google_login_failed: "Unable to sign in with Google. Please try again.",
 };
 
+function subscribeToLocation(callback) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getLocationSearch() {
+  return window.location.search;
+}
+
+function getServerLocationSearch() {
+  return "";
+}
+
 export default function LoginPage() {
   const [state, formAction, isPending] = useActionState(
     loginAction,
     initialState
   );
-
-  const [googleError, setGoogleError] = useState("");
-
-  useEffect(() => {
-    const error = new URLSearchParams(
-      window.location.search
-    ).get("error");
-
-    if (error) {
-      setGoogleError(
-        googleErrorMessages[error] ||
-          googleErrorMessages.google_login_failed
-      );
-    }
-  }, []);
+  const search = useSyncExternalStore(
+    subscribeToLocation,
+    getLocationSearch,
+    getServerLocationSearch
+  );
+  const error = new URLSearchParams(search).get("error");
+  const googleError = error
+    ? googleErrorMessages[error] || googleErrorMessages.google_login_failed
+    : "";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#faf8f2] px-4 py-12">
@@ -71,11 +77,9 @@ export default function LoginPage() {
 
         <div className="my-6 flex items-center gap-3">
           <div className="h-px flex-1 bg-neutral-200" />
-
           <span className="text-xs font-medium uppercase text-neutral-400">
             Or continue with email
           </span>
-
           <div className="h-px flex-1 bg-neutral-200" />
         </div>
 
@@ -87,7 +91,6 @@ export default function LoginPage() {
             >
               Email address
             </label>
-
             <input
               id="email"
               name="email"
@@ -97,7 +100,6 @@ export default function LoginPage() {
               placeholder="you@example.com"
               className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-3 text-sm text-neutral-900 shadow-none outline-none transition focus:border-[var(--store-primary)] focus:bg-white focus:shadow-sm focus:ring-2 focus:ring-[var(--store-primary)]/15"
             />
-
             {state.errors?.email && (
               <p className="mt-1 text-xs text-red-600">
                 {state.errors.email}
@@ -112,7 +114,6 @@ export default function LoginPage() {
             >
               Password
             </label>
-
             <input
               id="password"
               name="password"
@@ -122,7 +123,6 @@ export default function LoginPage() {
               placeholder="Enter your password"
               className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-3 text-sm text-neutral-900 shadow-none outline-none transition focus:border-[var(--store-primary)] focus:bg-white focus:shadow-sm focus:ring-2 focus:ring-[var(--store-primary)]/15"
             />
-
             {state.errors?.password && (
               <p className="mt-1 text-xs text-red-600">
                 {state.errors.password}

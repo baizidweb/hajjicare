@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Install, lint and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -35,17 +35,7 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci
 
-      - name: Run ESLint
-        run: npm run lint
-
-      - name: Run production build
-        run: npm run build
-        env:
-          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
-          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
-          NEXT_PUBLIC_SITE_URL: http://localhost:3000
-
-      # If the committed lockfile was stale, open a reviewable PR with npm's regenerated lockfile.
+      # Keep the committed lockfile reproducible by opening a focused PR when it changes.
       - name: Create lockfile update pull request
         if: github.event_name == 'push'
         uses: peter-evans/create-pull-request@v7
@@ -58,3 +48,36 @@ jobs:
             Regenerate package-lock.json from package.json using npm.
             This resolves clean-install lockfile drift detected by CI.
           add-paths: package-lock.json
+
+      - name: Start MongoDB replica set
+        run: |
+          docker run -d --name hajjicare-mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.adminCommand('ping').ok" | grep -q 1; then
+              break
+            fi
+            sleep 2
+          done
+
+          docker exec hajjicare-mongodb mongosh --quiet --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]})"
+
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "MongoDB replica set did not become primary in time."
+          exit 1
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run production build
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
