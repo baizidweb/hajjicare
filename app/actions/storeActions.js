@@ -5,13 +5,35 @@ import { redirect } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import { requireUser } from "@/lib/auth";
 import Product from "@/models/Product";
-import Cart from "@/models/Cart";
 import Order from "@/models/Order";
 import Review from "@/models/Review";
 import Wishlist from "@/models/Wishlist";
 import { createOrderFromCart } from "@/services/checkoutService";
-export async function addToCartAction(formData) { const user = await requireUser(); const productId = String(formData.get("productId") || ""); const quantity = Number(formData.get("quantity") || 1); if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) throw new Error("Quantity must be between 1 and 99."); if (!mongoose.isValidObjectId(productId)) throw new Error("Invalid product."); await connectDB(); const product = await Product.findOne({ _id: productId, status: "active", "stock.quantity": { $gte: quantity } }).select("_id"); if (!product) throw new Error("Product is unavailable or out of stock."); let cart = await Cart.findOne({ user: user._id }); if (!cart) cart = new Cart({ user: user._id, items: [] }); const existing = cart.items.find((item) => String(item.product) === productId); if (existing) { const nextQuantity = existing.quantity + quantity; const latestProduct = await Product.findOne({ _id: productId, status: "active", "stock.quantity": { $gte: nextQuantity } }).select("_id"); if (!latestProduct) throw new Error("Requested quantity exceeds available stock."); existing.quantity = nextQuantity; } else { cart.items.push({ product: product._id, quantity }); } await cart.save(); revalidatePath("/cart"); }
-export async function updateCartItemAction(formData) { const user = await requireUser(); const productId = String(formData.get("productId") || ""); const quantity = Number(formData.get("quantity")); if (!mongoose.isValidObjectId(productId) || !Number.isInteger(quantity)) throw new Error("Invalid cart item."); await connectDB(); const cart = await Cart.findOne({ user: user._id }); if (!cart) return; if (quantity > 99) throw new Error("Quantity cannot exceed 99."); if (quantity > 0) { const product = await Product.findOne({ _id: productId, status: "active", "stock.quantity": { $gte: quantity } }).select("_id"); if (!product) throw new Error("Requested quantity exceeds available stock."); } if (quantity <= 0) cart.items = cart.items.filter((item) => String(item.product) !== productId); else { const item = cart.items.find((entry) => String(entry.product) === productId); if (item) item.quantity = quantity; } await cart.save(); revalidatePath("/cart"); }
+import { addCartItem, updateCartItem } from "@/services/cartService";
+export async function addToCartAction(formData) {
+  const user = await requireUser();
+
+  await addCartItem({
+    userId: user._id,
+    productId: String(formData.get("productId") || ""),
+    quantity: Number(formData.get("quantity") || 1),
+  });
+
+  revalidatePath("/cart");
+}
+
+export async function updateCartItemAction(formData) {
+  const user = await requireUser();
+
+  await updateCartItem({
+    userId: user._id,
+    productId: String(formData.get("productId") || ""),
+    quantity: Number(formData.get("quantity")),
+  });
+
+  revalidatePath("/cart");
+}
+
 export async function placeOrderAction(formData) {
   const user = await requireUser();
   const address = {
