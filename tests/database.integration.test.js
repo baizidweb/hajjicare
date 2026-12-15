@@ -276,9 +276,25 @@ test(
   { skip: !process.env.MONGODB_URI },
   async () => {
     const { user, product } = await createCheckoutFixture({
-      stock: 1,
-      quantity: 2,
+      stock: 5,
+      quantity: 1,
     });
+    const suffix = randomUUID();
+    const unavailableProduct = await Product.create({
+      name: "Unavailable Test Product " + suffix.slice(0, 8),
+      slug: "unavailable-test-product-" + suffix,
+      sku: "LOW-" + suffix.slice(0, 8).toUpperCase(),
+      category: product.category,
+      price: 50,
+      stock: { quantity: 1, lowStockThreshold: 1 },
+      status: "active",
+    });
+    checkoutProductIds.push(unavailableProduct._id);
+
+    await Cart.updateOne(
+      { user: user._id },
+      { $push: { items: { product: unavailableProduct._id, quantity: 2 } } }
+    );
 
     await assert.rejects(
       createOrderFromCart({
@@ -289,10 +305,12 @@ test(
     );
 
     const updatedProduct = await Product.findById(product._id).lean();
+    const updatedUnavailableProduct = await Product.findById(unavailableProduct._id).lean();
     const cart = await Cart.findOne({ user: user._id });
     const orderCount = await Order.countDocuments({ user: user._id });
 
-    assert.equal(updatedProduct.stock.quantity, 1);
+    assert.equal(updatedProduct.stock.quantity, 5);
+    assert.equal(updatedUnavailableProduct.stock.quantity, 1);
     assert.ok(cart);
     assert.equal(orderCount, 0);
   }
