@@ -12,7 +12,10 @@
 - Customer registration/login using email/password and optional Google OAuth
 - Signed JWT sessions in HTTP-only cookies
 - No mobile OTP authentication; phone numbers are contact/delivery data only
-- MongoDB-backed rate limits for login, registration and public order tracking
+- MongoDB-backed rate limits for email/password and Google OAuth, registration and public order tracking
+- Atomic Google identity linking with state, PKCE and OIDC nonce validation
+- Transactional checkout and order-status service modules
+- Inventory audit logs when cancellation restores reserved stock
 - Customer wishlist and database-backed cart
 - COD checkout, coupon redemption and transactional stock reservation
 - Customer order history, order details and public order tracking
@@ -27,11 +30,11 @@ The latest rate-limiting PR CI run completed successfully:
 
 - npm ci
 - MongoDB 8 single-node replica-set startup
-- npm test — 9 tests, including concurrent rate-limit counter integration
+- npm test — 17 tests, including concurrent rate-limit, Google account-linking, checkout rollback, coupon concurrency and order cancellation integration tests
 - npm run lint
 - npm run build
 
-The main branch has a previous successful clean-install, lint and production-build CI run as well.
+The main branch has successful clean-install, MongoDB replica-set integration, lint and production-build runs after the authentication, rate-limiting and checkout changes.
 
 ## Security blocker: MongoDB Node.js driver
 
