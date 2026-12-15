@@ -31,9 +31,6 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci
 
-      - name: Run automated tests
-        run: npm test
-
       - name: Start MongoDB replica set
         run: |
           docker run -d --name hajjicare-mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
@@ -56,6 +53,12 @@ jobs:
 
           echo "MongoDB replica set did not become primary in time."
           exit 1
+
+      - name: Run automated tests
+        run: npm test
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
 
       - name: Run ESLint
         run: npm run lint
