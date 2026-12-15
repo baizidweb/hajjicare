@@ -16,6 +16,7 @@ import { consumeRateLimit } from "../services/rateLimitService.js";
 import { findOrCreateGoogleUser } from "../services/authService.js";
 import { createOrderFromCart } from "../services/checkoutService.js";
 import { updateOrderStatus } from "../services/orderService.js";
+import { adjustInventory } from "../services/inventoryService.js";
 
 const testEmails = [];
 const checkoutUserIds = [];
@@ -474,5 +475,112 @@ test(
     assert.equal(order.status, "delivered");
     assert.equal(order.paymentStatus, "paid");
     assert.equal(unchangedProduct.stock.quantity, 4);
+  }
+);
+
+
+test(
+  "inventory service applies adjustments and writes exact audit quantities",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 1,
+    });
+
+    const increase = await adjustInventory({
+      productId: product._id,
+      delta: 3,
+      reason: "Receiving stock",
+      changedBy: user._id,
+    });
+
+    const decrease = await adjustInventory({
+      productId: product._id,
+      delta: -4,
+      reason: "Damaged stock",
+      changedBy: user._id,
+    });
+
+    const logs = await InventoryLog.find({
+      product: product._id,
+    }).sort({ createdAt: 1 }).lean();
+
+    assert.deepEqual(
+      [increase.previousQuantity, increase.newQuantity],
+      [5, 8]
+    );
+    assert.deepEqual(
+      [decrease.previousQuantity, decrease.newQuantity],
+      [8, 4]
+    );
+    assert.equal(logs.length, 2);
+    assert.equal(logs[0].delta, 3);
+    assert.equal(logs[1].delta, -4);
+  }
+);
+
+test(
+  "inventory service prevents negative stock",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 1,
+    });
+
+    await assert.rejects(
+      adjustInventory({
+        productId: product._id,
+        delta: -6,
+        changedBy: user._id,
+      }),
+      /stock cannot become negative/
+    );
+
+    const storedProduct = await Product.findById(product._id).lean();
+    const logs = await InventoryLog.find({ product: product._id }).lean();
+
+    assert.equal(storedProduct.stock.quantity, 5);
+    assert.equal(logs.length, 0);
+  }
+);
+
+test(
+  "concurrent inventory deductions cannot oversell stock",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 1,
+    });
+
+    const results = await Promise.allSettled([
+      adjustInventory({
+        productId: product._id,
+        delta: -4,
+        changedBy: user._id,
+      }),
+      adjustInventory({
+        productId: product._id,
+        delta: -4,
+        changedBy: user._id,
+      }),
+    ]);
+
+    assert.equal(
+      results.filter((result) => result.status === "fulfilled").length,
+      1
+    );
+    assert.equal(
+      results.filter((result) => result.status === "rejected").length,
+      1
+    );
+
+    const storedProduct = await Product.findById(product._id).lean();
+    const logs = await InventoryLog.find({ product: product._id }).lean();
+
+    assert.equal(storedProduct.stock.quantity, 1);
+    assert.equal(logs.length, 1);
   }
 );
