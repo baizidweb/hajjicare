@@ -17,6 +17,7 @@ import { findOrCreateGoogleUser } from "../services/authService.js";
 import { createOrderFromCart } from "../services/checkoutService.js";
 import { updateOrderStatus } from "../services/orderService.js";
 import { adjustInventory } from "../services/inventoryService.js";
+import { addCartItem, updateCartItem } from "../services/cartService.js";
 
 const testEmails = [];
 const checkoutUserIds = [];
@@ -582,5 +583,97 @@ test(
 
     assert.equal(storedProduct.stock.quantity, 1);
     assert.equal(logs.length, 1);
+  }
+);
+
+
+test(
+  "concurrent first cart additions create one cart and preserve every quantity",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 10,
+      quantity: 1,
+    });
+    await Cart.deleteOne({ user: user._id });
+
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        addCartItem({
+          userId: user._id,
+          productId: product._id,
+          quantity: 1,
+        })
+      )
+    );
+
+    const cart = await Cart.findOne({ user: user._id }).lean();
+
+    assert.equal(results.length, 5);
+    assert.equal(cart.items.length, 1);
+    assert.equal(cart.items[0].quantity, 5);
+  }
+);
+
+test(
+  "concurrent cart additions cannot exceed available stock",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 1,
+    });
+    await Cart.deleteOne({ user: user._id });
+
+    const results = await Promise.allSettled(
+      Array.from({ length: 6 }, () =>
+        addCartItem({
+          userId: user._id,
+          productId: product._id,
+          quantity: 1,
+        })
+      )
+    );
+
+    const cart = await Cart.findOne({ user: user._id }).lean();
+
+    assert.equal(
+      results.filter((result) => result.status === "fulfilled").length,
+      5
+    );
+    assert.equal(
+      results.filter((result) => result.status === "rejected").length,
+      1
+    );
+    assert.equal(cart.items[0].quantity, 5);
+  }
+);
+
+test(
+  "cart quantity updates and removal use atomic item operations",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 10,
+      quantity: 1,
+    });
+
+    await updateCartItem({
+      userId: user._id,
+      productId: product._id,
+      quantity: 4,
+    });
+
+    let cart = await Cart.findOne({ user: user._id }).lean();
+    assert.equal(cart.items[0].quantity, 4);
+
+    await updateCartItem({
+      userId: user._id,
+      productId: product._id,
+      quantity: 0,
+    });
+
+    cart = await Cart.findOne({ user: user._id }).lean();
+    assert.equal(cart.items.length, 0);
   }
 );
