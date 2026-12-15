@@ -5,23 +5,56 @@ import mongoose from "mongoose";
 
 import User from "../models/User.js";
 import RateLimit from "../models/RateLimit.js";
+import Cart from "../models/Cart.js";
+import Category from "../models/Category.js";
+import Coupon from "../models/Coupon.js";
+import Order from "../models/Order.js";
+import Product from "../models/Product.js";
 import { connectDB } from "../lib/mongodb.js";
 import { consumeRateLimit } from "../services/rateLimitService.js";
 import { findOrCreateGoogleUser } from "../services/authService.js";
+import { createOrderFromCart } from "../services/checkoutService.js";
 
 const testEmails = [];
+const checkoutUserIds = [];
+const checkoutProductIds = [];
+const checkoutCategoryIds = [];
+const checkoutCouponCodes = [];
 
 test.before(async () => {
   if (!process.env.MONGODB_URI) return;
 
   process.env.SESSION_SECRET ||= "test-session-secret-value-with-more-than-32-characters";
   await connectDB();
-  await Promise.all([User.init(), RateLimit.init()]);
+  await Promise.all([
+    User.init(),
+    RateLimit.init(),
+    Cart.init(),
+    Category.init(),
+    Coupon.init(),
+    Order.init(),
+    Product.init(),
+  ]);
 });
 
 test.after(async () => {
-  if (process.env.MONGODB_URI && testEmails.length) {
-    await User.deleteMany({ email: { $in: testEmails } });
+  if (process.env.MONGODB_URI) {
+    if (checkoutUserIds.length) {
+      await Order.deleteMany({ user: { $in: checkoutUserIds } });
+      await Cart.deleteMany({ user: { $in: checkoutUserIds } });
+    }
+    if (checkoutProductIds.length) {
+      await Product.deleteMany({ _id: { $in: checkoutProductIds } });
+    }
+    if (checkoutCategoryIds.length) {
+      await Category.deleteMany({ _id: { $in: checkoutCategoryIds } });
+    }
+    if (checkoutCouponCodes.length) {
+      await Coupon.deleteMany({ code: { $in: checkoutCouponCodes } });
+    }
+    if (testEmails.length) {
+      await User.deleteMany({ email: { $in: testEmails } });
+    }
   }
 
   await mongoose.disconnect();
@@ -144,5 +177,176 @@ test(
 
     const storedUser = await User.findOne({ email }).select("+googleId");
     assert.ok(storedUser.googleId);
+  }
+);
+
+
+async function createCheckoutFixture({ stock = 5, quantity = 2, price = 100 } = {}) {
+  const suffix = randomUUID();
+  const email = "checkout-" + suffix + "@example.test";
+  const user = await User.create({
+    name: "Checkout Customer",
+    email,
+    authProviders: ["password"],
+    role: "user",
+    status: "active",
+  });
+  testEmails.push(email);
+  checkoutUserIds.push(user._id);
+
+  const category = await Category.create({
+    name: "Checkout " + suffix.slice(0, 8),
+    slug: "checkout-" + suffix,
+  });
+  checkoutCategoryIds.push(category._id);
+
+  const product = await Product.create({
+    name: "Test Product " + suffix.slice(0, 8),
+    slug: "test-product-" + suffix,
+    sku: "TST-" + suffix.slice(0, 8).toUpperCase(),
+    category: category._id,
+    price,
+    stock: { quantity, lowStockThreshold: 1 },
+    status: "active",
+  });
+  checkoutProductIds.push(product._id);
+
+  await Cart.create({
+    user: user._id,
+    items: [{ product: product._id, quantity }],
+  });
+
+  return { user, product };
+}
+
+const checkoutAddress = {
+  fullName: "Checkout Customer",
+  phone: "01712345678",
+  address: "House 10, Road 5",
+  area: "Dhanmondi",
+  city: "Dhaka",
+  note: "",
+};
+
+test(
+  "checkout reserves stock, redeems a coupon and clears the cart atomically",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture();
+    const couponCode = "TST" + randomUUID().slice(0, 8).toUpperCase();
+    checkoutCouponCodes.push(couponCode);
+
+    await Coupon.create({
+      code: couponCode,
+      type: "percentage",
+      value: 10,
+      minOrder: 100,
+      maxDiscount: 50,
+      usageLimit: 1,
+      usedCount: 0,
+      startsAt: new Date(Date.now() - 60_000),
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+      isActive: true,
+    });
+
+    const orderId = await createOrderFromCart({
+      userId: user._id,
+      address: checkoutAddress,
+      couponCode,
+    });
+
+    const order = await Order.findById(orderId).lean();
+    const updatedProduct = await Product.findById(product._id).lean();
+    const cart = await Cart.findOne({ user: user._id });
+    const coupon = await Coupon.findOne({ code: couponCode }).lean();
+
+    assert.equal(order.subtotal, 200);
+    assert.equal(order.discount, 20);
+    assert.equal(order.deliveryCharge, 70);
+    assert.equal(order.total, 250);
+    assert.equal(order.paymentMethod, "cod");
+    assert.equal(updatedProduct.stock.quantity, 3);
+    assert.equal(cart, null);
+    assert.equal(coupon.usedCount, 1);
+  }
+);
+
+test(
+  "failed checkout rolls back stock changes and keeps the cart",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 1,
+      quantity: 2,
+    });
+
+    await assert.rejects(
+      createOrderFromCart({
+        userId: user._id,
+        address: checkoutAddress,
+      }),
+      /does not have enough stock/
+    );
+
+    const updatedProduct = await Product.findById(product._id).lean();
+    const cart = await Cart.findOne({ user: user._id });
+    const orderCount = await Order.countDocuments({ user: user._id });
+
+    assert.equal(updatedProduct.stock.quantity, 1);
+    assert.ok(cart);
+    assert.equal(orderCount, 0);
+  }
+);
+
+test(
+  "coupon usage limit cannot be exceeded by concurrent checkouts",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const first = await createCheckoutFixture({ stock: 3, quantity: 1 });
+    const second = await createCheckoutFixture({ stock: 3, quantity: 1 });
+    const couponCode = "RACE" + randomUUID().slice(0, 6).toUpperCase();
+    checkoutCouponCodes.push(couponCode);
+
+    await Coupon.create({
+      code: couponCode,
+      type: "fixed",
+      value: 10,
+      minOrder: 0,
+      usageLimit: 1,
+      usedCount: 0,
+      startsAt: new Date(Date.now() - 60_000),
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+      isActive: true,
+    });
+
+    const results = await Promise.allSettled([
+      createOrderFromCart({
+        userId: first.user._id,
+        address: checkoutAddress,
+        couponCode,
+      }),
+      createOrderFromCart({
+        userId: second.user._id,
+        address: checkoutAddress,
+        couponCode,
+      }),
+    ]);
+
+    assert.equal(
+      results.filter((result) => result.status === "fulfilled").length,
+      1
+    );
+    assert.equal(
+      results.filter((result) => result.status === "rejected").length,
+      1
+    );
+
+    const coupon = await Coupon.findOne({ code: couponCode }).lean();
+    const orderCount = await Order.countDocuments({
+      user: { $in: [first.user._id, second.user._id] },
+    });
+
+    assert.equal(coupon.usedCount, 1);
+    assert.equal(orderCount, 1);
   }
 );
