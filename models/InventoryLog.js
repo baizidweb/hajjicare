@@ -1,0 +1,3 @@
+import mongoose from "mongoose";
+const inventoryLogSchema=new mongoose.Schema({product:{type:mongoose.Schema.Types.ObjectId,ref:"Product",required:true,index:true},changedBy:{type:mongoose.Schema.Types.ObjectId,ref:"User",required:true},delta:{type:Number,required:true},previousQuantity:{type:Number,required:true},newQuantity:{type:Number,required:true},reason:{type:String,trim:true,maxlength:240,default:"Manual stock adjustment"}},{timestamps:true});
+inventoryLogSchema.index({createdAt:-1});const InventoryLog=mongoose.models.InventoryLog||mongoose.model("InventoryLog",inventoryLogSchema);export default InventoryLog;

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --store-container-padding: clamp(1rem, 2vw, 2.5rem);
+  --store-container-xl: 1200px;
+  --store-container-2xl: 1440px;
+  --store-container-3xl: 1580px;
+  --store-container-4xl: 2200px;
+}
+
+@utility store-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--store-container-padding);
+
+  @media (min-width: 1280px) {
+    max-width: var(--store-container-xl);
+  }
+
+  @media (min-width: 1536px) {
+    max-width: var(--store-container-2xl);
+  }
+
+  @media (min-width: 1920px) {
+    max-width: var(--store-container-3xl);
+  }
+
+  @media (min-width: 2560px) {
+    max-width: var(--store-container-4xl);
+  }
+}

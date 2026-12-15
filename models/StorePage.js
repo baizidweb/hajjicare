@@ -1,0 +1,4 @@
+import mongoose from "mongoose";
+const blockSchema=new mongoose.Schema({type:{type:String,enum:["heading","paragraph","image","button"],required:true},content:{type:String,trim:true,default:""},url:{type:String,trim:true,default:""},level:{type:Number,min:1,max:3,default:2}},{_id:true});
+const pageSchema=new mongoose.Schema({title:{type:String,required:true,trim:true,maxlength:120},slug:{type:String,required:true,unique:true,lowercase:true,trim:true,maxlength:140},status:{type:String,enum:["draft","published"],default:"draft",index:true},blocks:{type:[blockSchema],default:[]},seo:{title:{type:String,trim:true,maxlength:70,default:""},description:{type:String,trim:true,maxlength:160,default:""}}},{timestamps:true});
+const StorePage=mongoose.models.StorePage||mongoose.model("StorePage",pageSchema);export default StorePage;

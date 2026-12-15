@@ -1,0 +1,72 @@
+[
+  {
+    "label": "Offer Zone",
+    "href": "/offers",
+    "sortOrder": 1,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Ihram Package",
+    "href": "/collections/ihram-package",
+    "sortOrder": 2,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Men",
+    "href": "/collections/men",
+    "sortOrder": 3,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Women",
+    "href": "/collections/women",
+    "sortOrder": 4,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Kids",
+    "href": "/collections/kids",
+    "sortOrder": 5,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Travel Accessories",
+    "href": "/collections/travel-accessories",
+    "sortOrder": 6,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Prayer Mate",
+    "href": "/collections/prayer-mate",
+    "sortOrder": 7,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Attar",
+    "href": "/collections/attar",
+    "sortOrder": 8,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Madina Dates",
+    "href": "/collections/madina-dates",
+    "sortOrder": 9,
+    "isActive": true,
+    "openInNewTab": false
+  },
+  {
+    "label": "Blogs",
+    "href": "/blogs",
+    "sortOrder": 10,
+    "isActive": true,
+    "openInNewTab": false
+  }
+]
