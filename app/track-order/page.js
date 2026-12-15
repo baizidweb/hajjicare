@@ -6,9 +6,12 @@ import { connectDB } from "@/lib/mongodb";
 import Order from "@/models/Order";
 import { consumeRateLimit } from "@/services/rateLimitService";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Track Order | HajjiCare",
   description: "Check the status of your HajjiCare order.",
+  robots: { index: false, follow: false },
 };
 
 export default async function TrackOrderPage({ searchParams }) {
