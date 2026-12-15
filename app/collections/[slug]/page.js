@@ -34,7 +34,7 @@ export default async function CollectionPage({ params, searchParams }) {
             No products in this collection yet.
           </p>
         )}
-        <div className="mt-8 flex justify-between text-sm">
+        <div className="mt-8 flex justify-between text-md">
           {page > 1 && <Link href={`?page=${page - 1}`}>Previous</Link>}
           {page < pages && <Link href={`?page=${page + 1}`}>Next</Link>}
         </div>
