@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 import { createSession } from "@/lib/session";
+import { getClientIp } from "@/lib/request-ip";
+import { consumeRateLimit } from "@/services/rateLimitService";
 import { findOrCreateGoogleUser } from "@/services/authService";
 
 export const runtime = "nodejs";
@@ -17,6 +19,7 @@ function redirectToLogin(request, error) {
   );
 
   response.cookies.delete("google_oauth_state");
+  response.cookies.delete("google_oauth_nonce");
   response.cookies.delete("google_code_verifier");
 
   return response;
@@ -24,6 +27,17 @@ function redirectToLogin(request, error) {
 
 export async function GET(request) {
   try {
+    const rateLimit = await consumeRateLimit({
+      scope: "auth:google:callback",
+      identifier: getClientIp(request.headers),
+      limit: 20,
+      windowMs: 15 * 60 * 1000,
+    });
+
+    if (!rateLimit.allowed) {
+      return redirectToLogin(request, "google_rate_limited");
+    }
+
     const { searchParams } = new URL(request.url);
 
     const code = searchParams.get("code");
@@ -37,6 +51,9 @@ export async function GET(request) {
     const codeVerifier = request.cookies.get(
       "google_code_verifier"
     )?.value;
+    const savedNonce = request.cookies.get(
+      "google_oauth_nonce"
+    )?.value;
 
     if (googleError || !code) {
       return redirectToLogin(request, "google_cancelled");
@@ -46,7 +63,8 @@ export async function GET(request) {
       !returnedState ||
       !savedState ||
       returnedState !== savedState ||
-      !codeVerifier
+      !codeVerifier ||
+      !savedNonce
     ) {
       return redirectToLogin(request, "google_invalid_state");
     }
@@ -102,6 +120,10 @@ export async function GET(request) {
       }
     );
 
+    if (payload.nonce !== savedNonce) {
+      return redirectToLogin(request, "google_invalid_nonce");
+    }
+
     if (
       !payload.sub ||
       !payload.email ||
@@ -135,6 +157,7 @@ export async function GET(request) {
     );
 
     response.cookies.delete("google_oauth_state");
+    response.cookies.delete("google_oauth_nonce");
     response.cookies.delete("google_code_verifier");
 
     return response;
