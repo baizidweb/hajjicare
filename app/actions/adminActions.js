@@ -1,5 +1,6 @@
 "use server";
 import mongoose from "mongoose"; import { revalidatePath } from "next/cache"; import { redirect } from "next/navigation"; import { connectDB } from "@/lib/mongodb"; import { requireRole } from "@/lib/auth"; import Product from "@/models/Product"; import Category from "@/models/Category"; import Order from "@/models/Order"; import Review from "@/models/Review"; import Coupon from "@/models/Coupon"; import User from "@/models/User"; import NavigationItem from "@/models/NavigationItem"; import StorePage from "@/models/StorePage"; import MediaAsset from "@/models/MediaAsset"; import InventoryLog from "@/models/InventoryLog";
+import { adjustInventory } from "@/services/inventoryService";
 import { updateOrderStatus } from "@/services/orderService";
 const text=(fd,key)=>String(fd.get(key)||"").trim(); const number=(fd,key)=>Number(fd.get(key)); const slugify=value=>value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
 export async function createProductAction(fd) {
@@ -212,4 +213,20 @@ export async function updateProductAction(fd) {
 }
 export async function updateCategoryStatusAction(fd){await requireRole(["admin","manager"]);await connectDB();const id=text(fd,"categoryId"),status=text(fd,"status");if(!mongoose.isValidObjectId(id)||!["active","inactive"].includes(status))throw new Error("Invalid category update.");await Category.findByIdAndUpdate(id,{isActive:status==="active"});revalidatePath("/");revalidatePath("/admin/categories");}
 
-export async function adjustInventoryAction(fd){const user=await requireRole(["admin","manager"]);await connectDB();const id=text(fd,"productId"),delta=number(fd,"delta"),reason=text(fd,"reason");if(!mongoose.isValidObjectId(id)||!Number.isInteger(delta)||delta===0||Math.abs(delta)>100000)throw new Error("Enter a valid non-zero stock adjustment.");const session=await mongoose.startSession();try{await session.withTransaction(async()=>{const filter={_id:id};if(delta<0)filter["stock.quantity"]={$gte:Math.abs(delta)};const updated=await Product.findOneAndUpdate(filter,{$inc:{"stock.quantity":delta}},{new:true,runValidators:true,session}).select("stock.quantity");if(!updated)throw new Error("Product not found or stock cannot become negative.");await InventoryLog.create([{product:id,changedBy:user._id,delta,previousQuantity:updated.stock.quantity-delta,newQuantity:updated.stock.quantity,reason:reason||"Manual stock adjustment"}],{session});});}finally{await session.endSession();}revalidatePath("/admin/inventory");revalidatePath("/admin/products");}
+export async function adjustInventoryAction(fd) {
+  const user = await requireRole(["admin", "manager"]);
+  const productId = text(fd, "productId");
+  const delta = number(fd, "delta");
+  const reason = text(fd, "reason");
+
+  await adjustInventory({
+    productId,
+    delta,
+    reason,
+    changedBy: user._id,
+  });
+
+  revalidatePath("/admin/inventory");
+  revalidatePath("/admin/products");
+}
+
