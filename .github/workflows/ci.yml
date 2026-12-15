@@ -9,8 +9,7 @@ on:
       - main
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   verify:
@@ -28,26 +27,9 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Regenerate the lockfile first so npm ci can validate the exact dependency tree.
-      - name: Synchronize npm lockfile
-        run: npm install --package-lock-only --ignore-scripts
-
+      # Use the committed lockfile exactly; npm ci fails if it drifts from package.json.
       - name: Install dependencies from lockfile
         run: npm ci
-
-      # Keep the committed lockfile reproducible by opening a focused PR when it changes.
-      - name: Create lockfile update pull request
-        if: github.event_name == 'push'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: chore/synchronize-npm-lockfile
-          delete-branch: true
-          title: "chore: synchronize npm lockfile"
-          commit-message: "chore: synchronize npm lockfile"
-          body: |
-            Regenerate package-lock.json from package.json using npm.
-            This resolves clean-install lockfile drift detected by CI.
-          add-paths: package-lock.json
 
       - name: Start MongoDB replica set
         run: |
