@@ -13,4 +13,6 @@ The current environment did not have the project dependencies installed, so auto
 9. Submit review only after a delivered order; verify pending status and admin moderation.
 10. Verify staff/manager/admin access boundaries and customer blocking.
 11. Verify media host restrictions, CMS publication, navigation ordering and footer category visibility.
-12. Test responsive behavior, keyboard navigation, form errors, empty states, metadata, sitemap and robots.
+12. Verify login/register rate limits, IP bucket isolation, atomic concurrent increments and TTL cleanup.
+13. Verify public order tracking throttles repeated lookups without exposing internal order data.
+14. Test responsive behavior, keyboard navigation, form errors, empty states, metadata, sitemap and robots.
