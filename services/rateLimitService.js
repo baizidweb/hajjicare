@@ -2,8 +2,8 @@ import "server-only";
 
 import { createHmac } from "node:crypto";
 
-import { connectDB } from "@/lib/mongodb";
-import RateLimit from "@/models/RateLimit";
+import { connectDB } from "../lib/mongodb.js";
+import RateLimit from "../models/RateLimit.js";
 
 function createRateLimitKey(scope, identifier) {
   const secret = process.env.RATE_LIMIT_SECRET || process.env.SESSION_SECRET;
