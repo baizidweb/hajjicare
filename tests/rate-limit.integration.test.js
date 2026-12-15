@@ -1,8 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import mongoose from "mongoose";
 
 import { consumeRateLimit } from "../services/rateLimitService.js";
+
+test.after(async () => {
+  await mongoose.disconnect();
+});
 
 test(
   "rate limiter counts concurrent requests atomically",
