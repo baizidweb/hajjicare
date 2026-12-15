@@ -18,6 +18,11 @@ import { createOrderFromCart } from "../services/checkoutService.js";
 import { updateOrderStatus } from "../services/orderService.js";
 import { adjustInventory } from "../services/inventoryService.js";
 import { addCartItem, updateCartItem } from "../services/cartService.js";
+import {
+  getHomepageProducts,
+  getProductBySlug,
+  getProducts,
+} from "../services/productService.js";
 
 const testEmails = [];
 const checkoutUserIds = [];
@@ -675,5 +680,91 @@ test(
 
     cart = await Cart.findOne({ user: user._id }).lean();
     assert.equal(cart.items.length, 0);
+  }
+);
+
+
+test(
+  "storefront product queries exclude inactive categories and hidden products",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const suffix = randomUUID();
+    const activeCategory = await Category.create({
+      name: "Visible Category " + suffix.slice(0, 8),
+      slug: "visible-category-" + suffix,
+      isActive: true,
+    });
+    const inactiveCategory = await Category.create({
+      name: "Hidden Category " + suffix.slice(0, 8),
+      slug: "hidden-category-" + suffix,
+      isActive: false,
+    });
+    checkoutCategoryIds.push(activeCategory._id, inactiveCategory._id);
+
+    const activeProduct = await Product.create({
+      name: "Storefront Unique " + suffix.slice(0, 8),
+      slug: "storefront-visible-" + suffix,
+      sku: "VIS-" + suffix.slice(0, 8).toUpperCase(),
+      category: activeCategory._id,
+      price: 120,
+      stock: { quantity: 5, lowStockThreshold: 1 },
+      status: "active",
+      isFeatured: true,
+    });
+    const inactiveProduct = await Product.create({
+      name: "Hidden Storefront " + suffix.slice(0, 8),
+      slug: "storefront-hidden-" + suffix,
+      sku: "HID-" + suffix.slice(0, 8).toUpperCase(),
+      category: inactiveCategory._id,
+      price: 90,
+      stock: { quantity: 5, lowStockThreshold: 1 },
+      status: "active",
+      isFeatured: true,
+    });
+    const archivedProduct = await Product.create({
+      name: "Archived Storefront " + suffix.slice(0, 8),
+      slug: "storefront-archived-" + suffix,
+      sku: "ARC-" + suffix.slice(0, 8).toUpperCase(),
+      category: activeCategory._id,
+      price: 80,
+      stock: { quantity: 5, lowStockThreshold: 1 },
+      status: "archived",
+    });
+    checkoutProductIds.push(
+      activeProduct._id,
+      inactiveProduct._id,
+      archivedProduct._id
+    );
+
+    const listing = await getProducts({
+      search: "Unique",
+      category: activeCategory._id,
+      sort: "price_low",
+      page: 1,
+      limit: 1,
+    });
+    const hiddenCategoryListing = await getProducts({
+      category: inactiveCategory._id,
+    });
+    const homepageProducts = await getHomepageProducts({
+      filter: { isFeatured: true },
+      limit: 48,
+    });
+
+    assert.equal(listing.total, 1);
+    assert.equal(listing.items.length, 1);
+    assert.equal(listing.items[0].slug, activeProduct.slug);
+    assert.equal(listing.pages, 1);
+    assert.deepEqual(hiddenCategoryListing, {
+      items: [],
+      total: 0,
+      page: 1,
+      pages: 0,
+    });
+    assert.equal(await getProductBySlug(activeProduct.slug) !== null, true);
+    assert.equal(await getProductBySlug(inactiveProduct.slug), null);
+    assert.ok(homepageProducts.some((item) => item.slug === activeProduct.slug));
+    assert.ok(!homepageProducts.some((item) => item.slug === inactiveProduct.slug));
+    assert.ok(!homepageProducts.some((item) => item.slug === archivedProduct.slug));
   }
 );
