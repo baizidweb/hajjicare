@@ -36,7 +36,11 @@ jobs:
           npm audit --json > npm-audit.json || true
           node --input-type=commonjs -e '
             const audit = require("./npm-audit.json");
-            const counts = audit.metadata?.vulnerabilities || {};
+            if (audit.error || !audit.metadata?.vulnerabilities) {
+              console.error("npm audit did not return a valid audit report:", audit.error || audit);
+              process.exit(1);
+            }
+            const counts = audit.metadata.vulnerabilities;
             console.log("Dependency audit:", JSON.stringify(counts));
             for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
               console.log(JSON.stringify({
