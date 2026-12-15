@@ -80,6 +80,18 @@ export async function createOrderFromCart({
     throw new Error("Invalid customer.");
   }
 
+  const requiredAddressFields = ["fullName", "phone", "address", "area", "city"];
+  if (
+    !address ||
+    requiredAddressFields.some(
+      (field) => typeof address[field] !== "string" || !address[field].trim()
+    )
+  ) {
+    throw new Error("Delivery address is incomplete.");
+  }
+
+  couponCode = String(couponCode || "").trim().toUpperCase();
+
   await connectDB();
 
   const session = await mongoose.startSession();
