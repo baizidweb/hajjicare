@@ -14,7 +14,8 @@
 - No mobile OTP authentication; phone numbers are contact/delivery data only
 - MongoDB-backed rate limits for email/password and Google OAuth, registration and public order tracking
 - Atomic Google identity linking with state, PKCE and OIDC nonce validation
-- Transactional checkout and order-status service modules
+- Transactional checkout, order-status and inventory service modules
+- Atomic admin inventory adjustments with negative-stock protection and audit logs
 - Inventory audit logs when cancellation restores reserved stock
 - Customer wishlist and database-backed cart
 - COD checkout, coupon redemption and transactional stock reservation
@@ -30,7 +31,7 @@ The latest rate-limiting PR CI run completed successfully:
 
 - npm ci
 - MongoDB 8 single-node replica-set startup
-- npm test — 17 tests, including concurrent rate-limit, Google account-linking, checkout rollback, coupon concurrency and order cancellation integration tests
+- npm test — 20 tests, including concurrent rate-limit, Google account-linking, checkout rollback, coupon concurrency, order cancellation and inventory oversell integration tests
 - npm run lint
 - npm run build
 
