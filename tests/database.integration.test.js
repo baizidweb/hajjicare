@@ -4,10 +4,20 @@ import { randomUUID } from "node:crypto";
 import mongoose from "mongoose";
 
 import User from "../models/User.js";
+import RateLimit from "../models/RateLimit.js";
+import { connectDB } from "../lib/mongodb.js";
 import { consumeRateLimit } from "../services/rateLimitService.js";
 import { findOrCreateGoogleUser } from "../services/authService.js";
 
 const testEmails = [];
+
+test.before(async () => {
+  if (!process.env.MONGODB_URI) return;
+
+  process.env.SESSION_SECRET ||= "test-session-secret-value-with-more-than-32-characters";
+  await connectDB();
+  await Promise.all([User.init(), RateLimit.init()]);
+});
 
 test.after(async () => {
   if (process.env.MONGODB_URI && testEmails.length) {
