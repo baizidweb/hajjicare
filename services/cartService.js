@@ -39,7 +39,12 @@ export async function addCartItem({ userId, productId, quantity }) {
     throw new Error("Product is unavailable or out of stock.");
   }
 
-  const maxAvailable = Math.min(99, product.stock.quantity);
+  const stockQuantity = Number(product.stock?.quantity ?? 0);
+  if (!Number.isInteger(stockQuantity) || stockQuantity < 1) {
+    throw new Error("Product is unavailable or out of stock.");
+  }
+
+  const maxAvailable = Math.min(99, stockQuantity);
 
   if (quantity > maxAvailable) {
     throw new Error("Requested quantity exceeds available stock.");
