@@ -206,7 +206,7 @@ async function createCheckoutFixture({ stock = 5, quantity = 2, price = 100 } = 
     sku: "TST-" + suffix.slice(0, 8).toUpperCase(),
     category: category._id,
     price,
-    stock: { quantity, lowStockThreshold: 1 },
+    stock: { quantity: stock, lowStockThreshold: 1 },
     status: "active",
   });
   checkoutProductIds.push(product._id);
