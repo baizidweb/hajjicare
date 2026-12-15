@@ -34,9 +34,9 @@ export async function placeOrderAction(formData) {
     );
   }
 
-  const normalizedPhone = address.phone.replace(/[\\s-]/g, "");
+  const normalizedPhone = address.phone.replace(/[\s-]/g, "");
 
-  if (!/^(?:\\+?88)?01[3-9]\\d{8}$/.test(normalizedPhone)) {
+  if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(normalizedPhone)) {
     redirect(
       "/checkout?error=" +
         encodeURIComponent("Enter a valid Bangladesh mobile number.")
