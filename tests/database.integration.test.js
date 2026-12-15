@@ -9,11 +9,13 @@ import Cart from "../models/Cart.js";
 import Category from "../models/Category.js";
 import Coupon from "../models/Coupon.js";
 import Order from "../models/Order.js";
+import InventoryLog from "../models/InventoryLog.js";
 import Product from "../models/Product.js";
 import { connectDB } from "../lib/mongodb.js";
 import { consumeRateLimit } from "../services/rateLimitService.js";
 import { findOrCreateGoogleUser } from "../services/authService.js";
 import { createOrderFromCart } from "../services/checkoutService.js";
+import { updateOrderStatus } from "../services/orderService.js";
 
 const testEmails = [];
 const checkoutUserIds = [];
@@ -34,6 +36,7 @@ test.before(async () => {
     Coupon.init(),
     Order.init(),
     Product.init(),
+    InventoryLog.init(),
   ]);
 });
 
@@ -44,6 +47,7 @@ test.after(async () => {
       await Cart.deleteMany({ user: { $in: checkoutUserIds } });
     }
     if (checkoutProductIds.length) {
+      await InventoryLog.deleteMany({ product: { $in: checkoutProductIds } });
       await Product.deleteMany({ _id: { $in: checkoutProductIds } });
     }
     if (checkoutCategoryIds.length) {
@@ -366,5 +370,109 @@ test(
 
     assert.equal(coupon.usedCount, 1);
     assert.equal(orderCount, 1);
+  }
+);
+
+
+test(
+  "cancelling an order restores stock once and writes an inventory audit log",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 2,
+    });
+    const orderId = await createOrderFromCart({
+      userId: user._id,
+      address: checkoutAddress,
+    });
+
+    const reservedProduct = await Product.findById(product._id).lean();
+    assert.equal(reservedProduct.stock.quantity, 3);
+
+    await updateOrderStatus({
+      orderId,
+      status: "cancelled",
+      note: "Customer cancellation",
+      changedBy: user._id,
+    });
+
+    const restoredProduct = await Product.findById(product._id).lean();
+    const logsAfterCancel = await InventoryLog.find({
+      product: product._id,
+    }).lean();
+
+    assert.equal(restoredProduct.stock.quantity, 5);
+    assert.equal(logsAfterCancel.length, 1);
+    assert.equal(logsAfterCancel[0].delta, 2);
+    assert.equal(logsAfterCancel[0].previousQuantity, 3);
+    assert.equal(logsAfterCancel[0].newQuantity, 5);
+
+    await updateOrderStatus({
+      orderId,
+      status: "cancelled",
+      note: "Repeated cancellation",
+      changedBy: user._id,
+    });
+
+    const finalProduct = await Product.findById(product._id).lean();
+    const finalLogs = await InventoryLog.find({
+      product: product._id,
+    }).lean();
+
+    assert.equal(finalProduct.stock.quantity, 5);
+    assert.equal(finalLogs.length, 1);
+  }
+);
+
+test(
+  "order status workflow rejects invalid transitions and marks delivered COD orders paid",
+  { skip: !process.env.MONGODB_URI },
+  async () => {
+    const { user, product } = await createCheckoutFixture({
+      stock: 5,
+      quantity: 1,
+    });
+    const orderId = await createOrderFromCart({
+      userId: user._id,
+      address: checkoutAddress,
+    });
+
+    await assert.rejects(
+      updateOrderStatus({
+        orderId,
+        status: "delivered",
+        changedBy: user._id,
+      }),
+      /Cannot change order from pending to delivered/
+    );
+
+    await updateOrderStatus({
+      orderId,
+      status: "confirmed",
+      changedBy: user._id,
+    });
+    await updateOrderStatus({
+      orderId,
+      status: "processing",
+      changedBy: user._id,
+    });
+    await updateOrderStatus({
+      orderId,
+      status: "shipped",
+      changedBy: user._id,
+    });
+    await updateOrderStatus({
+      orderId,
+      status: "delivered",
+      changedBy: user._id,
+    });
+
+    const order = await Order.findById(orderId).lean();
+    const unchangedProduct = await Product.findById(product._id).lean();
+
+    assert.equal(order.status, "delivered");
+    assert.equal(order.paymentStatus, "paid");
+    assert.equal(unchangedProduct.stock.quantity, 4);
   }
 );
