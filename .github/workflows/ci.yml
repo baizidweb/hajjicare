@@ -31,6 +31,28 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci
 
+      - name: Audit installed dependencies
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=commonjs -e '
+            const audit = require("./npm-audit.json");
+            const counts = audit.metadata?.vulnerabilities || {};
+            console.log("Dependency audit:", JSON.stringify(counts));
+            for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
+              console.log(JSON.stringify({
+                package: name,
+                severity: item.severity,
+                direct: item.isDirect,
+                range: item.range,
+                fixAvailable: item.fixAvailable,
+                via: item.via.map((entry) => typeof entry === "string" ? entry : entry.title),
+              }));
+            }
+            if ((counts.high || 0) > 0 || (counts.critical || 0) > 0) {
+              process.exitCode = 1;
+            }
+          '
+
       - name: Start MongoDB replica set
         run: |
           docker run -d --name hajjicare-mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
