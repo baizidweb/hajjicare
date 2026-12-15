@@ -13,8 +13,8 @@ function getDeliveryCharge(city) {
   const isDhaka = city.toLowerCase().includes("dhaka");
   const configuredCharge = Number(
     isDhaka
-      ? process.env.DELIVERY_CHARGE_DHAKA ?? 70
-      : process.env.DELIVERY_CHARGE_OUTSIDE_DHAKA ?? 100
+      ? process.env.DELIVERY_CHARGE_DHAKA || 70
+      : process.env.DELIVERY_CHARGE_OUTSIDE_DHAKA || 100
   );
 
   if (Number.isFinite(configuredCharge) && configuredCharge >= 0) {
