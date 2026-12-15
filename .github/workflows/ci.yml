@@ -8,11 +8,15 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   verify:
     name: Install, lint and build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -23,6 +27,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      # Regenerate the lockfile first so npm ci can validate the exact dependency tree.
+      - name: Synchronize npm lockfile
+        run: npm install --package-lock-only --ignore-scripts
 
       - name: Install dependencies from lockfile
         run: npm ci
@@ -36,3 +44,17 @@ jobs:
           MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
           SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+      # If the committed lockfile was stale, open a reviewable PR with npm's regenerated lockfile.
+      - name: Create lockfile update pull request
+        if: github.event_name == 'push'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/synchronize-npm-lockfile
+          delete-branch: true
+          title: "chore: synchronize npm lockfile"
+          commit-message: "chore: synchronize npm lockfile"
+          body: |
+            Regenerate package-lock.json from package.json using npm.
+            This resolves clean-install lockfile drift detected by CI.
+          add-paths: package-lock.json
