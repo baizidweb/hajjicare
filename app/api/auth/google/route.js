@@ -1,6 +1,8 @@
-
 import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
+
+import { getClientIp } from "@/lib/request-ip";
+import { consumeRateLimit } from "@/services/rateLimitService";
 
 export const runtime = "nodejs";
 
@@ -14,7 +16,28 @@ export async function GET(request) {
     );
   }
 
+  try {
+    const rateLimit = await consumeRateLimit({
+      scope: "auth:google:start",
+      identifier: getClientIp(request.headers),
+      limit: 20,
+      windowMs: 15 * 60 * 1000,
+    });
+
+    if (!rateLimit.allowed) {
+      return NextResponse.redirect(
+        new URL("/login?error=google_rate_limited", request.url)
+      );
+    }
+  } catch (error) {
+    console.error("Google OAuth rate limit failed:", error.message);
+    return NextResponse.redirect(
+      new URL("/login?error=google_unavailable", request.url)
+    );
+  }
+
   const state = randomBytes(32).toString("hex");
+  const nonce = randomBytes(32).toString("hex");
   const codeVerifier = randomBytes(32).toString("base64url");
 
   const codeChallenge = createHash("sha256")
@@ -30,6 +53,7 @@ export async function GET(request) {
   googleUrl.searchParams.set("response_type", "code");
   googleUrl.searchParams.set("scope", "openid email profile");
   googleUrl.searchParams.set("state", state);
+  googleUrl.searchParams.set("nonce", nonce);
   googleUrl.searchParams.set("code_challenge", codeChallenge);
   googleUrl.searchParams.set("code_challenge_method", "S256");
   googleUrl.searchParams.set("prompt", "select_account");
@@ -45,12 +69,8 @@ export async function GET(request) {
   };
 
   response.cookies.set("google_oauth_state", state, cookieOptions);
-
-  response.cookies.set(
-    "google_code_verifier",
-    codeVerifier,
-    cookieOptions
-  );
+  response.cookies.set("google_oauth_nonce", nonce, cookieOptions);
+  response.cookies.set("google_code_verifier", codeVerifier, cookieOptions);
 
   return response;
 }
