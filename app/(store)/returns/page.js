@@ -1,0 +1,2 @@
+export const metadata={title:"Returns & refunds | HajjiCare"};
+export default function InfoPage(){return <main className="store-container min-h-[55vh] py-12"><article className="mx-auto max-w-3xl"><h1 className="text-3xl font-semibold">Returns & refunds</h1><p className="mt-5 text-sm leading-7 text-neutral-600">Return and refund eligibility must be confirmed with HajjiCare support before returning an item. Store owners should publish their final approved return and refund terms before accepting live orders.</p></article></main>}
