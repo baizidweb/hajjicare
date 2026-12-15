@@ -2,8 +2,8 @@ import "server-only";
 
 import bcrypt from "bcryptjs";
 
-import { connectDB } from "@/lib/mongodb";
-import User from "@/models/User";
+import { connectDB } from "../lib/mongodb.js";
+import User from "../models/User.js";
 
 const PASSWORD_HASH_ROUNDS = 12;
 
