@@ -44,7 +44,7 @@ export default async function HomePage() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#062b23] via-[#062b23]/90 to-[#062b23]/35" />
           <div className="store-container grid min-h-[500px] items-center gap-8 py-14 sm:py-16 lg:min-h-[540px] lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
             <div className="max-w-2xl text-white">
-              <p className="mb-5 inline-flex rounded-full border border-[#d5b77b]/50 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e5cf9f]">Your journey, thoughtfully prepared</p>
+              <p className="mb-5 inline-flex rounded-lg border border-[#d5b77b]/50 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e5cf9f]">Your journey, thoughtfully prepared</p>
               <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Prepare for a journey of a lifetime.</h1>
               <p className="mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">Discover carefully selected Hajj and Umrah essentials, made to support your comfort, preparation and peace of mind.</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -53,7 +53,7 @@ export default async function HomePage() {
               </div>
               <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-white/70"><span className="flex items-center gap-2"><BadgeCheck size={16} className="text-[#d5b77b]" />Thoughtfully selected</span><span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#d5b77b]" />Secure shopping</span></div>
             </div>
-            <div className="relative mx-auto hidden aspect-[4/4.2] w-full max-w-[440px] overflow-hidden rounded-lg border border-white/15 shadow-2xl lg:block">
+            <div className="relative mx-auto hidden aspect-[4/4.2] w-full max-w-[440px] overflow-hidden rounded-lg border border-white/15 shadow-none lg:block">
               <Image src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1000&auto=format&fit=crop&q=85" alt="Pilgrimage travel essentials" fill priority className="object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-6 pt-20 text-white"><p className="text-xs uppercase tracking-[0.18em] text-[#e5cf9f]">Hajj & Umrah essentials</p><p className="mt-2 text-xl font-medium">Everything you need, in one place.</p></div>
             </div>
