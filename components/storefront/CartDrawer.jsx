@@ -70,7 +70,7 @@ export default function CartDrawer({ open, onClose }) {
     <>
       {true && (
         <div className={`fixed inset-0 z-[100] transition-opacity duration-200 ease-out motion-reduce:transition-none ${open ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={!open}>
-          <button type="button" aria-label="Close cart" onClick={onClose} className="absolute inset-0 cursor-default bg-black/45 transition-opacity duration-200 ease-out" disabled={!open} tabIndex={open ? 0 : -1} />
+          <button type="button" aria-label="Close cart" onClick={onClose} className="absolute inset-0 cursor-pointer bg-black/45 transition-opacity duration-200 ease-out" disabled={!open} tabIndex={open ? 0 : -1} />
           <aside role="dialog" aria-modal="true" aria-hidden={!open} inert={!open} aria-labelledby="cart-drawer-title" className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white transition-transform duration-200 ease-out motion-reduce:transition-none ${open ? "translate-x-0" : "translate-x-full"}`}>
             <div className="flex items-center justify-between border-b px-5 py-4">
               <div>
