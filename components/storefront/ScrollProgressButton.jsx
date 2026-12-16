@@ -39,7 +39,7 @@ export default function ScrollProgressButton() {
       aria-label="Back to top"
       title="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-5 right-5 z-50 grid size-12 place-items-center rounded-full bg-transparent text-[var(--store-accent)] transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--store-accent)] sm:bottom-7 sm:right-7 sm:size-14 ${visible ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-90 opacity-0"}`}
+      className={`fixed bottom-5 right-5 z-50 grid size-12 place-items-center rounded-lg bg-transparent text-[var(--store-accent)] transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--store-accent)] sm:bottom-7 sm:right-7 sm:size-14 ${visible ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-90 opacity-0"}`}
     >
       <svg viewBox="0 0 56 56" className="absolute inset-0 size-full -rotate-90" aria-hidden="true">
         <circle cx="28" cy="28" r={radius} fill="none" stroke="var(--store-accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={dashOffset} className="transition-[stroke-dashoffset] duration-150" />
