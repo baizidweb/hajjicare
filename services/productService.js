@@ -1,7 +1,5 @@
 import "server-only";
 
-import mongoose from "mongoose";
-
 import { connectDB } from "../lib/mongodb.js";
 import Category from "../models/Category.js";
 import Product from "../models/Product.js";
