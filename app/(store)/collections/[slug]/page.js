@@ -34,7 +34,7 @@ export default async function CollectionPage({ params, searchParams }) {
   };
   const [{ items, total, pages, page }, categories] = await Promise.all([
     getProducts({ ...filters, page: Number(filters.page) }),
-    getNavigationCategories(100),
+    getListingCategories(100),
   ]);
 
   return <main><ProductListing action={`/collections/${slug}`} title={category.name} description={category.description || `Explore our ${category.name} collection.`} items={items} total={total} pages={pages} page={page} categories={categories} filters={filters} fixedCategory={String(category._id)} /></main>;
