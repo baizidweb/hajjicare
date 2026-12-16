@@ -132,7 +132,7 @@ export default async function CheckoutPage({ searchParams }) {
                   <div key={product._id.toString()} className="flex gap-3 py-3">
                     <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
                       {image ? <Image src={image} alt="" fill sizes="64px" className="object-cover" /> : <ShoppingBagFallback />}
-                      <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-neutral-800 text-[10px] font-semibold text-white">{quantity}</span>
+                      <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-lg bg-neutral-800 text-[10px] font-semibold text-white">{quantity}</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-sm font-medium text-neutral-800">{product.name}</p>
