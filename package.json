@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "create-admin": "node scripts/createAdmin.mjs",
     "migrate-rate-limit-indexes": "node scripts/migrateRateLimitIndexes.mjs",
-    "test": "node --conditions=react-server --test tests/*.test.js"
+    "test": "node --conditions=react-server --test tests/*.test.js",
+    "setup:local": "node scripts/setupLocalEnv.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

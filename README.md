@@ -26,16 +26,18 @@ A JavaScript-only Next.js App Router e-commerce application for Hajj, Umrah and 
 
 ## Local setup
 
-1. Extract the ZIP and open the `hajjicare` directory.
+1. Open the `hajjicare` project directory.
 2. Run `npm ci`.
-3. Copy `.env.example` to `.env.local`.
-4. Set `MONGODB_URI` to a replica-set connection string, for example `mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0`.
-5. Generate a unique `SESSION_SECRET` with at least 32 characters.
-6. Set `NEXT_PUBLIC_SITE_URL` to the canonical site URL.
+3. Run `npm run setup:local`. This creates `.env.local` from `.env.example` and generates a unique `SESSION_SECRET`. It never overwrites an existing `.env.local`.
+4. Start the local MongoDB replica set with `docker compose up -d`. Docker Desktop must be installed and running.
+5. The local database URI is already configured as `mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0`. Wait until the `hajjicare-mongodb` container is healthy before starting the app.
+6. Set `NEXT_PUBLIC_SITE_URL` to the canonical site URL if it differs from the local default.
 7. Run `npm run create-admin` after temporarily adding `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` to `.env.local`.
 8. Remove the temporary admin variables.
 9. Run `npm run migrate-rate-limit-indexes` once to create the rate-limit indexes.
 10. Run `npm run dev`.
+
+To stop the local database without deleting its data, run `docker compose stop`. To remove the container while keeping the database volume, run `docker compose down`. Do not use `docker compose down -v` unless you intentionally want to delete the local database volume.
 
 ## Authentication
 
