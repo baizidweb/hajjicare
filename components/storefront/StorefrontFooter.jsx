@@ -2,19 +2,22 @@ import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 const informationLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/page/about" },
+  { label: "Contact Us", href: "/page/contact" },
 ];
 
 const supportLinks = [
-  { label: "Order Tracking", href: "/track-order" },
+  { label: "Order Tracking", href: "/track/order" },
   { label: "My Account", href: "/account" },
-  { label: "FAQs", href: "/faq" },
+  { label: "FAQs", href: "/page/faq" },
+  { label: "Customer Support", href: "/page/support" },
 ];
 
 const policyLinks = [
-  { label: "Shipping & Delivery", href: "/shipping" },
-  { label: "Returns & Refunds", href: "/returns" },
+  { label: "Shipping & Delivery", href: "/page/shipping" },
+  { label: "Returns & Refunds", href: "/page/returns" },
+  { label: "Privacy Policy", href: "/page/privacy" },
+  { label: "Terms & Conditions", href: "/page/terms" },
 ];
 
 function FooterLinkList({ title, links }) {
@@ -54,13 +57,11 @@ export default function StorefrontFooter({ categories = [] }) {
             {process.env.NEXT_PUBLIC_INSTAGRAM_URL ? <a href={process.env.NEXT_PUBLIC_INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-9 place-items-center rounded-lg border border-white/20 transition-colors hover:bg-white/10"><Instagram size={17} /></a> : null}
           </div> : null}
         </div>
-
         <FooterLinkList title="INFORMATION" links={informationLinks} />
         <FooterLinkList title="SHOP BY" links={shopLinks.length ? shopLinks : [{ label: "All Products", href: "/products" }]} />
         <FooterLinkList title="SUPPORT" links={supportLinks} />
         <FooterLinkList title="CONSUMER POLICY" links={policyLinks} />
       </div>
-
       <div className="border-t border-white/10">
         <div className="store-container flex flex-col gap-2 py-5 text-xs leading-5 text-white/55 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p>© {new Date().getFullYear()} HajjiCare. All rights reserved.</p>

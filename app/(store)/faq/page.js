@@ -1,2 +1,0 @@
-export const metadata={title:"Frequently asked questions | HajjiCare"};
-export default function InfoPage(){return <main className="store-container min-h-[55vh] py-12"><article className="mx-auto max-w-3xl"><h1 className="text-3xl font-semibold">Frequently asked questions</h1><p className="mt-5 text-sm leading-7 text-neutral-600">For order tracking, use your order number and checkout phone number on the Track Order page. For order support, contact the store using its published support details.</p></article></main>}
