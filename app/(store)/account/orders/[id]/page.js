@@ -23,7 +23,7 @@ export default async function OrderDetailsPage({ params }) {
     <main className="store-container min-h-screen py-8 sm:py-12">
       <div className="mx-auto max-w-5xl">
         <section className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-5 py-8 text-center sm:px-8">
-          <span className="mx-auto grid size-14 place-items-center rounded-full bg-emerald-100 text-emerald-700">
+          <span className="mx-auto grid size-14 place-items-center rounded-lg bg-emerald-100 text-emerald-700">
             <Check size={28} strokeWidth={2.5} />
           </span>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Order confirmed</p>
