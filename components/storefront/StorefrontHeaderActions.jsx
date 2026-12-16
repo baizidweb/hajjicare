@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import {
   Heart,
@@ -87,15 +88,17 @@ export default function StorefrontHeaderActions() {
           <button type="button" className={actionClass} aria-label="More links" aria-haspopup="menu" aria-expanded={isMoreOpen} onClick={() => setIsMoreOpen((open) => !open)}>
             <TextAlignJustifyEndMark className={iconClass} /><span className={labelClass}>More</span>
           </button>
-          {isMoreOpen && (
-            <div role="menu" aria-label="More links" className="absolute right-0 top-full z-[60] mt-1 w-52 overflow-hidden border border-neutral-200 bg-white p-1.5 shadow-none rounded-none" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
+          <AnimatePresence>
+            {isMoreOpen && (
+            <motion.div role="menu" aria-label="More links" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.16, ease: "easeOut" }} className="absolute right-0 top-full z-[60] mt-1 w-52 overflow-hidden border border-neutral-200 bg-white p-1.5 shadow-none rounded-none" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
               <Link role="menuitem" href="/wishlist" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Heart size={18} />Wishlist</Link>
               <Link role="menuitem" href="/page/faq" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><List size={18} />FAQs</Link>
               <Link role="menuitem" href="/page/about" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><UserRound size={18} />About Us</Link>
               <Link role="menuitem" href={callHref} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Phone size={18} />Call Us</Link>
               <a role="menuitem" href={whatsappHref} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noreferrer" : undefined} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><WhatsAppMark />WhatsApp</a>
-            </div>
-          )}
+            </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
       <CartDrawer open={isCartOpen} onClose={closeCart} />
