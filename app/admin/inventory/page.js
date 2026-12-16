@@ -14,7 +14,7 @@ export default async function AdminInventoryPage() {
     (p) => (p.stock?.quantity || 0) <= (p.stock?.lowStockThreshold ?? 5),
   );
   return (
-    <main className="mx-auto max-w-7xl px-5 py-8">
+    <main className="w-full px-5 py-8">
       <h1 className="text-2xl font-semibold">Inventory</h1>
       <p className="mt-1 text-sm text-slate-500">
         {low.length} products at or below their low-stock threshold.
