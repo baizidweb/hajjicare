@@ -30,3 +30,13 @@ export async function getFooterCategories(limit = 8) {
     .select("name slug sortOrder showInFooter")
     .lean();
 }
+
+export async function getListingCategories(limit = 100) {
+  await connectDB();
+
+  return Category.find({ isActive: true })
+    .sort({ sortOrder: 1, name: 1 })
+    .limit(Math.min(200, Math.max(1, Number(limit) || 100)))
+    .select("name slug sortOrder")
+    .lean();
+}

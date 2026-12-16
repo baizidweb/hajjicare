@@ -48,7 +48,7 @@ export default async function HomePage() {
               <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">Prepare for a journey of a lifetime.</h1>
               <p className="mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">Discover carefully selected Hajj and Umrah essentials, made to support your comfort, preparation and peace of mind.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/products" className="inline-flex items-center gap-2 rounded-lg bg-[var(--store-accent)] px-5 py-3.5 text-sm font-semibold text-[#173c31] transition-colors hover:bg-[#e4c995]">Explore collection <ArrowRight size={17} /></Link>
+                <Link href="/shop" className="inline-flex items-center gap-2 rounded-lg bg-[var(--store-accent)] px-5 py-3.5 text-sm font-semibold text-[#173c31] transition-colors hover:bg-[#e4c995]">Explore collection <ArrowRight size={17} /></Link>
                 <Link href="/collections/ihram-package" className="rounded-lg border border-white/40 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">Shop Ihram packages</Link>
               </div>
               <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-white/70"><span className="flex items-center gap-2"><BadgeCheck size={16} className="text-[#d5b77b]" />Thoughtfully selected</span><span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#d5b77b]" />Secure shopping</span></div>
@@ -69,7 +69,7 @@ export default async function HomePage() {
 
         <section className="bg-white py-14 sm:py-16 lg:py-20">
           <div className="store-container">
-            <SectionHeading eyebrow="Handpicked for you" title="Featured essentials" description="A considered selection of practical favourites for your journey." href="/products" />
+            <SectionHeading eyebrow="Handpicked for you" title="Featured essentials" description="A considered selection of practical favourites for your journey." href="/shop" />
             <ProductGrid products={featuredProducts} emptyMessage="No featured products found. Set isFeatured: true and status: active in MongoDB Compass." />
           </div>
         </section>
@@ -77,16 +77,16 @@ export default async function HomePage() {
         <section className="py-14 sm:py-16 lg:py-20">
           <div className="store-container grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div className="relative min-h-[300px] overflow-hidden rounded-lg bg-[#e9e5d9] sm:min-h-[390px]"><Image src="https://images.unsplash.com/photo-1519817650390-64a93db51149?w=1100&auto=format&fit=crop&q=85" alt="Prayer and reflection" fill className="object-cover" /></div>
-            <div className="py-2 lg:pl-6"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#9a7840]">Made for your journey</p><h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-4xl">Small details can make a meaningful difference.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600">From comfortable travel essentials to everyday items for prayer, explore useful products selected with the pilgrim in mind.</p><Link href="/products" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[var(--store-primary)] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:opacity-90">Discover essentials <ArrowRight size={17} /></Link></div>
+            <div className="py-2 lg:pl-6"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#9a7840]">Made for your journey</p><h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-4xl">Small details can make a meaningful difference.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-neutral-600">From comfortable travel essentials to everyday items for prayer, explore useful products selected with the pilgrim in mind.</p><Link href="/shop" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[var(--store-primary)] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:opacity-90">Discover essentials <ArrowRight size={17} /></Link></div>
           </div>
         </section>
 
         <section className="bg-white py-14 sm:py-16 lg:py-20">
-          <div className="store-container"><SectionHeading eyebrow="Customer favourites" title="Best sellers" description="Popular picks for preparing your pilgrimage." href="/products" /><ProductGrid products={bestSellers} emptyMessage="No best sellers found. Set isBestSeller: true for active products." /></div>
+          <div className="store-container"><SectionHeading eyebrow="Customer favourites" title="Best sellers" description="Popular picks for preparing your pilgrimage." href="/shop" /><ProductGrid products={bestSellers} emptyMessage="No best sellers found. Set isBestSeller: true for active products." /></div>
         </section>
 
         <section className="py-14 sm:py-16 lg:py-20">
-          <div className="store-container"><SectionHeading eyebrow="Just added" title="New arrivals" description="Discover the latest additions to the HajjiCare collection." href="/products" /><ProductGrid products={newArrivals} emptyMessage="No new arrivals found. Set isNewArrival: true for active products." /></div>
+          <div className="store-container"><SectionHeading eyebrow="Just added" title="New arrivals" description="Discover the latest additions to the HajjiCare collection." href="/shop" /><ProductGrid products={newArrivals} emptyMessage="No new arrivals found. Set isNewArrival: true for active products." /></div>
         </section>
 
         <section className="border-y border-black/5 bg-[#f2efe6]">

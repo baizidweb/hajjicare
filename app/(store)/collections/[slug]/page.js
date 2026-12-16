@@ -2,42 +2,40 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import Category from "@/models/Category";
 import { getProducts } from "@/services/productService";
-import ProductCard from "@/components/storefront/ProductCard";
-import Link from "next/link";
+import { getListingCategories } from "@/services/categoryService";
+import ProductListing from "@/components/storefront/ProductListing";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  await connectDB();
+  const category = await Category.findOne({ slug, isActive: true }).select("name description").lean();
+  return {
+    title: category ? `${category.name} | HajjiCare` : "Collection | HajjiCare",
+    description: category?.description || `Explore ${category?.name || "HajjiCare"} products.`,
+  };
+}
+
 export default async function CollectionPage({ params, searchParams }) {
   const { slug } = await params;
-  const q = await searchParams;
+  const query = await searchParams;
   await connectDB();
   const category = await Category.findOne({ slug, isActive: true }).lean();
   if (!category) notFound();
-  const { items, total, pages, page } = await getProducts({
+
+  const filters = {
+    search: String(query?.q || "").trim(),
     category: String(category._id),
-    page: Number(q?.page || 1),
-  });
-  return (
-    
-      <main className="store-container min-h-screen py-10">
-        <Link href="/products" className="text-sm text-neutral-500">
-          ← All products
-        </Link>
-        <h1 className="mt-4 text-3xl font-semibold">{category.name}</h1>
-        <p className="mt-2 text-sm text-neutral-500">{total} products</p>
-        {items.length ? (
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {items.map((p) => (
-              <ProductCard key={p._id.toString()} product={p} />
-            ))}
-          </div>
-        ) : (
-          <p className="mt-8 rounded-lg border border-dashed p-12 text-center text-sm text-neutral-500">
-            No products in this collection yet.
-          </p>
-        )}
-        <div className="mt-8 flex justify-between text-md">
-          {page > 1 && <Link href={`?page=${page - 1}`}>Previous</Link>}
-          {page < pages && <Link href={`?page=${page + 1}`}>Next</Link>}
-        </div>
-      </main>
-    
-  );
+    sort: String(query?.sort || "newest"),
+    page: String(query?.page || "1"),
+    minPrice: String(query?.minPrice || ""),
+    maxPrice: String(query?.maxPrice || ""),
+    inStock: query?.inStock === "1",
+    featured: query?.featured === "1",
+  };
+  const [{ items, total, pages, page }, categories] = await Promise.all([
+    getProducts({ ...filters, page: Number(filters.page) }),
+    getListingCategories(100),
+  ]);
+
+  return <main><ProductListing action={`/collections/${slug}`} title={category.name} description={category.description || `Explore our ${category.name} collection.`} items={items} total={total} pages={pages} page={page} categories={categories} filters={filters} fixedCategory={String(category._id)} /></main>;
 }
