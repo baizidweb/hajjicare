@@ -30,7 +30,7 @@ const staticPages = {
         ],
       },
     ],
-    cta: { title: "Preparing for your journey?", bnTitle: "আপনার যাত্রার প্রস্তুতি নিচ্ছেন?", text: "Explore practical essentials selected for Hajj and Umrah.", bnText: "হজ ও উমরাহর প্রয়োজনীয় সামগ্রী দেখে নিন।", label: "Explore products", href: "/collections/all" },
+    cta: { title: "Preparing for your journey?", bnTitle: "আপনার যাত্রার প্রস্তুতি নিচ্ছেন?", text: "Explore practical essentials selected for Hajj and Umrah.", bnText: "হজ ও উমরাহর প্রয়োজনীয় সামগ্রী দেখে নিন।", label: "Explore products", href: "/" },
   },
   contact: {
     title: "Contact Us",
