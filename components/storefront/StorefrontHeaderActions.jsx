@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Heart,
@@ -10,6 +10,7 @@ import {
   ShoppingCart,
   UserRound,
 } from "lucide-react";
+import CartDrawer from "@/components/storefront/CartDrawer";
 
 const actionClass = "flex min-w-[48px] flex-col items-center justify-center gap-1.5 rounded-lg px-1.5 py-1.5 text-neutral-700 transition-colors hover:text-[var(--store-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--store-primary)] sm:min-w-[58px] sm:px-2";
 const iconClass = "size-[21px] sm:size-[23px]";
@@ -18,7 +19,6 @@ const labelClass = "whitespace-nowrap text-[10px] font-medium leading-none sm:te
 function HeaderAction({ href, icon: Icon, label }) {
   return <Link href={href} className={actionClass}><Icon className={iconClass} aria-hidden="true" /><span className={labelClass}>{label}</span></Link>;
 }
-
 
 function TextAlignJustifyEndMark({ className = "size-5" }) {
   return (
@@ -38,12 +38,14 @@ function WhatsAppMark({ className = "size-[19px]" }) {
 
 export default function StorefrontHeaderActions() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const moreRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const closeCart = useCallback(() => setIsCartOpen(false), []);
   const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  const callHref = supportPhone ? `tel:${supportPhone}` : "/contact";
-  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}` : "/contact#whatsapp";
+  const callHref = supportPhone ? `tel:${supportPhone}` : "/page/contact";
+  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}` : "/page/contact#whatsapp";
 
   useEffect(() => {
     function handlePointerDown(event) {
@@ -72,26 +74,31 @@ export default function StorefrontHeaderActions() {
   const menuItemClass = "flex items-center gap-3 px-3 py-2.5 text-sm text-neutral-700 transition-colors hover:text-[var(--store-primary)] focus-visible:text-[var(--store-primary)] focus-visible:outline-none";
 
   return (
-    <div className="flex w-full shrink-0 items-center justify-end gap-0.5 sm:gap-1">
-      <HeaderAction href="/track-order" icon={PackageSearch} label="Track order" />
-      <HeaderAction href="/login" icon={UserRound} label="Sign in" />
-      <HeaderAction href="/wishlist" icon={Heart} label="Wishlist" />
-      <HeaderAction href="/cart" icon={ShoppingCart} label="Cart" />
-
-      <div ref={moreRef} className="relative" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
-        <button type="button" className={actionClass} aria-label="More links" aria-haspopup="menu" aria-expanded={isMoreOpen} onClick={() => setIsMoreOpen((open) => !open)}>
-          <TextAlignJustifyEndMark className={iconClass} /><span className={labelClass}>More</span>
+    <>
+      <div className="flex w-full shrink-0 items-center justify-end gap-0.5 sm:gap-1">
+        <HeaderAction href="/track/order" icon={PackageSearch} label="Track order" />
+        <HeaderAction href="/login" icon={UserRound} label="Sign in" />
+        <HeaderAction href="/wishlist" icon={Heart} label="Wishlist" />
+        <button type="button" onClick={() => setIsCartOpen(true)} aria-label="Open shopping cart" aria-haspopup="dialog" className={actionClass}>
+          <ShoppingCart className={iconClass} aria-hidden="true" /><span className={labelClass}>Cart</span>
         </button>
-        {isMoreOpen && (
-          <div role="menu" aria-label="More links" className="absolute right-0 top-full z-[60] mt-1 w-52 overflow-hidden border border-neutral-200 bg-white p-1.5 shadow-none rounded-none" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
-            <Link role="menuitem" href="/wishlist" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Heart size={18} />Wishlist</Link>
-            <Link role="menuitem" href="/faq" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><List size={18} />FAQs</Link>
-            <Link role="menuitem" href="/about" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><UserRound size={18} />About Us</Link>
-            <Link role="menuitem" href={callHref} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Phone size={18} />Call Us</Link>
-            <a role="menuitem" href={whatsappHref} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noreferrer" : undefined} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><WhatsAppMark />WhatsApp</a>
-          </div>
-        )}
+
+        <div ref={moreRef} className="relative" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
+          <button type="button" className={actionClass} aria-label="More links" aria-haspopup="menu" aria-expanded={isMoreOpen} onClick={() => setIsMoreOpen((open) => !open)}>
+            <TextAlignJustifyEndMark className={iconClass} /><span className={labelClass}>More</span>
+          </button>
+          {isMoreOpen && (
+            <div role="menu" aria-label="More links" className="absolute right-0 top-full z-[60] mt-1 w-52 overflow-hidden border border-neutral-200 bg-white p-1.5 shadow-none rounded-none" onMouseEnter={openMore} onMouseLeave={scheduleClose}>
+              <Link role="menuitem" href="/wishlist" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Heart size={18} />Wishlist</Link>
+              <Link role="menuitem" href="/page/faq" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><List size={18} />FAQs</Link>
+              <Link role="menuitem" href="/page/about" onClick={() => setIsMoreOpen(false)} className={menuItemClass}><UserRound size={18} />About Us</Link>
+              <Link role="menuitem" href={callHref} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><Phone size={18} />Call Us</Link>
+              <a role="menuitem" href={whatsappHref} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noreferrer" : undefined} onClick={() => setIsMoreOpen(false)} className={menuItemClass}><WhatsAppMark />WhatsApp</a>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+      <CartDrawer open={isCartOpen} onClose={closeCart} />
+    </>
   );
 }
