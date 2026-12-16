@@ -45,7 +45,7 @@ export default async function AdminLayout({ children }) {
             </form>
           </div>
         </header>
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[230px_1fr]">
+        <div className="grid w-full min-w-0 lg:grid-cols-[230px_minmax(0,1fr)]">
           <aside className="border-b border-slate-200 bg-white p-3 lg:min-h-[calc(100vh-65px)] lg:border-b-0 lg:border-r">
             <nav className="flex gap-1 overflow-x-auto lg:sticky lg:top-5 lg:flex-col">
               {visibleNav.map(([label, href]) => (
@@ -59,7 +59,7 @@ export default async function AdminLayout({ children }) {
               ))}
             </nav>
           </aside>
-          <div className="min-w-0">{children}</div>
+          <main className="min-w-0 w-full">{children}</main>
         </div>
       </div>
     </AdminThemeProvider>
