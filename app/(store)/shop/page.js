@@ -1,5 +1,5 @@
 import { getProducts } from "@/services/productService";
-import { getNavigationCategories } from "@/services/categoryService";
+import { getListingCategories } from "@/services/categoryService";
 import ProductListing from "@/components/storefront/ProductListing";
 
 export const metadata = {
