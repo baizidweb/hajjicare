@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import Category from "@/models/Category";
 import { getProducts } from "@/services/productService";
-import { getNavigationCategories } from "@/services/categoryService";
+import { getListingCategories } from "@/services/categoryService";
 import ProductListing from "@/components/storefront/ProductListing";
 
 export async function generateMetadata({ params }) {
