@@ -18,7 +18,7 @@ export default async function AdminMarketingPage() {
     .lean();
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-5 py-8">
+    <main className="w-full px-5 py-8">
       <div>
         <h1 className="text-2xl font-semibold">Marketing</h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -26,7 +26,7 @@ export default async function AdminMarketingPage() {
         </p>
       </div>
 
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+      <section className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
         <h2 className="font-semibold">Create coupon</h2>
         <form action={createCouponAction} className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <label className="grid gap-1.5 text-sm">
@@ -73,7 +73,7 @@ export default async function AdminMarketingPage() {
           <h2 className="font-semibold">Coupons</h2>
           <span className="text-sm text-slate-500">{coupons.length} latest records</span>
         </div>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="bg-slate-50 text-slate-600">
               <tr>

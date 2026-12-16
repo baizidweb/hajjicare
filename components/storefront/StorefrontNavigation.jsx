@@ -52,7 +52,7 @@ export default function StorefrontNavigation({ navigationItems = [], mode = "bar
           {isDrawerOpen && (
             <motion.div className="fixed inset-0 z-[70] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
               <button type="button" aria-label="Close navigation overlay" onClick={() => setIsDrawerOpen(false)} className="absolute inset-0 cursor-default bg-black/45" />
-              <motion.aside role="dialog" aria-modal="true" aria-label="Mobile navigation" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "tween", duration: 0.24, ease: "easeOut" }} className="absolute inset-y-0 left-0 flex w-[min(86vw,340px)] flex-col bg-white shadow-2xl">
+              <motion.aside role="dialog" aria-modal="true" aria-label="Mobile navigation" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "tween", duration: 0.24, ease: "easeOut" }} className="absolute inset-y-0 left-0 flex w-[min(86vw,340px)] flex-col bg-white shadow-none">
                 <div className="flex h-[68px] items-center justify-between border-b border-neutral-100 px-5">
                   <Link href="/" onClick={() => setIsDrawerOpen(false)} className="text-lg font-semibold tracking-tight text-[var(--store-primary)]">HajjiCare</Link>
                   <button type="button" aria-label="Close navigation menu" onClick={() => setIsDrawerOpen(false)} className="grid size-9 place-items-center rounded-lg text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--store-primary)]"><X size={21} /></button>

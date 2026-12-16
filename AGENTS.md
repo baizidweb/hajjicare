@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## HajjiCare UI rules
+
+- Storefront route content must use the shared `store-container` utility for its page-level content width and responsive gutters.
+- Admin route content must use `w-full`; do not constrain admin pages with `max-w-*` wrappers.
+- `rounded-lg` is the maximum allowed border radius across storefront and admin UI. Do not use larger radius utilities such as `rounded-xl`, `rounded-2xl`, `rounded-full`, or arbitrary radii above this limit.
+- Use `shadow-none` throughout the storefront and admin dashboard. Do not add box shadows to cards, menus, drawers, dialogs, or buttons.
+- Use simple, fast, subtle transitions for dropdowns, drawers, modals, collapsible sections, and interactive states. Respect reduced-motion preferences and avoid flashy/bouncy animation.
+

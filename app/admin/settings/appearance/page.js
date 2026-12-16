@@ -9,7 +9,7 @@ export default function AppearanceSettingsPage() {
   const { theme: adminTheme, setTheme: setAdminTheme } = useAdminTheme();
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-5 py-10">
+    <main className="w-full space-y-8 px-5 py-10">
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Appearance</h1>
         <p className="mt-2 text-sm text-slate-600">Storefront and dashboard themes are managed independently in this browser for now.</p>
