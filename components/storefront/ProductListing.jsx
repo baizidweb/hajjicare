@@ -90,6 +90,7 @@ export default function ProductListing({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <form action={action} method="GET" className="flex min-w-0 items-center gap-2">
+            {Object.entries(filters).filter(([key, value]) => key !== "search" && key !== "page" && value !== "" && value !== false).map(([key, value]) => <input key={key} type="hidden" name={key} value={value === true ? "1" : value} />)}
             {fixedCategory ? <input type="hidden" name="category" value={fixedCategory} /> : null}
             <input type="search" name="q" defaultValue={filters.search} placeholder="Search products" aria-label="Search products" className="w-36 min-w-0 rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-[var(--store-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--store-primary)]/15 sm:w-48" />
             <button type="submit" className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-[var(--store-primary)]">Search</button>
