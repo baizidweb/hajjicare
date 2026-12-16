@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Filter, SlidersHorizontal, X } from "lucide-react";
+import { Filter, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/storefront/ProductCard";
 
 function FilterFields({ categories, filters, fixedCategory }) {
@@ -88,14 +88,21 @@ export default function ProductListing({
           <p className="text-sm text-neutral-600"><span className="font-semibold text-neutral-900">{total}</span> products</p>
           <button type="button" onClick={() => setMobileFiltersOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:border-[var(--store-primary)] lg:hidden"><Filter size={16} /> Filters</button>
         </div>
-        <form action={action} method="GET" className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <form action={action} method="GET" className="flex min-w-0 items-center gap-2">
+            {fixedCategory ? <input type="hidden" name="category" value={fixedCategory} /> : null}
+            <input type="search" name="q" defaultValue={filters.search} placeholder="Search products" aria-label="Search products" className="w-36 min-w-0 rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-[var(--store-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--store-primary)]/15 sm:w-48" />
+            <button type="submit" className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-[var(--store-primary)]">Search</button>
+          </form>
+          <form action={action} method="GET" className="flex items-center gap-2">
           {Object.entries(filters).filter(([key, value]) => key !== "sort" && key !== "page" && value !== "" && value !== false).map(([key, value]) => <input key={key} type="hidden" name={key === "search" ? "q" : key} value={value === true ? "1" : value} />)}
           <label htmlFor="listing-sort" className="hidden text-sm text-neutral-500 sm:inline">Sort by</label>
           <select id="listing-sort" name="sort" defaultValue={filters.sort || "newest"} className="rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-[var(--store-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--store-primary)]/15">
             {sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           </select>
           <button type="submit" className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-[var(--store-primary)]">Sort</button>
-        </form>
+          </form>
+        </div>
       </div>
 
       <div className="grid gap-7 pt-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]">
