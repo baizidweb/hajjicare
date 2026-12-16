@@ -28,7 +28,7 @@ export default async function AdminOrdersPage() {
     .lean();
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-5 py-8">
+    <main className="w-full px-5 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">Orders</h1>
@@ -37,7 +37,7 @@ export default async function AdminOrdersPage() {
         <p className="text-sm text-slate-500">{orders.length} latest records</p>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full min-w-[900px] text-left text-sm">
           <thead className="bg-slate-50 text-slate-600">
             <tr>
