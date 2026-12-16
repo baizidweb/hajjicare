@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Truck, CreditCard, ArrowLeft } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getUserCart } from "@/services/cartService";
@@ -114,7 +115,7 @@ export default async function CheckoutPage({ searchParams }) {
               </div>
 
               <button type="submit" disabled={!hasStock} className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
-                Place order · {money(subtotal + dhakaCharge)} estimated
+                Place order
               </button>
               <p className="text-center text-xs text-neutral-500">Your final delivery charge is confirmed from the delivery city.</p>
             </form>
@@ -130,7 +131,7 @@ export default async function CheckoutPage({ searchParams }) {
                 return (
                   <div key={product._id.toString()} className="flex gap-3 py-3">
                     <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
-                      {image ? <img src={image} alt="" className="size-full object-cover" /> : <ShoppingBagFallback />}
+                      {image ? <Image src={image} alt="" fill sizes="64px" className="object-cover" /> : <ShoppingBagFallback />}
                       <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-neutral-800 text-[10px] font-semibold text-white">{quantity}</span>
                     </div>
                     <div className="min-w-0 flex-1">
@@ -146,7 +147,7 @@ export default async function CheckoutPage({ searchParams }) {
             <div className="mt-2 space-y-3 border-t border-neutral-200 pt-4 text-sm">
               <div className="flex justify-between gap-3"><span className="text-neutral-500">Subtotal</span><span className="font-medium">{money(subtotal)}</span></div>
               <div className="flex justify-between gap-3"><span className="text-neutral-500">Delivery</span><span className="text-right text-xs text-neutral-600">{money(dhakaCharge)} Dhaka · {money(outsideCharge)} outside</span></div>
-              <div className="flex justify-between gap-3 border-t border-neutral-200 pt-3 text-base font-semibold"><span>Estimated total</span><span>{money(subtotal + dhakaCharge)}</span></div>
+              <div className="flex justify-between gap-3 border-t border-neutral-200 pt-3 text-base font-semibold"><span>Estimated total (Dhaka)</span><span>{money(subtotal + dhakaCharge)}</span></div>
             </div>
 
             <div className="mt-5 flex items-start gap-2 rounded-lg bg-neutral-50 p-3 text-xs leading-5 text-neutral-600">
