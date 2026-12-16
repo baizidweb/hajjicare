@@ -279,7 +279,7 @@ function StaticPage({ page }) {
   return (
     <main className="store-container py-8 sm:py-12">
       <article className="mx-auto max-w-5xl">
-        <header className="rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-8 sm:px-10 sm:py-12">
+        <header className="rounded-lg border border-neutral-200 bg-neutral-50 px-5 py-8 sm:px-10 sm:py-12">
           <p className="text-xs font-semibold tracking-[0.18em] text-[var(--store-primary)]">{page.eyebrow}</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">{page.title}</h1>
           <p lang="bn" className="mt-2 text-xl font-semibold text-neutral-700">{page.bnTitle}</p>
@@ -289,7 +289,7 @@ function StaticPage({ page }) {
         </header>
 
         {page.faqs ? (
-          <section className="mt-8 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white px-5 sm:px-8">
+          <section className="mt-8 divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white px-5 sm:px-8">
             {page.faqs.map(([question, bnQuestion, answer, bnAnswer], index) => (
               <details key={question} className="group py-5" open={index === 0}>
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left [&::-webkit-details-marker]:hidden">
@@ -297,9 +297,9 @@ function StaticPage({ page }) {
                     <span className="block font-semibold text-neutral-900">{question}</span>
                     <span lang="bn" className="mt-1 block text-sm font-medium text-neutral-600">{bnQuestion}</span>
                   </span>
-                  <span aria-hidden="true" className="mt-1 text-xl leading-none text-[var(--store-primary)] transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="mt-1 text-xl leading-none text-[var(--store-primary)] transition-transform duration-200 ease-out group-open:rotate-45">+</span>
                 </summary>
-                <div className="mt-4 border-l-2 border-[var(--store-primary)] pl-4">
+                <div className="mt-4 border-l-2 border-[var(--store-primary)] pl-4 transition-all duration-200 ease-out">
                   <BilingualText en={answer} bn={bnAnswer} />
                 </div>
               </details>
@@ -308,7 +308,7 @@ function StaticPage({ page }) {
         ) : (
           <div className="mt-8 space-y-6">
             {page.sections.map((section) => (
-              <section key={section.heading} className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-8">
+              <section key={section.heading} className="rounded-lg border border-neutral-200 bg-white p-5 sm:p-8">
                 <h2 className="text-xl font-semibold tracking-tight text-neutral-900">{section.heading}</h2>
                 <p lang="bn" className="mt-1 text-base font-medium text-neutral-600">{section.bnHeading}</p>
                 {section.paragraphs ? (
@@ -319,7 +319,7 @@ function StaticPage({ page }) {
                 {section.bullets ? (
                   <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                     {section.bullets.map(([title, bnTitle, text, bnText]) => (
-                      <li key={title} className="rounded-xl bg-neutral-50 p-4">
+                      <li key={title} className="rounded-lg bg-neutral-50 p-4">
                         <h3 className="font-semibold text-neutral-900">{title}</h3>
                         <p lang="bn" className="mt-1 text-sm font-medium text-neutral-600">{bnTitle}</p>
                         <p className="mt-3 text-sm leading-6 text-neutral-600">{text}</p>
@@ -331,7 +331,7 @@ function StaticPage({ page }) {
                 {section.rates ? (
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
                     {section.rates.map(([en, bn, amount]) => (
-                      <div key={en} className="flex items-center justify-between rounded-xl bg-neutral-50 p-4">
+                      <div key={en} className="flex items-center justify-between rounded-lg bg-neutral-50 p-4">
                         <div><p className="font-medium text-neutral-800">{en}</p><p lang="bn" className="text-sm text-neutral-500">{bn}</p></div>
                         <p className="text-xl font-bold text-[var(--store-primary)]">{amount}</p>
                       </div>
@@ -344,7 +344,7 @@ function StaticPage({ page }) {
         )}
 
         {page.cta ? (
-          <aside className="mt-8 flex flex-col gap-5 rounded-2xl bg-neutral-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <aside className="mt-8 flex flex-col gap-5 rounded-lg bg-neutral-900 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <h2 className="text-xl font-semibold">{page.cta.title}</h2>
               <p lang="bn" className="mt-1 text-sm text-neutral-300">{page.cta.bnTitle}</p>
@@ -396,14 +396,14 @@ export default async function StoreContentPage({ params }) {
   return (
     <main className="store-container py-8 sm:py-12">
       <article className="mx-auto max-w-3xl">
-        <header className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-10">
+        <header className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 sm:p-10">
           <h1 className="text-3xl font-bold tracking-tight text-neutral-900">{page.title}</h1>
         </header>
         <div className="mt-8 space-y-5">
           {page.blocks.map((block, index) => block.type === "heading"
             ? <h2 key={index} className="text-xl font-semibold text-neutral-900">{block.content}</h2>
             : block.type === "image"
-              ? <Image key={index} src={block.url} alt={block.content || ""} width={1200} height={800} className="h-auto max-w-full rounded-xl" />
+              ? <Image key={index} src={block.url} alt={block.content || ""} width={1200} height={800} className="h-auto max-w-full rounded-lg" />
               : block.type === "button"
                 ? <a key={index} href={block.url} className="inline-flex rounded-lg bg-[var(--store-primary)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:brightness-95">{block.content}</a>
                 : <p key={index} className="whitespace-pre-line text-sm leading-7 text-neutral-700">{block.content}</p>)}
