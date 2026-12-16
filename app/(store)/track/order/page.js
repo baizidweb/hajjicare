@@ -17,7 +17,7 @@ export default async function TrackOrderPage({ searchParams }) {
   const params = await searchParams;
   const orderNumber = String(params?.order || "").trim().toUpperCase();
   const phoneInput = String(params?.phone || "").trim();
-  const phone = phoneInput.replace(/[\\s-]/g, "");
+  const phone = phoneInput.replace(/[\\s-]/g, "+88 018 554 664 00");
 
   let order = null;
   let rateLimited = false;
