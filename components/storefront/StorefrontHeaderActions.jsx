@@ -49,6 +49,10 @@ export default function StorefrontHeaderActions() {
   const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber.replace(/\D/g, "")}` : "/page/contact#whatsapp";
 
   useEffect(() => {
+    function openCartFromStoreEvent() {
+      setIsCartOpen(true);
+    }
+    window.addEventListener("hajjicare:cart-open", openCartFromStoreEvent);
     function handlePointerDown(event) {
       if (moreRef.current && !moreRef.current.contains(event.target)) setIsMoreOpen(false);
     }
@@ -58,6 +62,7 @@ export default function StorefrontHeaderActions() {
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      window.removeEventListener("hajjicare:cart-open", openCartFromStoreEvent);
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
