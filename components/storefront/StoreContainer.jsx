@@ -4,9 +4,7 @@ export default function StoreContainer({
   children,
 }) {
   return (
-    <Component
-      className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 2xl:max-w-[1600px] 2xl:px-10 min-[1920px]:max-w-[1760px] min-[2560px]:max-w-[2080px] ${className}`}
-    >
+    <Component className={`store-container ${className}`}>
       {children}
     </Component>
   );
