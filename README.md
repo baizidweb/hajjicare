@@ -11,6 +11,10 @@ A JavaScript-only Next.js App Router e-commerce application for Hajj, Umrah and 
 - Email/password authentication (`bcryptjs`)
 - Google OAuth 2.0 with state + PKCE and ID-token verification (`jose`)
 - Signed JWT sessions in HTTP-only cookies
+- Google OAuth state + PKCE + OIDC nonce verification
+- Atomic cart mutations and transactional checkout, order-status and inventory services
+- Storefront product queries exclude products in inactive categories
+- MongoDB-backed fixed-window rate limiting for authentication and public order tracking
 
 ## Requirements
 
@@ -30,7 +34,8 @@ A JavaScript-only Next.js App Router e-commerce application for Hajj, Umrah and 
 6. Set `NEXT_PUBLIC_SITE_URL` to the canonical site URL.
 7. Run `npm run create-admin` after temporarily adding `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` to `.env.local`.
 8. Remove the temporary admin variables.
-9. Run `npm run dev`.
+9. Run `npm run migrate-rate-limit-indexes` once to create the rate-limit indexes.
+10. Run `npm run dev`.
 
 ## Authentication
 
@@ -41,7 +46,17 @@ Email/password and Google OAuth are supported. Google OAuth is optional until co
 3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI`.
 4. For production, use the real HTTPS domain and exact HTTPS callback URL.
 
-Google sign-in verifies the ID token signature, issuer, audience and verified email. An existing account is linked only when the Google email is verified and no conflicting Google identity exists.
+Google sign-in verifies the ID token signature, issuer, audience, verified email and the OIDC nonce. The callback also validates state and PKCE. An existing account is linked only when the Google email is verified; linking uses an atomic conditional update so a concurrent callback cannot overwrite a different Google identity.
+
+Mobile number + OTP is not an authentication method. A phone number is collected only where needed for delivery/contact and public order lookup.
+
+Authentication and order tracking limits are stored in MongoDB with atomic counters and TTL cleanup:
+
+- Login: 10 attempts per IP per 15 minutes.
+- Registration: 5 attempts per IP per hour.
+- Public order tracking: 10 lookups per IP per 15 minutes.
+
+Set an optional dedicated RATE_LIMIT_SECRET (minimum 32 characters); otherwise the rate limiter uses SESSION_SECRET. The rate-limit collection stores HMAC-hashed identifiers, not raw IP addresses.
 
 ## Implemented storefront
 
@@ -87,12 +102,15 @@ Optional public settings:
 
 Run locally after installing dependencies:
 
-```bash
-npm ci
-npm run lint
-npm run build
-npm run start
-```
+    npm ci
+    npm test
+    npm run lint
+    npm run build
+    npm run start
+
+Run npm run migrate-rate-limit-indexes once per production database before deploying if automatic index creation is disabled.
+
+Cart mutations use atomic MongoDB updates to avoid lost concurrent adds. Checkout and order-status business logic lives in service modules. Checkout uses a MongoDB transaction to reserve stock, redeem a coupon, create the order and clear the cart atomically. Cancelling an order restores stock and writes inventory audit logs in the same transaction. Admin stock adjustments also use a transaction and prevent concurrent deductions from taking stock below zero.
 
 Then test registration/login, Google OAuth, product browsing, cart, coupon redemption, checkout, order status transitions, stock restoration, inventory adjustments, review moderation, responsive layouts and sitemap/robots on the real MongoDB replica set.
 

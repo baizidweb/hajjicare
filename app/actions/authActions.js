@@ -1,6 +1,10 @@
 
 "use server";
 
+import { headers } from "next/headers";
+import { getClientIp } from "@/lib/request-ip";
+import { consumeRateLimit } from "@/services/rateLimitService";
+
 import { redirect } from "next/navigation";
 
 import {
@@ -19,6 +23,33 @@ import {
 } from "@/lib/validation/auth";
 
 export async function loginAction(previousState, formData) {
+  let rateLimit;
+
+  try {
+    const requestHeaders = await headers();
+    rateLimit = await consumeRateLimit({
+      scope: "auth:login",
+      identifier: getClientIp(requestHeaders),
+      limit: 10,
+      windowMs: 15 * 60 * 1000,
+    });
+  } catch (error) {
+    console.error("Login rate limit failed:", error.message);
+    return {
+      success: false,
+      message: "Unable to sign in right now. Please try again.",
+      errors: {},
+    };
+  }
+
+  if (!rateLimit.allowed) {
+    return {
+      success: false,
+      message: "Too many sign-in attempts. Please wait 15 minutes and try again.",
+      errors: {},
+    };
+  }
+
   const input = {
     email: String(formData.get("email") || "")
       .trim()
@@ -61,6 +92,33 @@ export async function loginAction(previousState, formData) {
 }
 
 export async function registerAction(previousState, formData) {
+  let rateLimit;
+
+  try {
+    const requestHeaders = await headers();
+    rateLimit = await consumeRateLimit({
+      scope: "auth:register",
+      identifier: getClientIp(requestHeaders),
+      limit: 5,
+      windowMs: 60 * 60 * 1000,
+    });
+  } catch (error) {
+    console.error("Registration rate limit failed:", error.message);
+    return {
+      success: false,
+      message: "Unable to create your account right now.",
+      errors: {},
+    };
+  }
+
+  if (!rateLimit.allowed) {
+    return {
+      success: false,
+      message: "Too many registration attempts. Please try again in an hour.",
+      errors: {},
+    };
+  }
+
   const input = {
     name: String(formData.get("name") || "").trim(),
     email: String(formData.get("email") || "")

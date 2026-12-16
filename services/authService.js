@@ -2,8 +2,8 @@ import "server-only";
 
 import bcrypt from "bcryptjs";
 
-import { connectDB } from "@/lib/mongodb";
-import User from "@/models/User";
+import { connectDB } from "../lib/mongodb.js";
+import User from "../models/User.js";
 
 const PASSWORD_HASH_ROUNDS = 12;
 
@@ -76,6 +76,36 @@ export async function authenticateUser(data) {
   return toSafeUser(user);
 }
 
+async function linkGoogleIdentity(user, googleId) {
+  // Never overwrite a different Google identity if concurrent callbacks race.
+  const linkedUser = await User.findOneAndUpdate(
+    {
+      _id: user._id,
+      $or: [
+        { googleId: { $exists: false } },
+        { googleId: null },
+        { googleId },
+      ],
+    },
+    {
+      $set: {
+        googleId,
+        emailVerified: true,
+      },
+      $addToSet: {
+        authProviders: "google",
+      },
+    },
+    { new: true }
+  ).select("+googleId");
+
+  if (!linkedUser) {
+    throw new Error("GOOGLE_ACCOUNT_CONFLICT");
+  }
+
+  return toSafeUser(linkedUser);
+}
+
 export async function findOrCreateGoogleUser({
   googleId,
   email,
@@ -83,16 +113,11 @@ export async function findOrCreateGoogleUser({
 }) {
   await connectDB();
 
-  // First check whether this Google identity is already linked.
-  let user = await User.findOne({
-    googleId,
-  }).select("+googleId");
+  // Prefer the already-linked identity, then safely link a verified email.
+  let user = await User.findOne({ googleId }).select("+googleId");
 
-  // If not linked, check for an existing account with the verified email.
   if (!user) {
-    user = await User.findOne({
-      email,
-    }).select("+googleId");
+    user = await User.findOne({ email }).select("+googleId");
   }
 
   if (user) {
@@ -100,25 +125,11 @@ export async function findOrCreateGoogleUser({
       throw new Error("USER_BLOCKED");
     }
 
-    // Do not replace an account's already-linked Google identity.
     if (user.googleId && user.googleId !== googleId) {
       throw new Error("GOOGLE_ACCOUNT_CONFLICT");
     }
 
-    await User.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          googleId,
-          emailVerified: true,
-        },
-        $addToSet: {
-          authProviders: "google",
-        },
-      }
-    );
-
-    return toSafeUser(user);
+    return linkGoogleIdentity(user, googleId);
   }
 
   try {
@@ -134,11 +145,11 @@ export async function findOrCreateGoogleUser({
 
     return toSafeUser(newUser);
   } catch (error) {
-    // Recover safely if two Google sign-in requests create the same account.
     if (error.code !== 11000) {
       throw error;
     }
 
+    // A concurrent callback may have created the email or linked the ID.
     const existingUser = await User.findOne({
       $or: [{ googleId }, { email }],
     }).select("+googleId");
@@ -154,19 +165,6 @@ export async function findOrCreateGoogleUser({
       throw new Error("GOOGLE_ACCOUNT_CONFLICT");
     }
 
-    await User.updateOne(
-      { _id: existingUser._id },
-      {
-        $set: {
-          googleId,
-          emailVerified: true,
-        },
-        $addToSet: {
-          authProviders: "google",
-        },
-      }
-    );
-
-    return toSafeUser(existingUser);
+    return linkGoogleIdentity(existingUser, googleId);
   }
 }

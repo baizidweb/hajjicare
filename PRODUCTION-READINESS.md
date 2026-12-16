@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Pre-production candidate — not yet certified production-ready.** The current source has been statically checked and several access-control and commerce-integrity defects were corrected. A full Next.js build, live database test and browser QA remain outstanding.
+**Pre-production candidate — not yet certified for live commerce.** The repository CI pipeline now runs a clean install, MongoDB replica-set setup, automated tests, ESLint and a production build. A successful CI build does not replace live OAuth/payment testing, populated-database QA, browser/device testing or operational monitoring.
 
 ## Included functionality
 
@@ -10,7 +10,15 @@
 - Product listing, text search, category filtering, sorting and pagination
 - Product details, stock display and moderated reviews
 - Customer registration/login using email/password and optional Google OAuth
-- JWT sessions in HTTP-only cookies
+- Signed JWT sessions in HTTP-only cookies
+- No mobile OTP authentication; phone numbers are contact/delivery data only
+- MongoDB-backed rate limits for email/password and Google OAuth, registration and public order tracking
+- Atomic Google identity linking with state, PKCE and OIDC nonce validation
+- Atomic cart add/update operations that preserve concurrent quantity changes
+- Storefront product listing, homepage and detail queries exclude inactive categories
+- Transactional checkout, order-status and inventory service modules
+- Atomic admin inventory adjustments with negative-stock protection and audit logs
+- Inventory audit logs when cancellation restores reserved stock
 - Customer wishlist and database-backed cart
 - COD checkout, coupon redemption and transactional stock reservation
 - Customer order history, order details and public order tracking
@@ -19,33 +27,39 @@
 - Independent storefront/admin appearance presets (currently browser-local, not database-wide)
 - Metadata, robots and sitemap foundation
 
-## Checks completed for this source snapshot
+## Automated checks
 
-- 96 JS/JSX/MJS files parsed with 0 syntax diagnostics.
-- All `.js` and `.mjs` files passed `node --check`.
-- No unresolved local imports or duplicate imported bindings found.
-- `package.json` and `package-lock.json` root dependency declarations match.
-- No duplicate App Router route definitions found.
-- No `.env.local` or production secrets included.
+The latest rate-limiting PR CI run completed successfully:
 
-## Checks that could not be run
+- npm ci
+- MongoDB 8 single-node replica-set startup
+- npm test — 24 tests, including concurrent rate-limit, Google account-linking, checkout rollback, coupon concurrency, order cancellation, inventory oversell, concurrent cart mutation and storefront category visibility integration tests
+- npm run lint
+- npm run build
 
-- `npm ci` timed out in this environment; therefore `npm run lint` and `npm run build` were not run.
-- Browser viewport testing was not available.
-- MongoDB replica-set integration and transaction tests were not run.
-- Google OAuth and third-party integrations were not tested with live credentials.
+The main branch has successful clean-install, MongoDB replica-set integration, lint and production-build runs after the authentication, rate-limiting and checkout changes.
+
+## Security blocker: MongoDB Node.js driver
+
+The committed Mongoose 8 dependency tree resolves MongoDB Node.js driver 6.20.0. npm audit reports two critical package findings caused by the vulnerable driver dependency. The critical SRV validation advisory affects mongodb+srv:// connection strings and is fixed in the MongoDB Node.js driver 7.8.0+; the Mongoose 8 dependency range does not accept that major driver line.
+
+A Mongoose 9.13.5 / MongoDB driver 7.9.1 lockfile prototype was generated and validated in CI: npm audit reported zero vulnerabilities, and the replica-set setup, lint and production build passed. That dependency upgrade is **not yet committed to the repository lockfile**, so the current committed dependency tree remains affected. Do not treat the prototype as the current production dependency state. Before using a mongodb+srv:// production URI, commit and verify the Mongoose 9 lockfile upgrade or apply the documented explicit-host mongodb:// workaround while the upgrade is completed.
+
+References:
+- [MongoDB Node.js driver SRV validation advisory (CVE-2026-126837)](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c)
+- [Mongoose 8 → 9 migration guide](https://mongoosejs.com/docs/migrating_to_9.html)
 
 ## Required before go-live
 
-- Run `npm ci`, `npm run lint`, `npm run build` and `npm run start` in a network-enabled environment.
-- Configure MongoDB Atlas or a replica-set deployment and test transaction/retry behavior.
-- Configure a strong unique `SESSION_SECRET`, canonical HTTPS site URL and production Google OAuth callback if Google sign-in is used.
+- Resolve the MongoDB driver audit blocker and rerun npm ci, npm audit, tests, lint and build using the committed lockfile.
+- Configure MongoDB Atlas or another replica-set deployment and test transaction/retry behavior.
+- Run npm run migrate-rate-limit-indexes once on the production database if automatic index creation is disabled.
+- Configure a strong unique SESSION_SECRET, optional RATE_LIMIT_SECRET, canonical HTTPS site URL and production Google OAuth callback if Google sign-in is used.
 - Implement and verify SSLCommerz before offering online payments; the current checkout is COD-only.
 - Implement signed Cloudinary upload flow; the current Media Library registers existing HTTPS URLs only.
-- Add rate limiting to login/register and public order tracking.
-- Verify RBAC, checkout, coupons, stock restoration, reviews and admin actions against a populated test database.
+- Verify RBAC, checkout, coupons, stock restoration, reviews and admin actions against a populated staging database.
 - Complete responsive, accessibility, keyboard, SEO and real-device testing.
 - Configure verified support contact/social links and approved legal/policy content.
-- Complete remaining operational modules listed in `AUDIT-REPORT.md`.
+- Complete remaining operational modules listed in AUDIT-REPORT.md.
 
-Do not deploy this ZIP as a fully production-ready store until all required checks and integrations above have passed.
+Do not deploy this application as a fully production-ready store until the security blocker, payment integration and required staging checks above have passed.

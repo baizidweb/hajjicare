@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Install, lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Use the committed lockfile exactly; npm ci fails if it drifts from package.json.
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Start MongoDB replica set
+        run: |
+          docker run -d --name hajjicare-mongodb -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.adminCommand('ping').ok" | grep -q 1; then
+              break
+            fi
+            sleep 2
+          done
+
+          docker exec hajjicare-mongodb mongosh --quiet --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: '127.0.0.1:27017'}]})"
+
+          for attempt in {1..30}; do
+            if docker exec hajjicare-mongodb mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "MongoDB replica set did not become primary in time."
+          exit 1
+
+      - name: Run automated tests
+        run: npm test
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run production build
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/hajjicare?replicaSet=rs0
+          SESSION_SECRET: ci-only-secret-value-that-is-at-least-32-characters
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000

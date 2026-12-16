@@ -1,5 +1,7 @@
 "use server";
 import mongoose from "mongoose"; import { revalidatePath } from "next/cache"; import { redirect } from "next/navigation"; import { connectDB } from "@/lib/mongodb"; import { requireRole } from "@/lib/auth"; import Product from "@/models/Product"; import Category from "@/models/Category"; import Order from "@/models/Order"; import Review from "@/models/Review"; import Coupon from "@/models/Coupon"; import User from "@/models/User"; import NavigationItem from "@/models/NavigationItem"; import StorePage from "@/models/StorePage"; import MediaAsset from "@/models/MediaAsset"; import InventoryLog from "@/models/InventoryLog";
+import { adjustInventory } from "@/services/inventoryService";
+import { updateOrderStatus } from "@/services/orderService";
 const text=(fd,key)=>String(fd.get(key)||"").trim(); const number=(fd,key)=>Number(fd.get(key)); const slugify=value=>value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
 export async function createProductAction(fd) {
   await requireRole(["admin", "manager"]);
@@ -64,7 +66,26 @@ export async function createProductAction(fd) {
   redirect("/admin/products");
 }
 export async function createCategoryAction(fd){await requireRole(["admin","manager"]);await connectDB();const name=text(fd,"name"),slug=slugify(text(fd,"slug")||name);if(name.length<2||!slug)throw new Error("Category name is required.");await Category.create({name,slug,description:text(fd,"description"),sortOrder:Math.max(0,number(fd,"sortOrder")||0),isActive:fd.get("isActive")==="on",showInNavigation:fd.get("showInNavigation")==="on",showInFooter:fd.get("showInFooter")==="on",showInHomepage:fd.get("showInHomepage")==="on"});revalidatePath("/");revalidatePath("/admin/categories");redirect("/admin/categories");}
-export async function updateOrderStatusAction(fd){const user=await requireRole(["admin","manager","staff"]);await connectDB();const id=text(fd,"orderId"),status=text(fd,"status");const allowed=["pending","confirmed","processing","shipped","delivered","cancelled"];if(!mongoose.isValidObjectId(id)||!allowed.includes(status))throw new Error("Invalid order update.");const session=await mongoose.startSession();try{await session.withTransaction(async()=>{const order=await Order.findById(id).session(session);if(!order)throw new Error("Order not found.");const transitions={pending:["confirmed","cancelled"],confirmed:["processing","cancelled"],processing:["shipped","cancelled"],shipped:["delivered"],delivered:[],cancelled:[]};if(order.status!==status&&!transitions[order.status]?.includes(status))throw new Error(`Cannot change order from ${order.status} to ${status}.`);if(order.status===status)return;if(status==="cancelled"){for(const item of order.items){await Product.updateOne({_id:item.product},{$inc:{"stock.quantity":item.quantity}},{session});}}order.status=status;if(status==="delivered"&&order.paymentMethod==="cod")order.paymentStatus="paid";order.statusHistory.push({status,note:text(fd,"note"),changedBy:user._id});await order.save({session});});}finally{await session.endSession();}revalidatePath("/admin/orders");revalidatePath("/admin/inventory");}
+export async function updateOrderStatusAction(fd) {
+  const user = await requireRole(["admin", "manager", "staff"]);
+  const id = text(fd, "orderId");
+  const status = text(fd, "status");
+
+  if (!mongoose.isValidObjectId(id)) {
+    throw new Error("Invalid order update.");
+  }
+
+  await updateOrderStatus({
+    orderId: id,
+    status,
+    note: text(fd, "note"),
+    changedBy: user._id,
+  });
+
+  revalidatePath("/admin/orders");
+  revalidatePath("/admin/inventory");
+}
+
 export async function moderateReviewAction(fd){await requireRole(["admin","manager"]);await connectDB();const id=text(fd,"reviewId"),status=text(fd,"status");if(!mongoose.isValidObjectId(id)||!["approved","rejected"].includes(status))throw new Error("Invalid review action.");await Review.findByIdAndUpdate(id,{status});revalidatePath("/admin/reviews");}
 export async function createCouponAction(fd) {
   await requireRole(["admin", "manager"]);
@@ -192,4 +213,20 @@ export async function updateProductAction(fd) {
 }
 export async function updateCategoryStatusAction(fd){await requireRole(["admin","manager"]);await connectDB();const id=text(fd,"categoryId"),status=text(fd,"status");if(!mongoose.isValidObjectId(id)||!["active","inactive"].includes(status))throw new Error("Invalid category update.");await Category.findByIdAndUpdate(id,{isActive:status==="active"});revalidatePath("/");revalidatePath("/admin/categories");}
 
-export async function adjustInventoryAction(fd){const user=await requireRole(["admin","manager"]);await connectDB();const id=text(fd,"productId"),delta=number(fd,"delta"),reason=text(fd,"reason");if(!mongoose.isValidObjectId(id)||!Number.isInteger(delta)||delta===0||Math.abs(delta)>100000)throw new Error("Enter a valid non-zero stock adjustment.");const session=await mongoose.startSession();try{await session.withTransaction(async()=>{const filter={_id:id};if(delta<0)filter["stock.quantity"]={$gte:Math.abs(delta)};const updated=await Product.findOneAndUpdate(filter,{$inc:{"stock.quantity":delta}},{new:true,runValidators:true,session}).select("stock.quantity");if(!updated)throw new Error("Product not found or stock cannot become negative.");await InventoryLog.create([{product:id,changedBy:user._id,delta,previousQuantity:updated.stock.quantity-delta,newQuantity:updated.stock.quantity,reason:reason||"Manual stock adjustment"}],{session});});}finally{await session.endSession();}revalidatePath("/admin/inventory");revalidatePath("/admin/products");}
+export async function adjustInventoryAction(fd) {
+  const user = await requireRole(["admin", "manager"]);
+  const productId = text(fd, "productId");
+  const delta = number(fd, "delta");
+  const reason = text(fd, "reason");
+
+  await adjustInventory({
+    productId,
+    delta,
+    reason,
+    changedBy: user._id,
+  });
+
+  revalidatePath("/admin/inventory");
+  revalidatePath("/admin/products");
+}
+
