@@ -69,7 +69,7 @@ export default function ProductListing({
   function pageHref(nextPage) {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([key, value]) => {
-      if (value !== "" && value !== false && key !== "page") params.set(key, value === true ? "1" : String(value));
+      if (value !== "" && value !== false && key !== "page") params.set(key === "search" ? "q" : key, value === true ? "1" : String(value));
     });
     params.set("page", String(nextPage));
     return `${action}?${params.toString()}`;
@@ -89,7 +89,7 @@ export default function ProductListing({
           <button type="button" onClick={() => setMobileFiltersOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:border-[var(--store-primary)] lg:hidden"><Filter size={16} /> Filters</button>
         </div>
         <form action={action} method="GET" className="flex items-center gap-2">
-          {Object.entries(filters).filter(([key, value]) => key !== "sort" && key !== "page" && value !== "" && value !== false).map(([key, value]) => <input key={key} type="hidden" name={key} value={value === true ? "1" : value} />)}
+          {Object.entries(filters).filter(([key, value]) => key !== "sort" && key !== "page" && value !== "" && value !== false).map(([key, value]) => <input key={key} type="hidden" name={key === "search" ? "q" : key} value={value === true ? "1" : value} />)}
           <label htmlFor="listing-sort" className="hidden text-sm text-neutral-500 sm:inline">Sort by</label>
           <select id="listing-sort" name="sort" defaultValue={filters.sort || "newest"} className="rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-[var(--store-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--store-primary)]/15">
             {sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
