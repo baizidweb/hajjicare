@@ -1,4 +1,6 @@
+import Footer from "@/components/store/Footer";
 import "./globals.css";
+import Header from "@/components/store/Header";
 
 export const metadata = {
   title: "HajjiCare",
@@ -8,7 +10,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
