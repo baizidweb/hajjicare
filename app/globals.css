@@ -1,7 +1,46 @@
 @import "tailwindcss";
 
+/*
+ * Storefront design tokens
+ * Brand colors are centralized here so themes can be changed without
+ * editing individual components. Keep semantic UI states separate.
+ */
 :root {
   color-scheme: light;
+
+  /* Brand palette */
+  --store-primary: #0B5B3B;
+  --store-primary-foreground: #FFFFFF;
+  --store-accent: #C8A96B;
+
+  /* Surfaces and typography */
+  --store-background: #F7F8F5;
+  --store-surface: #FFFFFF;
+  --store-foreground: #202923;
+  --store-muted: #66736B;
+  --store-border: #E3E8E3;
+
+  /* Semantic states — not part of the brand palette */
+  --store-success: #15803D;
+  --store-warning: #B45309;
+  --store-danger: #B91C1C;
+  --store-info: #0369A1;
+}
+
+/* Expose tokens as Tailwind v4 utilities: bg-store-primary, text-store-foreground, etc. */
+@theme inline {
+  --color-store-primary: var(--store-primary);
+  --color-store-primary-foreground: var(--store-primary-foreground);
+  --color-store-accent: var(--store-accent);
+  --color-store-background: var(--store-background);
+  --color-store-surface: var(--store-surface);
+  --color-store-foreground: var(--store-foreground);
+  --color-store-muted: var(--store-muted);
+  --color-store-border: var(--store-border);
+  --color-store-success: var(--store-success);
+  --color-store-warning: var(--store-warning);
+  --color-store-danger: var(--store-danger);
+  --color-store-info: var(--store-info);
 }
 
 html {
