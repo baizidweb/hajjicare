@@ -55,8 +55,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-7 text-store-muted">
-              Your trusted companion for thoughtfully selected Hajj, Umrah,
-              and Islamic essentials. Prepare for your sacred journey with
+              Your trusted companion for thoughtfully selected Hajj, Umrah, and
+              Islamic essentials. Prepare for your sacred journey with
               confidence and care.
             </p>
 
