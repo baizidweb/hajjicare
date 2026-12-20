@@ -67,12 +67,12 @@ html {
 
   /* Small laptop */
   @media (width >= 992px) {
-    max-width: 960px;
+    max-width: 1000px;
   }
 
   /* Desktop */
   @media (width >= 1200px) {
-    max-width: 1140px;
+    max-width: 1240px;
   }
 
   /* Large desktop */
