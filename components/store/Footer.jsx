@@ -45,8 +45,8 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-store-border bg-store-surface">
       <div className="store-container">
-        <div className="grid grid-cols-1 gap-y-10 py-10 sm:gap-y-12 sm:py-12 md:grid-cols-[minmax(220px,1.15fr)_minmax(0,3fr)] md:gap-x-8 lg:gap-x-14 lg:py-16">
-          <div className="max-w-md md:max-w-none">
+        <div className="flex flex-col gap-10 py-10 sm:gap-12 sm:py-12 lg:gap-14 lg:py-16">
+          <div className="w-full">
             <Link
               href="/"
               className="inline-flex text-2xl font-bold tracking-tight text-store-primary transition-colors hover:text-store-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary"
@@ -54,13 +54,13 @@ export default function Footer() {
               {APP_CONFIG.name}
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-store-muted">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-store-muted">
               Your trusted companion for thoughtfully selected Hajj, Umrah, and
               Islamic essentials. Prepare for your sacred journey with
               confidence and care.
             </p>
 
-            <div className="mt-5 space-y-2 text-sm leading-6 text-store-muted">
+            <div className="mt-5 flex flex-col gap-2 text-sm leading-6 text-store-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
               <p>
                 <span className="font-medium text-store-foreground">
                   Need help?
@@ -72,18 +72,16 @@ export default function Footer() {
                   Visit our support center
                 </Link>
               </p>
-              <p>
-                <Link
-                  href="/track-order"
-                  className="font-semibold text-store-primary underline-offset-4 transition-colors hover:text-store-accent hover:underline"
-                >
-                  Track your order
-                </Link>
-              </p>
+              <Link
+                href="/track-order"
+                className="w-fit font-semibold text-store-primary underline-offset-4 transition-colors hover:text-store-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+              >
+                Track your order
+              </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 md:grid-cols-4 md:gap-x-5 lg:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 sm:gap-y-10 md:grid-cols-4 md:gap-x-6 lg:gap-x-10">
             {footerGroups.map((group) => (
               <nav key={group.title} aria-label={group.title} className="min-w-0">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-store-foreground">
@@ -94,7 +92,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="inline-flex text-sm leading-6 text-store-muted transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+                        className="inline-flex max-w-full text-sm leading-6 text-store-muted transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
                       >
                         {link.label}
                       </Link>
