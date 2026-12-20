@@ -45,8 +45,8 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-store-border bg-store-surface">
       <div className="store-container">
-        <div className="flex flex-col gap-10 py-10 sm:gap-12 sm:py-12 lg:gap-14 lg:py-16">
-          <div className="w-full">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 py-7 sm:gap-x-8 sm:py-8 md:grid-cols-4 md:gap-y-8 lg:gap-x-10 xl:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] xl:gap-x-12">
+          <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-1">
             <Link
               href="/"
               className="inline-flex text-2xl font-bold tracking-tight text-store-primary transition-colors hover:text-store-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary"
@@ -54,15 +54,15 @@ export default function Footer() {
               {APP_CONFIG.name}
             </Link>
 
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-store-muted">
+            <p className="mt-3 max-w-2xl text-base leading-6 text-store-muted">
               Your trusted companion for thoughtfully selected Hajj, Umrah, and
               Islamic essentials. Prepare for your sacred journey with
               confidence and care.
             </p>
 
-            <div className="mt-5 flex flex-col gap-2 text-sm leading-6 text-store-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+            <div className="mt-4 flex flex-col gap-2 text-base leading-6 text-store-muted sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1">
               <p>
-                <span className="font-medium text-store-foreground">
+                <span className="font-semibold text-store-foreground">
                   Need help?
                 </span>{" "}
                 <Link
@@ -81,30 +81,32 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 sm:gap-y-10 md:grid-cols-4 md:gap-x-6 lg:gap-x-10">
-            {footerGroups.map((group) => (
-              <nav key={group.title} aria-label={group.title} className="min-w-0">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-store-foreground">
-                  {group.title}
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="inline-flex max-w-full text-sm leading-6 text-store-muted transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
+          {footerGroups.map((group) => (
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className="min-w-0"
+            >
+              <h2 className="text-sm font-bold uppercase tracking-wide text-store-foreground">
+                {group.title}
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex max-w-full text-base leading-6 text-store-muted transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-store-border py-5 text-xs leading-5 text-store-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex flex-col gap-2 border-t border-store-border py-4 text-sm leading-5 text-store-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p>
             © {currentYear} {APP_CONFIG.name}. All rights reserved.
           </p>
