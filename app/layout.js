@@ -1,6 +1,4 @@
-import Footer from "@/components/store/Footer";
 import "./globals.css";
-import Header from "@/components/store/Header";
 
 export const metadata = {
   title: "HajjiCare",
