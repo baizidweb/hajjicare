@@ -45,8 +45,8 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-store-border bg-store-surface">
       <div className="store-container">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] lg:gap-x-10 lg:py-16">
-          <div className="sm:col-span-2 lg:col-span-1">
+        <div className="grid grid-cols-1 gap-y-10 py-10 sm:gap-y-12 sm:py-12 md:grid-cols-[minmax(220px,1.15fr)_minmax(0,3fr)] md:gap-x-8 lg:gap-x-14 lg:py-16">
+          <div className="max-w-md md:max-w-none">
             <Link
               href="/"
               className="inline-flex text-2xl font-bold tracking-tight text-store-primary transition-colors hover:text-store-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary"
@@ -60,14 +60,14 @@ export default function Footer() {
               confidence and care.
             </p>
 
-            <div className="mt-6 space-y-2 text-sm text-store-muted">
+            <div className="mt-5 space-y-2 text-sm leading-6 text-store-muted">
               <p>
                 <span className="font-medium text-store-foreground">
                   Need help?
                 </span>{" "}
                 <Link
                   href="/page/support-center"
-                  className="transition-colors hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+                  className="underline decoration-store-border underline-offset-4 transition-colors hover:text-store-primary hover:decoration-store-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
                 >
                   Visit our support center
                 </Link>
@@ -75,7 +75,7 @@ export default function Footer() {
               <p>
                 <Link
                   href="/track-order"
-                  className="font-medium text-store-primary underline-offset-4 transition-colors hover:text-store-accent hover:underline"
+                  className="font-semibold text-store-primary underline-offset-4 transition-colors hover:text-store-accent hover:underline"
                 >
                   Track your order
                 </Link>
@@ -83,28 +83,30 @@ export default function Footer() {
             </div>
           </div>
 
-          {footerGroups.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h2 className="text-sm font-semibold text-store-foreground">
-                {group.title}
-              </h2>
-              <ul className="mt-5 space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-store-muted transition-colors hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 md:grid-cols-4 md:gap-x-5 lg:gap-x-8">
+            {footerGroups.map((group) => (
+              <nav key={group.title} aria-label={group.title} className="min-w-0">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-store-foreground">
+                  {group.title}
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="inline-flex text-sm leading-6 text-store-muted transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-store-border py-5 text-sm text-store-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-store-border py-5 text-xs leading-5 text-store-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p>
             © {currentYear} {APP_CONFIG.name}. All rights reserved.
           </p>
