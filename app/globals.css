@@ -9,22 +9,22 @@
   color-scheme: light;
 
   /* Brand palette */
-  --store-primary: #0B5B3B;
-  --store-primary-foreground: #FFFFFF;
-  --store-accent: #C8A96B;
+  --store-primary: #0b5b3b;
+  --store-primary-foreground: #ffffff;
+  --store-accent: #c8a96b;
 
   /* Surfaces and typography */
-  --store-background: #F7F8F5;
-  --store-surface: #FFFFFF;
+  --store-background: #f7f8f5;
+  --store-surface: #ffffff;
   --store-foreground: #202923;
-  --store-muted: #66736B;
-  --store-border: #E3E8E3;
+  --store-muted: #66736b;
+  --store-border: #e3e8e3;
 
   /* Semantic states — not part of the brand palette */
-  --store-success: #15803D;
-  --store-warning: #B45309;
-  --store-danger: #B91C1C;
-  --store-info: #0369A1;
+  --store-success: #15803d;
+  --store-warning: #b45309;
+  --store-danger: #b91c1c;
+  --store-info: #0369a1;
 }
 
 /* Expose tokens as Tailwind v4 utilities: bg-store-primary, text-store-foreground, etc. */
@@ -33,10 +33,12 @@
   --color-store-primary-foreground: var(--store-primary-foreground);
   --color-store-accent: var(--store-accent);
   --color-store-background: var(--store-background);
+  
   --color-store-surface: var(--store-surface);
   --color-store-foreground: var(--store-foreground);
   --color-store-muted: var(--store-muted);
   --color-store-border: var(--store-border);
+
   --color-store-success: var(--store-success);
   --color-store-warning: var(--store-warning);
   --color-store-danger: var(--store-danger);
@@ -46,8 +48,6 @@
 html {
   scroll-behavior: smooth;
 }
-
-
 
 /* ========================= */
 @utility store-container {
@@ -94,5 +94,4 @@ html {
   @media (width >= 2560px) {
     max-width: 1720px;
   }
-
 }
