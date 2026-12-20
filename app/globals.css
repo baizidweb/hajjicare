@@ -8,6 +8,52 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  min-height: 100vh;
+
+
+/* ========================= */
+@utility store-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 12px;
+
+  /* Small mobile */
+  @media (width >= 576px) {
+    max-width: 540px;
+  }
+
+  /* Tablet */
+  @media (width >= 768px) {
+    max-width: 720px;
+  }
+
+  /* Small laptop */
+  @media (width >= 992px) {
+    max-width: 960px;
+  }
+
+  /* Desktop */
+  @media (width >= 1200px) {
+    max-width: 1140px;
+  }
+
+  /* Large desktop */
+  @media (width >= 1400px) {
+    max-width: 1320px;
+  }
+
+  /* Extra large desktop */
+  @media (width >= 1600px) {
+    max-width: 1440px;
+  }
+
+  /* Ultra-wide */
+  @media (width >= 1920px) {
+    max-width: 1600px;
+  }
+
+  /* 2K / 4K displays */
+  @media (width >= 2560px) {
+    max-width: 1720px;
+  }
+
 }
