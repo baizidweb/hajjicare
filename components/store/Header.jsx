@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/constants/site";
+import { APP_CONFIG } from "@/config/app";
 
 export default function Header() {
   return (
@@ -7,10 +7,10 @@ export default function Header() {
       <div className="store-container flex min-h-16 items-center">
         <Link
           href="/"
-          aria-label={`${SITE_NAME} home`}
+          aria-label={`${APP_CONFIG.name} home`}
           className="text-xl font-semibold tracking-tight text-store-primary transition-colors hover:text-store-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary"
         >
-          {SITE_NAME}
+          {APP_CONFIG.name}
         </Link>
       </div>
     </header>

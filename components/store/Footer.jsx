@@ -1,6 +1,47 @@
-import { SITE_NAME } from "@/lib/constants/site";
+import Link from "next/link";
+import { APP_CONFIG } from "@/config/app";
+
+const footerGroups = [
+  {
+    title: "Shop",
+    links: [
+      { label: "All Products", href: "/shop" },
+      { label: "Hajj Essentials", href: "/shop" },
+      { label: "Umrah Essentials", href: "/shop" },
+      { label: "New Arrivals", href: "/shop" },
+    ],
+  },
+  {
+    title: "Customer Service",
+    links: [
+      { label: "Contact Us", href: "/page/support-center" },
+      { label: "FAQs", href: "/page/faq" },
+      { label: "Track Your Order", href: "/track-order" },
+      { label: "My Account", href: "/account" },
+    ],
+  },
+  {
+    title: "About HajjiCare",
+    links: [
+      { label: "Our Story", href: "/page/about-us" },
+      { label: "Why HajjiCare", href: "/page/about-us" },
+      { label: "Blogs", href: "/blogs" },
+    ],
+  },
+  {
+    title: "Policies",
+    links: [
+      { label: "Shipping Policy", href: "/page/shipping" },
+      { label: "Payment Information", href: "/page/payment" },
+      { label: "Privacy Policy", href: "/page/privacy-policy" },
+      { label: "Terms & Conditions", href: "/page/terms" },
+    ],
+  },
+];
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="mt-auto border-t border-store-border bg-store-surface">
       <div className="store-container">
