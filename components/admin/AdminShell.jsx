@@ -81,7 +81,7 @@ function Brand({ collapsed }) {
       className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-lg font-bold text-[#4F46E5] shadow-sm">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#4F46E5] ">
         H
       </span>
       <span
@@ -227,7 +227,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#4F46E5] text-white shadow-2xl transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#4F46E5] text-white  transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >

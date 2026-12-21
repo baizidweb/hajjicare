@@ -77,7 +77,7 @@ function WhatsAppIcon({ className = "size-[18px]" }) {
 
 function BrandMark() {
   return (
-    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-store-primary text-white shadow-sm sm:size-11">
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-store-primary text-white  sm:size-11">
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
@@ -189,7 +189,7 @@ function SearchBox({ mobile = false, onNavigate }) {
         method="GET"
         role="search"
         onSubmit={submitSearch}
-        className="group flex h-11 w-full items-center gap-3 rounded-lg border border-store-border bg-white px-3.5 transition-all duration-200 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 focus-within:shadow-sm"
+        className="group flex h-11 w-full items-center gap-3 rounded-lg border border-store-border bg-white px-3.5 transition-all duration-200 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 focus-within:"
       >
         <Search
           aria-hidden="true"
@@ -225,7 +225,7 @@ function SearchBox({ mobile = false, onNavigate }) {
       </form>
 
       {searchOpen && query.trim().length >= 2 && (
-        <div className="absolute inset-x-0 top-full z-[60] mt-2 overflow-hidden rounded-lg border border-store-border bg-white shadow-xl shadow-black/10">
+        <div className="absolute inset-x-0 top-full z-[60] mt-2 overflow-hidden rounded-lg border border-store-border bg-white  ">
           {suggestions.length > 0 ? (
             <ul className="max-h-80 overflow-y-auto py-1">
               {suggestions.map((item) => (
@@ -505,7 +505,7 @@ export default function Header({ categories = [] }) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation drawer"
-          className={`absolute inset-y-0 left-0 w-[min(82vw,340px)] overflow-y-auto overscroll-contain bg-white px-3 pb-5 pt-[76px] shadow-2xl shadow-black/15 transition-transform duration-300 ease-out motion-reduce:transition-none ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+          className={`absolute inset-y-0 left-0 w-[min(82vw,340px)] overflow-y-auto overscroll-contain bg-white px-3 pb-5 pt-[76px]   transition-transform duration-300 ease-out motion-reduce:transition-none ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="mb-3">
             <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
@@ -603,7 +603,7 @@ export default function Header({ categories = [] }) {
           type="button"
           aria-label="Close navigation menu"
           onClick={() => setMobileMenuOpen(false)}
-          className={`absolute right-3 top-3 z-[85] inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-store-primary shadow-lg transition-all duration-300 ${mobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
+          className={`absolute right-3 top-3 z-[85] inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-store-primary  transition-all duration-300 ${mobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
         >
           <X size={21} />
         </button>

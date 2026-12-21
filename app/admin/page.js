@@ -29,7 +29,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <section className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#3730A3] via-[#4F46E5] to-[#6366F1] px-5 py-6 text-white sm:px-7 sm:py-7">
+      <section className="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#3730A3] via-[#4F46E5] to-[#6366F1] px-5 py-6 text-white sm:px-7 sm:py-7">
         <div className="pointer-events-none absolute -right-12 -top-20 size-64 rounded-full border-[36px] border-white/[0.06]" />
         <div className="pointer-events-none absolute -bottom-24 right-36 size-52 rounded-full border-[28px] border-white/[0.06]" />
         <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -48,7 +48,7 @@ export default async function AdminDashboardPage() {
         {overview.map((item) => {
           const Icon = item.icon;
           return (
-            <article key={item.label} className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5">
+            <article key={item.label} className="rounded-lg border border-slate-200/80 bg-white p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-slate-500">{item.label}</p>
                 <span className={`flex size-9 items-center justify-center rounded-lg ${item.tint}`}><Icon size={17} strokeWidth={1.8} /></span>
@@ -61,7 +61,7 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="mt-5 grid gap-4 xl:grid-cols-[1.35fr_1fr]">
-        <div className="rounded-xl border border-slate-200/80 bg-white p-5 sm:p-6">
+        <div className="rounded-lg border border-slate-200/80 bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-slate-800">Get your catalog ready</h3>
@@ -89,7 +89,7 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 bg-white p-5 sm:p-6">
+        <div className="rounded-lg border border-slate-200/80 bg-white p-5 sm:p-6">
           <div>
             <h3 className="text-sm font-semibold text-slate-800">Quick actions</h3>
             <p className="mt-1 text-xs text-slate-400">Jump straight into common tasks.</p>

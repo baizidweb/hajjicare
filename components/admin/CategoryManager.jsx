@@ -57,7 +57,7 @@ function CategoryForm({ category, roots, onClose }) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/45 p-3 backdrop-blur-[2px]" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-labelledby="category-form-title" className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl bg-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="category-form-title" className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-lg bg-white ">
         <div className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-500">Catalog management</p>
@@ -223,7 +223,7 @@ export default function CategoryManager({ categories }) {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <article key={item.label} className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5">
+            <article key={item.label} className="rounded-lg border border-slate-200/80 bg-white p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-slate-500">{item.label}</p>
                 <span className={`flex size-9 items-center justify-center rounded-lg ${item.tint}`}><Icon size={17} /></span>
@@ -235,7 +235,7 @@ export default function CategoryManager({ categories }) {
         })}
       </section>
 
-      <section className="mt-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white">
+      <section className="mt-6 overflow-hidden rounded-lg border border-slate-200/80 bg-white">
         <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
             <h2 className="text-sm font-semibold text-slate-800">All categories</h2>
@@ -297,7 +297,7 @@ export default function CategoryManager({ categories }) {
           </div>
         ) : (
           <div className="flex min-h-[260px] flex-col items-center justify-center px-5 py-10 text-center">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-slate-100 text-slate-400"><FolderTree size={21} /></span>
+            <span className="flex size-12 items-center justify-center rounded-lg bg-slate-100 text-slate-400"><FolderTree size={21} /></span>
             <h3 className="mt-3 text-sm font-semibold text-slate-700">{categories.length ? "No matching categories" : "Your catalog starts here"}</h3>
             <p className="mt-1 max-w-sm text-xs leading-5 text-slate-400">{categories.length ? "Try a different search or status filter." : "Create your first category to organize products and populate the storefront navigation."}</p>
             {!categories.length && <button type="button" onClick={openCreate} className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-[#4F46E5] px-3.5 text-xs font-semibold text-white hover:bg-indigo-700"><CirclePlus size={14} /> Create first category</button>}
