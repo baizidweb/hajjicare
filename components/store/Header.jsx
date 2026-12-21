@@ -239,7 +239,7 @@ function ActionLink({ item }) {
       href={item.href}
       className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
-      <Icon aria-hidden="true" size={20} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-[21px]" />
+      <Icon aria-hidden="true" size={23} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6" />
       <span>{item.label}</span>
     </Link>
   );
@@ -302,7 +302,7 @@ export default function Header() {
               <ActionLink key={item.label} item={item} />
             ))}
 
-            <div ref={moreRef} className="relative">
+            <div ref={moreRef} className="relative" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
               <button
                 type="button"
                 aria-expanded={moreOpen}
@@ -311,7 +311,7 @@ export default function Header() {
                 className="group relative inline-flex min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs"
               >
                 <span className="relative inline-flex">
-                  <ListTree aria-hidden="true" size={21} strokeWidth={1.65} className="transition-colors group-hover:text-store-primary sm:size-[22px]" />
+                  <ListTree aria-hidden="true" size={24} strokeWidth={1.65} className="transition-colors group-hover:text-store-primary sm:size-6" />
                 </span>
                 <span>More</span>
               </button>
@@ -349,7 +349,7 @@ export default function Header() {
         <div className="store-container overflow-x-auto">
           <ul className="flex min-h-12 min-w-max items-center justify-start gap-0">
             {navigationItems.map((item) => (
-              <li key={item.label} className="shrink-0 pl-4 first:pl-0">
+              <li key={item.label} className="shrink-0 pl-5 first:pl-0">
                 <Link
                   href={item.href}
                   className="inline-flex min-h-12 items-center text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E2C991] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
@@ -363,14 +363,25 @@ export default function Header() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 bg-black/20 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 bg-black/25 lg:hidden">
           <button
             type="button"
             aria-label="Close navigation menu"
             onClick={() => setMobileMenuOpen(false)}
             className="absolute inset-0 size-full cursor-pointer"
           />
-          <div className="relative mx-auto h-full w-full max-w-[560px] overflow-y-auto overscroll-contain border-x border-store-border bg-white px-4 py-4 sm:px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="relative h-full w-full max-w-[420px] overflow-y-auto overscroll-contain bg-white px-4 py-4 shadow-2xl shadow-black/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="mb-4 flex items-center justify-between">
+              <span className="text-sm font-bold tracking-tight text-store-primary">Explore HajjiCare</span>
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-store-muted transition-colors hover:bg-store-background hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
+              >
+                <X size={20} />
+              </button>
+            </div>
             <div className="mb-4">
               <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
             </div>
@@ -393,8 +404,8 @@ export default function Header() {
               </ul>
             </nav>
 
-            <div className="mt-5 overflow-hidden rounded-lg border border-store-border bg-white">
-              <p className="border-b border-store-border bg-store-background/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-store-muted">Quick links</p>
+            <div className="mt-5 overflow-hidden rounded-lg border border-store-primary/20 bg-white">
+              <p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-store-primary"><span className="size-1.5 rounded-full bg-store-accent" />Quick links</p>
               {headerActions.map((item) => {
                 const Icon = item.icon;
 
