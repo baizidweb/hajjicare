@@ -7,9 +7,8 @@ import {
   CircleHelp,
   Heart,
   Info,
-  List,
+  ListTree,
   Menu,
-  MessageCircle,
   PackageCheck,
   Phone,
   Search,
@@ -56,10 +55,22 @@ const moreItems = [
     href: whatsappNumber
       ? `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`
       : "/page/support-center",
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     external: Boolean(whatsappNumber),
   },
 ];
+
+function WhatsAppIcon({ className = "size-[18px]" }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className={`size-5 ${className}`}>
+      <circle cx="12" cy="12" r="10" fill="#25D366" />
+      <path
+        d="M8.1 6.9c-.3-.1-.7-.1-1 .1-.5.3-1.2 1.1-1.2 2.5 0 1.5 1.1 3.1 1.3 3.3.2.2 2.2 3.5 5.5 4.5 2.7.8 3.3.5 3.9.4.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.7-.4l-2.1-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.4-.5-.6-.5H8.1Z"
+        fill="white"
+      />
+    </svg>
+  );
+}
 
 function BrandMark() {
   return (
@@ -226,7 +237,7 @@ function ActionLink({ item }) {
   return (
     <Link
       href={item.href}
-      className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[66px] sm:gap-1.5 sm:px-2 sm:text-xs`}
+      className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
       <Icon aria-hidden="true" size={20} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-[21px]" />
       <span>{item.label}</span>
@@ -286,7 +297,7 @@ export default function Header() {
             <SearchBox />
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-3">
+          <div className="flex shrink-0 items-center gap-0 sm:gap-1">
             {headerActions.map((item) => (
               <ActionLink key={item.label} item={item} />
             ))}
@@ -297,10 +308,10 @@ export default function Header() {
                 aria-expanded={moreOpen}
                 aria-controls="header-more-menu"
                 onClick={() => setMoreOpen((open) => !open)}
-                className="group relative inline-flex min-w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[66px] sm:gap-1.5 sm:px-2 sm:text-xs"
+                className="group relative inline-flex min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs"
               >
                 <span className="relative inline-flex">
-                  <List aria-hidden="true" size={21} strokeWidth={1.65} className="transition-colors group-hover:text-store-primary sm:size-[22px]" />
+                  <ListTree aria-hidden="true" size={21} strokeWidth={1.65} className="transition-colors group-hover:text-store-primary sm:size-[22px]" />
                 </span>
                 <span>More</span>
               </button>
@@ -308,7 +319,7 @@ export default function Header() {
               {moreOpen && (
                 <div
                   id="header-more-menu"
-                  className="absolute right-0 top-full z-[70] mt-3 w-56 overflow-hidden rounded-lg border border-store-border bg-white py-1"
+                  className="absolute right-0 top-full z-[70] mt-2 w-60 overflow-hidden rounded-lg border border-store-border bg-white p-1"
                 >
                   {moreItems.map((item) => {
                     const Icon = item.icon;
@@ -320,9 +331,9 @@ export default function Header() {
                         target={item.external ? "_blank" : undefined}
                         rel={item.external ? "noopener noreferrer" : undefined}
                         onClick={() => setMoreOpen(false)}
-                        className="group flex items-center gap-3 border-l-2 border-transparent px-4 py-3 text-sm font-normal text-store-muted transition-all duration-200 hover:border-store-primary hover:bg-store-background hover:pl-5 hover:text-store-primary focus-visible:border-store-primary focus-visible:bg-store-background focus-visible:text-store-primary focus-visible:outline-none"
+                        className="group flex items-center gap-3 rounded-md px-3.5 py-3 text-[13px] font-normal text-store-muted transition-colors duration-200 hover:bg-store-background hover:text-store-primary focus-visible:bg-store-background focus-visible:text-store-primary focus-visible:outline-none"
                       >
-                        <Icon aria-hidden="true" size={17} strokeWidth={1.7} className="shrink-0 text-store-muted transition-colors group-hover:text-store-primary" />
+                        <Icon aria-hidden="true" size={17} strokeWidth={1.7} className={`shrink-0 transition-colors ${item.label === "WhatsApp" ? "" : "text-store-muted group-hover:text-store-primary"}`} />
                         {item.label}
                       </Link>
                     );
@@ -336,9 +347,9 @@ export default function Header() {
 
       <nav aria-label="Main navigation" className="hidden bg-store-primary lg:block">
         <div className="store-container overflow-x-auto">
-          <ul className="flex min-h-12 min-w-max items-center justify-start gap-5">
+          <ul className="flex min-h-12 min-w-max items-center justify-start gap-0">
             {navigationItems.map((item) => (
-              <li key={item.label} className="shrink-0">
+              <li key={item.label} className="shrink-0 pl-4 first:pl-0">
                 <Link
                   href={item.href}
                   className="inline-flex min-h-12 items-center text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E2C991] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
@@ -352,8 +363,14 @@ export default function Header() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="absolute inset-x-0 top-full z-50 border-t border-store-border bg-white shadow-xl lg:hidden">
-          <div className="store-container max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 bg-black/20 lg:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 size-full cursor-pointer"
+          />
+          <div className="relative mx-auto h-full w-full max-w-[560px] overflow-y-auto overscroll-contain border-x border-store-border bg-white px-4 py-4 sm:px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="mb-4">
               <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
             </div>
