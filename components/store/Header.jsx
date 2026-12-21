@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ChevronDown,
   ChevronRight,
   CircleHelp,
   Heart,
   Info,
+  List,
   Menu,
   MessageCircle,
   PackageCheck,
@@ -286,7 +286,7 @@ export default function Header() {
             <SearchBox />
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 xl:gap-5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:gap-3">
             {headerActions.map((item) => (
               <ActionLink key={item.label} item={item} />
             ))}
@@ -300,8 +300,7 @@ export default function Header() {
                 className="group relative inline-flex min-w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[66px] sm:gap-1.5 sm:px-2 sm:text-xs"
               >
                 <span className="relative inline-flex">
-                  <Menu aria-hidden="true" size={20} strokeWidth={1.8} className="transition-colors group-hover:text-store-primary sm:size-[21px]" />
-                  <ChevronDown aria-hidden="true" size={11} className={`absolute -right-3 bottom-0 transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+                  <List aria-hidden="true" size={21} strokeWidth={1.65} className="transition-colors group-hover:text-store-primary sm:size-[22px]" />
                 </span>
                 <span>More</span>
               </button>
@@ -309,7 +308,7 @@ export default function Header() {
               {moreOpen && (
                 <div
                   id="header-more-menu"
-                  className="absolute right-0 top-full z-[70] mt-3 w-56 overflow-hidden rounded-lg border border-store-border bg-white py-1.5 shadow-xl shadow-black/10"
+                  className="absolute right-0 top-full z-[70] mt-3 w-56 overflow-hidden rounded-lg border border-store-border bg-white py-1"
                 >
                   {moreItems.map((item) => {
                     const Icon = item.icon;
@@ -321,9 +320,9 @@ export default function Header() {
                         target={item.external ? "_blank" : undefined}
                         rel={item.external ? "noopener noreferrer" : undefined}
                         onClick={() => setMoreOpen(false)}
-                        className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-store-foreground transition-colors duration-200 hover:bg-store-background hover:text-store-primary focus-visible:bg-store-background focus-visible:outline-none"
+                        className="group flex items-center gap-3 border-l-2 border-transparent px-4 py-3 text-sm font-normal text-store-muted transition-all duration-200 hover:border-store-primary hover:bg-store-background hover:pl-5 hover:text-store-primary focus-visible:border-store-primary focus-visible:bg-store-background focus-visible:text-store-primary focus-visible:outline-none"
                       >
-                        <Icon aria-hidden="true" size={17} className="text-store-muted transition-colors group-hover:text-store-primary" />
+                        <Icon aria-hidden="true" size={17} strokeWidth={1.7} className="shrink-0 text-store-muted transition-colors group-hover:text-store-primary" />
                         {item.label}
                       </Link>
                     );
@@ -337,7 +336,7 @@ export default function Header() {
 
       <nav aria-label="Main navigation" className="hidden bg-store-primary lg:block">
         <div className="store-container overflow-x-auto">
-          <ul className="flex min-h-12 min-w-max items-center justify-between gap-6">
+          <ul className="flex min-h-12 min-w-max items-center justify-start gap-5">
             {navigationItems.map((item) => (
               <li key={item.label} className="shrink-0">
                 <Link
@@ -354,12 +353,13 @@ export default function Header() {
 
       {mobileMenuOpen && (
         <div className="absolute inset-x-0 top-full z-50 border-t border-store-border bg-white shadow-xl lg:hidden">
-          <div className="store-container max-h-[calc(100dvh-76px)] overflow-y-auto py-4">
+          <div className="store-container max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="mb-4">
               <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
             </div>
 
             <nav aria-label="Mobile navigation">
+              <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-store-muted">Shop by category</p>
               <ul className="divide-y divide-store-border overflow-hidden rounded-lg border border-store-border bg-white">
                 {navigationItems.map((item) => (
                   <li key={item.label}>
@@ -377,6 +377,7 @@ export default function Header() {
             </nav>
 
             <div className="mt-5 overflow-hidden rounded-lg border border-store-border bg-white">
+              <p className="border-b border-store-border bg-store-background/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-store-muted">Quick links</p>
               {headerActions.map((item) => {
                 const Icon = item.icon;
 
