@@ -102,8 +102,11 @@ function SidebarContent({ collapsed, onNavigate }) {
       <Brand collapsed={collapsed} />
 
       <nav className="admin-scrollbar flex-1 overflow-y-auto px-3 py-5" aria-label="Admin navigation">
-        {navigation.map((group) => (
-          <div className="mb-6 last:mb-0" key={group.label}>
+        {navigation.map((group, index) => (
+          <div
+            className={`mb-5 last:mb-0 ${index > 0 ? "border-t border-white/10 pt-4" : ""}`}
+            key={group.label}
+          >
             <p
               className={`mb-2 overflow-hidden px-3 text-[10px] font-semibold uppercase tracking-[0.17em] text-indigo-200/75 transition-all duration-200 ${collapsed ? "h-0 opacity-0" : "h-4 opacity-100"}`}
             >
