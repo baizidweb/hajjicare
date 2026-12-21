@@ -45,6 +45,15 @@ async function validateParent(parentId, categoryId = null) {
   return parent._id;
 }
 
+export async function getActiveCategories() {
+  await connectDB();
+
+  return Category.find({ isActive: true })
+    .select("name slug parent")
+    .sort({ sortOrder: 1, name: 1 })
+    .lean();
+}
+
 export async function getAdminCategories() {
   await connectDB();
 
