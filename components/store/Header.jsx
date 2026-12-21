@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
+  ChevronRight,
   CircleHelp,
   Heart,
   Info,
@@ -225,9 +226,9 @@ function ActionLink({ item }) {
   return (
     <Link
       href={item.href}
-      className="group inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:gap-2 sm:text-[13px]"
+      className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[66px] sm:gap-1.5 sm:px-2 sm:text-xs`}
     >
-      <Icon aria-hidden="true" size={18} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary" />
+      <Icon aria-hidden="true" size={20} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-[21px]" />
       <span>{item.label}</span>
     </Link>
   );
@@ -296,11 +297,13 @@ export default function Header() {
                 aria-expanded={moreOpen}
                 aria-controls="header-more-menu"
                 onClick={() => setMoreOpen((open) => !open)}
-                className="group inline-flex min-h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:gap-2 sm:text-[13px]"
+                className="group relative inline-flex min-w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[66px] sm:gap-1.5 sm:px-2 sm:text-xs"
               >
-                <Menu aria-hidden="true" size={19} strokeWidth={1.8} className="transition-colors group-hover:text-store-primary" />
+                <span className="relative inline-flex">
+                  <Menu aria-hidden="true" size={20} strokeWidth={1.8} className="transition-colors group-hover:text-store-primary sm:size-[21px]" />
+                  <ChevronDown aria-hidden="true" size={11} className={`absolute -right-3 bottom-0 transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+                </span>
                 <span>More</span>
-                <ChevronDown aria-hidden="true" size={13} className={moreOpen ? "rotate-180 transition-transform" : "transition-transform"} />
               </button>
 
               {moreOpen && (
@@ -357,22 +360,23 @@ export default function Header() {
             </div>
 
             <nav aria-label="Mobile navigation">
-              <ul className="grid grid-cols-2 gap-x-4">
+              <ul className="divide-y divide-store-border overflow-hidden rounded-lg border border-store-border bg-white">
                 {navigationItems.map((item) => (
-                  <li key={item.label} className="border-b border-store-border">
+                  <li key={item.label}>
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-11 items-center text-sm font-medium text-store-foreground transition-colors hover:text-store-primary"
+                      className="group flex min-h-12 items-center justify-between gap-3 px-4 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
                     >
                       {item.label}
+                      <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-store-border pt-4">
+            <div className="mt-5 overflow-hidden rounded-lg border border-store-border bg-white">
               {headerActions.map((item) => {
                 const Icon = item.icon;
 
@@ -381,10 +385,10 @@ export default function Header() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="group flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
+                    className="group flex min-h-12 items-center justify-between gap-3 border-b border-store-border px-4 text-sm font-medium text-store-foreground transition-colors last:border-b-0 hover:bg-store-background hover:text-store-primary"
                   >
-                    <Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />
-                    {item.label}
+                    <span className="flex items-center gap-3"><Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />{item.label}</span>
+                    <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-colors group-hover:translate-x-0.5 group-hover:text-store-primary" />
                   </Link>
                 );
               })}
@@ -398,10 +402,10 @@ export default function Header() {
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="group flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
+                    className="group flex min-h-12 items-center justify-between gap-3 border-b border-store-border px-4 text-sm font-medium text-store-foreground transition-colors last:border-b-0 hover:bg-store-background hover:text-store-primary"
                   >
-                    <Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />
-                    {item.label}
+                    <span className="flex items-center gap-3"><Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />{item.label}</span>
+                    <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-colors group-hover:translate-x-0.5 group-hover:text-store-primary" />
                   </Link>
                 );
               })}
