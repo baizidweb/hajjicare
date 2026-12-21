@@ -32,3 +32,27 @@ export async function getProductBySlug(slug) {
   await connectDB();
   return Product.findOne({ slug, status: "active" }).lean();
 }
+
+export async function getProductSearchSuggestions(query, limit = 6) {
+  const searchTerm = String(query || "").trim().slice(0, 80);
+  if (searchTerm.length < 2) return [];
+
+  await connectDB();
+
+  const escapedQuery = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const safeLimit = Math.min(Math.max(Number(limit) || 6, 1), 10);
+
+  return Product.find({
+    status: "active",
+    name: { $regex: escapedQuery, $options: "i" },
+  })
+    .select("name slug")
+    .sort({ isFeatured: -1, createdAt: -1 })
+    .limit(safeLimit)
+    .lean()
+    .then((items) => items.map((item) => ({
+      _id: item._id.toString(),
+      name: item.name,
+      slug: item.slug,
+    })));
+}

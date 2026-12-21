@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
   CircleHelp,
   Heart,
   Info,
-  List,
   Menu,
+  MessageCircle,
   PackageCheck,
+  Phone,
   Search,
   ShoppingBag,
   UserRound,
@@ -30,18 +31,193 @@ const navigationItems = [
   { label: "Blogs", href: "/blogs" },
 ];
 
-const moreItems = [
-  { label: "FAQs", href: "/page/faq", icon: CircleHelp },
-  { label: "About us", href: "/page/about-us", icon: Info },
-  { label: "Support center", href: "/page/support-center", icon: CircleHelp },
-];
+const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 const headerActions = [
-  { label: "Track order", href: "/track-order", icon: PackageCheck },
+  { label: "Track Order", href: "/track-order", icon: PackageCheck },
   { label: "Sign in", href: "/login", icon: UserRound },
   { label: "Wishlist", href: "/wishlist", icon: Heart },
   { label: "Cart", href: "/cart", icon: ShoppingBag },
 ];
+
+const moreItems = [
+  { label: "Wishlists", href: "/wishlist", icon: Heart },
+  { label: "FAQs", href: "/page/faq", icon: CircleHelp },
+  { label: "About us", href: "/page/about-us", icon: Info },
+  {
+    label: "Call Us",
+    href: supportPhone ? `tel:${supportPhone}` : "/page/support-center",
+    icon: Phone,
+  },
+  {
+    label: "WhatsApp",
+    href: whatsappNumber
+      ? `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`
+      : "/page/support-center",
+    icon: MessageCircle,
+    external: Boolean(whatsappNumber),
+  },
+];
+
+function BrandMark() {
+  return (
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-store-primary text-white shadow-sm sm:size-11">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 32 32"
+        fill="none"
+        className="size-7"
+      >
+        <path d="M5.5 11.5 16 6l10.5 5.5v14H5.5v-14Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M5.5 11.5H26.5M5.5 15h21M12 15v10.5m8-10.5v10.5" stroke="#D9BD83" strokeWidth="1.6" />
+        <path d="M14 25.5v-6h4v6" stroke="currentColor" strokeWidth="1.5" />
+        <path d="m16 3.5 1.1 1.7L19 6l-1.9.8L16 8.5l-1.1-1.7L13 6l1.9-.8L16 3.5Z" fill="#D9BD83" />
+      </svg>
+    </span>
+  );
+}
+
+function SearchBox({ mobile = false, onNavigate }) {
+  const [query, setQuery] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    const value = query.trim();
+
+    if (value.length < 2) {
+      setSuggestions([]);
+      setLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(async () => {
+      setLoading(true);
+
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(value)}`, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+
+        if (!response.ok) throw new Error("Search request failed");
+
+        const data = await response.json();
+        setSuggestions(data.items || []);
+        setSearchOpen(true);
+      } catch (error) {
+        if (error.name !== "AbortError") setSuggestions([]);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }, 250);
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [query]);
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      if (!searchRef.current?.contains(event.target)) setSearchOpen(false);
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") setSearchOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const value = query.trim();
+    if (!value) return;
+
+    window.location.href = `/shop?q=${encodeURIComponent(value)}`;
+    onNavigate?.();
+  }
+
+  return (
+    <div ref={searchRef} className={`relative w-full ${mobile ? "" : "mx-auto max-w-[430px]"}`}>
+      <form
+        action="/shop"
+        method="GET"
+        role="search"
+        onSubmit={submitSearch}
+        className="group flex h-11 w-full items-center gap-3 rounded-lg border border-store-border bg-white px-3.5 transition-all duration-200 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 focus-within:shadow-sm"
+      >
+        <Search aria-hidden="true" size={19} className="shrink-0 text-store-muted transition-colors group-focus-within:text-store-primary" />
+        <label htmlFor={mobile ? "mobile-store-search" : "store-search"} className="sr-only">
+          Search products
+        </label>
+        <input
+          id={mobile ? "mobile-store-search" : "store-search"}
+          type="search"
+          name="q"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setSearchOpen(true);
+          }}
+          onFocus={() => query.trim().length >= 2 && setSearchOpen(true)}
+          placeholder="Search Hajj, Umrah & Islamic essentials..."
+          autoComplete="off"
+          className="h-full min-w-0 w-full border-0 bg-transparent p-0 text-sm text-store-foreground outline-none placeholder:text-store-muted focus:ring-0"
+        />
+        {loading && <span aria-label="Searching" className="size-4 animate-spin rounded-full border-2 border-store-primary/20 border-t-store-primary" />}
+      </form>
+
+      {searchOpen && query.trim().length >= 2 && (
+        <div className="absolute inset-x-0 top-full z-[60] mt-2 overflow-hidden rounded-lg border border-store-border bg-white shadow-xl shadow-black/10">
+          {suggestions.length > 0 ? (
+            <ul className="max-h-80 overflow-y-auto py-1">
+              {suggestions.map((item) => (
+                <li key={item._id}>
+                  <Link
+                    href={`/product/${item.slug}`}
+                    onClick={() => {
+                      setSearchOpen(false);
+                      onNavigate?.();
+                    }}
+                    className="flex items-center gap-3 px-4 py-3 text-sm text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
+                  >
+                    <Search aria-hidden="true" size={15} className="shrink-0 text-store-muted" />
+                    <span className="min-w-0 flex-1 truncate">{item.name}</span>
+                    <span className="shrink-0 text-xs text-store-muted">View product</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="px-4 py-4 text-sm text-store-muted">
+              {loading ? "Searching products..." : "No matching products found."}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={submitSearch}
+            className="flex w-full cursor-pointer items-center justify-center gap-2 border-t border-store-border bg-store-background/70 px-4 py-3 text-sm font-semibold text-store-primary transition-colors hover:bg-store-background"
+          >
+            View all results for “{query.trim()}”
+            <Search size={15} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ActionLink({ item }) {
   const Icon = item.icon;
@@ -49,11 +225,10 @@ function ActionLink({ item }) {
   return (
     <Link
       href={item.href}
-      className={`${item.label === "Track order" || item.label === "Sign in" ? "hidden md:inline-flex" : "inline-flex"} min-h-10 items-center justify-center gap-2 text-sm font-medium text-store-foreground transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary`}
+      className="group inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:gap-2 sm:text-[13px]"
     >
-      <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
-      <span className="hidden 2xl:inline">{item.label}</span>
-      <span className="sr-only 2xl:hidden">{item.label}</span>
+      <Icon aria-hidden="true" size={18} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary" />
+      <span>{item.label}</span>
     </Link>
   );
 }
@@ -61,75 +236,77 @@ function ActionLink({ item }) {
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      if (!moreRef.current?.contains(event.target)) setMoreOpen(false);
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") setMoreOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-white">
       <div className="border-b border-store-border">
-        <div className="store-container flex min-h-[76px] items-center justify-between gap-4">
-          <div className="flex shrink-0 items-center gap-3">
+        <div className="store-container flex min-h-[76px] items-center justify-between gap-3">
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex size-10 cursor-pointer items-center justify-center text-store-primary transition-colors hover:bg-store-background focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary lg:hidden"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-store-primary transition-colors hover:bg-store-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary lg:hidden"
             >
-              {mobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
             <Link
               href="/"
               aria-label={`${APP_CONFIG.name} home`}
-              className="inline-flex items-center gap-2 text-[25px] font-extrabold tracking-tight text-store-primary transition-colors hover:text-store-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:text-[28px]"
+              className="group inline-flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight text-store-primary transition-colors hover:text-store-accent sm:text-[25px]"
             >
-              {APP_CONFIG.name}
-              <span aria-hidden="true" className="mt-1 size-2 rounded-full bg-store-accent" />
+              <BrandMark />
+              <span>{APP_CONFIG.name}</span>
             </Link>
           </div>
 
-          <form
-            action="/shop"
-            method="GET"
-            role="search"
-            className="mx-auto hidden w-full max-w-[520px] lg:flex"
-          >
-            <label htmlFor="store-search" className="sr-only">
-              Search products
-            </label>
-            <div className="flex h-11 w-full items-center gap-3 border-b border-store-border px-2 transition-colors focus-within:border-store-primary">
-              <Search aria-hidden="true" size={19} className="shrink-0 text-store-muted" />
-              <input
-                id="store-search"
-                type="search"
-                name="q"
-                placeholder="Search for Hajj, Umrah & Islamic essentials..."
-                className="h-full w-full border-0 bg-white p-0 text-sm text-store-foreground outline-none placeholder:text-store-muted focus:ring-0"
-              />
-            </div>
-          </form>
+          <div className="hidden w-full max-w-[430px] lg:block">
+            <SearchBox />
+          </div>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-5 xl:gap-6">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4 xl:gap-5">
             {headerActions.map((item) => (
               <ActionLink key={item.label} item={item} />
             ))}
 
-            <div className="relative hidden lg:block">
+            <div ref={moreRef} className="relative">
               <button
                 type="button"
                 aria-expanded={moreOpen}
                 aria-controls="header-more-menu"
                 onClick={() => setMoreOpen((open) => !open)}
-                className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-store-foreground transition-colors hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary"
+                className="group inline-flex min-h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[12px] font-semibold text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:gap-2 sm:text-[13px]"
               >
-                <List aria-hidden="true" size={20} strokeWidth={1.8} />
-                <span className="hidden 2xl:inline">More</span>
-                <ChevronDown aria-hidden="true" size={14} className={moreOpen ? "rotate-180 transition-transform" : "transition-transform"} />
+                <Menu aria-hidden="true" size={19} strokeWidth={1.8} className="transition-colors group-hover:text-store-primary" />
+                <span>More</span>
+                <ChevronDown aria-hidden="true" size={13} className={moreOpen ? "rotate-180 transition-transform" : "transition-transform"} />
               </button>
 
               {moreOpen && (
                 <div
                   id="header-more-menu"
-                  className="absolute right-0 top-full z-50 mt-3 w-56 border border-store-border bg-white py-2"
+                  className="absolute right-0 top-full z-[70] mt-3 w-56 overflow-hidden rounded-lg border border-store-border bg-white py-1.5 shadow-xl shadow-black/10"
                 >
                   {moreItems.map((item) => {
                     const Icon = item.icon;
@@ -138,10 +315,12 @@ export default function Header() {
                       <Link
                         key={item.label}
                         href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
                         onClick={() => setMoreOpen(false)}
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-store-foreground transition-colors hover:text-store-primary focus-visible:bg-store-background focus-visible:outline-none"
+                        className="group flex items-center gap-3 px-4 py-3 text-sm font-medium text-store-foreground transition-colors duration-200 hover:bg-store-background hover:text-store-primary focus-visible:bg-store-background focus-visible:outline-none"
                       >
-                        <Icon aria-hidden="true" size={17} className="text-store-primary" />
+                        <Icon aria-hidden="true" size={17} className="text-store-muted transition-colors group-hover:text-store-primary" />
                         {item.label}
                       </Link>
                     );
@@ -154,8 +333,8 @@ export default function Header() {
       </div>
 
       <nav aria-label="Main navigation" className="hidden bg-store-primary lg:block">
-        <div className="store-container">
-          <ul className="flex min-h-12 items-center justify-between gap-5">
+        <div className="store-container overflow-x-auto">
+          <ul className="flex min-h-12 min-w-max items-center justify-between gap-6">
             {navigationItems.map((item) => (
               <li key={item.label} className="shrink-0">
                 <Link
@@ -171,23 +350,11 @@ export default function Header() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="absolute inset-x-0 top-full z-50 border-t border-store-border bg-white shadow-lg lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 border-t border-store-border bg-white shadow-xl lg:hidden">
           <div className="store-container max-h-[calc(100dvh-76px)] overflow-y-auto py-4">
-            <form action="/shop" method="GET" role="search" className="mb-4">
-              <label htmlFor="mobile-store-search" className="sr-only">
-                Search products
-              </label>
-              <div className="flex h-11 items-center gap-3 border border-store-border bg-white px-3 focus-within:border-store-primary">
-                <Search aria-hidden="true" size={18} className="text-store-muted" />
-                <input
-                  id="mobile-store-search"
-                  type="search"
-                  name="q"
-                  placeholder="Search products..."
-                  className="h-full w-full border-0 bg-white p-0 text-sm text-store-foreground outline-none placeholder:text-store-muted focus:ring-0"
-                />
-              </div>
-            </form>
+            <div className="mb-4">
+              <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
+            </div>
 
             <nav aria-label="Mobile navigation">
               <ul className="grid grid-cols-2 gap-x-4">
@@ -214,9 +381,9 @@ export default function Header() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-store-foreground transition-colors hover:text-store-primary"
+                    className="group flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
                   >
-                    <Icon aria-hidden="true" size={18} />
+                    <Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />
                     {item.label}
                   </Link>
                 );
@@ -228,10 +395,12 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-store-foreground transition-colors hover:text-store-primary"
+                    className="group flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
                   >
-                    <Icon aria-hidden="true" size={18} />
+                    <Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />
                     {item.label}
                   </Link>
                 );
