@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
+  ChevronDown,
   ChevronRight,
   CircleHelp,
   Heart,
@@ -18,18 +20,14 @@ import {
 } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
 
-const navigationItems = [
+const staticNavigationItems = [
   { label: "Offer Zone", href: "/shop?offer=true" },
-  { label: "Ihram Package", href: "/shop?category=ihram-package" },
-  { label: "Men", href: "/shop?category=men" },
-  { label: "Women", href: "/shop?category=women" },
-  { label: "Kids", href: "/shop?category=kids" },
-  { label: "Travel Accessories", href: "/shop?category=travel-accessories" },
-  { label: "Prayer Mate", href: "/shop?category=prayer-mate" },
-  { label: "Attar", href: "/shop?category=attar" },
-  { label: "Madina Dates", href: "/shop?category=madina-dates" },
   { label: "Blogs", href: "/blogs" },
 ];
+
+function categoryHref(category) {
+  return "/shop?category=" + encodeURIComponent(category.slug);
+}
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
@@ -245,10 +243,31 @@ function ActionLink({ item }) {
   );
 }
 
-export default function Header() {
+export default function Header({ categories = [] }) {
+  const pathname = usePathname();
+  const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState({});
+  const rootCategories = categories.filter((category) => !category.parent);
+  const navigationItems = [
+    staticNavigationItems[0],
+    ...rootCategories.map((category) => ({ ...category, label: category.name, href: categoryHref(category), children: categories.filter((child) => child.parent === category._id) })),
+    staticNavigationItems[1],
+  ];
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef(null);
+
+  useEffect(() => {
+    const syncCategory = () => setActiveCategory(new URLSearchParams(window.location.search).get("category") || "");
+    syncCategory();
+    window.addEventListener("popstate", syncCategory);
+    return () => window.removeEventListener("popstate", syncCategory);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     function handlePointerDown(event) {
@@ -347,101 +366,29 @@ export default function Header() {
 
       <nav aria-label="Main navigation" className="hidden bg-store-primary lg:block">
         <div className="store-container overflow-x-auto">
-          <ul className="flex min-h-12 min-w-max items-center justify-start gap-0">
-            {navigationItems.map((item) => (
-              <li key={item.label} className="shrink-0 pl-5 first:pl-0">
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-12 items-center text-[13px] font-semibold text-white/90 transition-colors hover:text-[#E2C991] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex min-h-12 min-w-max items-center gap-8 xl:gap-10">
+            {navigationItems.map((item) => {
+              const active = item.slug ? activeCategory === item.slug || item.children.some((child) => child.slug === activeCategory) : pathname === item.href;
+              return <li key={item._id || item.label} className="group relative shrink-0">
+                <Link href={item.href} className={`inline-flex min-h-12 items-center gap-1.5 text-[13px] font-semibold transition-colors ${active ? "text-[#E2C991]" : "text-white/90 hover:text-[#E2C991]"}`}>{item.label}{item.children?.length > 0 && <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />}</Link>
+                {item.children?.length > 0 && <div className="invisible absolute left-0 top-full z-[65] min-w-52 translate-y-2 rounded-lg border border-store-border bg-white p-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">{item.children.map((child) => <Link key={child._id} href={categoryHref(child)} className={`block rounded-md px-3.5 py-2.5 text-[13px] hover:bg-store-background hover:text-store-primary ${activeCategory === child.slug ? "font-semibold text-store-primary" : "text-store-foreground"}`}>{child.name}</Link>)}</div>}
+              </li>;
+            })}
           </ul>
         </div>
       </nav>
 
-      {mobileMenuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 bg-black/25 lg:hidden">
-          <button
-            type="button"
-            aria-label="Close navigation menu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute inset-0 size-full cursor-pointer"
-          />
-          <div className="relative h-full w-full max-w-[420px] overflow-y-auto overscroll-contain bg-white px-4 py-4 shadow-2xl shadow-black/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-bold tracking-tight text-store-primary">Explore HajjiCare</span>
-              <button
-                type="button"
-                aria-label="Close navigation menu"
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg text-store-muted transition-colors hover:bg-store-background hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div className="mb-4">
-              <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
-            </div>
-
-            <nav aria-label="Mobile navigation">
-              <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-store-muted">Shop by category</p>
-              <ul className="divide-y divide-store-border overflow-hidden rounded-lg border border-store-border bg-white">
-                {navigationItems.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="group flex min-h-12 items-center justify-between gap-3 px-4 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
-                    >
-                      {item.label}
-                      <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="mt-5 overflow-hidden rounded-lg border border-store-primary/20 bg-white">
-              <p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-store-primary"><span className="size-1.5 rounded-full bg-store-accent" />Quick links</p>
-              {headerActions.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex min-h-12 items-center justify-between gap-3 border-b border-store-border px-4 text-sm font-medium text-store-foreground transition-colors last:border-b-0 hover:bg-store-background hover:text-store-primary"
-                  >
-                    <span className="flex items-center gap-3"><Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />{item.label}</span>
-                    <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-colors group-hover:translate-x-0.5 group-hover:text-store-primary" />
-                  </Link>
-                );
-              })}
-              {moreItems.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex min-h-12 items-center justify-between gap-3 border-b border-store-border px-4 text-sm font-medium text-store-foreground transition-colors last:border-b-0 hover:bg-store-background hover:text-store-primary"
-                  >
-                    <span className="flex items-center gap-3"><Icon aria-hidden="true" size={18} className="text-store-muted transition-colors group-hover:text-store-primary" />{item.label}</span>
-                    <ChevronRight aria-hidden="true" size={16} className="text-store-muted transition-colors group-hover:translate-x-0.5 group-hover:text-store-primary" />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      <div className={`fixed inset-0 z-[80] lg:hidden ${mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!mobileMenuOpen}>
+        <button type="button" aria-label="Close navigation menu" tabIndex={mobileMenuOpen ? 0 : -1} onClick={() => setMobileMenuOpen(false)} className={`absolute inset-0 size-full bg-black/35 transition-opacity duration-300 ${mobileMenuOpen ? "opacity-100" : "opacity-0"}`} />
+        <aside id="mobile-store-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation drawer" className={`absolute inset-y-0 left-0 w-[min(82vw,340px)] overflow-y-auto overscroll-contain bg-white px-3 pb-5 pt-[76px] shadow-2xl shadow-black/15 transition-transform duration-300 ease-out motion-reduce:transition-none ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}>
+          <div className="mb-3"><SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} /></div>
+          <nav aria-label="Mobile navigation"><p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-store-muted">Shop by category</p>
+            <ul className="overflow-hidden rounded-lg border border-store-border bg-white">{navigationItems.map((item) => <li key={item._id || item.label} className="border-b border-store-border last:border-b-0"><div className="flex min-h-10 items-center"><Link href={item.href} onClick={() => setMobileMenuOpen(false)} className={`flex min-h-10 min-w-0 flex-1 items-center px-3 text-[13px] font-semibold hover:bg-store-background hover:text-store-primary ${item.slug && (activeCategory === item.slug || item.children.some((child) => child.slug === activeCategory)) ? "text-store-primary" : "text-store-foreground"}`}>{item.label}</Link>{item.children?.length > 0 && <button type="button" aria-label={`Toggle ${item.label} subcategories`} aria-expanded={Boolean(mobileExpanded[item._id])} onClick={() => setMobileExpanded((current) => ({ ...current, [item._id]: !current[item._id] }))} className="inline-flex size-10 cursor-pointer items-center justify-center text-store-muted hover:text-store-primary"><ChevronDown size={16} className={`transition-transform ${mobileExpanded[item._id] ? "rotate-180" : ""}`} /></button>}</div>{item.children?.length > 0 && mobileExpanded[item._id] && <ul className="border-t border-store-border bg-store-background/60 py-1">{item.children.map((child) => <li key={child._id}><Link href={categoryHref(child)} onClick={() => setMobileMenuOpen(false)} className={`block px-6 py-2 text-xs hover:text-store-primary ${activeCategory === child.slug ? "font-semibold text-store-primary" : "text-store-muted"}`}>{child.name}</Link></li>)}</ul>}</li>)}</ul>
+          </nav>
+          <div className="mt-4 overflow-hidden rounded-lg border border-store-primary/20 bg-white"><p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-store-primary"><span className="size-1.5 rounded-full bg-store-accent" />Quick links</p>{[...headerActions, ...moreItems].map((item) => { const Icon = item.icon; return <Link key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} onClick={() => setMobileMenuOpen(false)} className="group flex min-h-10 items-center justify-between gap-2 border-b border-store-border px-3 text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"><span className="flex items-center gap-2.5"><Icon size={16} className="text-store-muted group-hover:text-store-primary" />{item.label}</span><ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" /></Link>; })}</div>
+        </aside>
+        <button type="button" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)} className={`absolute right-3 top-3 z-[85] inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-store-primary shadow-lg transition-all duration-300 ${mobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}><X size={21} /></button>
+      </div>
     </header>
   );
 }
