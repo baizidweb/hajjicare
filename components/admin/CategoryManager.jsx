@@ -209,7 +209,7 @@ export default function CategoryManager({ categories }) {
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-store-foreground sm:text-[28px]">Categories</h1>
           <p className="mt-1.5 max-w-2xl text-sm leading-6 text-store-muted">Build a clear product hierarchy and keep your storefront navigation organized.</p>
         </div>
-        <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+        <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
           <Plus size={16} /> Add category
         </button>
       </section>
@@ -242,7 +242,7 @@ export default function CategoryManager({ categories }) {
             <p className="mt-1 text-[11px] text-store-muted">{visibleCategories.length} of {categories.length} categories</p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <label className="flex h-10 min-w-0 items-center gap-2 rounded-md border border-store-border bg-store-surface px-3 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100 sm:w-64">
+            <label className="flex h-10 min-w-0 items-center gap-2 rounded-md border border-store-border bg-store-surface px-3 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 sm:w-64">
               <Search size={15} className="shrink-0 text-store-muted" />
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-xs text-store-text-secondary outline-none placeholder:text-store-muted" />
               {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="cursor-pointer text-store-muted hover:text-store-text-secondary"><X size={14} /></button>}
