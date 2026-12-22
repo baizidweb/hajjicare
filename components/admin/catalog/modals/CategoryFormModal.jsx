@@ -8,13 +8,17 @@ import AdminFormModal from "@/components/admin/AdminFormModal";
 
 const initialActionState = { success: false, message: "" };
 
-function CategoryForm({ category, roots, onClose }) {
+export default function CategoryFormModal({ category, roots, onClose }) {
   const [state, formAction, pending] = useActionState(saveCategoryAction, initialActionState);
   const [name, setName] = useState(category?.name || "");
   const [slug, setSlug] = useState(category?.slug || "");
   const [slugEdited, setSlugEdited] = useState(Boolean(category?.slug));
   const [closeRequest, setCloseRequest] = useState(false);
   const router = useRouter();
+
+  function handleClose() {
+    setCloseRequest(true);
+  }
 
   useEffect(() => {
     if (state.success) {
