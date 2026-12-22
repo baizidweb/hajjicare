@@ -136,10 +136,8 @@ export default function CategoryManager({ categories }) {
   return (
     <div className="mx-auto w-full max-w-[1600px]">
       <AdminPageHeader
-        eyebrow="Catalog management"
         title="Categories"
-        description="Build a clear product hierarchy and keep your storefront navigation organized."
-        icon={FolderTree}
+        description="Organize your storefront categories."
         action={
           <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
             <Plus size={16} /> Add category
