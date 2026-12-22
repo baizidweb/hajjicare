@@ -13,17 +13,15 @@ function CategoryForm({ category, roots, onClose }) {
   const [name, setName] = useState(category?.name || "");
   const [slug, setSlug] = useState(category?.slug || "");
   const [slugEdited, setSlugEdited] = useState(Boolean(category?.slug));
+  const [closeRequest, setCloseRequest] = useState(false);
   const router = useRouter();
-
-  const handleClose = onClose;
-
 
   useEffect(() => {
     if (state.success) {
       router.refresh();
-      handleClose();
+      setCloseRequest(true);
     }
-  }, [state, router, handleClose]);
+  }, [state, router]);
 
   function handleNameChange(value) {
     setName(value);
@@ -33,7 +31,7 @@ function CategoryForm({ category, roots, onClose }) {
   }
 
   return (
-    <AdminFormModal eyebrow="Catalog management" title={category ? "Edit category" : "Create category"} description="Keep your product catalog easy to browse." onClose={handleClose}>
+    <AdminFormModal eyebrow="Catalog management" title={category ? "Edit category" : "Create category"} description="Keep your product catalog easy to browse." onClose={onClose} closeRequest={closeRequest}>
         <form action={formAction} className="space-y-4 px-5 py-5 sm:px-6">
           <input type="hidden" name="categoryId" value={category?._id || ""} />
           <div>
