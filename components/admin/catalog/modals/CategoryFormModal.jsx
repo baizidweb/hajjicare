@@ -83,7 +83,7 @@ export default function CategoryFormModal({ category, roots, onClose }) {
             </p>
           )}
 
-          <div className="flex flex-col-reverse gap-2 border-t border-store-border-muted pt-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
             <button type="button" onClick={handleClose} className="h-10 cursor-pointer rounded-md border border-store-border px-4 text-xs font-semibold text-store-text-secondary transition-colors hover:bg-store-surface-muted">Cancel</button>
             <button type="submit" disabled={pending} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-60">
               {pending ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
