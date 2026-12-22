@@ -191,7 +191,8 @@ export default function Sidebar({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">\n        {navigation.map((group) => {
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
+        {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
 
