@@ -28,7 +28,7 @@ export async function getCatalogFilters() {
 
 export async function getCatalogListing(options = {}) {
   await connectDB();
-  const { page, limit, skip } = getPagination({ page: options.page, limit: 24, maxLimit: 48 });
+  const { page, limit, skip } = getPagination({ page: options.page, limit: options.limit || 24, maxLimit: 48 });
   const filter = { status: "active" };
 
   const categorySlugs = (Array.isArray(options.category) ? options.category : options.category ? [options.category] : []).slice(0, 20);
