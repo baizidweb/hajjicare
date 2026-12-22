@@ -15,6 +15,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
       slug: product.slug,
       price: Number(product.price),
       image: product.images?.[0]?.url || "",
+      stock: Number.isFinite(Number(product.stock)) ? Number(product.stock) : 99,
     });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
