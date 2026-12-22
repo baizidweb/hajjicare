@@ -222,20 +222,21 @@ export default function Sidebar({ collapsed, onNavigate }) {
                   setExpandedGroup((current) => current === group.label ? "" : group.label);
                 }}
                 aria-expanded={!collapsed && isExpanded}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "px-3"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
               >
-                <span className="flex w-6 shrink-0 items-center justify-center"><GroupIcon className="size-[18px] text-white transition-colors group-hover:text-white" strokeWidth={1.8} /></span>
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="flex w-6 shrink-0 items-center justify-center"><GroupIcon className="size-[18px] text-white transition-colors group-hover:text-white" strokeWidth={1.8} /></span>
+                  <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
+                    {group.label}
+                  </span>
+                </span>
                 {collapsed ? (
                   <span className="pointer-events-none invisible absolute left-full top-1/2 z-[70] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#073B2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
                     {group.label}
                   </span>
-                ) : null}
-                <span className={`min-w-0 flex-none overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
-                  {group.label}
-                </span>
-                {!collapsed ? (
-                  <ChevronDown className={`size-4 shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : "rotate-0"}`} />
-                ) : null}
+                ) : (
+                  <ChevronDown className={`ml-auto size-4 shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : "rotate-0"}`} />
+                )}
               </button>
 
               {!collapsed ? (
