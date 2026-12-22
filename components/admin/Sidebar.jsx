@@ -171,10 +171,10 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className={`relative flex h-[76px] shrink-0 items-center bg-[#0B5B3B] ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
+      className={`relative flex h-[76px] shrink-0 items-center bg-brand-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
@@ -205,13 +205,13 @@ export default function Sidebar({ collapsed, onNavigate }) {
           type="button"
           onClick={onNavigate}
           aria-label="Close navigation menu"
-          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
+          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-sm border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
         >
           <X className="size-5" strokeWidth={2} />
         </button>
       ) : null}
 
-      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#0B5B3B] px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-brand-deep-green px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
         {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -282,16 +282,16 @@ export default function Sidebar({ collapsed, onNavigate }) {
       {collapsed && tooltip ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-sm border border-white bg-[#0B5B3B] px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-sm border border-white bg-brand-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
           style={{ left: 84, top: tooltip.top }}
         >
           <span className="absolute -left-[8px] top-1/2 size-0 -translate-y-1/2 border-y-[7px] border-r-[8px] border-y-transparent border-r-white" aria-hidden="true" />
-          <span className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-[#0B5B3B]" aria-hidden="true" />
+          <span className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-brand-deep-green" aria-hidden="true" />
           {tooltip.label}
         </div>
       ) : null}
 
-      <div className="shrink-0 bg-[#0B5B3B] p-3">
+      <div className="shrink-0 bg-brand-deep-green p-3">
         <Link
           href="/"
           target="_blank"
