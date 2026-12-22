@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   Activity,
   ArrowDownToLine,
   ArrowUpDown,
   Bike,
+  Bell,
   Boxes,
   ChartNoAxesCombined,
   ChevronDown,
@@ -197,10 +199,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
           const isExpanded = expandedGroup === group.label;
 
           return (
-            <div
-              className="mb-1 last:mb-0"
-              key={group.label}
-            >
+            <div className="mb-1 last:mb-0" key={group.label}>
               <button
                 type="button"
                 onClick={() => {
@@ -213,11 +212,9 @@ export default function Sidebar({ collapsed, onNavigate }) {
                 }}
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
-                  "bg-transparent text-white hover:bg-white/[0.05]"
-                } ${collapsed ? "justify-center" : ""}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center" : ""}`}
               >
-                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${"text-white group-hover:text-white"}`} strokeWidth={1.8} />
+                <GroupIcon className="size-[18px] shrink-0 text-white transition-colors group-hover:text-white" strokeWidth={1.8} />
                 <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
@@ -227,9 +224,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
               </button>
 
               {!collapsed ? (
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                >
+                <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
                     <div className="ml-[9px] border-l border-white/25">
                       {group.items.map((item) => {
@@ -241,7 +236,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex min-h-9 items-center rounded-none -ml-px border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
                                 : "border-transparent bg-transparent text-white/70 hover:text-white"
@@ -276,4 +271,3 @@ export default function Sidebar({ collapsed, onNavigate }) {
     </>
   );
 }
-
