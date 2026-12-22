@@ -98,7 +98,7 @@ export default function AdminFormModal({
         aria-labelledby="admin-form-modal-title"
         className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-lg border border-store-border bg-store-surface transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}
       >
-        <div className="flex items-start justify-between border-b border-store-border-muted px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between border-b border-store-border-muted px-6 py-5 sm:px-8 sm:py-6">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">{eyebrow}</p>
             <h2 id="admin-form-modal-title" className="mt-1 text-lg font-semibold text-store-foreground">{title}</h2>
