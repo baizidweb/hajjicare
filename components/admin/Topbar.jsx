@@ -49,7 +49,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
           className="relative flex size-10 cursor-pointer items-center justify-center rounded-md border border-transparent text-[#0B5B3B]/75 transition-colors duration-200 hover:border-[#0B5B3B]/10 hover:bg-store-background hover:text-[#0B5B3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
         >
           <Bell className="size-[19px]" strokeWidth={1.8} />
-          <span className="absolute right-[9px] top-[8px] size-1.5 rounded-full bg-[#C8A96B] ring-2 ring-white" />
+          <span className="absolute right-[9px] top-[8px] size-1.5 rounded-sm bg-[#C8A96B] ring-2 ring-white" />
         </button>
 
         <div className="ml-1 flex items-center gap-2.5 border-l border-[#0B5B3B]/10 pl-3 sm:ml-2 sm:pl-4">
@@ -58,7 +58,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
             aria-label="Admin profile"
             className="group flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-200 hover:bg-store-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-[#C8A96B]/35 bg-store-primary text-[11px] font-bold tracking-wide text-white">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-sm border border-[#C8A96B]/35 bg-store-primary text-[11px] font-bold tracking-wide text-white">
               AD
             </span>
             <span className="hidden min-w-0 text-left sm:block">
