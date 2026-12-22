@@ -165,24 +165,9 @@ function isNavItemActive(href, pathname, searchParams) {
   if (pathname !== path) return false;
 
   const expectedParams = new URLSearchParams(query);
-  if (expectedParams.size === 0) return searchParams.size === 0;
+  if (expectedParams.size !== searchParams.size) return false;
 
   return [...expectedParams].every(([key, value]) => searchParams.get(key) === value);
-}
-
-function getActiveGroup(pathname) {
-  for (const group of navigation) {
-    if (group.items.some((item) => {
-      const path = getPath(item.href);
-      return path === "/admin"
-        ? pathname === "/admin"
-        : pathname === path || pathname.startsWith(`${path}/`);
-    })) {
-      return group.label;
-    }
-  }
-
-  return "Dashboard";
 }
 
 function Brand({ collapsed }) {
@@ -206,7 +191,6 @@ function Brand({ collapsed }) {
 function SidebarContent({ collapsed, onNavigate }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const activeGroup = getActiveGroup(pathname);
   const [expandedGroup, setExpandedGroup] = useState("");
 
   return (
@@ -217,7 +201,6 @@ function SidebarContent({ collapsed, onNavigate }) {
         {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
-          const groupIsActive = activeGroup === group.label;
 
           return (
             <div
@@ -254,7 +237,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="py-1 pl-0">
+                    <div className="ml-[9px] border-l border-white/25">
                       {group.items.map((item) => {
                         const active = isNavItemActive(item.href, pathname, searchParams);
 
@@ -264,10 +247,10 @@ function SidebarContent({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative flex min-h-9 items-center rounded-none -ml-px border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
-                                : "border-white/20 bg-transparent text-white/65 hover:border-white/45 hover:text-white"
+                                : "border-transparent bg-transparent text-white/70 hover:text-white"
                             }`}
                           >
                             <span className="min-w-0">{item.label}</span>
@@ -350,7 +333,7 @@ export default function AdminShell({ children }) {
   return (
     <div className="min-h-screen bg-[#F7F8F5] text-slate-800">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-gradient-to-b from-[#0D6242] via-[#0B5B3B] to-[#08452F] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#063F2C] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
       >
         <SidebarContent collapsed={collapsed} />
       </aside>
