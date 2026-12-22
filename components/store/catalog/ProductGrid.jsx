@@ -7,7 +7,7 @@ export default function ProductGrid({ products = [], view = "grid" }) {
 
   return (
     <div className={view === "list" ? "grid grid-cols-1 gap-5" : "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"}>
-      {products.map((product) => <ProductCard key={String(product._id)} product={product} />)}
+      {products.map((product) => <ProductCard key={String(product._id)} product={product} view={view} />)}
     </div>
   );
 }
