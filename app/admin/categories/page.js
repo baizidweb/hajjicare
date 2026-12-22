@@ -1,4 +1,4 @@
-import CategoryManager from "@/components/admin/CategoryManager";
+import CategoryManager from "@/components/admin/catalog/CategoryManager";
 import { getAdminCategories } from "@/services/catalog/category-service";
 
 export const metadata = { title: "Categories | HajjiCare" };
