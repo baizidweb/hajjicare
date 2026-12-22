@@ -22,7 +22,7 @@ export async function getFeaturedProducts(limit = 8) {
   await connectDB();
   const safeLimit = Math.min(Math.max(Number(limit) || 8, 1), 24);
   return Product.find({ status: "active", isFeatured: true })
-    .select("name slug price compareAtPrice images")
+    .select("name slug price compareAtPrice images stock")
     .sort({ createdAt: -1 })
     .limit(safeLimit)
     .lean();
