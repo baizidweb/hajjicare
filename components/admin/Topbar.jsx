@@ -12,7 +12,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
           aria-label="Toggle sidebar"
           aria-expanded={mobileOpen}
           aria-controls="admin-mobile-sidebar"
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#0B5B3B]/15 bg-store-background text-[#0B5B3B] transition-all duration-200 hover:border-[#C8A96B]/70 hover:bg-store-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 active:scale-95"
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-[#0B5B3B]/15 bg-store-background text-[#0B5B3B] transition-all duration-200 hover:border-[#C8A96B]/70 hover:bg-store-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 active:scale-95"
         >
           <span className="relative flex size-5 items-center justify-center">
             <Menu className={`absolute size-5 transition-all duration-200 md:hidden ${mobileOpen ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
@@ -46,7 +46,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
         <button
           type="button"
           aria-label="Notifications"
-          className="relative flex size-10 cursor-pointer items-center justify-center rounded-md border border-transparent text-[#0B5B3B]/75 transition-colors duration-200 hover:border-[#0B5B3B]/10 hover:bg-store-background hover:text-[#0B5B3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
+          className="relative flex size-10 cursor-pointer items-center justify-center rounded-sm border border-transparent text-[#0B5B3B]/75 transition-colors duration-200 hover:border-[#0B5B3B]/10 hover:bg-store-background hover:text-[#0B5B3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
         >
           <Bell className="size-[19px]" strokeWidth={1.8} />
           <span className="absolute right-[9px] top-[8px] size-1.5 rounded-sm bg-[#C8A96B] ring-2 ring-white" />
@@ -56,7 +56,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
           <button
             type="button"
             aria-label="Admin profile"
-            className="group flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-200 hover:bg-store-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
+            className="group flex cursor-pointer items-center gap-2 rounded-sm px-1.5 py-1 transition-colors duration-200 hover:bg-store-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
           >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-sm border border-[#C8A96B]/35 bg-store-primary text-[11px] font-bold tracking-wide text-white">
               AD
