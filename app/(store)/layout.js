@@ -1,5 +1,6 @@
 import Header from "@/components/store/Header";
 import Footer from "@/components/store/Footer";
+import { CartProvider } from "@/components/store/cart/CartProvider";
 import { getActiveCategories } from "@/services/catalog/category-service";
 
 export default async function StoreLayout({ children }) {
@@ -12,10 +13,10 @@ export default async function StoreLayout({ children }) {
   }));
 
   return (
-    <>
+    <CartProvider>
       <Header categories={categories} />
       <main>{children}</main>
       <Footer />
-    </>
+    </CartProvider>
   );
 }
