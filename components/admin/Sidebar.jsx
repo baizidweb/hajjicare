@@ -282,10 +282,10 @@ export default function Sidebar({ collapsed, onNavigate }) {
       {collapsed && tooltip ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 items-center gap-2 rounded-md border border-[#C8A96B]/45 bg-gradient-to-r from-[#0B5B3B] to-[#08452F] px-3 py-2 text-[12px] font-semibold tracking-wide text-white ring-1 ring-black/10"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 items-center rounded-md border border-[#C8A96B]/45 bg-[#0B5B3B] px-3 py-2 text-[12px] font-semibold tracking-wide text-white ring-1 ring-black/10"
           style={{ left: 84, top: tooltip.top }}
         >
-          <span className="size-1.5 rounded-full bg-[#C8A96B]" />
+          <span className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-[#0B5B3B]" aria-hidden="true" />
           {tooltip.label}
         </div>
       ) : null}
