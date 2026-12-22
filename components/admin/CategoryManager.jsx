@@ -219,16 +219,14 @@ export default function CategoryManager({ categories }) {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <div className="mb-3">
+      <div className="mb-2">
         <button
           type="button"
           onClick={() => router.back()}
-          className="group inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-store-surface px-3 text-xs font-semibold text-store-text-secondary transition-all duration-200 hover:border-store-primary/35 hover:bg-store-primary/[0.04] hover:text-store-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/25 focus-visible:ring-offset-2"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-store-muted transition-colors hover:bg-store-surface-muted hover:text-store-primary"
         >
-          <span className="flex size-6 items-center justify-center rounded-sm bg-store-surface-muted text-store-muted transition-colors group-hover:bg-store-primary/10 group-hover:text-store-primary">
-            <ArrowLeft size={14} strokeWidth={2.2} />
-          </span>
-          <span>Back</span>
+          <ArrowLeft size={15} />
+          Back
         </button>
       </div>
       <section className="flex flex-col justify-between gap-2 border-b border-store-border pb-3 sm:flex-row sm:items-center">
