@@ -258,7 +258,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                   <div className="overflow-hidden">
                     <div className="py-1 pl-0">
                       {group.items.map((item) => {
-                        const active = isNavItemActive(item, pathname, searchParams);
+                        const active = isNavItemActive(item.href, pathname, searchParams);
 
                         return (
                           <Link
