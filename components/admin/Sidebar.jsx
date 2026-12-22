@@ -234,7 +234,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, group.label)}
                 onBlur={() => setTooltip(null)}
-                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-sm border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex w-6 shrink-0 items-center justify-center"><GroupIcon className="size-[18px] text-white transition-colors group-hover:text-white" strokeWidth={1.8} /></span>
