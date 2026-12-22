@@ -87,7 +87,7 @@ export default function AdminFormModal({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && requestClose()}
     >
@@ -96,7 +96,7 @@ export default function AdminFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-form-modal-title"
-        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-md border border-store-border bg-store-surface transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-lg border border-store-border bg-store-surface transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}
       >
         <div className="flex items-start justify-between border-b border-store-border-muted px-5 py-4 sm:px-6">
           <div>
