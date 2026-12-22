@@ -180,10 +180,10 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className="relative flex h-[76px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
+      className="relative flex h-[76px] shrink-0 items-center gap-3 border-b border-white/10 bg-black/[0.06] px-5"
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/50 bg-white/10 text-lg font-bold text-[#E7D6B2]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
@@ -211,7 +211,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-1 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 border-t border-white/10 pt-3" : ""}`}
+              className={`mb-1 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-4 border-t border-white/[0.12] pt-3" : ""}`}
               key={group.label}
             >
               <button
@@ -232,7 +232,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                     : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
-                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${groupIsActive ? "text-[#C8A96B]" : "text-white/65 group-hover:text-[#E7D6B2]"}`} strokeWidth={1.8} />
+                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${groupIsActive ? "text-[#C8A96B]" : "text-white/55 group-hover:text-[#E7D6B2]"}`} strokeWidth={1.8} />
                 <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
@@ -246,7 +246,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-2 border-l border-white/15 py-1 pl-3">
+                    <div className="ml-[21px] border-l border-white/[0.16] py-1 pl-3">
                       {group.items.map((item) => {
                         const itemPath = getPath(item.href);
                         const active = itemPath === "/admin"
@@ -262,7 +262,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                             className={`relative flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "bg-transparent text-[#E7D6B2] before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-[#C8A96B]"
-                                : "text-white/75 hover:bg-white/8 hover:text-white"
+                                : "text-white/65 hover:bg-white/[0.045] hover:text-white"
                             }`}
                           >
                             <span className="min-w-0">{item.label}</span>
@@ -279,7 +279,7 @@ function SidebarContent({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 p-3">
+      <div className="shrink-0 border-t border-white/10 bg-black/[0.05] p-3">
         <Link
           href="/"
           target="_blank"
@@ -346,7 +346,7 @@ export default function AdminShell({ children }) {
   return (
     <div className="min-h-screen bg-[#F7F8F5] text-slate-800">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0B5B3B] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-gradient-to-b from-[#0D6242] via-[#0B5B3B] to-[#08452F] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
       >
         <SidebarContent collapsed={collapsed} />
       </aside>
@@ -359,7 +359,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#0B5B3B] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-gradient-to-b from-[#0D6242] via-[#0B5B3B] to-[#08452F] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >
