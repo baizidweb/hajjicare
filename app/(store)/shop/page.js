@@ -20,8 +20,8 @@ export default async function ShopPage({ searchParams }) {
       <div className="store-container py-5 sm:py-7">
         <Breadcrumb className="mb-5" items={[{ label: "Shop" }]} />
         <section className="relative isolate mb-6 overflow-hidden rounded-md bg-gradient-to-r from-brand-deep-green via-store-primary to-[#14734D] px-5 py-7 text-white sm:px-8 sm:py-9">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-24 size-64 rotate-12 rounded-[2.5rem] border-[22px] border-white/[0.06]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-40 size-72 rotate-12 rounded-[3rem] border-[26px] border-white/[0.05]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-24 size-64 rotate-12 rounded-md border-[22px] border-white/[0.06]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-40 size-72 rotate-12 rounded-md border-[26px] border-white/[0.05]" />
           <div className="relative max-w-2xl">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-store-accent">HajjiCare Store</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Shop all products</h1>
