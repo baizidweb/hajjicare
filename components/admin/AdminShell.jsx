@@ -232,8 +232,8 @@ function SidebarContent({ collapsed, onNavigate }) {
                 title={collapsed ? group.label : undefined}
                 className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                   groupIsActive
-                    ? "bg-white/12 text-white"
-                    : "text-indigo-100 hover:bg-white/8 hover:text-white"
+                    ? "border-white/25 bg-white/12 text-white"
+                    : "border-white/10 text-indigo-100 hover:border-white/25 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <GroupIcon className="size-[18px] shrink-0" strokeWidth={1.8} />
