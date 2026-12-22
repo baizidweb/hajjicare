@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   Activity,
   ArrowDownToLine,
@@ -211,7 +211,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-1 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-4 border-t border-white/[0.12] pt-3" : ""}`}
+              className="mb-1 last:mb-0"
               key={group.label}
             >
               <button
@@ -232,7 +232,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                     : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
-                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${groupIsActive ? "text-[#C8A96B]" : "text-white/55 group-hover:text-[#E7D6B2]"}`} strokeWidth={1.8} />
+                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${"text-white group-hover:text-white"}`} strokeWidth={1.8} />
                 <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
@@ -246,12 +246,9 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-[21px] border-l border-white/[0.16] py-1 pl-3">
+                    <div className="py-1">
                       {group.items.map((item) => {
-                        const itemPath = getPath(item.href);
-                        const active = itemPath === "/admin"
-                          ? pathname === "/admin"
-                          : pathname === itemPath || pathname.startsWith(`${itemPath}/`);
+                        const active = isNavItemActive(item, pathname, searchParams);
 
                         return (
                           <Link
