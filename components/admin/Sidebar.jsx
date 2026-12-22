@@ -188,6 +188,13 @@ export default function Sidebar({ collapsed, onNavigate }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [expandedGroup, setExpandedGroup] = useState("");
+  const [tooltip, setTooltip] = useState(null);
+
+  function showTooltip(event, label) {
+    if (!collapsed) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTooltip({ label, top: rect.top + rect.height / 2 });
+  }
 
   return (
     <>
@@ -222,8 +229,11 @@ export default function Sidebar({ collapsed, onNavigate }) {
                   setExpandedGroup((current) => current === group.label ? "" : group.label);
                 }}
                 aria-expanded={!collapsed && isExpanded}
-                title={collapsed ? group.label : undefined}
-                aria-label={collapsed ? group.label : undefined}
+                aria-label={group.label}
+                onMouseEnter={(event) => showTooltip(event, group.label)}
+                onMouseLeave={() => setTooltip(null)}
+                onFocus={(event) => showTooltip(event, group.label)}
+                onBlur={() => setTooltip(null)}
                 className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
@@ -269,12 +279,26 @@ export default function Sidebar({ collapsed, onNavigate }) {
         })}
       </nav>
 
+      {collapsed && tooltip ? (
+        <div
+          role="tooltip"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 items-center gap-2 rounded-md border border-[#C8A96B]/45 bg-gradient-to-r from-[#0B5B3B] to-[#08452F] px-3 py-2 text-[12px] font-semibold tracking-wide text-white ring-1 ring-black/10"
+          style={{ left: 84, top: tooltip.top }}
+        >
+          <span className="size-1.5 rounded-full bg-[#C8A96B]" />
+          {tooltip.label}
+        </div>
+      ) : null}
+
       <div className="shrink-0 bg-[#0B5B3B] p-3">
         <Link
           href="/"
           target="_blank"
-          title={collapsed ? "View storefront" : undefined}
-          aria-label={collapsed ? "View storefront" : undefined}
+          aria-label="View storefront"
+          onMouseEnter={(event) => showTooltip(event, "View storefront")}
+          onMouseLeave={() => setTooltip(null)}
+          onFocus={(event) => showTooltip(event, "View storefront")}
+          onBlur={() => setTooltip(null)}
           className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? "justify-center" : ""}`}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
