@@ -101,7 +101,9 @@ export default function CategoryManager({ categories }) {
     });
   }, [categories, query, filter]);
 
-  const paginatedCategories = visibleCategories.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const pageCount = Math.ceil(visibleCategories.length / pageSize);
+  const activePage = Math.min(currentPage, Math.max(1, pageCount));
+  const paginatedCategories = visibleCategories.slice((activePage - 1) * pageSize, activePage * pageSize);
 
   const stats = useMemo(() => {
     const total = categories.length;
@@ -307,7 +309,7 @@ export default function CategoryManager({ categories }) {
             {!categories.length && <button type="button" onClick={openCreate} className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><CirclePlus size={14} /> Create first category</button>}
           </div>
         )}
-        <Pagination page={currentPage} totalPages={Math.ceil(visibleCategories.length / pageSize)} className="px-4 py-4" />
+        <Pagination page={activePage} totalPages={pageCount} className="px-4 py-4" />
       </section>
 
       <p className="mt-3 text-[10px] leading-5 text-store-muted">Tip: Deactivate a category to hide it from the storefront without deleting its history. Categories assigned to products cannot be deleted.</p>
