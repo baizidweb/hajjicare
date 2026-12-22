@@ -152,3 +152,49 @@ export async function deleteCategory(categoryId) {
 
   await Category.deleteOne({ _id: categoryId });
 }
+
+
+export async function getCategoryCollectionBySlug(slug) {
+  await connectDB();
+
+  const category = await Category.findOne({ slug, isActive: true })
+    .select("name slug description image")
+    .lean();
+
+  if (!category) return null;
+
+  const subcategories = await Category.find({
+    parent: category._id,
+    isActive: true,
+  })
+    .select("name slug image")
+    .sort({ sortOrder: 1, name: 1 })
+    .lean();
+
+  const categoryIds = [category._id, ...subcategories.map((item) => item._id)];
+  const filter = { status: "active", category: { $in: categoryIds } };
+
+  const [products, total] = await Promise.all([
+    Product.find(filter)
+      .select("name slug price compareAtPrice images")
+      .sort({ isFeatured: -1, createdAt: -1 })
+      .limit(24)
+      .lean(),
+    Product.countDocuments(filter),
+  ]);
+
+  return {
+    category: {
+      name: category.name,
+      slug: category.slug,
+      description: category.description || "",
+      image: category.image || "",
+    },
+    subcategories: subcategories.map((item) => ({
+      name: item.name,
+      slug: item.slug,
+    })),
+    products,
+    total,
+  };
+}
