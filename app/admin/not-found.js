@@ -13,7 +13,7 @@ export default function AdminNotFound() {
   return (
     <section className="relative flex min-h-[calc(100svh-136px)] items-center justify-center overflow-hidden rounded-md border border-store-border bg-store-background px-5 py-12 sm:px-10">
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-sm border border-store-border-accent bg-white text-store-primary">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-md border border-store-border-accent bg-white text-store-primary">
           <Compass className="size-6" strokeWidth={1.6} />
         </div>
 
@@ -41,7 +41,7 @@ export default function AdminNotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/admin"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-auto"
           >
             <House className="size-4" strokeWidth={1.9} />
             Back to dashboard
@@ -51,7 +51,7 @@ export default function AdminNotFound() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-store-border bg-white px-5 text-sm font-semibold text-[#0B5B3B] transition-colors hover:border-store-accent hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-store-border bg-white px-5 text-sm font-semibold text-[#0B5B3B] transition-colors hover:border-store-accent hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 sm:w-auto"
           >
             Visit storefront
             <ArrowUpRight className="size-4" strokeWidth={1.9} />
@@ -59,7 +59,7 @@ export default function AdminNotFound() {
         </div>
 
         <div className="mx-auto mt-9 flex max-w-sm items-center justify-center gap-3 border-t border-store-border pt-5">
-          <span className="flex size-8 items-center justify-center rounded-sm bg-white text-[#0B5B3B]">
+          <span className="flex size-8 items-center justify-center rounded-md bg-white text-[#0B5B3B]">
             <ArrowLeft className="size-4" />
           </span>
           <p className="text-left text-[11px] leading-5 text-[#66736B]">
