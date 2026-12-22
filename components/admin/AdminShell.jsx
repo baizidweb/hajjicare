@@ -180,10 +180,10 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className="flex h-[72px] shrink-0 items-center gap-3 px-5"
+      className="relative flex h-[76px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#0B5B3B]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/50 bg-white/10 text-lg font-bold text-[#E7D6B2]">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
@@ -203,7 +203,7 @@ function SidebarContent({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">\n        <p className={`mb-2 px-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7D6B2]/55 transition-opacity ${collapsed ? "text-center opacity-0" : "opacity-100"}`}>Workspace</p>
         {navigation.map((group, index) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -211,7 +211,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-1 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 pt-1" : ""}`}
+              className={`mb-1 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 border-t border-white/10 pt-3" : ""}`}
               key={group.label}
             >
               <button
@@ -232,7 +232,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                     : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
-                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${groupIsActive ? "text-[#C8A96B]" : "text-white/80 group-hover:text-white"}`} strokeWidth={1.8} />
+                <GroupIcon className={`size-[18px] shrink-0 transition-colors ${groupIsActive ? "text-[#C8A96B]" : "text-white/65 group-hover:text-[#E7D6B2]"}`} strokeWidth={1.8} />
                 <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
@@ -279,11 +279,11 @@ function SidebarContent({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      <div className="shrink-0 p-3">
+      <div className="shrink-0 border-t border-white/10 p-3">
         <Link
           href="/"
           target="_blank"
-          className={`flex h-11 items-center gap-3 px-3 text-[13px] font-medium text-white/85 transition-colors hover:bg-white/8 hover:text-white ${collapsed ? "justify-center" : ""}`}
+          className={`flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? "justify-center" : ""}`}
           title={collapsed ? "View storefront" : undefined}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
