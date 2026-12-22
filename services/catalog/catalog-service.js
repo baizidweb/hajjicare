@@ -60,7 +60,7 @@ export async function getCatalogListing(options = {}) {
   ]);
 
   return {
-    products: products.map((item) => ({ ...item, _id: String(item._id) })),
+    products: products.map((item) => ({ ...item, _id: String(item._id), brand: item.brand ? String(item.brand) : null, category: item.category ? String(item.category) : null })),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
   };
 }
