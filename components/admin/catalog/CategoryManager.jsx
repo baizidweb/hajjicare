@@ -54,7 +54,7 @@ function CategoryForm({ category, roots, onClose }) {
 
   const handleClose = useCallback(() => {
     setIsVisible(false);
-    closeTimer.current = window.setTimeout(onClose, 200);
+    closeTimer.current = window.setTimeout(onClose, 260);
   }, [onClose]);
 
   useEffect(() => {
@@ -72,8 +72,8 @@ function CategoryForm({ category, roots, onClose }) {
   }
 
   return (
-    <div className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/45 p-3 backdrop-blur-[2px] transition-opacity duration-200 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && handleClose()}>
-      <section role="dialog" aria-modal="true" aria-labelledby="category-form-title" className={`max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-md border border-store-border bg-store-surface transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-[0.98] opacity-0"}`}>
+    <div className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-[3px] transition-opacity duration-300 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && handleClose()}>
+      <section role="dialog" aria-modal="true" aria-labelledby="category-form-title" className={`max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-md border border-store-border bg-store-surface transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${isVisible ? "translate-y-0 scale-100 opacity-100" : "translate-y-5 scale-[0.97] opacity-0"}`}>
         <div className="flex items-start justify-between border-b border-store-border-muted px-5 py-4 sm:px-6">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">Catalog management</p>
