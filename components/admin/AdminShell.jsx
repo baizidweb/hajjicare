@@ -56,7 +56,7 @@ const navigation = [
     label: "Catalog",
     icon: Package,
     items: [
-      { label: "Products", href: "/admin/products", icon: Package },
+      { label: "All Products", href: "/admin/products", icon: Package },
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Brands", href: "/admin/brands", icon: Tags },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
@@ -207,7 +207,7 @@ function SidebarContent({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="admin-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-color:#C8A96B_#0B5B3B] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#C8A96B]/65 hover:[&::-webkit-scrollbar-thumb]:bg-[#C8A96B]" aria-label="Admin navigation">
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
         {navigation.map((group, index) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -215,7 +215,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-0.5 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-2 pt-1" : ""}`}
+              className={`mb-0 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-1 pt-0.5" : ""}`}
               key={group.label}
             >
               <button
@@ -230,7 +230,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                 }}
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
-                className={`group relative flex h-10 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
+                className={`group relative flex h-9 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
                   groupIsActive
                     ? "bg-white/12 text-white"
                     : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
@@ -250,9 +250,8 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-2 mt-0.5 space-y-0 py-0 pl-2">
+                    <div className="ml-2 space-y-0 pl-2">
                       {group.items.map((item) => {
-                        const ItemIcon = item.icon;
                         const itemPath = getPath(item.href);
                         const active = itemPath === "/admin"
                           ? pathname === "/admin"
@@ -264,13 +263,12 @@ function SidebarContent({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`flex min-h-7 items-center gap-2.5 rounded-md px-2.5 py-1 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "bg-white/15 text-white"
                                 : "text-white/80 hover:bg-white/8 hover:text-white"
                             }`}
                           >
-                            <ItemIcon className="size-3.5 shrink-0 opacity-90" strokeWidth={1.9} />
                             <span className="min-w-0">{item.label}</span>
                             {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-[#C8A96B]" /> : null}
                           </Link>
