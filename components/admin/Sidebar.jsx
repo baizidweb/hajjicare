@@ -174,7 +174,7 @@ function Brand({ collapsed }) {
       className={`relative flex h-[76px] shrink-0 items-center bg-brand-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
@@ -205,7 +205,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
           type="button"
           onClick={onNavigate}
           aria-label="Close navigation menu"
-          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-sm border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
+          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
         >
           <X className="size-5" strokeWidth={2} />
         </button>
@@ -234,7 +234,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, group.label)}
                 onBlur={() => setTooltip(null)}
-                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-sm border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "justify-between px-3"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex w-6 shrink-0 items-center justify-center"><GroupIcon className="size-[18px] text-white transition-colors group-hover:text-white" strokeWidth={1.8} /></span>
@@ -260,7 +260,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative -ml-px flex min-h-9 items-center rounded-md border-l-2 px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
                                 : "border-transparent bg-transparent text-white/70 hover:border-[#C8A96B] hover:text-[#E7D6B2]"
@@ -282,7 +282,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
       {collapsed && tooltip ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-sm border border-white bg-brand-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-md border border-white bg-brand-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
           style={{ left: 84, top: tooltip.top }}
         >
           <span className="absolute -left-[8px] top-1/2 size-0 -translate-y-1/2 border-y-[7px] border-r-[8px] border-y-transparent border-r-white" aria-hidden="true" />
