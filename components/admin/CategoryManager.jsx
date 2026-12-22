@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
@@ -172,7 +172,15 @@ export default function CategoryManager({ categories }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const roots = categories.filter((item) => !item.parent);
+
+  useEffect(() => {
+    if (searchParams.get("action") !== "create") return;
+    setEditingCategory(null);
+    setDialogOpen(true);
+    router.replace("/admin/categories", { scroll: false });
+  }, [searchParams, router]);
   const visibleCategories = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return categories.filter((item) => {
@@ -335,19 +343,19 @@ export default function CategoryManager({ categories }) {
         <div className="flex flex-col gap-3 border-b border-store-border-muted p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
             <h2 className="text-sm font-semibold text-store-foreground">All categories</h2>
-            <p className="mt-1 text-[11px] text-store-muted">{visibleCategories.length} of {categories.length} categories</p>
+            <p className="mt-1 text-[11px] text-store-muted">Showing <span className="font-semibold text-store-text-secondary">{visibleCategories.length}</span> of {categories.length} categories · {stats.active} active</p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
             <label className="flex h-10 min-w-0 items-center gap-2 rounded-md border border-store-border bg-store-surface px-3 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 sm:w-64">
               <Search size={15} className="shrink-0 text-store-muted" />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-xs text-store-text-secondary outline-none placeholder:text-store-muted" />
+              <input type="search" aria-label="Search categories by name or slug" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or slug..." className="min-w-0 flex-1 bg-transparent text-xs text-store-text-secondary outline-none placeholder:text-store-muted" />
               {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="cursor-pointer text-store-muted hover:text-store-text-secondary"><X size={14} /></button>}
             </label>
             <div className="relative">
               <select value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter categories" className="h-10 w-full cursor-pointer appearance-none rounded-md border border-store-border bg-store-surface pl-3 pr-9 text-xs font-medium text-store-text-secondary outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15 sm:w-36">
-                <option value="all">All status</option>
-                <option value="active">Active only</option>
-                <option value="inactive">Inactive only</option>
+                <option value="all">All status ({categories.length})</option>
+                <option value="active">Active ({stats.active})</option>
+                <option value="inactive">Inactive ({stats.inactive})</option>
               </select>
               <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-store-muted" />
             </div>
