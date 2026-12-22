@@ -12,7 +12,6 @@ import {
   Boxes,
   ChartNoAxesCombined,
   ChevronDown,
-  ChevronRight,
   CircleDollarSign,
   ClipboardList,
   CreditCard,
@@ -161,6 +160,16 @@ function getPath(href) {
   return href.split("?")[0];
 }
 
+function isNavItemActive(href, pathname, searchParams) {
+  const [path, query = ""] = href.split("?");
+  if (pathname !== path) return false;
+
+  const expectedParams = new URLSearchParams(query);
+  if (expectedParams.size === 0) return searchParams.size === 0;
+
+  return [...expectedParams].every(([key, value]) => searchParams.get(key) === value);
+}
+
 function getActiveGroup(pathname) {
   for (const group of navigation) {
     if (group.items.some((item) => {
@@ -196,6 +205,7 @@ function Brand({ collapsed }) {
 
 function SidebarContent({ collapsed, onNavigate }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const activeGroup = getActiveGroup(pathname);
   const [expandedGroup, setExpandedGroup] = useState("");
 
@@ -204,7 +214,7 @@ function SidebarContent({ collapsed, onNavigate }) {
       <Brand collapsed={collapsed} />
 
       <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">\n        <p className={`mb-2 px-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7D6B2]/55 transition-opacity ${collapsed ? "text-center opacity-0" : "opacity-100"}`}>Workspace</p>
-        {navigation.map((group, index) => {
+        {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
           const groupIsActive = activeGroup === group.label;
@@ -229,7 +239,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                 className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
                   groupIsActive
                     ? "bg-transparent text-white"
-                    : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
+                    : "bg-transparent text-white/85 hover:bg-white/[0.05] hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <GroupIcon className={`size-[18px] shrink-0 transition-colors ${"text-white group-hover:text-white"}`} strokeWidth={1.8} />
@@ -246,7 +256,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="py-1">
+                    <div className="py-1 pl-0">
                       {group.items.map((item) => {
                         const active = isNavItemActive(item, pathname, searchParams);
 
@@ -256,14 +266,13 @@ function SidebarContent({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
-                                ? "bg-transparent text-[#E7D6B2] before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-[#C8A96B]"
-                                : "text-white/65 hover:bg-white/[0.045] hover:text-white"
+                                ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
+                                : "border-white/20 bg-transparent text-white/65 hover:border-white/45 hover:text-white"
                             }`}
                           >
                             <span className="min-w-0">{item.label}</span>
-                            {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-[#C8A96B]" /> : null}
                           </Link>
                         );
                       })}
@@ -390,7 +399,7 @@ export default function AdminShell({ children }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <label className="hidden h-10 w-56 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 transition-colors focus-within:border-indigo-300 focus-within:bg-white lg:flex">
+            <label className="hidden h-10 w-56 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 transition-colors focus-within:border-[#C8A96B] focus-within:bg-white lg:flex">
               <Search className="size-4 text-slate-400" />
               <input
                 type="search"
