@@ -29,14 +29,16 @@ export function CartProvider({ children }) {
 
   const addItem = useCallback((product) => {
     setItems((current) => {
+      const stock = Number(product.stock);
+      if (Number.isFinite(stock) && stock <= 0) return current;
       const existing = current.find((item) => item.productId === product.productId);
-      if (existing) return current.map((item) => item.productId === product.productId ? { ...item, quantity: item.quantity + 1 } : item);
+      if (existing) return current.map((item) => item.productId === product.productId ? { ...item, quantity: Math.min(existing.quantity + 1, Number.isFinite(stock) ? stock : 99) } : item);
       return [...current, { ...product, quantity: 1 }];
     });
   }, []);
 
   const updateQuantity = useCallback((productId, quantity) => {
-    setItems((current) => current.map((item) => item.productId === productId ? { ...item, quantity: Math.max(1, Math.min(99, Number(quantity) || 1)) } : item));
+    setItems((current) => current.map((item) => item.productId === productId ? { ...item, quantity: Math.max(1, Math.min(Number(item.stock) || 99, Number(quantity) || 1)) } : item));
   }, []);
 
   const removeItem = useCallback((productId) => {
