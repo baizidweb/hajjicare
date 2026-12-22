@@ -171,7 +171,7 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className="relative flex h-[76px] shrink-0 items-center gap-3 bg-black/[0.06] px-5"
+      className="relative flex h-[76px] shrink-0 items-center gap-3 bg-[#0B5B3B] px-5"
       aria-label="HajjiCare admin home"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
@@ -193,7 +193,18 @@ export default function Sidebar({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
+      {onNavigate ? (
+        <button
+          type="button"
+          onClick={onNavigate}
+          aria-label="Close navigation menu"
+          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
+        >
+          <X className="size-5" strokeWidth={2} />
+        </button>
+      ) : null}
+
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#0B5B3B] px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">
         {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -211,10 +222,14 @@ export default function Sidebar({ collapsed, onNavigate }) {
                   setExpandedGroup((current) => current === group.label ? "" : group.label);
                 }}
                 aria-expanded={!collapsed && isExpanded}
-                title={collapsed ? group.label : undefined}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center" : ""}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "px-3"}`}
               >
                 <GroupIcon className="size-[18px] shrink-0 text-white transition-colors group-hover:text-white" strokeWidth={1.8} />
+                {collapsed ? (
+                  <span className="pointer-events-none invisible absolute left-full top-1/2 z-[70] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#073B2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
+                    {group.label}
+                  </span>
+                ) : null}
                 <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
@@ -226,7 +241,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
               {!collapsed ? (
                 <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
-                    <div className="ml-[9px] border-l border-white/25">
+                    <div className="ml-[21px] border-l border-white/25">
                       {group.items.map((item) => {
                         const active = isNavItemActive(item.href, pathname, searchParams);
 
@@ -236,10 +251,10 @@ export default function Sidebar({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
-                                : "border-transparent bg-transparent text-white/70 hover:text-white"
+                                : "border-transparent bg-transparent text-white/70 hover:border-[#C8A96B] hover:text-[#E7D6B2]"
                             }`}
                           >
                             <span className="min-w-0">{item.label}</span>
@@ -255,14 +270,18 @@ export default function Sidebar({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      <div className="shrink-0 bg-black/[0.05] p-3">
+      <div className="shrink-0 bg-[#0B5B3B] p-3">
         <Link
           href="/"
           target="_blank"
-          className={`flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? "justify-center" : ""}`}
-          title={collapsed ? "View storefront" : undefined}
+          className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? "justify-center" : ""}`}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
+          {collapsed ? (
+            <span className="pointer-events-none invisible absolute left-full top-1/2 z-[70] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#073B2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
+              View storefront
+            </span>
+          ) : null}
           <span className={`overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
             View storefront
           </span>
