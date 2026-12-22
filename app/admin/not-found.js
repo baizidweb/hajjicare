@@ -9,9 +9,37 @@ import {
   SearchX,
 } from "lucide-react";
 
+function IslamicCirclePattern({ className = "" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 240 240"
+      fill="none"
+      className={className}
+    >
+      <circle cx="120" cy="120" r="108" stroke="#C8A96B" strokeWidth="1.4" />
+      <circle cx="120" cy="120" r="88" stroke="#0B5B3B" strokeWidth="1" />
+      <circle cx="120" cy="120" r="64" stroke="#C8A96B" strokeWidth="1.2" />
+      <circle cx="120" cy="120" r="42" stroke="#0B5B3B" strokeWidth="1" />
+      <circle cx="120" cy="120" r="5" fill="#C8A96B" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        <circle
+          key={angle}
+          cx={120 + 96 * Math.cos((angle * Math.PI) / 180)}
+          cy={120 + 96 * Math.sin((angle * Math.PI) / 180)}
+          r="2.5"
+          fill="#C8A96B"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export default function AdminNotFound() {
   return (
     <section className="relative flex min-h-[calc(100svh-136px)] items-center justify-center overflow-hidden rounded-lg border border-[#0B5B3B]/10 bg-white px-5 py-12 sm:px-10">
+      <IslamicCirclePattern className="pointer-events-none absolute -right-20 -top-20 size-64 rotate-12 opacity-[0.22] sm:-right-14 sm:-top-16 sm:size-80" />
+      <IslamicCirclePattern className="pointer-events-none absolute -bottom-24 -left-24 size-56 -rotate-12 opacity-[0.16] sm:-bottom-20 sm:-left-20 sm:size-72" />
 
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
         <div className="mx-auto flex size-14 items-center justify-center rounded-lg border border-[#C8A96B]/40 bg-[#F7F8F5] text-[#0B5B3B]">
@@ -23,14 +51,7 @@ export default function AdminNotFound() {
         </p>
 
         <div className="relative mt-2 inline-block">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -inset-y-5 sm:-inset-x-14 sm:-inset-y-7">
-            <span className="absolute left-0 top-1/2 size-16 -translate-y-1/2 rounded-full border border-[#C8A96B]/45 sm:size-20" />
-            <span className="absolute left-3 top-1/2 size-10 -translate-y-1/2 rounded-full border border-[#0B5B3B]/15 sm:left-4 sm:size-12" />
-            <span className="absolute right-0 top-1/2 size-12 -translate-y-1/2 rounded-full border border-[#0B5B3B]/20 sm:size-16" />
-            <span className="absolute right-3 top-1/2 size-3 -translate-y-1/2 rounded-full bg-[#C8A96B]/70 sm:right-4 sm:size-4" />
-            <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full bg-[#0B5B3B]/25" />
-          </div>
-          <span aria-hidden="true" className="relative z-10 select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]">
+          <span aria-hidden="true" className="select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]">
             404
           </span>
           <span className="absolute -right-5 bottom-3 flex size-9 items-center justify-center rounded-full border-4 border-white bg-[#C8A96B] text-white sm:-right-7 sm:bottom-5 sm:size-11">
