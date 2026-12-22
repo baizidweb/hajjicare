@@ -171,7 +171,7 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className={`relative flex h-[76px] shrink-0 items-center gap-3 bg-[#0B5B3B] ${collapsed ? "justify-center px-0" : "px-4"}`}
+      className={`relative flex h-[76px] shrink-0 items-center gap-3 bg-[#0B5B3B] ${collapsed ? "justify-center px-0" : "px-5"}`}
       aria-label="HajjiCare admin home"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
