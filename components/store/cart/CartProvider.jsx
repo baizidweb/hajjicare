@@ -35,11 +35,22 @@ export function CartProvider({ children }) {
     });
   }, []);
 
+  const updateQuantity = useCallback((productId, quantity) => {
+    setItems((current) => current.map((item) => item.productId === productId ? { ...item, quantity: Math.max(1, Math.min(99, Number(quantity) || 1)) } : item));
+  }, []);
+
+  const removeItem = useCallback((productId) => {
+    setItems((current) => current.filter((item) => item.productId !== productId));
+  }, []);
+
   const value = useMemo(() => ({
     items,
     itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+    subtotal: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     addItem,
-  }), [items, addItem]);
+    updateQuantity,
+    removeItem,
+  }), [items, addItem, updateQuantity, removeItem]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
