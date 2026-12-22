@@ -23,7 +23,14 @@ export default function AdminNotFound() {
         </p>
 
         <div className="relative mt-2 inline-block">
-          <span aria-hidden="true" className="select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -inset-y-5 sm:-inset-x-14 sm:-inset-y-7">
+            <span className="absolute left-0 top-1/2 size-16 -translate-y-1/2 rounded-full border border-[#C8A96B]/45 sm:size-20" />
+            <span className="absolute left-3 top-1/2 size-10 -translate-y-1/2 rounded-full border border-[#0B5B3B]/15 sm:left-4 sm:size-12" />
+            <span className="absolute right-0 top-1/2 size-12 -translate-y-1/2 rounded-full border border-[#0B5B3B]/20 sm:size-16" />
+            <span className="absolute right-3 top-1/2 size-3 -translate-y-1/2 rounded-full bg-[#C8A96B]/70 sm:right-4 sm:size-4" />
+            <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full bg-[#0B5B3B]/25" />
+          </div>
+          <span aria-hidden="true" className="relative z-10 select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]">
             404
           </span>
           <span className="absolute -right-5 bottom-3 flex size-9 items-center justify-center rounded-full border-4 border-white bg-[#C8A96B] text-white sm:-right-7 sm:bottom-5 sm:size-11">
