@@ -237,9 +237,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
                 className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
-                  groupIsActive
-                    ? "bg-transparent text-white"
-                    : "bg-transparent text-white/85 hover:bg-white/[0.05] hover:text-white"
+                  "bg-transparent text-white hover:bg-white/[0.05]"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <GroupIcon className={`size-[18px] shrink-0 transition-colors ${"text-white group-hover:text-white"}`} strokeWidth={1.8} />
