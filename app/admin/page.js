@@ -38,7 +38,7 @@ export default async function AdminDashboardPage() {
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">Your store, at a glance.</h2>
             <p className="mt-2 max-w-xl text-xs leading-6 text-white/75 sm:text-sm">Manage your catalog, keep navigation organized, and monitor the essentials from one place.</p>
           </div>
-          <Link href="/" target="_blank" className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+          <Link href="/" target="_blank" className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
             View storefront <ArrowUpRight size={15} />
           </Link>
         </div>
