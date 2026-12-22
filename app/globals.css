@@ -37,11 +37,6 @@
   --store-warning: #b7791f;
   --store-danger: #c0392b;
   --store-info: #1683b8;
-
-  /* Radius hierarchy: main surfaces <= 6px, nested elements <= 4px */
-  --radius-md: 0.375rem;
-  --radius-sm: 0.25rem;
-  --radius-none: 0;
 }
 
 /*
@@ -79,10 +74,10 @@
   --color-store-danger: var(--store-danger);
   --color-store-info: var(--store-info);
 
-  /* Radius utilities */
-  --radius-md: var(--radius-md);
-  --radius-sm: var(--radius-sm);
-  --radius-none: var(--radius-none);
+  /* Finalized radius scale */
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+  --radius-none: 0;
 }
 
 html {
