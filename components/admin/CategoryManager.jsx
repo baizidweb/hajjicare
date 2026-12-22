@@ -28,7 +28,7 @@ const initialActionState = { success: false, message: "" };
 function StatusBadge({ active }) {
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-store-primary/10 text-store-primary" : "bg-store-surface-muted text-store-muted"}`}>
-      <span className={`size-1.5 rounded-full ${active ? "bg-store-primary" : "bg-store-muted"}`} />
+      <span className={`size-1.5 rounded-md ${active ? "bg-store-primary" : "bg-store-muted"}`} />
       {active ? "Active" : "Inactive"}
     </span>
   );
