@@ -3,8 +3,8 @@
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import {
-  ArrowLeft,
   Check,
   ChevronDown,
   CirclePlus,
@@ -135,28 +135,15 @@ export default function CategoryManager({ categories }) {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <div className="mb-2">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-store-muted transition-colors hover:bg-store-surface-muted hover:text-store-primary"
-        >
-          <ArrowLeft size={15} />
-          Back
-        </button>
-      </div>
-      <section className="flex flex-col justify-between gap-2 border-b border-store-border pb-3 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-store-primary">
-            <FolderTree size={13} /> Catalog / Categories
-          </div>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">Categories</h1>
-          <p className="mt-1 max-w-2xl text-xs leading-5 text-store-muted">Build a clear product hierarchy and keep your storefront navigation organized.</p>
-        </div>
-        <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
-          <Plus size={16} /> Add category
-        </button>
-      </section>
+      <AdminPageHeader
+        title="Categories"
+        description="Organize your storefront categories."
+        action={
+          <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
+            <Plus size={16} /> Add category
+          </button>
+        }
+      />
 
       <section className="mt-3 grid gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
         {[

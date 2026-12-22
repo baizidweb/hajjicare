@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Sidebar, { getPath, navigation } from "@/components/admin/layout/Sidebar";
 import Topbar from "@/components/admin/layout/Topbar";
+import Breadcrumb from "@/components/admin/Breadcrumb";
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -86,7 +87,8 @@ export default function AdminShell({ children }) {
           onToggle={handleSidebarToggle}
         />
 
-        <main className="min-h-[calc(100vh-72px)] bg-store-background px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="min-h-[calc(100vh-72px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+          <Breadcrumb navigation={navigation} />
           {children}
         </main>
       </div>

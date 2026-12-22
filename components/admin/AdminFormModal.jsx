@@ -87,7 +87,7 @@ export default function AdminFormModal({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && requestClose()}
     >
@@ -96,19 +96,19 @@ export default function AdminFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-form-modal-title"
-        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-md border border-store-border bg-store-surface transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-lg border border-store-border bg-store-surface transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}
       >
-        <div className="flex items-start justify-between border-b border-store-border-muted px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between px-6 pt-6 pb-2 sm:px-8 sm:pt-8">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">{eyebrow}</p>
-            <h2 id="admin-form-modal-title" className="mt-1 text-lg font-semibold text-store-foreground">{title}</h2>
-            {description && <p className="mt-1 text-xs text-store-muted">{description}</p>}
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-store-primary">{eyebrow}</p>
+            <h2 id="admin-form-modal-title" className="mt-2 text-xl font-semibold tracking-tight text-store-foreground">{title}</h2>
+            {description && <p className="mt-1.5 max-w-[38ch] text-sm leading-5 text-store-muted">{description}</p>}
           </div>
           <button
             type="button"
             onClick={requestClose}
             aria-label="Close dialog"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-surface-muted hover:text-store-text-secondary"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-store-border-muted bg-store-surface text-store-muted transition-colors hover:border-store-border hover:bg-store-surface-muted hover:text-store-foreground"
           >
             <X size={18} />
           </button>
