@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { PackageSearch, ShoppingCart } from "lucide-react";
+import { PackageSearch } from "lucide-react";
+import AddToCartButton from "@/components/store/cart/AddToCartButton";
 
 function formatPrice(value) {
   return new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(value || 0);
@@ -32,9 +33,7 @@ export default function ProductCard({ product, view = "grid" }) {
           </div>
         </div>
       </Link>
-      <button type="button" disabled className={"mt-3 inline-flex h-9 items-center justify-center gap-2 rounded-md border border-store-border bg-store-surface-muted px-3 text-xs font-semibold text-store-muted cursor-not-allowed " + (view === "list" ? "w-fit" : "w-full")} title="Cart integration is not available yet">
-        <ShoppingCart size={14} /> Add to cart
-      </button>
+      <AddToCartButton product={product} view={view} />
     </article>
   );
 }
