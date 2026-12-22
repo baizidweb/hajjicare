@@ -197,8 +197,7 @@ function SidebarContent({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">\n        <p className={`mb-2 px-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#E7D6B2]/55 transition-opacity ${collapsed ? "text-center opacity-0" : "opacity-100"}`}>Workspace</p>
-        {navigation.map((group) => {
+      <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Admin navigation">\n        {navigation.map((group) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
 
