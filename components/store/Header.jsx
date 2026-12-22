@@ -283,7 +283,7 @@ function ActionLink({ item, itemCount = 0 }) {
     >
       <span className="relative inline-flex">
         <Icon aria-hidden="true" size={23} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6" />
-        {item.label === "Cart" && itemCount > 0 ? <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-full bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">{itemCount > 99 ? "99+" : itemCount}</span> : null}
+        {item.label === "Cart" && itemCount > 0 ? <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">{itemCount > 99 ? "99+" : itemCount}</span> : null}
       </span>
       <span>{item.label}</span>
     </Link>
@@ -569,7 +569,7 @@ export default function Header({ categories = [] }) {
           </nav>
           <div className="mt-4 overflow-hidden rounded-lg border border-store-primary/20 bg-white">
             <p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-store-primary">
-              <span className="size-1.5 rounded-full bg-store-accent" />
+              <span className="size-1.5 rounded-md bg-store-accent" />
               Quick links
             </p>
             {[...headerActions, ...moreItems].map((item) => {
