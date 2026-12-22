@@ -4,75 +4,178 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Activity,
+  ArrowDownToLine,
+  ArrowUpDown,
   Bell,
+  Bike,
   Boxes,
   ChartNoAxesCombined,
   ChevronDown,
   ChevronRight,
-  ExternalLink,
+  CircleDollarSign,
+  ClipboardList,
+  CreditCard,
+  FileClock,
   FileText,
   FolderTree,
+  Globe,
   Image,
   LayoutDashboard,
   Menu,
-  Navigation,
+  MessageSquareWarning,
   Package,
   PanelLeftClose,
-  PanelLeftOpen,
   Palette,
+  ReceiptText,
+  RotateCcw,
   Search,
   Settings,
+  ShieldCheck,
   ShoppingBag,
   Star,
   Tags,
   TicketPercent,
+  Truck,
+  UserCog,
   Users,
+  Wallet,
   X,
+  MapPinned,
+  Megaphone,
+  Layers,
+  Mail,
 } from "lucide-react";
 
 const navigation = [
   {
-    label: "Workspace",
-    items: [
-      { label: "Overview", href: "/admin", icon: LayoutDashboard },
-    ],
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    items: [{ label: "Overview", href: "/admin", icon: LayoutDashboard }],
   },
   {
     label: "Catalog",
+    icon: Package,
     items: [
       { label: "Products", href: "/admin/products", icon: Package },
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Brands", href: "/admin/brands", icon: Tags },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-    ],
-  },
-  {
-    label: "Sales",
-    items: [
-      { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
-      { label: "Coupons", href: "/admin/coupons", icon: TicketPercent },
-      { label: "Customers", href: "/admin/customers", icon: Users },
-    ],
-  },
-  {
-    label: "Storefront",
-    items: [
-      { label: "Navigation", href: "/admin/navigation", icon: Navigation },
-      { label: "Pages", href: "/admin/pages", icon: FileText },
-      { label: "Banners", href: "/admin/banners", icon: Image },
+      { label: "Import / Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
+      { label: "Bundles", href: "/admin/catalog/bundles", icon: Layers },
       { label: "Reviews", href: "/admin/reviews", icon: Star },
-      { label: "Themes", href: "/admin/themes", icon: Palette },
+      { label: "Media", href: "/admin/media", icon: Image },
     ],
   },
   {
-    label: "Insights & System",
+    label: "Orders",
+    icon: ShoppingBag,
     items: [
-      { label: "Reports", href: "/admin/reports", icon: ChartNoAxesCombined },
-      { label: "Users", href: "/admin/users", icon: Users },
-      { label: "Settings", href: "/admin/settings", icon: Settings },
+      { label: "All Orders", href: "/admin/orders", icon: ShoppingBag },
+      { label: "Pending", href: "/admin/orders?status=pending", icon: FileClock },
+      { label: "Processing", href: "/admin/orders?status=processing", icon: Activity },
+      { label: "Shipped", href: "/admin/orders?status=shipped", icon: Truck },
+      { label: "Delivered", href: "/admin/orders?status=delivered", icon: Package },
+      { label: "Cancelled", href: "/admin/orders?status=cancelled", icon: X },
+      { label: "Invoices", href: "/admin/orders/invoices", icon: ReceiptText },
+      { label: "Returns", href: "/admin/orders/returns", icon: RotateCcw },
+    ],
+  },
+  {
+    label: "Customers",
+    icon: Users,
+    items: [
+      { label: "All Customers", href: "/admin/customers", icon: Users },
+      { label: "Addresses", href: "/admin/customers/addresses", icon: MapPinned },
+      { label: "Complaints", href: "/admin/customers/complaints", icon: MessageSquareWarning },
+      { label: "Wishlists", href: "/admin/customers/wishlists", icon: Star },
+    ],
+  },
+  {
+    label: "Delivery",
+    icon: Truck,
+    items: [
+      { label: "Assignments", href: "/admin/delivery/assignments", icon: ClipboardList },
+      { label: "Riders", href: "/admin/delivery/riders", icon: Bike },
+      { label: "Pickup", href: "/admin/delivery/pickup", icon: Package },
+      { label: "Zones", href: "/admin/delivery/zones", icon: MapPinned },
+    ],
+  },
+  {
+    label: "Marketing",
+    icon: Megaphone,
+    items: [
+      { label: "Coupons", href: "/admin/coupons", icon: TicketPercent },
+      { label: "Banners", href: "/admin/banners", icon: Image },
+      { label: "Blog", href: "/admin/blog", icon: FileText },
+      { label: "Notifications", href: "/admin/notifications", icon: Bell },
+      { label: "Abandoned Carts", href: "/admin/marketing/abandoned-carts", icon: ShoppingBag },
+    ],
+  },
+  {
+    label: "Reports",
+    icon: ChartNoAxesCombined,
+    items: [
+      { label: "Sales", href: "/admin/reports/sales", icon: ChartNoAxesCombined },
+      { label: "Performance", href: "/admin/reports/performance", icon: Activity },
+      { label: "Insights", href: "/admin/reports/insights", icon: Activity },
+      { label: "Inventory", href: "/admin/reports/inventory", icon: Boxes },
+      { label: "Customers", href: "/admin/reports/customers", icon: Users },
+    ],
+  },
+  {
+    label: "Payments",
+    icon: Wallet,
+    items: [
+      { label: "Transactions", href: "/admin/payments/transactions", icon: ArrowDownToLine },
+      { label: "Methods", href: "/admin/payments/methods", icon: CreditCard },
+      { label: "Refunds", href: "/admin/payments/refunds", icon: RotateCcw },
+      { label: "Payouts", href: "/admin/payments/payouts", icon: CircleDollarSign },
+    ],
+  },
+  {
+    label: "Users",
+    icon: UserCog,
+    items: [
+      { label: "Admin Users", href: "/admin/users?type=admin", icon: ShieldCheck },
+      { label: "Manager Users", href: "/admin/users?type=manager", icon: UserCog },
+      { label: "Delivery Staff", href: "/admin/users?type=delivery", icon: Truck },
+      { label: "Roles & Permissions", href: "/admin/users/roles", icon: ShieldCheck },
+      { label: "Audit Log", href: "/admin/users/audit-log", icon: FileClock },
+    ],
+  },
+  {
+    label: "Settings",
+    icon: Settings,
+    items: [
+      { label: "Storefront", href: "/admin/navigation", icon: Globe },
+      { label: "General", href: "/admin/settings", icon: Settings },
+      { label: "Tax", href: "/admin/settings/tax", icon: ReceiptText },
+      { label: "Integrations", href: "/admin/settings/integrations", icon: Layers },
+      { label: "Templates", href: "/admin/settings/templates", icon: Mail },
+      { label: "SEO", href: "/admin/settings/seo", icon: Globe },
     ],
   },
 ];
+
+function getPath(href) {
+  return href.split("?")[0];
+}
+
+function getActiveGroup(pathname) {
+  for (const group of navigation) {
+    if (group.items.some((item) => {
+      const path = getPath(item.href);
+      return path === "/admin"
+        ? pathname === "/admin"
+        : pathname === path || pathname.startsWith(`${path}/`);
+    })) {
+      return group.label;
+    }
+  }
+
+  return "Dashboard";
+}
 
 function Brand({ collapsed }) {
   return (
@@ -81,12 +184,10 @@ function Brand({ collapsed }) {
       className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#4F46E5] ">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#4F46E5]">
         H
       </span>
-      <span
-        className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}
-      >
+      <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
         <span className="block text-[15px] font-semibold tracking-wide text-white">HajjiCare</span>
         <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-indigo-200">Admin workspace</span>
       </span>
@@ -96,59 +197,93 @@ function Brand({ collapsed }) {
 
 function SidebarContent({ collapsed, onNavigate }) {
   const pathname = usePathname();
+  const activeGroup = getActiveGroup(pathname);
+  const [expandedGroup, setExpandedGroup] = useState(activeGroup);
+
+  useEffect(() => {
+    setExpandedGroup(activeGroup);
+  }, [activeGroup]);
 
   return (
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="admin-scrollbar flex-1 overflow-y-auto px-3 py-5" aria-label="Admin navigation">
-        {navigation.map((group, index) => (
-          <div
-            className={`mb-5 last:mb-0 ${index > 0 ? "border-t border-white/10 pt-4" : ""}`}
-            key={group.label}
-          >
-            <p
-              className={`mb-2 overflow-hidden px-3 text-[10px] font-semibold uppercase tracking-[0.17em] text-indigo-200/75 transition-all duration-200 ${collapsed ? "h-0 opacity-0" : "h-4 opacity-100"}`}
+      <nav className="admin-scrollbar flex-1 overflow-y-auto px-3 py-4" aria-label="Admin navigation">
+        {navigation.map((group, index) => {
+          const GroupIcon = group.icon;
+          const isExpanded = expandedGroup === group.label;
+          const groupIsActive = activeGroup === group.label;
+
+          return (
+            <div
+              className={`mb-2 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-4 border-t border-white/10 pt-4" : ""}`}
+              key={group.label}
             >
-              {group.label}
-            </p>
+              <button
+                type="button"
+                onClick={() => {
+                  if (collapsed) {
+                    const firstItem = group.items[0];
+                    if (firstItem) window.location.href = firstItem.href;
+                    return;
+                  }
+                  setExpandedGroup((current) => current === group.label ? "" : group.label);
+                }}
+                aria-expanded={!collapsed && isExpanded}
+                title={collapsed ? group.label : undefined}
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden border-l-[3px] px-3 text-left text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                  groupIsActive
+                    ? "border-white bg-white/10 text-white"
+                    : "border-transparent text-indigo-100 hover:border-white/40 hover:bg-white/8 hover:text-white"
+                } ${collapsed ? "justify-center" : ""}`}
+              >
+                <GroupIcon className="size-[18px] shrink-0" strokeWidth={1.8} />
+                <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
+                  {group.label}
+                </span>
+                {!collapsed ? (
+                  <ChevronDown className={`size-4 shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : "rotate-0"}`} />
+                ) : null}
+              </button>
 
-            <div className="space-y-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const active =
-                  item.href === "/admin"
-                    ? pathname === "/admin"
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              {!collapsed ? (
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="ml-[17px] mt-1 space-y-0.5 border-l border-white/15 py-1 pl-3">
+                      {group.items.map((item) => {
+                        const ItemIcon = item.icon;
+                        const itemPath = getPath(item.href);
+                        const active = itemPath === "/admin"
+                          ? pathname === "/admin"
+                          : pathname === itemPath || pathname.startsWith(`${itemPath}/`);
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onNavigate}
-                    title={collapsed ? item.label : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex h-11 items-center gap-3 overflow-hidden border-l-[3px] px-3 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
-                      active
-                        ? "border-white bg-white/12 text-white"
-                        : "border-transparent text-indigo-100 hover:border-white/40 hover:bg-white/8 hover:text-white"
-                    } ${collapsed ? "justify-center" : ""}`}
-                  >
-                    <Icon className="size-[18px] shrink-0" strokeWidth={1.8} />
-                    <span
-                      className={`overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}
-                    >
-                      {item.label}
-                    </span>
-                    {active && !collapsed ? (
-                      <ChevronRight className="ml-auto size-3.5 shrink-0 text-indigo-200" />
-                    ) : null}
-                  </Link>
-                );
-              })}
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={onNavigate}
+                            aria-current={active ? "page" : undefined}
+                            className={`relative flex min-h-9 items-center gap-2.5 border-l-[3px] px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                              active
+                                ? " -ml-[16px] border-white bg-white/12 pl-[25px] text-white"
+                                : " -ml-[16px] border-transparent pl-[25px] text-indigo-100/85 hover:border-white/40 hover:bg-white/8 hover:text-white"
+                            }`}
+                          >
+                            <ItemIcon className="size-4 shrink-0 opacity-85" strokeWidth={1.8} />
+                            <span className="min-w-0">{item.label}</span>
+                            {active ? <ChevronRight className="ml-auto size-3.5 shrink-0 text-indigo-200" /> : null}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </nav>
 
       <div className="shrink-0 border-t border-white/10 p-3">
@@ -158,7 +293,7 @@ function SidebarContent({ collapsed, onNavigate }) {
           className={`flex h-11 items-center gap-3 px-3 text-[13px] font-medium text-indigo-100 transition-colors hover:bg-white/8 hover:text-white ${collapsed ? "justify-center" : ""}`}
           title={collapsed ? "View storefront" : undefined}
         >
-          <ExternalLink className="size-[18px] shrink-0" strokeWidth={1.8} />
+          <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
           <span className={`overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
             View storefront
           </span>
@@ -175,11 +310,12 @@ export default function AdminShell({ children }) {
 
   const pageTitle = useMemo(() => {
     for (const group of navigation) {
-      const match = group.items.find((item) =>
-        item.href === "/admin"
+      const match = group.items.find((item) => {
+        const path = getPath(item.href);
+        return path === "/admin"
           ? pathname === "/admin"
-          : pathname === item.href || pathname.startsWith(`${item.href}/`)
-      );
+          : pathname === path || pathname.startsWith(`${path}/`);
+      });
       if (match) return match.label;
     }
     return "Dashboard";
@@ -230,7 +366,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#4F46E5] text-white  transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#4F46E5] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >
@@ -254,7 +390,6 @@ export default function AdminShell({ children }) {
                 <Menu className={`absolute size-5 transition-all duration-200 md:hidden ${mobileOpen ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
                 <X className={`absolute size-5 transition-all duration-200 md:hidden ${mobileOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"}`} />
                 <PanelLeftClose className={`absolute hidden size-5 transition-all duration-200 md:block ${collapsed ? "rotate-180 scale-100 opacity-100" : "rotate-0 scale-100 opacity-100"}`} />
-                <PanelLeftOpen className="absolute hidden size-5 opacity-0 md:hidden" />
               </span>
             </button>
 
