@@ -10,6 +10,7 @@ const productSchema = new mongoose.Schema(
     compareAtPrice: { type: Number, min: 0, default: null },
     stock: { type: Number, min: 0, default: 0 },
     category: { type: mongoose.Schema.Types.ObjectId, ref: "Category", index: true },
+    brand: { type: mongoose.Schema.Types.ObjectId, ref: "Brand", default: null, index: true },
     images: [{ url: { type: String, required: true }, alt: { type: String, default: "" } }],
     status: { type: String, enum: ["draft", "active", "archived"], default: "draft", index: true },
     isFeatured: { type: Boolean, default: false, index: true },
