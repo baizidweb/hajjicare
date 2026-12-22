@@ -1,55 +1,90 @@
 @import "tailwindcss";
 
 /*
- * Storefront design tokens
- * Brand colors are centralized here so themes can be changed without
- * editing individual components. Keep semantic UI states separate.
+ * HajjiCare design tokens
+ * Keep brand colors stable and expose semantic tokens for consistent
+ * storefront and admin styling. Component-specific styles stay in JSX.
  */
 :root {
   color-scheme: light;
 
-  /* Brand palette */
+  /* Core brand palette */
   --store-primary: #0b5b3b;
   --store-primary-foreground: #ffffff;
   --store-accent: #c8a96b;
+  --brand-deep-green: #0a3f2d;
+  --brand-bronze: #6b4a2b;
 
-  /* Surfaces and typography */
+  /* Backgrounds and surfaces */
   --store-background: #f7f8f5;
   --store-surface: #ffffff;
-  --store-foreground: #202923;
-  --store-muted: #66736b;
-  --store-border: #e3e8e3;
+  --store-surface-muted: #f7f8f5;
+  --store-background-secondary: #0a3f2d;
 
-  /* Semantic states — not part of the brand palette */
-  --store-success: #15803d;
-  --store-warning: #b45309;
-  --store-danger: #b91c1c;
-  --store-info: #0369a1;
+  /* Typography */
+  --store-foreground: #17211b;
+  --store-text-secondary: #46534b;
+  --store-muted: #68736c;
+  --store-text-inverse: #ffffff;
+
+  /* Borders */
+  --store-border: #e5e9e5;
+  --store-border-accent: #c8a96b;
+  --store-border-muted: #ecefea;
+
+  /* Semantic states — separate from the brand palette */
+  --store-success: #16834a;
+  --store-warning: #b7791f;
+  --store-danger: #c0392b;
+  --store-info: #1683b8;
 }
 
-/* Expose tokens as Tailwind v4 utilities: bg-store-primary, text-store-foreground, etc. */
+/*
+ * Tailwind CSS v4 utilities.
+ * Existing store-* utility names are preserved for current components.
+ */
 @theme inline {
+  /* Brand */
   --color-store-primary: var(--store-primary);
   --color-store-primary-foreground: var(--store-primary-foreground);
   --color-store-accent: var(--store-accent);
+  --color-brand-deep-green: var(--brand-deep-green);
+  --color-brand-bronze: var(--brand-bronze);
+
+  /* Backgrounds and surfaces */
   --color-store-background: var(--store-background);
-
   --color-store-surface: var(--store-surface);
-  --color-store-foreground: var(--store-foreground);
-  --color-store-muted: var(--store-muted);
-  --color-store-border: var(--store-border);
+  --color-store-surface-muted: var(--store-surface-muted);
+  --color-store-background-secondary: var(--store-background-secondary);
 
+  /* Typography */
+  --color-store-foreground: var(--store-foreground);
+  --color-store-text-secondary: var(--store-text-secondary);
+  --color-store-muted: var(--store-muted);
+  --color-store-text-inverse: var(--store-text-inverse);
+
+  /* Borders */
+  --color-store-border: var(--store-border);
+  --color-store-border-accent: var(--store-border-accent);
+  --color-store-border-muted: var(--store-border-muted);
+
+  /* Semantic states */
   --color-store-success: var(--store-success);
   --color-store-warning: var(--store-warning);
   --color-store-danger: var(--store-danger);
   --color-store-info: var(--store-info);
+
+  /* Finalized radius scale */
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+  --radius-none: 0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* ========================= */
+/* Shared storefront container */
 @utility store-container {
   width: 100%;
   margin-inline: auto;
@@ -67,12 +102,12 @@ html {
 
   /* Small laptop */
   @media (width >= 992px) {
-    max-width: 960px;
+    max-width: 1000px;
   }
 
   /* Desktop */
   @media (width >= 1200px) {
-    max-width: 1140px;
+    max-width: 1240px;
   }
 
   /* Large desktop */
