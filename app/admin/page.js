@@ -30,8 +30,8 @@ export default async function AdminDashboardPage() {
   return (
     <div className="mx-auto w-full max-w-[1600px]">
       <section className="relative overflow-hidden rounded-md bg-gradient-to-br from-[#0A3F2D] via-[#0B5B3B] to-[#126B49] px-5 py-6 text-white sm:px-7 sm:py-7">
-        <div className="pointer-events-none absolute -right-12 -top-20 size-64 rounded-full border-[36px] border-white/[0.06]" />
-        <div className="pointer-events-none absolute -bottom-24 right-36 size-52 rounded-full border-[28px] border-white/[0.06]" />
+        <div className="pointer-events-none absolute -right-8 -top-12 size-48 rotate-12 rounded-md border-[24px] border-white/[0.06]" />
+        <div className="pointer-events-none absolute -bottom-16 right-36 size-40 -rotate-12 rounded-md border-[20px] border-white/[0.06]" />
         <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">HajjiCare workspace</p>
@@ -70,7 +70,7 @@ export default async function AdminDashboardPage() {
             <span className="rounded-sm bg-[#E8F0EB] px-2.5 py-1 text-[10px] font-semibold text-[#0B5B3B]">Getting started</span>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Link href="/admin/categories" className="group flex items-start gap-3 rounded-md border border-[#E5E9E5] p-3.5 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
+            <Link href="/admin/categories" className="group flex items-start gap-3 rounded-sm border border-[#E5E9E5] p-3.5 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#E8F0EB] text-[#0B5B3B] group-hover:bg-white"><FolderTree size={17} /></span>
               <span><span className="block text-xs font-semibold text-[#17211B]">Organize categories</span><span className="mt-1 block text-[10px] leading-5 text-[#68736C]">Create parent and child categories for your navigation.</span></span>
             </Link>
@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
             {shortcuts.map((item) => {
               const Icon = item.icon;
               return (
-                <Link key={item.label} href={item.href} className="group flex items-center gap-3 rounded-md border border-[#E5E9E5] p-3 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
+                <Link key={item.label} href={item.href} className="group flex items-center gap-3 rounded-sm border border-[#E5E9E5] p-3 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F0F2ED] text-[#46534B] transition-colors group-hover:bg-white group-hover:text-[#0B5B3B]"><Icon size={17} /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-[#17211B]">{item.label}</span><span className="mt-1 block text-[10px] text-[#68736C]">{item.description}</span></span>
                   <CirclePlus size={15} className="text-slate-300 transition-colors group-hover:text-[#0B5B3B]" />
@@ -106,7 +106,7 @@ export default async function AdminDashboardPage() {
               );
             })}
           </div>
-          <div className="mt-5 flex items-start gap-2 rounded-md border border-[#C8A96B]/45 bg-[#C8A96B]/10 p-3 text-[10px] leading-5 text-[#6B4A2B]">
+          <div className="mt-5 flex items-start gap-2 rounded-sm border border-[#C8A96B]/45 bg-[#C8A96B]/10 p-3 text-[10px] leading-5 text-[#6B4A2B]">
             <Users size={14} className="mt-0.5 shrink-0" />
             Dashboard figures are live database counts. Revenue and operational analytics will be added with the order reporting workflow.
           </div>
