@@ -9,49 +9,9 @@ import {
   SearchX,
 } from "lucide-react";
 
-function IslamicCornerPattern({ className = "" }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 240 240"
-      fill="none"
-      className={className}
-    >
-      <circle cx="120" cy="120" r="108" stroke="#C8A96B" strokeWidth="1.4" />
-      <circle cx="120" cy="120" r="88" stroke="#0B5B3B" strokeWidth="1" />
-      <circle cx="120" cy="120" r="64" stroke="#C8A96B" strokeWidth="1.2" />
-      <circle cx="120" cy="120" r="42" stroke="#0B5B3B" strokeWidth="1" />
-      <path
-        d="M120 42 137 83 178 66 161 107 202 120 161 133 178 174 137 157 120 198 103 157 62 174 79 133 38 120 79 107 62 66 103 83 120 42Z"
-        stroke="#C8A96B"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M120 70 132 108 170 120 132 132 120 170 108 132 70 120 108 108 120 70Z"
-        stroke="#0B5B3B"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      <circle cx="120" cy="120" r="5" fill="#C8A96B" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-        <circle
-          key={angle}
-          cx={120 + 96 * Math.cos((angle * Math.PI) / 180)}
-          cy={120 + 96 * Math.sin((angle * Math.PI) / 180)}
-          r="2.5"
-          fill="#C8A96B"
-        />
-      ))}
-    </svg>
-  );
-}
-
 export default function AdminNotFound() {
   return (
     <section className="relative flex min-h-[calc(100svh-136px)] items-center justify-center overflow-hidden rounded-lg border border-[#0B5B3B]/10 bg-white px-5 py-12 sm:px-10">
-      <IslamicCornerPattern className="pointer-events-none absolute -right-20 -top-20 size-64 rotate-12 opacity-[0.22] sm:-right-14 sm:-top-16 sm:size-80" />
-      <IslamicCornerPattern className="pointer-events-none absolute -bottom-24 -left-24 size-56 -rotate-12 opacity-[0.16] sm:-bottom-20 sm:-left-20 sm:size-72" />
 
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
         <div className="mx-auto flex size-14 items-center justify-center rounded-lg border border-[#C8A96B]/40 bg-[#F7F8F5] text-[#0B5B3B]">
