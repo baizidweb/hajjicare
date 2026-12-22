@@ -54,9 +54,11 @@ export const navigation = [
     icon: Package,
     items: [
       { label: "All Products", href: "/admin/products", icon: Package },
+      { label: "Add New Product", href: "/admin/products?action=create", icon: Plus },
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Add New Category", href: "/admin/categories?action=create", icon: Plus },
       { label: "Brands", href: "/admin/brands", icon: Tags },
+      { label: "Add New Brand", href: "/admin/brands?action=create", icon: Plus },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
       { label: "Import & Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
       { label: "Bundles", href: "/admin/catalog/bundles", icon: Layers },
