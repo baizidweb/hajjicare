@@ -230,7 +230,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                     {group.label}
                   </span>
                 ) : null}
-                <span className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
+                <span className={`min-w-0 flex-none overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
                   {group.label}
                 </span>
                 {!collapsed ? (
