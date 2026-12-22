@@ -21,7 +21,16 @@ export default function CatalogSidebar({ categories = [], brands = [], maxPrice 
     router.push(pathname + (params.size ? "?" + params.toString() : ""), { scroll: false });
   }
 
-  function updateAvailability(value) {\n    const params = new URLSearchParams(searchParams.toString());\n    if (value) params.set("availability", value);\n    else params.delete("availability");\n    params.delete("page");\n    router.push(pathname + (params.size ? "?" + params.toString() : ""), { scroll: false });\n    onClose?.();\n  }\n\n  function updatePrice() {
+  function updateAvailability(value) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) params.set("availability", value);
+    else params.delete("availability");
+    params.delete("page");
+    router.push(pathname + (params.size ? "?" + params.toString() : ""), { scroll: false });
+    onClose?.();
+  }
+
+  function updatePrice() {
     const params = new URLSearchParams(searchParams.toString());
     if (price >= maxPrice) params.delete("maxPrice");
     else params.set("maxPrice", String(price));
