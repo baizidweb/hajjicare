@@ -36,7 +36,7 @@ export default function CategoryFormModal({ category, roots, onClose }) {
 
   return (
     <AdminFormModal eyebrow="Catalog management" title={category ? "Edit category" : "Create category"} description="Keep your product catalog easy to browse." onClose={onClose} closeRequest={closeRequest}>
-        <form action={formAction} className="space-y-4 px-5 py-5 sm:px-6">
+        <form action={formAction} className="space-y-5 px-6 py-6 sm:px-8 sm:py-7">
           <input type="hidden" name="categoryId" value={category?._id || ""} />
           <div>
             <label htmlFor="category-name" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">Category name <span className="text-rose-500">*</span></label>
