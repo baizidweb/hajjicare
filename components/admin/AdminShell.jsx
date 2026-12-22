@@ -76,8 +76,15 @@ export default function AdminShell({ children }) {
         </div>
       </aside>
 
-      <div className={`min-h-screen min-w-0 transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}>
-        <Topbar pageTitle={pageTitle} collapsed={collapsed} mobileOpen={mobileOpen} onToggle={handleSidebarToggle} />
+      <div
+        className={`min-h-screen min-w-0 transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}
+      >
+        <Topbar
+          pageTitle={pageTitle}
+          collapsed={collapsed}
+          mobileOpen={mobileOpen}
+          onToggle={handleSidebarToggle}
+        />
 
         <main className="min-h-[calc(100vh-72px)] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {children}
