@@ -5,19 +5,28 @@ import { useRouter, useSearchParams } from "next/navigation";
 import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
 import {
   ArrowLeft,
+  Check,
+  ChevronDown,
   CirclePlus,
   FolderTree,
   Image as ImageIcon,
+  LoaderCircle,
   Pencil,
   Plus,
   Search,
   ShieldAlert,
   Trash2,
+  X,
 } from "lucide-react";
 import {
   deleteCategoryAction,
   toggleCategoryStatusAction,
 } from "@/actions/category-actions";
+
+const initialActionState = {
+  success: false,
+  message: "",
+};
 
 function StatusBadge({ active }) {
   return (
