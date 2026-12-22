@@ -224,7 +224,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                 aria-expanded={!collapsed && isExpanded}
                 className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] bg-transparent text-white hover:bg-white/[0.05] ${collapsed ? "justify-center px-0" : "px-3"}`}
               >
-                <GroupIcon className="size-[18px] shrink-0 text-white transition-colors group-hover:text-white" strokeWidth={1.8} />
+                <span className="flex w-6 shrink-0 items-center justify-center"><GroupIcon className="size-[18px] text-white transition-colors group-hover:text-white" strokeWidth={1.8} /></span>
                 {collapsed ? (
                   <span className="pointer-events-none invisible absolute left-full top-1/2 z-[70] ml-3 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#073B2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
                     {group.label}
@@ -241,7 +241,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
               {!collapsed ? (
                 <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
-                    <div className="ml-[21px] border-l border-white/25">
+                    <div className="ml-6 border-l border-white/25">
                       {group.items.map((item) => {
                         const active = isNavItemActive(item.href, pathname, searchParams);
 
