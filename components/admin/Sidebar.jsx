@@ -40,7 +40,7 @@ import {
   Mail,
 } from "lucide-react";
 
-const navigation = [
+export const navigation = [
   {
     label: "Dashboard",
     icon: LayoutDashboard,
@@ -151,7 +151,7 @@ const navigation = [
   },
 ];
 
-function getPath(href) {
+export function getPath(href) {
   return href.split("?")[0];
 }
 
