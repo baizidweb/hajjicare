@@ -15,7 +15,7 @@ export default function Breadcrumb({ navigation = [] }) {
     .filter((item) => pathname === item.path || (item.path !== "/admin" && pathname.startsWith(item.path + "/")))
     .sort((a, b) => b.path.length - a.path.length)[0];
 
-  const items = [];
+  const items = pathname === "/admin" ? [{ label: "Dashboard" }] : [];
   if (pathname !== "/admin") {
     items.push({ label: "Dashboard", href: "/admin" });
     if (matchingItem) {
