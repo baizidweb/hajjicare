@@ -26,7 +26,6 @@ import {
   MessageSquareWarning,
   Package,
   PanelLeftClose,
-  Palette,
   ReceiptText,
   RotateCcw,
   Search,
@@ -61,7 +60,7 @@ const navigation = [
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Brands", href: "/admin/brands", icon: Tags },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-      { label: "Import / Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
+      { label: "Import & Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
       { label: "Bundles", href: "/admin/catalog/bundles", icon: Layers },
       { label: "Reviews", href: "/admin/reviews", icon: Star },
       { label: "Media", href: "/admin/media", icon: Image },
@@ -85,7 +84,7 @@ const navigation = [
     label: "Customers",
     icon: Users,
     items: [
-      { label: "All Customers", href: "/admin/customers", icon: Users },
+      { label: "Customers", href: "/admin/customers", icon: Users },
       { label: "Addresses", href: "/admin/customers/addresses", icon: MapPinned },
       { label: "Complaints", href: "/admin/customers/complaints", icon: MessageSquareWarning },
       { label: "Wishlists", href: "/admin/customers/wishlists", icon: Star },
@@ -120,7 +119,7 @@ const navigation = [
       { label: "Performance", href: "/admin/reports/performance", icon: Activity },
       { label: "Insights", href: "/admin/reports/insights", icon: Activity },
       { label: "Inventory", href: "/admin/reports/inventory", icon: Boxes },
-      { label: "Customers", href: "/admin/reports/customers", icon: Users },
+      { label: "Customer Reports", href: "/admin/reports/customers", icon: Users },
     ],
   },
   {
@@ -141,7 +140,7 @@ const navigation = [
       { label: "Manager Users", href: "/admin/users?type=manager", icon: UserCog },
       { label: "Delivery Staff", href: "/admin/users?type=delivery", icon: Truck },
       { label: "Roles & Permissions", href: "/admin/users/roles", icon: ShieldCheck },
-      { label: "Audit Log", href: "/admin/users/audit-log", icon: FileClock },
+      { label: "Activity Log", href: "/admin/users/audit-log", icon: FileClock },
     ],
   },
   {
@@ -152,7 +151,7 @@ const navigation = [
       { label: "General", href: "/admin/settings", icon: Settings },
       { label: "Tax", href: "/admin/settings/tax", icon: ReceiptText },
       { label: "Integrations", href: "/admin/settings/integrations", icon: Layers },
-      { label: "Templates", href: "/admin/settings/templates", icon: Mail },
+      { label: "Email Templates", href: "/admin/settings/templates", icon: Mail },
       { label: "SEO", href: "/admin/settings/seo", icon: Globe },
     ],
   },
@@ -181,7 +180,7 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
+      className="flex h-[72px] shrink-0 items-center gap-3 px-5"
       aria-label="HajjiCare admin home"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#4F46E5]">
@@ -216,7 +215,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-2 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-4 border-t border-white/10 pt-4" : ""}`}
+              className={`mb-1.5 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 pt-1" : ""}`}
               key={group.label}
             >
               <button
@@ -231,10 +230,10 @@ function SidebarContent({ collapsed, onNavigate }) {
                 }}
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden border-l-[3px] px-3 text-left text-[13px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md px-3 text-left text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                   groupIsActive
-                    ? "border-white bg-white/10 text-white"
-                    : "border-transparent text-indigo-100 hover:border-white/40 hover:bg-white/8 hover:text-white"
+                    ? "bg-white/12 text-white"
+                    : "text-indigo-100 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <GroupIcon className="size-[18px] shrink-0" strokeWidth={1.8} />
@@ -251,7 +250,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-[17px] mt-1 space-y-0.5 border-l border-white/15 py-1 pl-3">
+                    <div className="ml-2 mt-1 space-y-0.5 py-1 pl-2">
                       {group.items.map((item) => {
                         const ItemIcon = item.icon;
                         const itemPath = getPath(item.href);
@@ -265,15 +264,15 @@ function SidebarContent({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex min-h-9 items-center gap-2.5 border-l-[3px] px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
-                                ? " -ml-[16px] border-white bg-white/12 pl-[25px] text-white"
-                                : " -ml-[16px] border-transparent pl-[25px] text-indigo-100/85 hover:border-white/40 hover:bg-white/8 hover:text-white"
+                                ? "bg-white/15 text-white"
+                                : "text-indigo-100/85 hover:bg-white/8 hover:text-white"
                             }`}
                           >
                             <ItemIcon className="size-4 shrink-0 opacity-85" strokeWidth={1.8} />
                             <span className="min-w-0">{item.label}</span>
-                            {active ? <ChevronRight className="ml-auto size-3.5 shrink-0 text-indigo-200" /> : null}
+                            {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-white" /> : null}
                           </Link>
                         );
                       })}
@@ -286,7 +285,7 @@ function SidebarContent({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 p-3">
+      <div className="shrink-0 p-3">
         <Link
           href="/"
           target="_blank"
