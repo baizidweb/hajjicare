@@ -23,7 +23,13 @@ export default function AdminFormModal({
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
 
     let revealFrame = 0;
     const frame = window.requestAnimationFrame(() => {
@@ -63,6 +69,7 @@ export default function AdminFormModal({
       if (revealFrame) window.cancelAnimationFrame(revealFrame);
       if (closeTimer.current) window.clearTimeout(closeTimer.current);
       document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
@@ -80,7 +87,7 @@ export default function AdminFormModal({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-350 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm transition-[opacity,backdrop-filter] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "opacity-100" : "opacity-0"}`}
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && requestClose()}
     >
@@ -89,7 +96,7 @@ export default function AdminFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-form-modal-title"
-        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-md border border-store-border bg-store-surface will-change-[transform,opacity] transition-[opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isVisible ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-[0.94] opacity-0"}`}
+        className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-md border border-store-border bg-store-surface transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
       >
         <div className="flex items-start justify-between border-b border-store-border-muted px-5 py-4 sm:px-6">
           <div>
