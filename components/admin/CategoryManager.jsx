@@ -27,8 +27,8 @@ const initialActionState = { success: false, message: "" };
 
 function StatusBadge({ active }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-emerald-50 text-emerald-700" : "bg-store-surface-muted text-store-muted"}`}>
-      <span className={`size-1.5 rounded-full ${active ? "bg-emerald-500" : "bg-slate-400"}`} />
+    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-store-primary/10 text-store-primary" : "bg-store-surface-muted text-store-muted"}`}>
+      <span className={`size-1.5 rounded-full ${active ? "bg-store-primary" : "bg-store-muted"}`} />
       {active ? "Active" : "Inactive"}
     </span>
   );
@@ -180,12 +180,28 @@ export default function CategoryManager({ categories }) {
     });
   }, [categories, query, filter]);
 
-  const stats = useMemo(() => ({
-    total: categories.length,
-    active: categories.filter((item) => item.isActive).length,
-    inactive: categories.filter((item) => !item.isActive).length,
-    products: categories.reduce((sum, item) => sum + item.productCount, 0),
-  }), [categories]);
+  const stats = useMemo(() => {
+    const total = categories.length;
+    const active = categories.filter((item) => item.isActive).length;
+    const inactive = total - active;
+    const topLevel = categories.filter((item) => !item.parent).length;
+    const subcategories = total - topLevel;
+    const categoriesWithProducts = categories.filter((item) => item.productCount > 0).length;
+
+    return {
+      total,
+      active,
+      inactive,
+      topLevel,
+      subcategories,
+      products: categories.reduce((sum, item) => sum + item.productCount, 0),
+      categoriesWithProducts,
+      activeRate: total ? Math.round((active / total) * 100) : 0,
+      inactiveRate: total ? Math.round((inactive / total) * 100) : 0,
+      productCoverage: total ? Math.round((categoriesWithProducts / total) * 100) : 0,
+      topLevelRate: total ? Math.round((topLevel / total) * 100) : 0,
+    };
+  }, [categories]);
 
   const parentNames = new Map(categories.map((item) => [item._id, item.name]));
 
@@ -216,20 +232,75 @@ export default function CategoryManager({ categories }) {
 
       <section className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Category statistics">
         {[
-          { label: "Total categories", value: stats.total, note: "Across all levels", icon: FolderTree, tint: "bg-store-primary/10 text-store-primary" },
-          { label: "Active", value: stats.active, note: "Visible in storefront", icon: Check, tint: "bg-emerald-50 text-emerald-600" },
-          { label: "Inactive", value: stats.inactive, note: "Hidden from storefront", icon: ShieldAlert, tint: "bg-amber-50 text-amber-600" },
-          { label: "Assigned products", value: stats.products, note: "Products in these categories", icon: ImageIcon, tint: "bg-sky-50 text-sky-600" },
+          {
+            label: "Total categories",
+            value: stats.total,
+            note: `${stats.topLevel} top-level · ${stats.subcategories} subcategories`,
+            icon: FolderTree,
+            tint: "bg-store-primary/10 text-store-primary",
+            progress: stats.topLevelRate,
+            progressLabel: "Top-level share",
+          },
+          {
+            label: "Active categories",
+            value: stats.active,
+            note: `${stats.activeRate}% of categories visible in storefront`,
+            icon: Check,
+            tint: "bg-store-primary/10 text-store-primary",
+            progress: stats.activeRate,
+            progressLabel: "Active share",
+          },
+          {
+            label: "Inactive categories",
+            value: stats.inactive,
+            note: `${stats.inactiveRate}% currently hidden from storefront`,
+            icon: ShieldAlert,
+            tint: "bg-store-accent/20 text-brand-bronze",
+            progress: stats.inactiveRate,
+            progressLabel: "Inactive share",
+          },
+          {
+            label: "Assigned products",
+            value: stats.products,
+            note: `${stats.categoriesWithProducts} categories contain products`,
+            icon: ImageIcon,
+            tint: "bg-store-primary/10 text-store-primary",
+            progress: stats.productCoverage,
+            progressLabel: "Category coverage",
+          },
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <article key={item.label} className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-store-muted">{item.label}</p>
-                <span className={`flex size-9 items-center justify-center rounded-md ${item.tint}`}><Icon size={17} /></span>
+            <article key={item.label} className="rounded-md border border-store-border bg-store-surface p-4 transition-colors hover:border-store-primary/25 sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-store-muted">{item.label}</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-store-foreground">{item.value.toLocaleString()}</p>
+                </div>
+                <span className={`flex size-10 shrink-0 items-center justify-center rounded-md ${item.tint}`}>
+                  <Icon size={18} strokeWidth={1.8} />
+                </span>
               </div>
-              <p className="mt-3 text-2xl font-semibold tracking-tight text-store-foreground">{item.value.toLocaleString()}</p>
-              <p className="mt-1 text-[10px] text-store-muted">{item.note}</p>
+              <p className="mt-1 min-h-8 text-[10px] leading-4 text-store-muted">{item.note}</p>
+              <div className="mt-3">
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px]">
+                  <span className="text-store-muted">{item.progressLabel}</span>
+                  <span className="font-semibold tabular-nums text-store-text-secondary">{item.progress}%</span>
+                </div>
+                <div
+                  className="h-1.5 overflow-hidden rounded-md bg-store-surface-muted"
+                  role="progressbar"
+                  aria-label={item.progressLabel}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={item.progress}
+                >
+                  <div
+                    className="h-full rounded-md bg-store-primary transition-[width] duration-500"
+                    style={{ width: `${item.progress}%` }}
+                  />
+                </div>
+              </div>
             </article>
           );
         })}
