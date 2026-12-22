@@ -232,7 +232,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                     {group.label}
                   </span>
                 </span>
-                {!collapsed ? (
+                {!collapsed && (
                   <ChevronDown className={`ml-auto size-4 shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : "rotate-0"}`} />
                 )}
               </button>
