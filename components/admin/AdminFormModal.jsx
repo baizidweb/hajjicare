@@ -98,17 +98,17 @@ export default function AdminFormModal({
         aria-labelledby="admin-form-modal-title"
         className={`max-h-[min(92vh,860px)] w-full ${maxWidth} overflow-y-auto rounded-lg border border-store-border bg-store-surface transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${isVisible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}
       >
-        <div className="flex items-start justify-between border-b border-store-border-muted px-6 py-5 sm:px-8 sm:py-6">
+        <div className="flex items-start justify-between px-6 pt-6 pb-2 sm:px-8 sm:pt-8">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">{eyebrow}</p>
-            <h2 id="admin-form-modal-title" className="mt-1 text-lg font-semibold text-store-foreground">{title}</h2>
-            {description && <p className="mt-1 text-xs text-store-muted">{description}</p>}
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-store-primary">{eyebrow}</p>
+            <h2 id="admin-form-modal-title" className="mt-2 text-xl font-semibold tracking-tight text-store-foreground">{title}</h2>
+            {description && <p className="mt-1.5 max-w-[38ch] text-sm leading-5 text-store-muted">{description}</p>}
           </div>
           <button
             type="button"
             onClick={requestClose}
             aria-label="Close dialog"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-surface-muted hover:text-store-text-secondary"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-store-border-muted bg-store-surface text-store-muted transition-colors hover:border-store-border hover:bg-store-surface-muted hover:text-store-foreground"
           >
             <X size={18} />
           </button>
