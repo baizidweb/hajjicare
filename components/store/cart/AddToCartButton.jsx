@@ -7,8 +7,10 @@ import { useCart } from "@/components/store/cart/CartProvider";
 export default function AddToCartButton({ product, view = "grid" }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
+  const outOfStock = Number.isFinite(Number(product.stock)) && Number(product.stock) <= 0;
 
   function handleAdd() {
+    if (outOfStock) return;
     addItem({
       productId: String(product._id),
       name: product.name,
@@ -22,9 +24,9 @@ export default function AddToCartButton({ product, view = "grid" }) {
   }
 
   return (
-    <button type="button" onClick={handleAdd} className={"mt-3 inline-flex h-9 items-center justify-center gap-2 rounded-md border px-3 text-xs font-semibold transition-colors " + (view === "list" ? "w-fit" : "w-full") + (added ? " border-store-primary bg-store-primary text-white" : " border-store-primary/25 bg-white text-store-primary hover:bg-store-primary hover:text-white")}>
+    <button type="button" onClick={handleAdd} disabled={outOfStock} className={"mt-3 inline-flex h-9 items-center justify-center gap-2 rounded-md border px-3 text-xs font-semibold transition-colors " + (view === "list" ? "w-fit" : "w-full") + (outOfStock ? " cursor-not-allowed border-store-border bg-store-surface-muted text-store-muted" : added ? " border-store-primary bg-store-primary text-white" : " border-store-primary/25 bg-white text-store-primary hover:bg-store-primary hover:text-white")}>
       {added ? <Check size={14} /> : <ShoppingCart size={14} />}
-      {added ? "Added to cart" : "Add to cart"}
+      {outOfStock ? "Out of stock" : added ? "Added to cart" : "Add to cart"}
     </button>
   );
 }
