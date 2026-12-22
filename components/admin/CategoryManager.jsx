@@ -4,6 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  ArrowLeft,
   Check,
   ChevronDown,
   CirclePlus,
@@ -217,20 +218,30 @@ export default function CategoryManager({ categories }) {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <section className="flex flex-col justify-between gap-4 border-b border-store-border pb-5 sm:flex-row sm:items-end">
+      <div className="mb-2">
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-store-muted transition-colors hover:bg-store-surface-muted hover:text-store-primary"
+        >
+          <ArrowLeft size={15} />
+          Back
+        </button>
+      </div>
+      <section className="flex flex-col justify-between gap-2 border-b border-store-border pb-3 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-store-primary">
-            <FolderTree size={14} /> Catalog / Categories
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-store-primary">
+            <FolderTree size={13} /> Catalog / Categories
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-store-foreground sm:text-[28px]">Categories</h1>
-          <p className="mt-1.5 max-w-2xl text-sm leading-6 text-store-muted">Build a clear product hierarchy and keep your storefront navigation organized.</p>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">Categories</h1>
+          <p className="mt-1 max-w-2xl text-xs leading-5 text-store-muted">Build a clear product hierarchy and keep your storefront navigation organized.</p>
         </div>
         <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
           <Plus size={16} /> Add category
         </button>
       </section>
 
-      <section className="mt-6 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
+      <section className="mt-3 grid gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
         {[
           {
             label: "Total Categories",
@@ -283,35 +294,35 @@ export default function CategoryManager({ categories }) {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <article key={item.label} className={`relative overflow-hidden rounded-md border p-4 transition-colors duration-200 hover:border-store-primary/35 sm:p-5 ${item.tone}`}>
+            <article key={item.label} className={`relative overflow-hidden rounded-md border p-3 transition-colors duration-200 hover:border-store-primary/35 sm:p-3.5 ${item.tone}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-store-text-secondary">{item.label}</p>
-                  <p className="mt-2 text-[28px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">
+                  <p className="mt-1.5 text-2xl font-semibold leading-none tracking-tight tabular-nums text-store-foreground">
                     {item.value.toLocaleString()}
                   </p>
                 </div>
-                <span className={`flex size-11 shrink-0 items-center justify-center rounded-md ${item.iconTone}`}>
-                  <Icon size={20} strokeWidth={1.8} />
+                <span className={`flex size-9 shrink-0 items-center justify-center rounded-md ${item.iconTone}`}>
+                  <Icon size={18} strokeWidth={1.8} />
                 </span>
               </div>
 
-              <div className="mt-4 flex items-end justify-between gap-3">
+              <div className="mt-2.5 flex items-end justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate text-[10px] font-medium text-store-text-secondary">{item.note}</p>
                   <p className="mt-1 text-[10px] text-store-muted">{item.progressLabel}: <span className="font-semibold tabular-nums text-store-text-secondary">{item.share}%</span></p>
                 </div>
-                <div className="flex h-9 w-[88px] shrink-0 items-end gap-1" aria-hidden="true">
+                <div className="flex h-7 w-[76px] shrink-0 items-end gap-1" aria-hidden="true">
                   {[0.35, 0.55, 0.42, 0.72, 0.58, 0.84, 1].map((height, index) => (
                     <span
                       key={index}
                       className={`w-full rounded-t-sm opacity-80 ${item.accent}`}
-                      style={{ height: `${Math.max(4, height * Math.max(item.share, 8) / 100 * 36)}px` }}
+                      style={{ height: `${Math.max(4, height * Math.max(item.share, 8) / 100 * 28)}px` }}
                     />
                   ))}
                 </div>
               </div>
-              <div className="mt-3 h-1 overflow-hidden rounded-md bg-white/80">
+              <div className="mt-2 h-1 overflow-hidden rounded-md bg-white/80">
                 <div className={`h-full rounded-md ${item.accent} transition-[width] duration-500`} style={{ width: `${item.progress}%` }} />
               </div>
             </article>
@@ -319,7 +330,7 @@ export default function CategoryManager({ categories }) {
         })}
       </section>
 
-      <section className="mt-6 overflow-hidden rounded-md border border-store-border bg-store-surface">
+      <section className="mt-4 overflow-hidden rounded-md border border-store-border bg-store-surface">
         <div className="flex flex-col gap-3 border-b border-store-border-muted p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
             <h2 className="text-sm font-semibold text-store-foreground">All categories</h2>
