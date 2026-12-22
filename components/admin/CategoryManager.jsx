@@ -230,76 +230,89 @@ export default function CategoryManager({ categories }) {
         </button>
       </section>
 
-      <section className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Category statistics">
+      <section className="mt-6 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
         {[
           {
-            label: "Total categories",
+            label: "Total Categories",
             value: stats.total,
             note: `${stats.topLevel} top-level · ${stats.subcategories} subcategories`,
             icon: FolderTree,
-            tint: "bg-store-primary/10 text-store-primary",
+            tone: "border-blue-200/70 bg-blue-50/55",
+            iconTone: "bg-blue-100 text-blue-700",
+            accent: "bg-blue-600",
             progress: stats.topLevelRate,
-            progressLabel: "Top-level share",
+            progressLabel: "Top-level categories",
+            share: stats.topLevelRate,
           },
           {
-            label: "Active categories",
+            label: "Active Categories",
             value: stats.active,
-            note: `${stats.activeRate}% of categories visible in storefront`,
+            note: "Visible in your storefront",
             icon: Check,
-            tint: "bg-store-primary/10 text-store-primary",
+            tone: "border-emerald-200/70 bg-emerald-50/55",
+            iconTone: "bg-emerald-100 text-emerald-700",
+            accent: "bg-emerald-600",
             progress: stats.activeRate,
             progressLabel: "Active share",
+            share: stats.activeRate,
           },
           {
-            label: "Inactive categories",
+            label: "Inactive Categories",
             value: stats.inactive,
-            note: `${stats.inactiveRate}% currently hidden from storefront`,
+            note: "Currently hidden from storefront",
             icon: ShieldAlert,
-            tint: "bg-store-accent/20 text-brand-bronze",
+            tone: "border-violet-200/70 bg-violet-50/55",
+            iconTone: "bg-violet-100 text-violet-700",
+            accent: "bg-violet-600",
             progress: stats.inactiveRate,
             progressLabel: "Inactive share",
+            share: stats.inactiveRate,
           },
           {
-            label: "Assigned products",
+            label: "Assigned Products",
             value: stats.products,
-            note: `${stats.categoriesWithProducts} categories contain products`,
+            note: `${stats.categoriesWithProducts} categories have products`,
             icon: ImageIcon,
-            tint: "bg-store-primary/10 text-store-primary",
+            tone: "border-amber-200/70 bg-amber-50/55",
+            iconTone: "bg-amber-100 text-amber-700",
+            accent: "bg-amber-600",
             progress: stats.productCoverage,
             progressLabel: "Category coverage",
+            share: stats.productCoverage,
           },
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <article key={item.label} className="rounded-md border border-store-border bg-store-surface p-4 transition-colors hover:border-store-primary/25 sm:p-5">
+            <article key={item.label} className={`relative overflow-hidden rounded-md border p-4 transition-colors duration-200 hover:border-store-primary/35 sm:p-5 ${item.tone}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-store-muted">{item.label}</p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-store-foreground">{item.value.toLocaleString()}</p>
+                  <p className="text-xs font-medium text-store-text-secondary">{item.label}</p>
+                  <p className="mt-2 text-[28px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">
+                    {item.value.toLocaleString()}
+                  </p>
                 </div>
-                <span className={`flex size-10 shrink-0 items-center justify-center rounded-md ${item.tint}`}>
-                  <Icon size={18} strokeWidth={1.8} />
+                <span className={`flex size-11 shrink-0 items-center justify-center rounded-md ${item.iconTone}`}>
+                  <Icon size={20} strokeWidth={1.8} />
                 </span>
               </div>
-              <p className="mt-1 min-h-8 text-[10px] leading-4 text-store-muted">{item.note}</p>
-              <div className="mt-3">
-                <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px]">
-                  <span className="text-store-muted">{item.progressLabel}</span>
-                  <span className="font-semibold tabular-nums text-store-text-secondary">{item.progress}%</span>
+
+              <div className="mt-4 flex items-end justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-[10px] font-medium text-store-text-secondary">{item.note}</p>
+                  <p className="mt-1 text-[10px] text-store-muted">{item.progressLabel}: <span className="font-semibold tabular-nums text-store-text-secondary">{item.share}%</span></p>
                 </div>
-                <div
-                  className="h-1.5 overflow-hidden rounded-md bg-store-surface-muted"
-                  role="progressbar"
-                  aria-label={item.progressLabel}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={item.progress}
-                >
-                  <div
-                    className="h-full rounded-md bg-store-primary transition-[width] duration-500"
-                    style={{ width: `${item.progress}%` }}
-                  />
+                <div className="flex h-9 w-[88px] shrink-0 items-end gap-1" aria-hidden="true">
+                  {[0.35, 0.55, 0.42, 0.72, 0.58, 0.84, 1].map((height, index) => (
+                    <span
+                      key={index}
+                      className={`w-full rounded-t-sm opacity-80 ${item.accent}`}
+                      style={{ height: `${Math.max(4, height * Math.max(item.share, 8) / 100 * 36)}px` }}
+                    />
+                  ))}
                 </div>
+              </div>
+              <div className="mt-3 h-1 overflow-hidden rounded-md bg-white/80">
+                <div className={`h-full rounded-md ${item.accent} transition-[width] duration-500`} style={{ width: `${item.progress}%` }} />
               </div>
             </article>
           );
