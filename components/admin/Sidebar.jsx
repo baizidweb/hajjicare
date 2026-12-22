@@ -193,7 +193,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
   function showTooltip(event, label) {
     if (!collapsed) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    setTooltip({ label, top: rect.top + rect.height / 2 });
+    setTooltip({ label, top: Math.min(Math.max(rect.top + rect.height / 2, 24), window.innerHeight - 24) });
   }
 
   return (
@@ -279,16 +279,15 @@ export default function Sidebar({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      {collapsed ? (
+      {collapsed && tooltip ? (
         <div
           role="tooltip"
-          aria-hidden={!tooltip}
-          className={`pointer-events-none fixed z-[100] flex -translate-y-1/2 items-center rounded-sm border border-white bg-[#0B5B3B] px-2 py-1 text-[12px] font-semibold tracking-wide text-white transition-[opacity,transform] duration-150 ease-out ${tooltip ? "translate-x-0 scale-100 opacity-100" : "-translate-x-1 scale-95 opacity-0"}`}
-          style={{ left: 84, top: tooltip?.top ?? 0 }}
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-sm border border-white bg-[#0B5B3B] px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
+          style={{ left: 84, top: tooltip.top }}
         >
           <span className="absolute -left-[8px] top-1/2 size-0 -translate-y-1/2 border-y-[7px] border-r-[8px] border-y-transparent border-r-white" aria-hidden="true" />
           <span className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-[#0B5B3B]" aria-hidden="true" />
-          {tooltip?.label ?? ""}
+          {tooltip.label}
         </div>
       ) : null}
 
