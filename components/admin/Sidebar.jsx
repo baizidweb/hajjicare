@@ -260,7 +260,7 @@ export default function Sidebar({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-md border-l-2 px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-2 px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "border-[#C8A96B] bg-transparent text-[#E7D6B2]"
                                 : "border-transparent bg-transparent text-white/70 hover:border-[#C8A96B] hover:text-[#E7D6B2]"
