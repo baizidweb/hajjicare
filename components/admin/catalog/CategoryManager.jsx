@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import {
   Check,
   ChevronDown,
@@ -134,15 +135,17 @@ export default function CategoryManager({ categories }) {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <section className="flex flex-col justify-between gap-2 border-b border-store-border pb-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">Categories</h1>
-          <p className="mt-1 max-w-2xl text-xs leading-5 text-store-muted">Build a clear product hierarchy and keep your storefront navigation organized.</p>
-        </div>
-        <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
-          <Plus size={16} /> Add category
-        </button>
-      </section>
+      <AdminPageHeader
+        eyebrow="Catalog management"
+        title="Categories"
+        description="Build a clear product hierarchy and keep your storefront navigation organized."
+        icon={FolderTree}
+        action={
+          <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
+            <Plus size={16} /> Add category
+          </button>
+        }
+      />
 
       <section className="mt-3 grid gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
         {[
