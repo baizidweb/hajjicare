@@ -182,7 +182,6 @@ function Brand({ collapsed }) {
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
         <span className="block text-[15px] font-semibold tracking-wide text-white">HajjiCare</span>
-        <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#E7D6B2]">Admin workspace</span>
       </span>
     </Link>
   );
