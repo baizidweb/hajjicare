@@ -50,8 +50,6 @@ function IslamicCornerPattern({ className = "" }) {
 export default function AdminNotFound() {
   return (
     <section className="relative flex min-h-[calc(100svh-136px)] items-center justify-center overflow-hidden rounded-lg border border-[#0B5B3B]/10 bg-white px-5 py-12 sm:px-10">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B5B3B] via-[#C8A96B] to-[#0B5B3B]" />
-
       <IslamicCornerPattern className="pointer-events-none absolute -right-20 -top-20 size-64 rotate-12 opacity-[0.22] sm:-right-14 sm:-top-16 sm:size-80" />
       <IslamicCornerPattern className="pointer-events-none absolute -bottom-24 -left-24 size-56 -rotate-12 opacity-[0.16] sm:-bottom-20 sm:-left-20 sm:size-72" />
 
