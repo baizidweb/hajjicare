@@ -183,12 +183,12 @@ function Brand({ collapsed }) {
       className="flex h-[72px] shrink-0 items-center gap-3 px-5"
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#4F46E5]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-lg font-bold text-[#0B5B3B]">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
         <span className="block text-[15px] font-semibold tracking-wide text-white">HajjiCare</span>
-        <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-indigo-200">Admin workspace</span>
+        <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#E7D6B2]">Admin workspace</span>
       </span>
     </Link>
   );
@@ -207,7 +207,7 @@ function SidebarContent({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="admin-scrollbar flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-color:rgba(255,255,255,0.38)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/30 hover:[&::-webkit-scrollbar-thumb]:bg-white/50" aria-label="Admin navigation">
+      <nav className="admin-scrollbar flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-color:#C8A96B_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#C8A96B]/70 hover:[&::-webkit-scrollbar-thumb]:bg-[#C8A96B]" aria-label="Admin navigation">
         {navigation.map((group, index) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -215,7 +215,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-2 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 border-t border-white/10 pt-3" : ""}`}
+              className={`mb-1.5 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 pt-2" : ""}`}
               key={group.label}
             >
               <button
@@ -230,10 +230,10 @@ function SidebarContent({ collapsed, onNavigate }) {
                 }}
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border-0 px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${
                   groupIsActive
-                    ? "border-white/25 bg-white/12 text-white"
-                    : "border-white/10 text-indigo-100 hover:border-white/25 hover:bg-white/8 hover:text-white"
+                    ? "bg-white/12 text-white"
+                    : "bg-transparent text-white/85 hover:bg-white/8 hover:text-white"
                 } ${collapsed ? "justify-center" : ""}`}
               >
                 <GroupIcon className="size-[18px] shrink-0" strokeWidth={1.8} />
@@ -267,12 +267,12 @@ function SidebarContent({ collapsed, onNavigate }) {
                             className={`flex min-h-9 items-center gap-3 rounded-md px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "bg-white/15 text-white"
-                                : "text-indigo-100/85 hover:bg-white/8 hover:text-white"
+                                : "text-white/80 hover:bg-white/8 hover:text-white"
                             }`}
                           >
                             <ItemIcon className="size-[15px] shrink-0 opacity-90" strokeWidth={1.9} />
                             <span className="min-w-0">{item.label}</span>
-                            {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-white" /> : null}
+                            {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-[#C8A96B]" /> : null}
                           </Link>
                         );
                       })}
@@ -289,7 +289,7 @@ function SidebarContent({ collapsed, onNavigate }) {
         <Link
           href="/"
           target="_blank"
-          className={`flex h-11 items-center gap-3 px-3 text-[13px] font-medium text-indigo-100 transition-colors hover:bg-white/8 hover:text-white ${collapsed ? "justify-center" : ""}`}
+          className={`flex h-11 items-center gap-3 px-3 text-[13px] font-medium text-white/85 transition-colors hover:bg-white/8 hover:text-white ${collapsed ? "justify-center" : ""}`}
           title={collapsed ? "View storefront" : undefined}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
@@ -350,9 +350,9 @@ export default function AdminShell({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F6FA] text-slate-800">
+    <div className="min-h-screen bg-[#F7F8F5] text-slate-800">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#4F46E5] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0B5B3B] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
       >
         <SidebarContent collapsed={collapsed} />
       </aside>
@@ -365,7 +365,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#4F46E5] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-[#0B5B3B] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >
@@ -375,7 +375,7 @@ export default function AdminShell({ children }) {
       </aside>
 
       <div className={`min-h-screen min-w-0 transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}>
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#0B5B3B]/10 bg-white/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -383,7 +383,7 @@ export default function AdminShell({ children }) {
               aria-label="Toggle sidebar"
               aria-expanded={mobileOpen}
               aria-controls="admin-mobile-sidebar"
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:border-indigo-200 hover:bg-indigo-50 hover:text-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:scale-95"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#0B5B3B]/15 bg-white text-[#0B5B3B] transition-all duration-200 hover:border-[#C8A96B] hover:bg-[#F7F8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 active:scale-95"
             >
               <span className="relative flex size-5 items-center justify-center">
                 <Menu className={`absolute size-5 transition-all duration-200 md:hidden ${mobileOpen ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
@@ -413,14 +413,14 @@ export default function AdminShell({ children }) {
             <button
               type="button"
               aria-label="Notifications"
-              className="relative flex size-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="relative flex size-10 cursor-pointer items-center justify-center rounded-lg text-[#0B5B3B]/70 transition-colors hover:bg-[#F7F8F5] hover:text-[#0B5B3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B]"
             >
               <Bell className="size-[19px]" strokeWidth={1.8} />
               <span className="absolute right-[9px] top-[9px] size-1.5 rounded-full bg-rose-500 ring-2 ring-white" />
             </button>
 
-            <div className="ml-1 flex items-center gap-2 border-l border-slate-200 pl-3 sm:pl-4">
-              <span className="flex size-9 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-[#4F46E5] ring-1 ring-indigo-100">AD</span>
+            <div className="ml-1 flex items-center gap-2 border-l border-[#0B5B3B]/10 pl-3 sm:pl-4">
+              <span className="flex size-9 items-center justify-center rounded-full bg-[#F7F8F5] text-xs font-semibold text-[#0B5B3B] ring-1 ring-[#C8A96B]/30">AD</span>
               <div className="hidden min-w-0 sm:block">
                 <p className="text-xs font-semibold text-slate-700">Admin</p>
                 <p className="mt-0.5 text-[10px] text-slate-400">Workspace</p>
