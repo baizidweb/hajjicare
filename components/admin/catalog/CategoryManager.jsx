@@ -4,6 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
+import Pagination from "@/components/shared/Pagination";
 import {
   Check,
   ChevronDown,
@@ -82,6 +83,8 @@ export default function CategoryManager({ categories }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const roots = categories.filter((item) => !item.parent);
+  const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
+  const pageSize = 10;
 
   useEffect(() => {
     if (searchParams.get("action") !== "create") return;
@@ -97,6 +100,8 @@ export default function CategoryManager({ categories }) {
       return matchesQuery && matchesFilter;
     });
   }, [categories, query, filter]);
+
+  const paginatedCategories = visibleCategories.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   const stats = useMemo(() => {
     const total = categories.length;
@@ -271,7 +276,7 @@ export default function CategoryManager({ categories }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
-                {visibleCategories.map((category) => (
+                {paginatedCategories.map((category) => (
                   <tr key={category._id} className="group transition-colors hover:bg-store-surface-muted">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
@@ -302,6 +307,7 @@ export default function CategoryManager({ categories }) {
             {!categories.length && <button type="button" onClick={openCreate} className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><CirclePlus size={14} /> Create first category</button>}
           </div>
         )}
+        <Pagination page={currentPage} totalPages={Math.ceil(visibleCategories.length / pageSize)} className="px-4 py-4" />
       </section>
 
       <p className="mt-3 text-[10px] leading-5 text-store-muted">Tip: Deactivate a category to hide it from the storefront without deleting its history. Categories assigned to products cannot be deleted.</p>
