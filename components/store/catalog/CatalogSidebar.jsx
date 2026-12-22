@@ -21,7 +21,7 @@ export default function CatalogSidebar({ categories = [], brands = [], maxPrice 
     router.push(pathname + (params.size ? "?" + params.toString() : ""), { scroll: false });
   }
 
-  function updatePrice() {
+  function updateAvailability(value) {\n    const params = new URLSearchParams(searchParams.toString());\n    if (value) params.set("availability", value);\n    else params.delete("availability");\n    params.delete("page");\n    router.push(pathname + (params.size ? "?" + params.toString() : ""), { scroll: false });\n    onClose?.();\n  }\n\n  function updatePrice() {
     const params = new URLSearchParams(searchParams.toString());
     if (price >= maxPrice) params.delete("maxPrice");
     else params.set("maxPrice", String(price));
@@ -49,6 +49,12 @@ export default function CatalogSidebar({ categories = [], brands = [], maxPrice 
         <input aria-label="Maximum price" type="range" min="0" max={maxPrice} step="100" value={price} onChange={(event) => setPrice(Number(event.target.value))} className="w-full cursor-pointer accent-store-primary" />
         <div className="mt-1 flex justify-between text-[10px] text-store-muted"><span>৳0</span><span>৳{maxPrice.toLocaleString("en-BD")}+</span></div>
         <button type="button" onClick={updatePrice} className="mt-3 h-8 rounded-md border border-store-primary px-3 text-xs font-semibold text-store-primary hover:bg-store-primary hover:text-white">Apply price</button>
+      </section>
+      <section className="border-t border-store-border-muted pt-5">
+        <h3 className="mb-3 text-sm font-semibold text-store-foreground">Availability</h3>
+        <select aria-label="Filter by availability" value={searchParams.get("availability") || ""} onChange={(event) => updateAvailability(event.target.value)} className="h-9 w-full cursor-pointer rounded-md border border-store-border bg-white px-2.5 text-xs text-store-text-secondary outline-none focus:border-store-primary">
+          <option value="">All products</option><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option>
+        </select>
       </section>
       <button type="button" onClick={() => router.push(pathname, { scroll: false })} className="text-xs font-semibold text-store-primary hover:underline">Clear all filters</button>
     </div>
