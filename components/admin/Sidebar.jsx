@@ -40,6 +40,7 @@ import {
   Megaphone,
   Layers,
   Mail,
+  Plus,
 } from "lucide-react";
 
 export const navigation = [
@@ -54,6 +55,7 @@ export const navigation = [
     items: [
       { label: "All Products", href: "/admin/products", icon: Package },
       { label: "Categories", href: "/admin/categories", icon: FolderTree },
+      { label: "Add New Category", href: "/admin/categories?action=create", icon: Plus },
       { label: "Brands", href: "/admin/brands", icon: Tags },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
       { label: "Import & Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
