@@ -174,7 +174,7 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className="relative flex h-[76px] shrink-0 items-center gap-3 border-b border-white/10 bg-black/[0.06] px-5"
+      className="relative flex h-[76px] shrink-0 items-center gap-3 bg-black/[0.06] px-5"
       aria-label="HajjiCare admin home"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
@@ -266,7 +266,7 @@ function SidebarContent({ collapsed, onNavigate }) {
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-white/10 bg-black/[0.05] p-3">
+      <div className="shrink-0 bg-black/[0.05] p-3">
         <Link
           href="/"
           target="_blank"
