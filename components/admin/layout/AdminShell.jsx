@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import Sidebar, { getPath, navigation } from "@/components/admin/Sidebar";
-import Topbar from "@/components/admin/Topbar";
+import Sidebar, { getPath, navigation } from "@/components/admin/layout/Sidebar";
+import Topbar from "@/components/admin/layout/Topbar";
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
