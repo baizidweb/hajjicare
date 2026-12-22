@@ -26,5 +26,5 @@ export default function Breadcrumb({ navigation = [] }) {
     pathname.slice(basePath.length).split("/").filter(Boolean).forEach((segment) => items.push({ label: formatSegment(segment) }));
   }
 
-  return <SharedBreadcrumb homeLabel="Dashboard" items={items} className="mb-5 min-w-0" />;
+  return <SharedBreadcrumb showHome={false} items={items} className="mb-5 min-w-0" />;
 }
