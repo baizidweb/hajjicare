@@ -52,9 +52,9 @@ export default function AdminShell({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8F5] text-slate-800">
+    <div className="min-h-screen bg-store-background text-store-foreground">
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#063F2C] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-brand-deep-green text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
       >
         <Sidebar collapsed={collapsed} />
       </aside>
@@ -67,7 +67,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-gradient-to-b from-[#0D6242] via-[#0B5B3B] to-[#08452F] text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-brand-deep-green text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >
@@ -86,7 +86,7 @@ export default function AdminShell({ children }) {
           onToggle={handleSidebarToggle}
         />
 
-        <main className="min-h-[calc(100vh-72px)] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="min-h-[calc(100vh-72px)] bg-store-background px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           {children}
         </main>
       </div>
