@@ -34,7 +34,7 @@ export default async function ProductPage({ params }) {
             <div className="mt-4 flex flex-wrap items-baseline gap-2"><span className="text-xl font-bold text-store-primary">{formatPrice(product.price)}</span>{hasDiscount ? <span className="text-sm text-store-muted line-through">{formatPrice(product.compareAtPrice)}</span> : null}</div>
             <p className="mt-4 text-sm leading-6 text-store-text-secondary">{product.description || "A thoughtfully selected essential from HajjiCare."}</p>
             <p className="mt-5 text-xs font-medium text-store-muted">{product.stock > 0 ? "In stock" : "Currently unavailable"}</p>
-            <div className="mt-5 max-w-xs">{product.stock > 0 ? <AddToCartButton product={{ ...product, _id: String(product._id) }} /> : null}</div>
+            <div className="mt-5 max-w-xs">{product.stock > 0 ? <AddToCartButton product={{ _id: String(product._id), name: product.name, slug: product.slug, price: product.price, images: product.images }} /> : null}</div>
           </div>
         </div>
       </div>
