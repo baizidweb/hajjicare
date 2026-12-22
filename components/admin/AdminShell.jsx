@@ -84,7 +84,7 @@ const navigation = [
     label: "Customers",
     icon: Users,
     items: [
-      { label: "Customers", href: "/admin/customers", icon: Users },
+      { label: "All Customers", href: "/admin/customers", icon: Users },
       { label: "Addresses", href: "/admin/customers/addresses", icon: MapPinned },
       { label: "Complaints", href: "/admin/customers/complaints", icon: MessageSquareWarning },
       { label: "Wishlists", href: "/admin/customers/wishlists", icon: Star },
@@ -207,7 +207,7 @@ function SidebarContent({ collapsed, onNavigate }) {
     <>
       <Brand collapsed={collapsed} />
 
-      <nav className="admin-scrollbar flex-1 overflow-y-auto px-3 py-4" aria-label="Admin navigation">
+      <nav className="admin-scrollbar flex-1 overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-color:rgba(255,255,255,0.38)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/30 hover:[&::-webkit-scrollbar-thumb]:bg-white/50" aria-label="Admin navigation">
         {navigation.map((group, index) => {
           const GroupIcon = group.icon;
           const isExpanded = expandedGroup === group.label;
@@ -215,7 +215,7 @@ function SidebarContent({ collapsed, onNavigate }) {
 
           return (
             <div
-              className={`mb-1.5 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 pt-1" : ""}`}
+              className={`mb-2 last:mb-0 ${index === 3 || index === 6 || index === 8 ? "mt-3 border-t border-white/10 pt-3" : ""}`}
               key={group.label}
             >
               <button
@@ -230,7 +230,7 @@ function SidebarContent({ collapsed, onNavigate }) {
                 }}
                 aria-expanded={!collapsed && isExpanded}
                 title={collapsed ? group.label : undefined}
-                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md px-3 text-left text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                className={`group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-md border px-3 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                   groupIsActive
                     ? "bg-white/12 text-white"
                     : "text-indigo-100 hover:bg-white/8 hover:text-white"
@@ -264,13 +264,13 @@ function SidebarContent({ collapsed, onNavigate }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`flex min-h-9 items-center gap-2.5 rounded-md px-3 py-2 text-[12px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
+                            className={`flex min-h-9 items-center gap-3 rounded-md px-3 py-2 text-[12px] font-medium tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${
                               active
                                 ? "bg-white/15 text-white"
                                 : "text-indigo-100/85 hover:bg-white/8 hover:text-white"
                             }`}
                           >
-                            <ItemIcon className="size-4 shrink-0 opacity-85" strokeWidth={1.8} />
+                            <ItemIcon className="size-[15px] shrink-0 opacity-90" strokeWidth={1.9} />
                             <span className="min-w-0">{item.label}</span>
                             {active ? <span className="ml-auto size-1.5 shrink-0 rounded-full bg-white" /> : null}
                           </Link>
