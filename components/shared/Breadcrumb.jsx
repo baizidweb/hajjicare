@@ -20,7 +20,7 @@ export default function Breadcrumb({ items = [], className = "", homeLabel = "Ho
                   <span>{item.label}</span>
                 </Link>
               ) : (
-                <span aria-current="page" className="truncate font-semibold text-store-foreground">{item.label}</span>
+                <span aria-current={current ? "page" : undefined} className={"truncate " + (current ? "font-semibold text-store-foreground" : "text-store-muted")}>{item.label}</span>
               )}
             </li>
           );
