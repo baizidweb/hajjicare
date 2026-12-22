@@ -8,6 +8,7 @@ export default function AdminFormModal({
   title,
   description,
   onClose,
+  closeRequest = false,
   children,
   maxWidth = "max-w-[560px]",
 }) {
@@ -72,6 +73,10 @@ export default function AdminFormModal({
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => onCloseRef.current?.(), 360);
   }
+
+  useEffect(() => {
+    if (closeRequest) requestClose();
+  }, [closeRequest]);
 
   return (
     <div
