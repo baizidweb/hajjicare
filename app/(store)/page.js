@@ -37,8 +37,8 @@ export default async function Home() {
     <main className="min-h-screen bg-store-background">
       <div className="store-container py-5 sm:py-8">
         <section className="relative isolate overflow-hidden rounded-md bg-gradient-to-r from-brand-deep-green via-store-primary to-[#14734D] px-5 py-10 text-white sm:px-9 sm:py-14 lg:px-12">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-24 size-72 rotate-12 rounded-[3rem] border-[26px] border-white/[0.06]" />
-          <div aria-hidden="true" className="pointer-events-none absolute right-36 -bottom-40 size-64 rotate-12 rounded-[2.5rem] border-[22px] border-white/[0.05]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-24 size-72 rotate-12 rounded-md border-[26px] border-white/[0.06]" />
+          <div aria-hidden="true" className="pointer-events-none absolute right-36 -bottom-40 size-64 rotate-12 rounded-md border-[22px] border-white/[0.05]" />
           <div className="relative max-w-2xl">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-store-accent">HajjiCare — Your trusted companion</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">Prepare for your sacred journey.</h1>
