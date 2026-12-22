@@ -4,14 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, ChevronDown, Menu, PanelLeftClose, Search, X } from "lucide-react";
 import Sidebar from "@/components/admin/Sidebar";
-import {
-  Bell,
-  Menu,
-  PanelLeftClose,
-  Search,
-  X,
-} from "lucide-react";
-
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
