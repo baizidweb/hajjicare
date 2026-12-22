@@ -16,7 +16,7 @@ export default function ProductCard({ product, view = "grid" }) {
 
   return (
     <article className={"group min-w-0 " + (view === "list" ? "flex gap-4 border-b border-store-border pb-4" : "")}>
-      <Link href={"/products/" + product.slug} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
+      <Link href={"/product/" + product.slug} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
         <div className={"relative overflow-hidden rounded-md border border-store-border bg-store-surface-muted " + (view === "list" ? "aspect-square w-28 shrink-0 sm:w-36" : "aspect-square")}>
           {image?.url ? (
             <Image src={image.url} alt={image.alt || product.name} fill unoptimized sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, (max-width: 1535px) 18vw, 15vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
