@@ -38,7 +38,7 @@ export default async function AdminDashboardPage() {
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">Your store, at a glance.</h2>
             <p className="mt-2 max-w-xl text-xs leading-6 text-white/75 sm:text-sm">Manage your catalog, keep navigation organized, and monitor the essentials from one place.</p>
           </div>
-          <Link href="/" target="_blank" className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
+          <Link href="/" target="_blank" className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">
             View storefront <ArrowUpRight size={15} />
           </Link>
         </div>
@@ -67,11 +67,11 @@ export default async function AdminDashboardPage() {
               <h3 className="text-sm font-semibold text-[#17211B]">Get your catalog ready</h3>
               <p className="mt-1 text-xs text-[#68736C]">A practical starting point for your store setup.</p>
             </div>
-            <span className="rounded-sm bg-[#E8F0EB] px-2.5 py-1 text-[10px] font-semibold text-[#0B5B3B]">Getting started</span>
+            <span className="rounded-md bg-[#E8F0EB] px-2.5 py-1 text-[10px] font-semibold text-[#0B5B3B]">Getting started</span>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Link href="/admin/categories" className="group flex items-start gap-3 rounded-sm border border-[#E5E9E5] p-3.5 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#E8F0EB] text-[#0B5B3B] group-hover:bg-white"><FolderTree size={17} /></span>
+            <Link href="/admin/categories" className="group flex items-start gap-3 rounded-md border border-[#E5E9E5] p-3.5 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#E8F0EB] text-[#0B5B3B] group-hover:bg-white"><FolderTree size={17} /></span>
               <span><span className="block text-xs font-semibold text-[#17211B]">Organize categories</span><span className="mt-1 block text-[10px] leading-5 text-[#68736C]">Create parent and child categories for your navigation.</span></span>
             </Link>
             <Link href="/admin/products" className="group flex items-start gap-3 rounded-md border border-[#E5E9E5] p-3.5 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
@@ -79,7 +79,7 @@ export default async function AdminDashboardPage() {
               <span><span className="block text-xs font-semibold text-[#17211B]">Add products</span><span className="mt-1 block text-[10px] leading-5 text-[#68736C]">Build the product catalog customers can browse.</span></span>
             </Link>
           </div>
-          <div className="mt-5 rounded-sm bg-[#F7F8F5] px-4 py-3">
+          <div className="mt-5 rounded-md bg-[#F7F8F5] px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#17211B]"><ClipboardList size={15} className="text-[#0B5B3B]" /> Live catalog snapshot</div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div><p className="text-[10px] text-[#68736C]">Active categories</p><p className="mt-1 text-lg font-semibold tabular-nums text-[#17211B]">{stats.activeCategoryCount}</p></div>
@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
             {shortcuts.map((item) => {
               const Icon = item.icon;
               return (
-                <Link key={item.label} href={item.href} className="group flex items-center gap-3 rounded-sm border border-[#E5E9E5] p-3 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
+                <Link key={item.label} href={item.href} className="group flex items-center gap-3 rounded-md border border-[#E5E9E5] p-3 transition-colors hover:border-[#C8A96B]/50 hover:bg-[#E8F0EB]/50">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#F0F2ED] text-[#46534B] transition-colors group-hover:bg-white group-hover:text-[#0B5B3B]"><Icon size={17} /></span>
                   <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-[#17211B]">{item.label}</span><span className="mt-1 block text-[10px] text-[#68736C]">{item.description}</span></span>
                   <CirclePlus size={15} className="text-slate-300 transition-colors group-hover:text-[#0B5B3B]" />
@@ -106,7 +106,7 @@ export default async function AdminDashboardPage() {
               );
             })}
           </div>
-          <div className="mt-5 flex items-start gap-2 rounded-sm border border-[#C8A96B]/45 bg-[#C8A96B]/10 p-3 text-[10px] leading-5 text-[#6B4A2B]">
+          <div className="mt-5 flex items-start gap-2 rounded-md border border-[#C8A96B]/45 bg-[#C8A96B]/10 p-3 text-[10px] leading-5 text-[#6B4A2B]">
             <Users size={14} className="mt-0.5 shrink-0" />
             Dashboard figures are live database counts. Revenue and operational analytics will be added with the order reporting workflow.
           </div>
