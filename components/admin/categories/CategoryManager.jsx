@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  CheckCircle2, ChevronDown, FolderTree, GitBranch, Layers3, LoaderCircle, Package, Pencil, Plus, Search, Tags, Trash2, X,
+  CheckCircle2, ChevronDown, FolderTree, GitBranch, LoaderCircle, Package, Pencil, Plus, Search, Tags, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
@@ -137,11 +137,6 @@ export default function CategoryManager({ categories }) {
     const topLevel = roots.length;
     return { total, active, inactive: total - active, products, topLevel, subcategories: total - topLevel };
   }, [categories, roots]);
-  const topCategories = useMemo(
-    () => [...categories].sort((a, b) => (b.productCount || 0) - (a.productCount || 0)).slice(0, 4),
-    [categories]
-  );
-
   const pageCount = Math.ceil(visibleCategories.length / pageSize);
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
   const pageCategories = visibleCategories.slice((activePage - 1) * pageSize, activePage * pageSize);
