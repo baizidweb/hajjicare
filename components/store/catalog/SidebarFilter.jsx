@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 
@@ -100,7 +100,7 @@ export default function SidebarFilter({
   const selectedPrice = searchParams.get("maxPrice");
 
   const [price, setPrice] = useState(
-    Number(selectedPrice) || maxPrice,
+    selectedPrice === null ? maxPrice : Number(selectedPrice),
   );
   const [expandedSections, setExpandedSections] = useState({
     categories: true,
@@ -117,6 +117,10 @@ export default function SidebarFilter({
     selectedBrands.length > 0 ||
     (selectedPrice !== null && Number(selectedPrice) < maxPrice);
 
+  useEffect(() => {
+    setPrice(selectedPrice === null ? maxPrice : Number(selectedPrice));
+  }, [selectedPrice, maxPrice]);
+
   function navigateWithParams(params) {
     params.delete("page");
     router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
@@ -132,10 +136,12 @@ export default function SidebarFilter({
   }
 
   function showMore(section) {
+    const totalItems =
+      section === "categories" ? categories.length : brands.length;
+
     setVisibleCounts((current) => ({
       ...current,
-      [section]: Math.min(current[section] + ITEMS_PER_PAGE,
-        section === "categories" ? categories.length : brands.length),
+      [section]: Math.min(current[section] + ITEMS_PER_PAGE, totalItems),
     }));
   }
 
