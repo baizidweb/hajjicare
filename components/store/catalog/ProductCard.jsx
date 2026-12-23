@@ -111,7 +111,7 @@ export default function ProductCard({ product, view = "grid" }) {
         {imageContent}
         {hasDiscount ? (
           <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
-            -{discount}%
+            Save {discount}%
           </span>
         ) : null}
         {outOfStock ? (
