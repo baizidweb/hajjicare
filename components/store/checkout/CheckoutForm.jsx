@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import bangladeshLocations from "@/data/bangladesh-locations.json";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,6 +42,11 @@ function SearchableLocationField({
 }) {
   const [query, setQuery] = useState(value || "");
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) setQuery(value || "");
+  }, [value, open]);
+
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const filteredOptions = options.filter((option) =>
     (option.name + " " + option.bnName).toLocaleLowerCase().includes(normalizedQuery)
@@ -70,7 +75,10 @@ function SearchableLocationField({
           setQuery(value || "");
           setOpen(true);
         }}
-        onBlur={() => window.setTimeout(() => setOpen(false), 120)}
+        onBlur={() => window.setTimeout(() => {
+          setOpen(false);
+          setQuery(value || "");
+        }, 120)}
         placeholder={placeholder}
         autoComplete="off"
         disabled={disabled}
@@ -90,7 +98,7 @@ function SearchableLocationField({
               className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs text-store-foreground transition-colors hover:bg-store-background"
             >
               <span>{option.name}</span>
-              <span className="text-[10px] text-store-muted">{option.bnName}</span>
+              <span className="text-[10px] text-store-muted">{option.bnName} · {option.type === "thana" ? "Thana" : "Upazila"}</span>
             </button>
           )) : (
             <p className="px-3 py-3 text-xs text-store-muted">No matching location found.</p>
