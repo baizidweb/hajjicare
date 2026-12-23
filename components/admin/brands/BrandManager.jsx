@@ -45,10 +45,10 @@ function BrandActions({ brand, onEdit }) {
 export default function BrandManager({ brands }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [formOpen, setFormOpen] = useState(false);
+  const searchParams = useSearchParams();
+  const [formOpen, setFormOpen] = useState(searchParams.get("action") === "create");
   const [editingBrand, setEditingBrand] = useState(null);
   const pageSize = 10;
-  const searchParams = useSearchParams();
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
 
   const visibleBrands = useMemo(() => {
