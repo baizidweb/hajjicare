@@ -99,7 +99,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
         <span
           key={quantity}
           aria-live="polite"
-          className="min-w-8 text-center text-sm font-bold tabular-nums"
+          className="inline-flex h-full min-w-8 flex-1 items-center justify-center border-x border-store-border bg-white text-sm font-bold tabular-nums text-store-foreground"
         >
           {quantity}
         </span>
