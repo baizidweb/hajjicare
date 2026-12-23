@@ -81,6 +81,26 @@ async function ensureUniqueProductFields(data, productId = null) {
   if (duplicateSku) throw new Error("That SKU is already assigned to another product.");
 }
 
+async function attachBrandDetails(products) {
+  const items = Array.isArray(products) ? products : [products];
+  const brandIds = [...new Set(items
+    .map((product) => String(product.brand || ""))
+    .filter((id) => validateObjectId(id)))];
+
+  const brands = brandIds.length
+    ? await Brand.find({ _id: { $in: brandIds } }).select("name").lean()
+    : [];
+  const brandMap = new Map(brands.map((brand) => [String(brand._id), brand]));
+
+  return items.map((product) => {
+    const brandId = String(product.brand || "");
+    return {
+      ...product,
+      brand: validateObjectId(brandId) ? brandMap.get(brandId) || null : null,
+    };
+  });
+}
+
 function serializeProduct(product) {
   return {
     _id: String(product._id),
@@ -124,7 +144,6 @@ export async function getAdminProducts(options = {}) {
     Product.find(filter)
       .select("name slug sku price compareAtPrice stock category brand images status isFeatured createdAt updatedAt")
       .populate("category", "name")
-      .populate("brand", "name")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -137,8 +156,10 @@ export async function getAdminProducts(options = {}) {
     Product.countDocuments({ status: "active", stock: 0 }),
   ]);
 
+  const productsWithBrands = await attachBrandDetails(products);
+
   return {
-    items: products.map(serializeProduct),
+    items: productsWithBrands.map(serializeProduct),
     pagination: { page, limit, total, pages: Math.ceil(total / limit) },
     stats: {
       total: totalProducts,
@@ -157,10 +178,12 @@ export async function getAdminProductById(productId) {
 
   const product = await Product.findById(productId)
     .populate("category", "name")
-    .populate("brand", "name")
     .lean();
 
-  return product ? serializeProduct(product) : null;
+  if (!product) return null;
+
+  const [productWithBrand] = await attachBrandDetails([product]);
+  return serializeProduct(productWithBrand);
 }
 
 export async function getAdminProductFormOptions() {
