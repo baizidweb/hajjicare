@@ -5,7 +5,7 @@ import { ArrowLeft, Compass, Home, Search } from "lucide-react";
 
 export default function StoreNotFound() {
   return (
-    <main className="store-container flex min-h-[65vh] items-center justify-center py-16 sm:py-24">
+    <div className="store-container flex min-h-[65vh] items-center justify-center py-16 sm:py-24">
       <section className="w-full max-w-2xl text-center">
         <div className="relative mx-auto mb-8 flex size-28 items-center justify-center rounded-full border border-store-border bg-store-background sm:size-32">
           <div className="absolute inset-2 rounded-full border border-dashed border-store-accent/60" />
@@ -54,6 +54,6 @@ export default function StoreNotFound() {
           Return to HajjiCare
         </Link>
       </section>
-    </main>
+    </div>
   );
 }
