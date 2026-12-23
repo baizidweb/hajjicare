@@ -1,20 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Compass, Home, Search } from "lucide-react";
+import { ArrowLeft, Home, Search } from "lucide-react";
 
 export default function StoreNotFound() {
   return (
     <div className="store-container flex min-h-[65vh] items-center justify-center py-16 sm:py-24">
       <section className="w-full max-w-2xl text-center">
-        <div className="relative mx-auto mb-8 flex size-28 items-center justify-center rounded-full border border-store-border bg-store-background sm:size-32">
-          <div className="absolute inset-2 rounded-full border border-dashed border-store-accent/60" />
-          <Compass size={48} strokeWidth={1.25} className="text-store-primary sm:size-14" />
-          <span className="absolute -right-1 top-3 flex size-9 items-center justify-center rounded-full border border-store-border bg-white text-xs font-bold text-store-accent">
-            ?
-          </span>
-        </div>
-
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-store-accent">
           Page not found
         </p>
