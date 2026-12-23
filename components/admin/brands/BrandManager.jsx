@@ -32,8 +32,8 @@ function BrandActions({ brand, onEdit }) {
   }, [deleteState, statusState, router]);
 
   return (
-    <div className="flex flex-col items-end gap-1">
-      {message && <span role="status" className="max-w-[220px] text-right text-[10px] leading-4 text-rose-600">{message}</span>}
+    <div className="relative flex items-center justify-end gap-1.5">
+      {message && <span role="status" className="absolute bottom-full right-0 z-10 mb-1 max-w-[220px] rounded-md bg-white px-2 py-1 text-right text-[10px] leading-4 text-rose-600">{message}</span>}
       <button type="button" onClick={() => onEdit(brand)} aria-label={`Edit ${brand.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary"><Pencil size={14} /></button>
       <form action={statusAction}>
         <input type="hidden" name="brandId" value={brand._id} />
