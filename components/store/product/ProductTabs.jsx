@@ -57,8 +57,8 @@ function RatingBar({ rating, count, total }) {
           style={{ width: percentage + "%" }}
         />
       </div>
-      <span className="w-7 text-right text-xs tabular-nums text-store-muted">
-        {count}
+      <span className="w-10 text-right text-xs tabular-nums text-store-muted">
+        {Math.round(percentage)}%
       </span>
     </div>
   );
@@ -66,6 +66,7 @@ function RatingBar({ rating, count, total }) {
 
 function ReviewForm({ productId, slug }) {
   const [rating, setRating] = useState(0);
+  const [recommend, setRecommend] = useState("");
   const [hoveredRating, setHoveredRating] = useState(0);
   const [state, formAction, isPending] = useActionState(
     submitProductReviewAction,
@@ -73,7 +74,10 @@ function ReviewForm({ productId, slug }) {
   );
 
   useEffect(() => {
-    if (state.success) setRating(0);
+    if (state.success) {
+      setRating(0);
+      setRecommend("");
+    }
   }, [state]);
 
   const activeRating = hoveredRating || rating;
@@ -120,6 +124,39 @@ function ReviewForm({ productId, slug }) {
           <span className="ml-2 text-xs font-medium text-store-text-secondary">
             {["", "Poor", "Fair", "Good", "Very good", "Excellent"][activeRating] || "Select a rating"}
           </span>
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-3">
+        <legend className="text-xs font-semibold text-store-foreground">
+          Would you recommend this product? <span className="text-store-danger">*</span>
+        </legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {[
+            { value: "true", label: "Yes, I recommend it" },
+            { value: "false", label: "No, I do not" },
+          ].map((option) => (
+            <label
+              key={option.value}
+              className={
+                "inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors " +
+                (recommend === option.value
+                  ? "border-store-primary bg-store-primary/[0.06] text-store-primary"
+                  : "border-store-border text-store-text-secondary hover:border-store-primary/50")
+              }
+            >
+              <input
+                type="radio"
+                name="recommend"
+                value={option.value}
+                required
+                checked={recommend === option.value}
+                onChange={(event) => setRecommend(event.target.value)}
+                className="accent-store-primary"
+              />
+              {option.label}
+            </label>
+          ))}
         </div>
       </fieldset>
 
@@ -177,7 +214,7 @@ function ReviewForm({ productId, slug }) {
         </p>
         <button
           type="submit"
-          disabled={isPending || rating === 0}
+          disabled={isPending || rating === 0 || recommend === ""}
           className="inline-flex h-11 w-full shrink-0 sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Submitting..." : "Submit review"}
@@ -234,6 +271,10 @@ export default function ProductTabs({
   const reviewCount = Number(reviewSummary.reviewCount) || 0;
   const averageRating = Number(reviewSummary.averageRating) || 0;
   const ratingCounts = reviewSummary.ratingCounts || [];
+  const recommendedCount = Number(reviewSummary.recommendedCount) || 0;
+  const recommendationTotal = Number(reviewSummary.recommendationTotal) || 0;
+  const recommendationPercentage =
+    Number(reviewSummary.recommendationPercentage) || 0;
 
   const tabs = [
     { id: "description", label: "Description" },
@@ -329,11 +370,42 @@ export default function ProductTabs({
                     <RatingStars rating={averageRating} size={18} />
                   </div>
                   <p className="mt-1.5 text-xs text-store-muted">
-                    {reviewCount} approved {reviewCount === 1 ? "review" : "reviews"}
+                    ({reviewCount} {reviewCount === 1 ? "Review" : "Reviews"})
                   </p>
                 </div>
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.07] text-store-primary">
                   <MessageSquareText size={16} strokeWidth={1.6} />
+                </div>
+              </div>
+
+              <div className="my-3 border-t border-store-border" />
+
+              <div className="mb-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xl font-bold leading-none tracking-tight text-store-primary tabular-nums">
+                    {recommendationTotal ? recommendationPercentage.toFixed(2) + "%" : "—"}
+                  </span>
+                  <span className="text-xs font-semibold text-store-foreground">
+                    Recommended
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] text-store-muted">
+                  {recommendationTotal
+                    ? recommendedCount + " of " + recommendationTotal + " customers recommend"
+                    : "No recommendation data yet"}
+                </p>
+                <div
+                  className="mt-2 h-2 overflow-hidden rounded-full bg-store-border/70"
+                  role="progressbar"
+                  aria-label="Customers who recommend this product"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={recommendationPercentage}
+                >
+                  <div
+                    className="h-full rounded-full bg-store-primary transition-[width] duration-500"
+                    style={{ width: recommendationPercentage + "%" }}
+                  />
                 </div>
               </div>
 
