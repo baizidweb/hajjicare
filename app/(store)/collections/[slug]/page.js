@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import CatalogExperience from "@/components/store/catalog/CatalogExperience";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import CatalogExperience from "@/components/store/shared/CatalogExperience";
 import { getCatalogFilters, getCatalogListing } from "@/services/catalog/catalog-service";
 import { getCategoryCollectionBySlug } from "@/services/catalog/category-service";
 
