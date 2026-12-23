@@ -153,7 +153,7 @@ export default function CheckoutForm() {
             ["01", "Your details", true],
             ["02", "Delivery", false],
             ["03", "Review", false],
-          ].map(([number, label, active], index) => (
+          ].map(([number, label, active]) => (
             <div key={number} className="min-w-0">
               <div className={`h-1 rounded-full ${active ? "bg-store-primary" : "bg-store-border"}`} />
               <p className={`mt-2 truncate text-[10px] font-semibold ${active ? "text-store-primary" : "text-store-muted"}`}>
