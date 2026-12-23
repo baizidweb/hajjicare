@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import SidebarFilter from "@/components/store/catalog/SidebarFilter";
-import CatalogToolbar from "@/components/store/catalog/CatalogToolbar";
+import Toolbar from "@/components/store/catalog/Toolbar";
 import ProductGrid from "@/components/store/catalog/ProductGrid";
 import Pagination from "@/components/shared/Pagination";
 
@@ -18,8 +18,10 @@ export default function CatalogExperience({ products, pagination, filters }) {
         onClose={() => setMobileFiltersOpen(false)}
       />
       <section className="min-w-0">
-        <CatalogToolbar
+        <Toolbar
           total={pagination.total}
+          page={pagination.page}
+          limit={pagination.limit}
           view={view}
           onViewChange={setView}
           onFilterClick={() => setMobileFiltersOpen(true)}
