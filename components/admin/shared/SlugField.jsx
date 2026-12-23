@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
 import { createSlug } from "@/lib/utils/slug";
 
 export default function SlugField({
@@ -10,7 +9,7 @@ export default function SlugField({
   value,
   onChange,
   sourceValue,
-  helperText = "Auto-generated from the name. You can edit it anytime.",
+  helperText = "Automatically generated from the name. You can edit it if needed.",
   placeholder = "your-url-slug",
 }) {
   const [manual, setManual] = useState(Boolean(value));
@@ -19,19 +18,9 @@ export default function SlugField({
     if (!manual) onChange(createSlug(sourceValue));
   }, [sourceValue, manual, onChange]);
 
-  function regenerate() {
-    setManual(false);
-    onChange(createSlug(sourceValue));
-  }
-
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="block text-xs font-semibold text-store-text-secondary">{label}</label>
-        <button type="button" onClick={regenerate} className="inline-flex cursor-pointer items-center gap-1 text-[10px] font-semibold text-store-primary transition-colors hover:text-brand-deep-green">
-          <RefreshCw size={11} /> Regenerate
-        </button>
-      </div>
+      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-store-text-secondary">{label}</label>
       <input
         id={id}
         name="slug"
