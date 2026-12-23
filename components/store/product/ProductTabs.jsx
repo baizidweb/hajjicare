@@ -140,7 +140,7 @@ export default function ProductTabs({
               Customer Reviews
             </h2>
             <p className="mt-1 text-sm text-store-muted">
-              Genuine feedback from customers who purchased this product.
+              Customer feedback shared for this product and approved by our team.
             </p>
           </div>
 
