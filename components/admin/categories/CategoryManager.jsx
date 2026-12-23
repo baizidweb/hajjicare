@@ -4,8 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  Check, ChevronDown, FolderTree, Image as ImageIcon, LoaderCircle,
-  Pencil, Plus, Search, ShieldAlert, Trash2, X,
+  ChevronDown, FolderTree, LoaderCircle, Pencil, Plus, Search, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
