@@ -12,7 +12,8 @@ function formatPrice(value) {
   return `৳${value.toLocaleString("en-BD")}`;
 }
 
-const RANGE_THUMB_CLASS = "pointer-events-none absolute h-8 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary";
+const RANGE_THUMB_CLASS =
+  "pointer-events-none absolute h-9 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:hover:scale-110 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:hover:scale-110";
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -31,7 +32,16 @@ function FilterSection({ title, open, onToggle, children }) {
           className={`shrink-0 text-store-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open ? <div className="mt-3 space-y-2">{children}</div> : null}
+      <div
+        aria-hidden={!open}
+        className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-in-out motion-reduce:transition-none ${open ? "mt-3 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0"}`}
+      >
+        <div
+          className={`min-h-0 overflow-hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+        >
+          <div className="space-y-2">{children}</div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -266,30 +276,20 @@ export default function SidebarFilter({
         onToggle={() => toggleSection("price")}
       >
         <div className="flex items-center justify-between gap-3">
-          <div>
-            <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-store-muted">
-              Minimum
-            </span>
-            <span className="text-xs font-semibold tabular-nums text-store-foreground">
-              {formatPrice(minPrice)}
-            </span>
-          </div>
-          <div className="text-right">
-            <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-store-muted">
-              Maximum
-            </span>
-            <span className="text-xs font-semibold tabular-nums text-store-foreground">
-              {formatPrice(currentMaxPrice)}
-            </span>
-          </div>
+          <span className="text-sm font-semibold tabular-nums text-store-foreground">
+            {formatPrice(minPrice)}
+          </span>
+          <span className="text-sm font-semibold tabular-nums text-store-foreground">
+            {formatPrice(currentMaxPrice)}
+          </span>
         </div>
-        <div className="relative mt-2 flex h-8 items-center px-1">
-          <div className="absolute left-1 right-1 h-1 rounded-full bg-store-border" />
+        <div className="relative mt-1 flex h-9 items-center px-2">
+          <div className="absolute left-2 right-2 h-1.5 rounded-full bg-store-border-muted" />
           <div
-            className="absolute h-1 rounded-full bg-store-primary"
+            className="absolute h-1.5 rounded-full bg-store-primary"
             style={{
-              left: `calc(4px + (100% - 8px) * ${minPercent / 100})`,
-              right: `calc(4px + (100% - 8px) * ${1 - maxPercent / 100})`,
+              left: `calc(8px + (100% - 16px) * ${minPercent / 100})`,
+              right: `calc(8px + (100% - 16px) * ${1 - maxPercent / 100})`,
             }}
           />
           <input
@@ -319,9 +319,6 @@ export default function SidebarFilter({
             className={`${RANGE_THUMB_CLASS} z-20 focus-visible:z-30`}
           />
         </div>
-        <p className="text-[10px] leading-relaxed text-store-muted">
-          Drag either handle to update products instantly.
-        </p>
       </FilterSection>
     </div>
   );
@@ -336,9 +333,9 @@ export default function SidebarFilter({
         <button
           type="button"
           onClick={clearFilters}
-          className="text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
+          className="inline-flex min-h-8 items-center rounded-md border border-store-primary/20 bg-store-primary/5 px-3 text-xs font-semibold text-store-primary transition-colors duration-200 hover:border-store-primary hover:bg-store-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
         >
-          Clear all
+          Clear filters
         </button>
       ) : null}
     </div>
