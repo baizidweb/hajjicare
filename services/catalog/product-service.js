@@ -30,7 +30,29 @@ export async function getFeaturedProducts(limit = 8) {
 
 export async function getProductBySlug(slug) {
   await connectDB();
-  return Product.findOne({ slug, status: "active" }).lean();
+
+  return Product.findOne({ slug, status: "active" })
+    .populate("category", "name slug")
+    .populate("brand", "name slug")
+    .lean();
+}
+
+export async function getRelatedProducts(productId, categoryId, limit = 4) {
+  if (!categoryId) return [];
+
+  await connectDB();
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 4, 1), 8);
+
+  return Product.find({
+    _id: { $ne: productId },
+    category: categoryId,
+    status: "active",
+  })
+    .select("name slug price compareAtPrice images stock")
+    .sort({ isFeatured: -1, createdAt: -1 })
+    .limit(safeLimit)
+    .lean();
 }
 
 export async function getProductSearchSuggestions(query, limit = 6) {
@@ -39,7 +61,7 @@ export async function getProductSearchSuggestions(query, limit = 6) {
 
   await connectDB();
 
-  const escapedQuery = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedQuery = searchTerm.replace(/[|\\{}()[\]^$+*?.-]/g, "\\$&");
   const safeLimit = Math.min(Math.max(Number(limit) || 6, 1), 10);
 
   return Product.find({
