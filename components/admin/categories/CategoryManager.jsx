@@ -12,6 +12,26 @@ import { deleteCategoryAction, toggleCategoryStatusAction } from "@/actions/cate
 
 const initialState = { success: false, message: "" };
 
+function CategoryImage({ image, name, isSubcategory }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = image && !imageFailed;
+
+  return (
+    <span className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-store-border-muted ${showImage ? "bg-white" : isSubcategory ? "bg-store-surface-muted text-store-muted" : "bg-store-primary/10 text-store-primary"}`}>
+      {showImage ? (
+        <img
+          src={image}
+          alt={name}
+          className="size-full object-cover"
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <FolderTree size={16} aria-hidden="true" />
+      )}
+    </span>
+  );
+}
+
 function StatusBadge({ active }) {
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-store-primary/10 text-store-primary" : "bg-store-surface-muted text-store-muted"}`}>
@@ -191,9 +211,7 @@ export default function CategoryManager({ categories }) {
                   <tr key={category._id} className="transition-colors hover:bg-store-surface-muted/70">
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-2.5">
-                        <span className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-store-border-muted ${category.image ? "bg-white" : category.parent ? "bg-store-surface-muted text-store-muted" : "bg-store-primary/10 text-store-primary"}`}>
-                          {category.image ? <img src={category.image} alt="" className="size-full object-cover" /> : <FolderTree size={15} />}
-                        </span>
+                        <CategoryImage image={category.image} name={category.name} isSubcategory={Boolean(category.parent)} />
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-store-foreground">{category.parent && <span className="mr-1.5 text-store-muted">↳</span>}{category.name}</p>
                           <p className="mt-0.5 truncate text-[10px] text-store-muted">/{category.slug}</p>
