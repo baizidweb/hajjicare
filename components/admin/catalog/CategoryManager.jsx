@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
 import {
@@ -76,13 +75,10 @@ function CategoryRowActions({ category, onEdit }) {
 }
 
 export default function CategoryManager({ categories }) {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const roots = categories.filter((item) => !item.parent);
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const pageSize = 10;
 
@@ -129,8 +125,7 @@ export default function CategoryManager({ categories }) {
   }
 
   function openEdit(category) {
-    setEditingCategory(category);
-    setDialogOpen(true);
+    router.push("/admin/categories/" + category._id + "/edit");
   }
 
   return (
@@ -307,7 +302,6 @@ export default function CategoryManager({ categories }) {
 
       <p className="mt-3 text-[10px] leading-5 text-store-muted">Tip: Deactivate a category to hide it from the storefront without deleting its history. Categories assigned to products cannot be deleted.</p>
 
-      {dialogOpen && <CategoryFormModal key={editingCategory?._id || "new"} category={editingCategory} roots={roots} onClose={() => setDialogOpen(false)} />}
     </div>
   );
 }

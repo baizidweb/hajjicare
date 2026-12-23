@@ -4,34 +4,24 @@ import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { saveCategoryAction } from "@/actions/category-actions";
-import AdminFormModal from "@/components/admin/AdminFormModal";
 
 const initialActionState = { success: false, message: "" };
 
-export default function CategoryFormModal({ category, roots, onClose, asPage = false }) {
+export default function CategoryForm({ category = null, roots = [] }) {
   const [state, formAction, pending] = useActionState(saveCategoryAction, initialActionState);
   const [name, setName] = useState(category?.name || "");
   const [slug, setSlug] = useState(category?.slug || "");
   const [slugEdited, setSlugEdited] = useState(Boolean(category?.slug));
-  const [closeRequest, setCloseRequest] = useState(false);
   const router = useRouter();
 
-  function handleClose() {
-    if (asPage) {
-      router.push("/admin/categories");
-      return;
-    }
-    setCloseRequest(true);
+  function handleCancel() {
+    router.push("/admin/categories");
   }
 
   useEffect(() => {
     if (state.success) {
       router.refresh();
-      if (asPage) {
-        router.push("/admin/categories");
-      } else {
-        setCloseRequest(true);
-      }
+      router.push("/admin/categories");
     }
   }, [state, router]);
 
@@ -106,7 +96,7 @@ export default function CategoryFormModal({ category, roots, onClose, asPage = f
           )}
 
           <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
-            <button type="button" onClick={handleClose} className="h-10 cursor-pointer rounded-md border border-store-border px-4 text-xs font-semibold text-store-text-secondary transition-colors hover:bg-store-surface-muted">Cancel</button>
+            <button type="button" onClick={handleCancel} className="h-10 cursor-pointer rounded-md border border-store-border px-4 text-xs font-semibold text-store-text-secondary transition-colors hover:bg-store-surface-muted">Cancel</button>
             <button type="submit" disabled={pending} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-60">
               {pending ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
               {pending ? "Saving..." : category ? "Save changes" : "Create category"}
@@ -115,13 +105,12 @@ export default function CategoryFormModal({ category, roots, onClose, asPage = f
         </form>
   );
 
-  if (asPage) {
-    return (
+  return (
       <div className="mx-auto w-full max-w-4xl">
         <div className="mb-4">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-primary">Catalog management</p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground">Create category</h1>
-          <p className="mt-1 text-xs text-store-muted">Add a category to organize products and storefront navigation.</p>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground">{category ? "Edit category" : "Create category"}</h1>
+          <p className="mt-1 text-xs text-store-muted">{category ? "Update category details and storefront settings." : "Add a category to organize products and storefront navigation."}</p>
         </div>
         <section className="overflow-hidden rounded-md border border-store-border bg-store-surface">
           <div className="border-b border-store-border-muted px-6 py-4">
@@ -131,13 +120,6 @@ export default function CategoryFormModal({ category, roots, onClose, asPage = f
           {formContent}
         </section>
       </div>
-    );
-  }
-
-  return (
-    <AdminFormModal eyebrow="Catalog management" title="Edit category" description="Keep your product catalog easy to browse." onClose={onClose} closeRequest={closeRequest}>
-      {formContent}
-    </AdminFormModal>
   );
 }
 
