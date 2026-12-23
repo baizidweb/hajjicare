@@ -1,5 +1,5 @@
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import CatalogExperience from "@/components/store/catalog/CatalogExperience";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import CatalogExperience from "@/components/store/shared/CatalogExperience";
 import {
   getCatalogFilters,
   getCatalogListing,
