@@ -1,0 +1,276 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  CreditCard,
+  LockKeyhole,
+  MapPin,
+  PackageCheck,
+  ShieldCheck,
+  Truck,
+  Wallet,
+} from "lucide-react";
+import { useCart } from "@/components/store/cart/CartProvider";
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("en-BD", {
+    style: "currency",
+    currency: "BDT",
+    maximumFractionDigits: 0,
+  }).format(Number(value) || 0);
+}
+
+const inputClass =
+  "h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10";
+
+function AddressFields({ prefix = "shipping", values, onChange }) {
+  const field = (name, label, placeholder, required = true, type = "text") => (
+    <label className="block">
+      <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+        {label}{required ? <span className="text-store-danger"> *</span> : null}
+      </span>
+      <input
+        className={inputClass}
+        type={type}
+        name={prefix + name}
+        value={values[name] || ""}
+        onChange={(event) => onChange(name, event.target.value)}
+        placeholder={placeholder}
+        required={required}
+      />
+    </label>
+  );
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {field("name", "Full name", "Enter recipient name")}
+      {field("phone", "Phone number", "01XXXXXXXXX", true, "tel")}
+      {field("email", "Email address", "name@example.com", false, "email")}
+      {field("division", "Division", "e.g. Dhaka")}
+      {field("district", "District", "Enter district")}
+      {field("area", "Area / Thana", "Enter area")}
+      <label className="block sm:col-span-2">
+        <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+          Street address <span className="text-store-danger">*</span>
+        </span>
+        <textarea
+          className="min-h-[88px] w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+          name={prefix + "address"}
+          value={values.address || ""}
+          onChange={(event) => onChange("address", event.target.value)}
+          placeholder="House, road, block, landmark..."
+          required
+          rows={3}
+        />
+      </label>
+    </div>
+  );
+}
+
+const emptyAddress = {
+  name: "",
+  phone: "",
+  email: "",
+  division: "",
+  district: "",
+  area: "",
+  address: "",
+};
+
+export default function CheckoutForm() {
+  const { items, subtotal, ready } = useCart();
+  const [shipping, setShipping] = useState(emptyAddress);
+  const [billing, setBilling] = useState(emptyAddress);
+  const [billingOpen, setBillingOpen] = useState(false);
+  const [sameAsShipping, setSameAsShipping] = useState(true);
+  const [payment, setPayment] = useState("cod");
+  const [notes, setNotes] = useState("");
+  const [notice, setNotice] = useState("");
+
+  function updateAddress(setter, field, value) {
+    setter((current) => ({ ...current, [field]: value }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setNotice("Your checkout details are ready. Order placement and payment processing will be enabled when the order service and payment gateway are connected.");
+  }
+
+  if (!ready) {
+    return (
+      <main className="store-container py-12">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 w-48 rounded-md bg-store-background" />
+          <div className="h-56 rounded-md bg-store-background" />
+        </div>
+      </main>
+    );
+  }
+
+  if (!items.length) {
+    return (
+      <main className="store-container flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
+        <span className="inline-flex size-16 items-center justify-center rounded-full bg-store-background text-store-primary">
+          <PackageCheck size={28} />
+        </span>
+        <h1 className="mt-5 text-xl font-semibold text-store-foreground">Your cart is empty</h1>
+        <p className="mt-2 max-w-sm text-sm leading-6 text-store-muted">
+          Add products to your cart before continuing to checkout.
+        </p>
+        <Link href="/shop" className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
+          Continue shopping
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="store-container py-7 sm:py-10">
+      <div className="mb-7">
+        <Link href="/shop" className="inline-flex items-center gap-1.5 text-xs font-medium text-store-muted transition-colors hover:text-store-primary">
+          <ArrowLeft size={14} /> Continue shopping
+        </Link>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-store-primary">HajjiCare checkout</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">Complete your order</h1>
+            <p className="mt-1.5 text-sm text-store-muted">A few details and your essentials will be on their way.</p>
+          </div>
+          <div className="inline-flex items-center gap-1.5 rounded-md bg-store-background px-3 py-2 text-[11px] font-medium text-store-text-secondary">
+            <LockKeyhole size={13} className="text-store-primary" /> Secure checkout
+          </div>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]">
+        <div className="min-w-0 space-y-5">
+          <section className="rounded-md border border-store-border bg-white">
+            <div className="flex items-center justify-between border-b border-store-border-muted px-4 py-4 sm:px-5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary"><PackageCheck size={18} /></span>
+                <div>
+                  <h2 className="text-sm font-semibold text-store-foreground">Your products</h2>
+                  <p className="mt-0.5 text-[11px] text-store-muted">{items.length} {items.length === 1 ? "product" : "products"} · {items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
+                </div>
+              </div>
+              <Link href="/shop" className="text-xs font-semibold text-store-primary hover:underline">Edit cart</Link>
+            </div>
+            <div className="divide-y divide-store-border-muted px-4 sm:px-5">
+              {items.map((item) => (
+                <article key={item.productId} className="flex items-center gap-3 py-4">
+                  <div className="relative size-[68px] shrink-0 overflow-hidden rounded-md bg-store-background">
+                    {item.image ? <Image src={item.image} alt={item.name} fill unoptimized sizes="68px" className="object-cover" /> : null}
+                    <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-store-primary text-[10px] font-semibold text-white">{item.quantity}</span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-2 text-sm font-semibold leading-5 text-store-foreground">{item.name}</p>
+                    <p className="mt-1 text-xs text-store-muted">Qty: {item.quantity}</p>
+                  </div>
+                  <p className="shrink-0 text-sm font-semibold tabular-nums text-store-foreground">{formatPrice(item.price * item.quantity)}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary"><MapPin size={18} /></span>
+              <div>
+                <h2 className="text-sm font-semibold text-store-foreground">Shipping address</h2>
+                <p className="mt-0.5 text-[11px] text-store-muted">Where should we deliver your order?</p>
+              </div>
+            </div>
+            <AddressFields values={shipping} onChange={(field, value) => updateAddress(setShipping, field, value)} />
+            <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-xs text-store-text-secondary">
+              <input type="checkbox" checked={sameAsShipping} onChange={(event) => setSameAsShipping(event.target.checked)} className="mt-0.5 size-4 cursor-pointer accent-store-primary" />
+              Billing address is the same as shipping address
+            </label>
+          </section>
+
+          <section className="overflow-hidden rounded-md border border-store-border bg-white">
+            <button type="button" onClick={() => setBillingOpen((open) => !open)} aria-expanded={billingOpen} className="flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-store-background/50 sm:px-5">
+              <span>
+                <span className="block text-sm font-semibold text-store-foreground">Billing address</span>
+                <span className="mt-1 block text-[11px] text-store-muted">{sameAsShipping ? "Same as shipping address" : "Use a different billing address"}</span>
+              </span>
+              <span className="inline-flex size-8 items-center justify-center rounded-md border border-store-border text-store-muted">{billingOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}</span>
+            </button>
+            {billingOpen ? (
+              <div className="border-t border-store-border-muted p-4 sm:p-5">
+                <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-xs text-store-text-secondary">
+                  <input type="checkbox" checked={sameAsShipping} onChange={(event) => setSameAsShipping(event.target.checked)} className="size-4 cursor-pointer accent-store-primary" />
+                  Same as shipping address
+                </label>
+                {!sameAsShipping ? <AddressFields prefix="billing" values={billing} onChange={(field, value) => updateAddress(setBilling, field, value)} /> : null}
+              </div>
+            ) : null}
+          </section>
+
+          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+            <h2 className="text-sm font-semibold text-store-foreground">Order note <span className="font-normal text-store-muted">(optional)</span></h2>
+            <textarea value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={500} rows={3} placeholder="Any delivery instructions? (e.g. landmark, preferred time)" className="mt-3 min-h-[82px] w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10" />
+          </section>
+        </div>
+
+        <aside className="space-y-5 lg:sticky lg:top-24">
+          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary"><Wallet size={18} /></span>
+              <div>
+                <h2 className="text-sm font-semibold text-store-foreground">Payment method</h2>
+                <p className="mt-0.5 text-[11px] text-store-muted">Choose how you would like to pay.</p>
+              </div>
+            </div>
+            <div className="mt-4 space-y-2">
+              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "cod" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}>
+                <input type="radio" name="payment" value="cod" checked={payment === "cod"} onChange={() => setPayment("cod")} className="mt-0.5 size-4 cursor-pointer accent-store-primary" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-store-foreground">Cash on Delivery</span>
+                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">Pay when your order arrives.</span>
+                </span>
+                <Truck size={17} className="shrink-0 text-store-primary" />
+              </label>
+              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}>
+                <input type="radio" name="payment" value="online" checked={payment === "online"} onChange={() => setPayment("online")} className="mt-0.5 size-4 cursor-pointer accent-store-primary" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold text-store-foreground">Online payment</span>
+                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">bKash, Nagad and cards via secure gateway.</span>
+                  <span className="mt-2 flex flex-wrap gap-1.5">
+                    <span className="rounded-sm bg-[#E2136E]/10 px-2 py-1 text-[10px] font-bold text-[#C2185B]">bKash</span>
+                    <span className="rounded-sm bg-[#F58220]/10 px-2 py-1 text-[10px] font-bold text-[#C66A13]">Nagad</span>
+                    <span className="rounded-sm bg-store-background px-2 py-1 text-[10px] font-semibold text-store-text-secondary">Cards</span>
+                  </span>
+                </span>
+                <CreditCard size={17} className="shrink-0 text-store-primary" />
+              </label>
+            </div>
+            {payment === "online" ? <p className="mt-3 rounded-md bg-store-background p-3 text-[11px] leading-5 text-store-muted">Online payment gateway setup is required before this option can accept payments.</p> : null}
+          </section>
+
+          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+            <h2 className="text-sm font-semibold text-store-foreground">Order summary</h2>
+            <div className="mt-4 space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-3 text-store-text-secondary"><span>Subtotal</span><span className="font-semibold tabular-nums text-store-foreground">{formatPrice(subtotal)}</span></div>
+              <div className="flex items-center justify-between gap-3 text-store-text-secondary"><span>Shipping</span><span className="text-right text-[11px] text-store-muted">Confirmed after address</span></div>
+              <div className="border-t border-dashed border-store-border pt-3">
+                <div className="flex items-center justify-between gap-3"><span className="font-semibold text-store-foreground">Estimated total</span><span className="text-lg font-bold tabular-nums text-store-primary">{formatPrice(subtotal)}+</span></div>
+                <p className="mt-1 text-[10px] leading-4 text-store-muted">Final total includes the delivery charge, confirmed by our team.</p>
+              </div>
+            </div>
+            <button type="submit" disabled={payment === "online"} className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50">
+              Place order <span aria-hidden="true">→</span>
+            </button>
+            {payment === "online" ? <p className="mt-2 text-center text-[10px] text-store-muted">Online checkout is not active yet.</p> : null}
+            {notice ? <p role="status" className="mt-3 rounded-md border border-store-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary">{notice}</p> : null}
+            <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-store-muted"><ShieldCheck size={13} className="text-store-primary" /> Your information is kept secure.</div>
+          </section>
+        </aside>
+      </form>
+    </main>
+  );
+}

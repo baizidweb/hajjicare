@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
 import { useCart } from "@/components/store/cart/CartProvider";
+import CartDrawer from "@/components/store/cart/CartDrawer";
 
 const staticNavigationItems = [
   { label: "Offer Zone", href: "/shop?offer=true" },
@@ -37,7 +38,7 @@ const headerActions = [
   { label: "Track Order", href: "/track-order", icon: PackageCheck },
   { label: "Sign in", href: "/login", icon: UserRound },
   { label: "Wishlist", href: "/wishlist", icon: Heart },
-  { label: "Cart", href: "/cart", icon: ShoppingBag },
+  { label: "Cart", icon: ShoppingBag },
 ];
 
 const moreItems = [
@@ -275,10 +276,16 @@ function SearchBox({ mobile = false, onNavigate }) {
 
 function ActionLink({ item, itemCount = 0 }) {
   const Icon = item.icon;
+  const { openCart } = useCart();
+  const isCart = item.label === "Cart";
+  const Action = isCart ? "button" : Link;
+  const actionProps = isCart
+    ? { type: "button", onClick: openCart }
+    : { href: item.href };
 
   return (
-    <Link
-      href={item.href}
+    <Action
+      {...actionProps}
       className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
       <span className="relative inline-flex">
@@ -286,13 +293,13 @@ function ActionLink({ item, itemCount = 0 }) {
         {item.label === "Cart" && itemCount > 0 ? <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">{itemCount > 99 ? "99+" : itemCount}</span> : null}
       </span>
       <span>{item.label}</span>
-    </Link>
+    </Action>
   );
 }
 
 export default function Header({ categories = [] }) {
   const pathname = usePathname();
-  const { itemCount } = useCart();
+  const { itemCount, openCart } = useCart();
   const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState({});
@@ -574,7 +581,23 @@ export default function Header({ categories = [] }) {
             </p>
             {[...headerActions, ...moreItems].map((item) => {
               const Icon = item.icon;
-              return (
+              return item.label === "Cart" ? (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openCart();
+                  }}
+                  className="group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 border-b border-store-border px-3 text-left text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon size={16} className="text-store-muted group-hover:text-store-primary" />
+                    {item.label}
+                  </span>
+                  <ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" />
+                </button>
+              ) : (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -584,16 +607,10 @@ export default function Header({ categories = [] }) {
                   className="group flex min-h-10 items-center justify-between gap-2 border-b border-store-border px-3 text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Icon
-                      size={16}
-                      className="text-store-muted group-hover:text-store-primary"
-                    />
+                    <Icon size={16} className="text-store-muted group-hover:text-store-primary" />
                     {item.label}
                   </span>
-                  <ChevronRight
-                    size={14}
-                    className="text-store-muted group-hover:text-store-primary"
-                  />
+                  <ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" />
                 </Link>
               );
             })}
@@ -608,6 +625,7 @@ export default function Header({ categories = [] }) {
           <X size={21} />
         </button>
       </div>
+      <CartDrawer />
     </header>
   );
 }
