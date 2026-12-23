@@ -107,11 +107,49 @@ export async function getProductSearchSuggestions(query, limit = 6) {
 }
 
 
-export async function getProductReviewCount(productId) {
+export async function getProductReviewSummary(productId) {
   await connectDB();
 
-  return Review.countDocuments({
-    product: productId,
-    status: "approved",
+  const ratings = await Review.aggregate([
+    {
+      $match: {
+        product: productId,
+        status: "approved",
+      },
+    },
+    {
+      $group: {
+        _id: "$rating",
+        count: { $sum: 1 },
+        totalRating: { $sum: "$rating" },
+      },
+    },
+  ]);
+
+  const ratingCounts = [5, 4, 3, 2, 1].map((rating) => {
+    const match = ratings.find((item) => item._id === rating);
+
+    return {
+      rating,
+      count: match?.count || 0,
+    };
   });
+
+  const reviewCount = ratingCounts.reduce(
+    (total, item) => total + item.count,
+    0
+  );
+
+  const totalRating = ratings.reduce(
+    (total, item) => total + item.totalRating,
+    0
+  );
+
+  return {
+    reviewCount,
+    averageRating: reviewCount
+      ? Number((totalRating / reviewCount).toFixed(1))
+      : 0,
+    ratingCounts,
+  };
 }
