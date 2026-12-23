@@ -55,9 +55,9 @@ export const navigation = [
     items: [
       { label: "All Products", href: "/admin/products", icon: Package },
       { label: "Add New", href: "/admin/products?action=create", icon: Plus },
-      { label: "All Categories", href: "/admin/categories", icon: FolderTree },
+      { label: "Categories", href: "/admin/categories", icon: FolderTree },
       { label: "Add New", href: "/admin/categories/new", icon: Plus },
-      { label: "All Brands", href: "/admin/brands", icon: Tags },
+      { label: "Brands", href: "/admin/brands", icon: Tags },
       { label: "Add New", href: "/admin/brands?action=create", icon: Plus },
       { label: "Inventory", href: "/admin/inventory", icon: Boxes },
       { label: "Import & Export", href: "/admin/catalog/import-export", icon: ArrowUpDown },
