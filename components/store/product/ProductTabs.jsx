@@ -39,7 +39,7 @@ function RatingBar({ rating, count, total }) {
   const percentage = total ? (count / total) * 100 : 0;
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2">
       <span className="w-3 text-xs font-medium tabular-nums text-store-text-secondary">
         {rating}
       </span>
@@ -79,21 +79,21 @@ function ReviewForm({ productId, slug }) {
   const activeRating = hoveredRating || rating;
 
   return (
-    <form action={formAction} className="rounded-md border border-store-border bg-white p-5 sm:p-6">
+    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
 
-      <div className="flex flex-col gap-1">
-        <h3 className="text-base font-semibold text-store-foreground">
+      <div className="flex flex-col gap-0.5">
+        <h3 className="text-sm font-semibold text-store-foreground">
           Share your experience
         </h3>
-        <p className="text-xs leading-5 text-store-muted">
+        <p className="text-[11px] leading-4 text-store-muted">
           Your feedback helps other customers make confident decisions.
         </p>
       </div>
 
-      <fieldset className="mt-5">
+      <fieldset className="mt-3">
         <legend className="text-xs font-semibold text-store-foreground">
           Your rating <span className="text-store-danger">*</span>
         </legend>
@@ -123,7 +123,7 @@ function ReviewForm({ productId, slug }) {
         </div>
       </fieldset>
 
-      <div className="mt-4">
+      <div className="mt-3">
         <label htmlFor="review-comment" className="text-xs font-semibold text-store-foreground">
           Your review <span className="text-store-danger">*</span>
         </label>
@@ -302,50 +302,50 @@ export default function ProductTabs({
           aria-labelledby="product-tab-reviews"
           className="py-7"
         >
-          <div className="mb-5">
+          <div className="mb-3">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
               Customer feedback
             </p>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
+            <h2 className="mt-0 text-base font-semibold leading-5 tracking-tight text-store-foreground sm:text-lg">
               Customer Reviews
             </h2>
-            <p className="mt-1 text-sm text-store-muted">
+            <p className="mt-0 text-[11px] leading-4 text-store-muted">
               Genuine customer feedback, published after our team reviews each submission.
             </p>
           </div>
 
-          <div className="grid items-start gap-4 lg:grid-cols-2">
-            <section className="rounded-md border border-store-border bg-white p-5 sm:p-6">
-              <div className="flex items-end justify-between gap-4">
+          <div className="grid items-start gap-4 lg:grid-cols-[200px_minmax(0,1fr)]">
+            <section className="rounded-md border border-store-border bg-white p-3">
+              <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-xs font-medium text-store-muted">Overall rating</p>
-                  <div className="mt-2 flex items-end gap-2">
-                    <span className="text-5xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
+                  <p className="text-xs font-medium text-store-muted">Average rating</p>
+                  <div className="mt-1 flex items-end gap-2">
+                    <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
                       {averageRating.toFixed(1)}
                     </span>
                     <span className="pb-1 text-sm text-store-muted">/ 5</span>
                   </div>
-                  <div className="mt-3">
+                  <div className="mt-2">
                     <RatingStars rating={averageRating} size={18} />
                   </div>
-                  <p className="mt-2 text-xs text-store-muted">
+                  <p className="mt-1.5 text-xs text-store-muted">
                     {reviewCount} approved {reviewCount === 1 ? "review" : "reviews"}
                   </p>
                 </div>
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.07] text-store-primary">
-                  <MessageSquareText size={22} strokeWidth={1.6} />
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.07] text-store-primary">
+                  <MessageSquareText size={16} strokeWidth={1.6} />
                 </div>
               </div>
 
-              <div className="my-5 border-t border-store-border" />
+              <div className="my-3 border-t border-store-border" />
 
-              <div className="mb-4 flex items-center justify-between gap-3">
+              <div className="mb-2 flex items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-store-foreground">
                   Rating breakdown
                 </h3>
                 <span className="text-[11px] text-store-muted">By star</span>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {[5, 4, 3, 2, 1].map((rating) => {
                   const row = ratingCounts.find((item) => item.rating === rating);
                   return (
