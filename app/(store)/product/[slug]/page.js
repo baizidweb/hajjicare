@@ -9,11 +9,14 @@ import {
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductGallery from "@/components/store/product/ProductGallery";
+import ProductTabs from "@/components/store/product/ProductTabs";
 import AddToCartButton from "@/components/store/cart/AddToCartButton";
 import ProductGrid from "@/components/store/catalog/ProductGrid";
 import {
   getProductBySlug,
   getRelatedProducts,
+  getProductReviewSummary,
+  getApprovedProductReviews,
 } from "@/services/catalog/product-service";
 
 function formatPrice(value) {
@@ -82,7 +85,11 @@ export default async function ProductPage({ params }) {
   const outOfStock = Number(product.stock) <= 0;
   const category = product.category;
   const brand = product.brand;
-  const relatedProducts = await getRelatedProducts(product._id, category?._id);
+  const [relatedProducts, reviewSummary, reviews] = await Promise.all([
+    getRelatedProducts(product._id, category?._id),
+    getProductReviewSummary(product._id),
+    getApprovedProductReviews(product._id),
+  ]);
 
   const cartProduct = {
     _id: String(product._id),
@@ -232,19 +239,13 @@ export default async function ProductPage({ params }) {
           </div>
         </section>
 
-        <section className="mt-10 border-t border-store-border pt-7 sm:mt-14 sm:pt-9">
-          <div className="max-w-4xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-              Product information
-            </p>
-            <h2 className="mt-2 text-xl font-semibold tracking-tight text-store-foreground">
-              Description
-            </h2>
-            <div className="mt-4 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
-              {product.description || "More product information will be available soon."}
-            </div>
-          </div>
-        </section>
+        <ProductTabs
+          description={product.description}
+          productId={String(product._id)}
+          productSlug={product.slug}
+          reviewSummary={reviewSummary}
+          reviews={reviews}
+        />
 
         {relatedProducts.length ? (
           <section className="mt-12 border-t border-store-border pt-8 sm:mt-16 sm:pt-10">

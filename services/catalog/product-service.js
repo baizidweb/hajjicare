@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Brand from "@/models/Brand";
+import Review from "@/models/Review";
 import { getPagination } from "@/lib/utils/pagination";
 
 export async function getActiveProducts(options = {}) {
@@ -103,4 +104,77 @@ export async function getProductSearchSuggestions(query, limit = 6) {
       name: item.name,
       slug: item.slug,
     })));
+}
+
+
+export async function getProductReviewSummary(productId) {
+  await connectDB();
+
+  const ratings = await Review.aggregate([
+    {
+      $match: {
+        product: productId,
+        status: "approved",
+      },
+    },
+    {
+      $group: {
+        _id: "$rating",
+        count: { $sum: 1 },
+        totalRating: { $sum: "$rating" },
+      },
+    },
+  ]);
+
+  const ratingCounts = [5, 4, 3, 2, 1].map((rating) => {
+    const match = ratings.find((item) => item._id === rating);
+
+    return {
+      rating,
+      count: match?.count || 0,
+    };
+  });
+
+  const reviewCount = ratingCounts.reduce(
+    (total, item) => total + item.count,
+    0
+  );
+
+  const totalRating = ratings.reduce(
+    (total, item) => total + item.totalRating,
+    0
+  );
+
+  return {
+    reviewCount,
+    averageRating: reviewCount
+      ? Number((totalRating / reviewCount).toFixed(1))
+      : 0,
+    ratingCounts,
+  };
+}
+
+
+export async function getApprovedProductReviews(productId, limit = 10) {
+  await connectDB();
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 30);
+  const reviews = await Review.find({
+    product: productId,
+    status: "approved",
+  })
+    .select("rating title comment user createdAt")
+    .populate("user", "name")
+    .sort({ createdAt: -1 })
+    .limit(safeLimit)
+    .lean();
+
+  return reviews.map((review) => ({
+    _id: String(review._id),
+    rating: review.rating,
+    title: review.title,
+    comment: review.comment,
+    customerName: review.user?.name || "HajjiCare customer",
+    createdAt: review.createdAt?.toISOString?.() || null,
+  }));
 }

@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ImageOff,
+} from "lucide-react";
 import Lightbox from "@/components/store/product/Lightbox";
 
 const SWIPE_THRESHOLD = 45;
@@ -105,7 +109,7 @@ export default function ProductGallery({ images = [], productName }) {
 
   return (
     <>
-      <div className="grid min-w-0 grid-cols-[64px_minmax(0,1fr)] gap-2.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-3">
+      <div className="grid min-w-0 grid-cols-[88px_minmax(0,1fr)] gap-2.5 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-3">
         <div className="flex flex-col gap-2">
           {validImages.slice(0, 4).map((image, index) => (
             <button
@@ -211,10 +215,6 @@ export default function ProductGallery({ images = [], productName }) {
               </>
             ) : null}
           </div>
-
-          <span className="pointer-events-none absolute right-3 top-3 z-20 inline-flex size-8 items-center justify-center rounded-full border border-store-border bg-white/90 text-store-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-            <ZoomIn size={16} />
-          </span>
 
           {hasMultipleImages ? (
             <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-store-border bg-white/90 px-2.5 py-1 text-[10px] font-medium tabular-nums text-store-text-secondary">
