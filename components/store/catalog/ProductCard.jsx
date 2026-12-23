@@ -19,7 +19,8 @@ export default function ProductCard({ product, view = "grid" }) {
   const discount = hasDiscount
     ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100)
     : 0;
-  const outOfStock = Number.isFinite(Number(product.stock)) && Number(product.stock) <= 0;
+  const outOfStock =
+    Number.isFinite(Number(product.stock)) && Number(product.stock) <= 0;
 
   const imageContent = image?.url ? (
     <Image
@@ -65,12 +66,18 @@ export default function ProductCard({ product, view = "grid" }) {
             {product.name}
           </Link>
           {outOfStock ? (
-            <span className="mt-2 text-xs font-medium text-store-danger">Out of stock</span>
+            <span className="mt-2 text-xs font-medium text-store-danger">
+              Out of stock
+            </span>
           ) : null}
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-sm font-bold text-store-primary">{formatPrice(price)}</span>
+            <span className="text-sm font-bold text-store-primary">
+              {formatPrice(price)}
+            </span>
             {hasDiscount ? (
-              <span className="text-xs text-store-muted line-through">{formatPrice(compareAtPrice)}</span>
+              <span className="text-xs text-store-muted line-through">
+                {formatPrice(compareAtPrice)}
+              </span>
             ) : null}
           </div>
           <div className="mt-auto w-full pt-3 sm:w-auto">
@@ -110,9 +117,13 @@ export default function ProductCard({ product, view = "grid" }) {
         </Link>
 
         <div className="mt-2 flex min-h-5 flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-sm font-bold text-store-primary">{formatPrice(price)}</span>
+          <span className="text-sm font-bold text-store-primary">
+            {formatPrice(price)}
+          </span>
           {hasDiscount ? (
-            <span className="text-xs text-store-muted line-through">{formatPrice(compareAtPrice)}</span>
+            <span className="text-xs text-store-muted line-through">
+              {formatPrice(compareAtPrice)}
+            </span>
           ) : null}
         </div>
 
