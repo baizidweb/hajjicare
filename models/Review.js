@@ -19,6 +19,10 @@ const reviewSchema = new mongoose.Schema(
       min: 1,
       max: 5,
     },
+    recommend: {
+      type: Boolean,
+      required: true,
+    },
     title: {
       type: String,
       trim: true,
