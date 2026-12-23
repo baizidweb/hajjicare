@@ -1,7 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { MessageSquareText, Star, ThumbsUp } from "lucide-react";
+import { useActionState, useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  CheckCircle2,
+  MessageSquareText,
+  Send,
+  Star,
+  ThumbsUp,
+} from "lucide-react";
+import { submitProductReviewAction } from "@/actions/review-actions";
+
+const initialReviewState = {
+  success: false,
+  message: "",
+};
 
 function RatingStars({ rating, size = 15 }) {
   return (
@@ -51,9 +64,172 @@ function RatingBar({ rating, count, total }) {
   );
 }
 
+function ReviewForm({ productId, slug }) {
+  const [rating, setRating] = useState(0);
+  const [hoveredRating, setHoveredRating] = useState(0);
+  const [state, formAction, isPending] = useActionState(
+    submitProductReviewAction,
+    initialReviewState
+  );
+
+  useEffect(() => {
+    if (state.success) setRating(0);
+  }, [state]);
+
+  const activeRating = hoveredRating || rating;
+
+  return (
+    <form action={formAction} className="border border-store-border bg-white p-5 sm:p-6">
+      <input type="hidden" name="productId" value={productId} />
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="rating" value={rating} />
+
+      <div className="flex flex-col gap-1">
+        <h3 className="text-base font-semibold text-store-foreground">
+          Share your experience
+        </h3>
+        <p className="text-xs leading-5 text-store-muted">
+          Your feedback helps other customers make confident decisions.
+        </p>
+      </div>
+
+      <fieldset className="mt-5">
+        <legend className="text-xs font-semibold text-store-foreground">
+          Your rating <span className="text-store-danger">*</span>
+        </legend>
+        <div className="mt-2 flex items-center gap-1" onMouseLeave={() => setHoveredRating(0)}>
+          {[1, 2, 3, 4, 5].map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-label={value + " star" + (value > 1 ? "s" : "")}
+              aria-pressed={rating === value}
+              onMouseEnter={() => setHoveredRating(value)}
+              onFocus={() => setHoveredRating(value)}
+              onBlur={() => setHoveredRating(0)}
+              onClick={() => setRating(value)}
+              className="rounded-sm p-1 text-store-accent transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary"
+            >
+              <Star
+                size={28}
+                strokeWidth={1.7}
+                className={value <= activeRating ? "fill-store-accent" : "fill-transparent"}
+              />
+            </button>
+          ))}
+          <span className="ml-2 text-xs font-medium text-store-text-secondary">
+            {["", "Poor", "Fair", "Good", "Very good", "Excellent"][activeRating] || "Select a rating"}
+          </span>
+        </div>
+      </fieldset>
+
+      <div className="mt-5">
+        <label htmlFor="review-title" className="text-xs font-semibold text-store-foreground">
+          Review title <span className="font-normal text-store-muted">(optional)</span>
+        </label>
+        <input
+          id="review-title"
+          name="title"
+          type="text"
+          maxLength={120}
+          placeholder="Sum up your experience"
+          className="mt-2 h-11 w-full border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+        />
+      </div>
+
+      <div className="mt-4">
+        <label htmlFor="review-comment" className="text-xs font-semibold text-store-foreground">
+          Your review <span className="text-store-danger">*</span>
+        </label>
+        <textarea
+          id="review-comment"
+          name="comment"
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={4}
+          placeholder="What did you like or dislike? How was the quality?"
+          className="mt-2 w-full resize-y border border-store-border bg-white px-3 py-3 text-sm leading-6 text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+        />
+        <p className="mt-1.5 text-[11px] text-store-muted">
+          Please write at least 10 characters. Maximum 2,000 characters.
+        </p>
+      </div>
+
+      {state.message ? (
+        <div
+          role="status"
+          className={
+            "mt-4 flex items-start gap-2 border px-3 py-3 text-xs leading-5 " +
+            (state.success
+              ? "border-store-success/20 bg-store-success/5 text-store-success"
+              : "border-store-danger/20 bg-store-danger/5 text-store-danger")
+          }
+        >
+          {state.success ? (
+            <CheckCircle2 size={15} className="mt-0.5 shrink-0" />
+          ) : null}
+          <span>{state.message}</span>
+        </div>
+      ) : null}
+
+      <div className="mt-5 flex flex-col gap-3 border-t border-store-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-sm text-[11px] leading-5 text-store-muted">
+          Reviews are checked by our team before appearing publicly.
+        </p>
+        <button
+          type="submit"
+          disabled={isPending || rating === 0}
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isPending ? "Submitting..." : "Submit review"}
+          <Send size={14} />
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function CustomerReview({ review }) {
+  const date = review.createdAt
+    ? new Intl.DateTimeFormat("en-BD", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date(review.createdAt))
+    : "";
+
+  return (
+    <article className="border-b border-store-border py-5 last:border-b-0">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-store-foreground">
+            {review.customerName}
+          </p>
+          <div className="mt-1.5">
+            <RatingStars rating={review.rating} size={14} />
+          </div>
+        </div>
+        <span className="text-[11px] text-store-muted">{date}</span>
+      </div>
+      {review.title ? (
+        <h4 className="mt-3 text-sm font-semibold text-store-foreground">
+          {review.title}
+        </h4>
+      ) : null}
+      <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-store-text-secondary">
+        {review.comment}
+      </p>
+    </article>
+  );
+}
+
 export default function ProductTabs({
   description,
+  productId,
+  productSlug,
   reviewSummary = {},
+  reviews = [],
 }) {
   const [activeTab, setActiveTab] = useState("description");
 
@@ -63,11 +239,7 @@ export default function ProductTabs({
 
   const tabs = [
     { id: "description", label: "Description" },
-    {
-      id: "reviews",
-      label: "Customer Reviews",
-      count: reviewCount,
-    },
+    { id: "reviews", label: "Customer Reviews", count: reviewCount },
   ];
 
   return (
@@ -140,15 +312,13 @@ export default function ProductTabs({
               Customer Reviews
             </h2>
             <p className="mt-1 text-sm text-store-muted">
-              Customer feedback shared for this product and approved by our team.
+              Genuine customer feedback, published after our team reviews each submission.
             </p>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)]">
             <div className="flex flex-col justify-center border border-store-border bg-white p-5 sm:p-6">
-              <p className="text-xs font-medium text-store-muted">
-                Overall rating
-              </p>
+              <p className="text-xs font-medium text-store-muted">Overall rating</p>
               <div className="mt-2 flex items-end gap-2">
                 <span className="text-5xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
                   {averageRating.toFixed(1)}
@@ -159,27 +329,18 @@ export default function ProductTabs({
                 <RatingStars rating={averageRating} size={18} />
               </div>
               <p className="mt-3 text-xs text-store-muted">
-                Based on {reviewCount} approved{" "}
-                {reviewCount === 1 ? "review" : "reviews"}
+                Based on {reviewCount} approved {reviewCount === 1 ? "review" : "reviews"}
               </p>
             </div>
 
             <div className="border border-store-border bg-white p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold text-store-foreground">
-                  Rating breakdown
-                </h3>
-                <span className="text-[11px] text-store-muted">
-                  {reviewCount} total
-                </span>
+                <h3 className="text-sm font-semibold text-store-foreground">Rating breakdown</h3>
+                <span className="text-[11px] text-store-muted">{reviewCount} total</span>
               </div>
-
               <div className="space-y-3">
                 {[5, 4, 3, 2, 1].map((rating) => {
-                  const row = ratingCounts.find(
-                    (item) => item.rating === rating
-                  );
-
+                  const row = ratingCounts.find((item) => item.rating === rating);
                   return (
                     <RatingBar
                       key={rating}
@@ -193,27 +354,47 @@ export default function ProductTabs({
             </div>
           </div>
 
-          {reviewCount === 0 ? (
-            <div className="mt-4 flex min-h-44 flex-col items-center justify-center border border-dashed border-store-border bg-white px-5 py-8 text-center">
-              <span className="flex size-11 items-center justify-center rounded-full bg-store-primary/[0.07] text-store-primary">
-                <MessageSquareText size={21} strokeWidth={1.6} />
+          <div className="mt-5">
+            <ReviewForm productId={productId} slug={productSlug} />
+          </div>
+
+          <div className="mt-7 border border-store-border bg-white px-5 sm:px-6">
+            <div className="flex items-center justify-between gap-3 border-b border-store-border py-4">
+              <h3 className="text-sm font-semibold text-store-foreground">
+                Customer feedback
+              </h3>
+              <span className="text-[11px] text-store-muted">
+                {reviewCount} approved
               </span>
-              <p className="mt-3 text-sm font-semibold text-store-foreground">
-                Be the first to review this product
-              </p>
-              <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">
-                There are no approved customer reviews yet. Once customers share
-                their experience, their ratings will appear here.
-              </p>
             </div>
-          ) : (
-            <div className="mt-4 flex items-center gap-2 border border-store-border bg-white px-4 py-3 text-xs text-store-text-secondary">
+
+            {reviews.length ? (
+              <div>
+                {reviews.map((review) => (
+                  <CustomerReview key={review._id} review={review} />
+                ))}
+              </div>
+            ) : (
+              <div className="flex min-h-36 flex-col items-center justify-center py-8 text-center">
+                <span className="flex size-11 items-center justify-center rounded-full bg-store-primary/[0.07] text-store-primary">
+                  <MessageSquareText size={21} strokeWidth={1.6} />
+                </span>
+                <p className="mt-3 text-sm font-semibold text-store-foreground">
+                  Be the first to review this product
+                </p>
+                <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">
+                  There are no approved customer reviews yet. Share your experience above.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {reviewCount > 0 ? (
+            <div className="mt-4 flex items-center gap-2 text-xs text-store-text-secondary">
               <ThumbsUp size={15} className="shrink-0 text-store-primary" />
-              <span>
-                Rating summary is calculated from approved customer reviews.
-              </span>
+              <span>Rating summary is calculated from approved customer reviews.</span>
             </div>
-          )}
+          ) : null}
         </div>
       )}
     </section>
