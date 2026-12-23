@@ -51,6 +51,7 @@ export function CartProvider({ children }) {
 
   const value = useMemo(() => ({
     items,
+    ready,
     isCartOpen,
     openCart,
     closeCart,
