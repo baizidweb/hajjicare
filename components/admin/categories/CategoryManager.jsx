@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  ChevronDown, FolderTree, LoaderCircle, Pencil, Plus, Search, Trash2, X,
+  CheckCircle2, ChevronDown, FolderTree, GitBranch, Layers3, LoaderCircle, Package, Pencil, Plus, Search, Tags, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
@@ -58,100 +58,48 @@ function CategoryActions({ category }) {
   );
 }
 
-function CategoryInsights({ stats, topCategories }) {
-  const activePercent = stats.total ? (stats.active / stats.total) * 100 : 0;
-  const inactivePercent = 100 - activePercent;
-  const maxProducts = Math.max(1, ...topCategories.map((item) => item.productCount || 0));
+function StatSparkline({ color, fill, path }) {
+  return (
+    <svg viewBox="0 0 120 38" preserveAspectRatio="none" className="h-10 w-28 shrink-0" aria-hidden="true">
+      <path d={`${path} L120 38 L0 38 Z`} fill={fill} />
+      <path d={path} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CategoryStatCard({ label, value, note, icon: Icon, iconClass, color, fill, path }) {
+  return (
+    <article className="relative flex min-h-[116px] min-w-0 flex-col justify-between overflow-hidden rounded-md border border-store-border bg-store-surface px-4 py-3.5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className={`flex size-11 shrink-0 items-center justify-center rounded-full ${iconClass}`}>
+            <Icon size={19} strokeWidth={2.1} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-store-text-secondary">{label}</p>
+            <p className="mt-1 text-[23px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">{value.toLocaleString()}</p>
+          </div>
+        </div>
+      </div>
+      <div className="mt-2 flex items-end justify-between gap-2">
+        <p className="max-w-[65%] truncate text-[10px] text-store-muted">{note}</p>
+        <StatSparkline color={color} fill={fill} path={path} />
+      </div>
+    </article>
+  );
+}
+
+function CategoryInsights({ stats }) {
+  const cards = [
+    { label: "Total Categories", value: stats.total, note: "Across your product catalog", icon: Tags, iconClass: "bg-indigo-100 text-indigo-600", color: "#6366F1", fill: "rgba(99,102,241,0.10)", path: "M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" },
+    { label: "Active Categories", value: stats.active, note: "Visible in the storefront", icon: CheckCircle2, iconClass: "bg-emerald-100 text-emerald-600", color: "#10B981", fill: "rgba(16,185,129,0.10)", path: "M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" },
+    { label: "Subcategories", value: stats.subcategories, note: `${stats.topLevel.toLocaleString()} parent categories`, icon: GitBranch, iconClass: "bg-violet-100 text-violet-600", color: "#8B5CF6", fill: "rgba(139,92,246,0.10)", path: "M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" },
+    { label: "Assigned Products", value: stats.products, note: "Products linked to categories", icon: Package, iconClass: "bg-amber-100 text-amber-600", color: "#F59E0B", fill: "rgba(245,158,11,0.11)", path: "M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" },
+  ];
 
   return (
-    <section className="grid gap-3 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" aria-label="Category analytics">
-      <article className="rounded-md border border-store-border bg-store-surface p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold text-store-foreground">Category overview</h2>
-            <p className="mt-0.5 text-[11px] text-store-muted">Current catalog structure and visibility</p>
-          </div>
-          <span className="rounded-md bg-store-surface-muted px-2 py-1 text-[10px] font-medium text-store-muted">All categories</span>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <div className="flex items-center gap-4">
-            <div
-              className="relative flex size-[104px] shrink-0 items-center justify-center rounded-full"
-              style={{ background: `conic-gradient(#0B5B3B 0% ${activePercent}%, #E5E7EB ${activePercent}% 100%)` }}
-              role="img"
-              aria-label={`${Math.round(activePercent)} percent of categories are active`}
-            >
-              <div className="flex size-[78px] flex-col items-center justify-center rounded-full bg-store-surface">
-                <span className="text-2xl font-semibold leading-none tracking-tight tabular-nums text-store-foreground">{stats.total}</span>
-                <span className="mt-1 text-[10px] text-store-muted">Total</span>
-              </div>
-            </div>
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-[#0B5B3B]" />
-                <span className="text-xs text-store-text-secondary">Active</span>
-                <strong className="ml-2 text-xs tabular-nums text-store-foreground">{stats.active}</strong>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-gray-300" />
-                <span className="text-xs text-store-text-secondary">Inactive</span>
-                <strong className="ml-2 text-xs tabular-nums text-store-foreground">{stats.inactive}</strong>
-              </div>
-              <p className="pt-0.5 text-[11px] font-medium text-store-primary">{Math.round(activePercent)}% active rate</p>
-            </div>
-          </div>
-
-          <div className="min-w-[150px] flex-1 border-l border-store-border-muted pl-5">
-            <div className="flex items-center justify-between py-2">
-              <span className="text-[11px] text-store-muted">Parent categories</span>
-              <strong className="text-sm tabular-nums text-store-foreground">{stats.topLevel}</strong>
-            </div>
-            <div className="flex items-center justify-between border-t border-store-border-muted py-2">
-              <span className="text-[11px] text-store-muted">Subcategories</span>
-              <strong className="text-sm tabular-nums text-store-foreground">{stats.subcategories}</strong>
-            </div>
-            <div className="flex items-center justify-between border-t border-store-border-muted py-2">
-              <span className="text-[11px] text-store-muted">Assigned products</span>
-              <strong className="text-sm tabular-nums text-store-foreground">{stats.products.toLocaleString()}</strong>
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-store-surface-muted" aria-hidden="true">
-          <span className="h-full bg-[#0B5B3B]" style={{ width: `${activePercent}%` }} />
-          <span className="h-full bg-gray-300" style={{ width: `${inactivePercent}%` }} />
-        </div>
-      </article>
-
-      <article className="rounded-md border border-store-border bg-store-surface p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold text-store-foreground">Products by category</h2>
-            <p className="mt-0.5 text-[11px] text-store-muted">Categories with the most assigned products</p>
-          </div>
-          <span className="rounded-md bg-store-surface-muted px-2 py-1 text-[10px] font-medium text-store-muted">Top {topCategories.length}</span>
-        </div>
-        {topCategories.length ? (
-          <div className="mt-4 space-y-3">
-            {topCategories.map((item, index) => {
-              const count = item.productCount || 0;
-              const width = count ? Math.max(2, (count / maxProducts) * 100) : 0;
-              return (
-                <div key={item._id} className="grid grid-cols-[minmax(92px,0.85fr)_minmax(80px,1.5fr)_42px] items-center gap-3">
-                  <span className="truncate text-[11px] font-medium text-store-text-secondary" title={item.name}>{item.name}</span>
-                  <span className="h-2 overflow-hidden rounded-full bg-store-surface-muted">
-                    <span className="block h-full rounded-full bg-[#0B5B3B]" style={{ width: `${width}%`, opacity: 1 - index * 0.12 }} />
-                  </span>
-                  <span className="text-right text-xs font-semibold tabular-nums text-store-foreground">{count.toLocaleString()}</span>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="flex min-h-[132px] items-center justify-center text-xs text-store-muted">No categories available yet.</div>
-        )}
-        <p className="mt-3 border-t border-store-border-muted pt-2.5 text-[10px] text-store-muted">Based on the product count currently assigned to each category.</p>
-      </article>
+    <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
+      {cards.map((card) => <CategoryStatCard key={card.label} {...card} />)}
     </section>
   );
 }
@@ -206,7 +154,7 @@ export default function CategoryManager({ categories }) {
         action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"><Plus size={15} /> Add category</Link>}
       />
 
-      <CategoryInsights stats={stats} topCategories={topCategories} />
+      <CategoryInsights stats={stats} />
 
       <section className="mt-3 overflow-hidden rounded-md border border-store-border bg-store-surface">
         <div className="flex flex-col gap-3 border-b border-store-border-muted p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
