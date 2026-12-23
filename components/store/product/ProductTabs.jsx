@@ -314,7 +314,7 @@ export default function ProductTabs({
             </p>
           </div>
 
-          <div className="grid items-start gap-4 lg:grid-cols-[100px_minmax(0,1fr)]">
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <section className="rounded-md border border-store-border bg-white p-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
