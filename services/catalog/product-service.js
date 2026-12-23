@@ -61,7 +61,7 @@ export async function getProductSearchSuggestions(query, limit = 6) {
 
   await connectDB();
 
-  const escapedQuery = searchTerm.replace(/[|\\{}()[\]^$+*?.-]/g, "\\$&");
+  const escapedQuery = searchTerm.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
   const safeLimit = Math.min(Math.max(Number(limit) || 6, 1), 10);
 
   return Product.find({
