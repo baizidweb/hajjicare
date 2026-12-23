@@ -8,6 +8,12 @@ const ITEMS_PER_PAGE = 7;
 const FILTER_KEYS = ["category", "brand", "minPrice", "maxPrice"];
 const PRICE_STEP = 100;
 
+function formatPrice(value) {
+  return `৳${value.toLocaleString("en-BD")}`;
+}
+
+const RANGE_THUMB_CLASS = "pointer-events-none absolute h-8 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary";
+
 function FilterSection({ title, open, onToggle, children }) {
   return (
     <section className="border-t border-store-border-muted pt-4 first:border-t-0 first:pt-0">
@@ -180,8 +186,14 @@ export default function SidebarFilter({
   }
 
   function updatePriceRange(nextMin, nextMax) {
-    const safeMin = Math.max(0, Math.min(nextMin, maxPrice - PRICE_STEP));
-    const safeMax = Math.max(safeMin + PRICE_STEP, Math.min(nextMax, maxPrice));
+    const safeMax = Math.max(
+      PRICE_STEP,
+      Math.min(nextMax, maxPrice),
+    );
+    const safeMin = Math.max(
+      0,
+      Math.min(nextMin, safeMax - PRICE_STEP),
+    );
     setMinPrice(safeMin);
     setCurrentMaxPrice(safeMax);
 
@@ -253,52 +265,65 @@ export default function SidebarFilter({
         open={expandedSections.price}
         onToggle={() => toggleSection("price")}
       >
-        <div className="flex items-center justify-between gap-2 text-xs font-semibold tabular-nums text-store-primary">
-          <span>৳{minPrice.toLocaleString("en-BD")}</span>
-          <span>৳{currentMaxPrice.toLocaleString("en-BD")}</span>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-store-muted">
+              Minimum
+            </span>
+            <span className="text-xs font-semibold tabular-nums text-store-foreground">
+              {formatPrice(minPrice)}
+            </span>
+          </div>
+          <div className="text-right">
+            <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-store-muted">
+              Maximum
+            </span>
+            <span className="text-xs font-semibold tabular-nums text-store-foreground">
+              {formatPrice(currentMaxPrice)}
+            </span>
+          </div>
         </div>
-        <div className="relative flex h-7 items-center">
-          <div className="absolute h-1 w-full rounded-full bg-store-border" />
+        <div className="relative mt-2 flex h-8 items-center px-1">
+          <div className="absolute left-1 right-1 h-1 rounded-full bg-store-border" />
           <div
             className="absolute h-1 rounded-full bg-store-primary"
             style={{
-              left: `${minPercent}%`,
-              right: `${100 - maxPercent}%`,
+              left: `calc(4px + (100% - 8px) * ${minPercent / 100})`,
+              right: `calc(4px + (100% - 8px) * ${1 - maxPercent / 100})`,
             }}
           />
           <input
             aria-label="Minimum price"
+            aria-valuetext={formatPrice(minPrice)}
             aria-valuetext={`৳${minPrice.toLocaleString("en-BD")}`}
             type="range"
             min="0"
-            max={maxPrice - PRICE_STEP}
+            max={Math.max(0, currentMaxPrice - PRICE_STEP)}
             step={PRICE_STEP}
             value={minPrice}
             onChange={(event) =>
-              updatePriceRange(
-                Math.min(Number(event.target.value), currentMaxPrice - PRICE_STEP),
-                currentMaxPrice,
-              )
+              updatePriceRange(Number(event.target.value), currentMaxPrice)
             }
-            className="pointer-events-none absolute h-7 w-full cursor-pointer appearance-none bg-transparent accent-store-primary [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-5px] [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary"
+            className={RANGE_THUMB_CLASS}
           />
           <input
             aria-label="Maximum price"
+            aria-valuetext={formatPrice(currentMaxPrice)}
             aria-valuetext={`৳${currentMaxPrice.toLocaleString("en-BD")}`}
             type="range"
-            min={PRICE_STEP}
+            min={Math.min(maxPrice, minPrice + PRICE_STEP)}
             max={maxPrice}
             step={PRICE_STEP}
             value={currentMaxPrice}
             onChange={(event) =>
-              updatePriceRange(
-                minPrice,
-                Math.max(Number(event.target.value), minPrice + PRICE_STEP),
-              )
+              updatePriceRange(minPrice, Number(event.target.value))
             }
-            className="pointer-events-none absolute h-7 w-full cursor-pointer appearance-none bg-transparent accent-store-primary [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-5px] [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary"
+            className={RANGE_THUMB_CLASS}
           />
         </div>
+        <p className="text-[10px] leading-relaxed text-store-muted">
+          Drag either handle to update products instantly.
+        </p>
       </FilterSection>
     </div>
   );
