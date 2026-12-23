@@ -38,7 +38,7 @@ const headerActions = [
   { label: "Track Order", href: "/track-order", icon: PackageCheck },
   { label: "Sign in", href: "/login", icon: UserRound },
   { label: "Wishlist", href: "/wishlist", icon: Heart },
-  { label: "Cart", href: "/cart", icon: ShoppingBag },
+  { label: "Cart", icon: ShoppingBag },
 ];
 
 const moreItems = [
