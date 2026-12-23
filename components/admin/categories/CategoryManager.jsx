@@ -1,14 +1,14 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Check, ChevronDown, FolderTree, Image as ImageIcon, LoaderCircle,
   Pencil, Plus, Search, ShieldAlert, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
-import CategoryForm from "@/components/admin/categories/CategoryForm";
 import { deleteCategoryAction, toggleCategoryStatusAction } from "@/actions/category-actions";
 
 const initialState = { success: false, message: "" };
@@ -22,7 +22,7 @@ function StatusBadge({ active }) {
   );
 }
 
-function CategoryActions({ category, onEdit }) {
+function CategoryActions({ category }) {
   const [deleteState, deleteAction, deleting] = useActionState(deleteCategoryAction, initialState);
   const [statusState, statusAction, changing] = useActionState(toggleCategoryStatusAction, initialState);
   const [message, setMessage] = useState("");
@@ -37,9 +37,9 @@ function CategoryActions({ category, onEdit }) {
   return (
     <div className="flex flex-col items-end gap-1">
       {message && <span role="status" className="max-w-[220px] text-right text-[10px] leading-4 text-rose-600">{message}</span>}
-      <button type="button" onClick={() => onEdit(category)} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
+      <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
         <Pencil size={14} />
-      </button>
+      </Link>
       <form action={statusAction}>
         <input type="hidden" name="categoryId" value={category._id} />
         <input type="hidden" name="isActive" value={String(!category.isActive)} />
@@ -78,27 +78,9 @@ function StatCard({ label, value, note, icon: Icon, percent, tone }) {
 export default function CategoryManager({ categories }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [formOpen, setFormOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState(null);
   const searchParams = useSearchParams();
-  const router = useRouter();
   const pageSize = 10;
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
-
-  useEffect(() => {
-    const action = searchParams.get("action");
-    if (action === "create") {
-      setEditingCategory(null);
-      setFormOpen(true);
-    } else if (action === "edit") {
-      const categoryId = searchParams.get("id");
-      const selectedCategory = categories.find((item) => item._id === categoryId);
-      if (selectedCategory) {
-        setEditingCategory(selectedCategory);
-        setFormOpen(true);
-      }
-    }
-  }, [searchParams, categories]);
 
   const roots = useMemo(() => categories.filter((item) => !item.parent), [categories]);
   const parentNames = useMemo(() => new Map(categories.map((item) => [item._id, item.name])), [categories]);
@@ -124,28 +106,12 @@ export default function CategoryManager({ categories }) {
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
   const pageCategories = visibleCategories.slice((activePage - 1) * pageSize, activePage * pageSize);
 
-  function openCreate() {
-    setEditingCategory(null);
-    setFormOpen(true);
-  }
-
-  function openEdit(category) {
-    setEditingCategory(category);
-    setFormOpen(true);
-  }
-
-  function closeForm() {
-    setFormOpen(false);
-    setEditingCategory(null);
-    if (searchParams.has("action")) router.replace("/admin/categories", { scroll: false });
-  }
-
   return (
     <div className="mx-auto w-full max-w-[1600px]">
       <AdminPageHeader
         title="Categories"
         description="Organize products and control how customers browse your catalog."
-        action={<button type="button" onClick={openCreate} className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"><Plus size={15} /> Add category</button>}
+        action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"><Plus size={15} /> Add category</Link>}
       />
 
       <section className="grid gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
@@ -202,7 +168,7 @@ export default function CategoryManager({ categories }) {
                     <td className="px-3 py-2.5 text-xs font-medium tabular-nums text-store-text-secondary">{(category.productCount || 0).toLocaleString()}</td>
                     <td className="px-3 py-2.5 text-xs tabular-nums text-store-muted">{category.sortOrder}</td>
                     <td className="px-3 py-2.5"><StatusBadge active={category.isActive} /></td>
-                    <td className="px-4 py-2.5"><CategoryActions category={category} onEdit={openEdit} /></td>
+                    <td className="px-4 py-2.5"><CategoryActions category={category} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -213,7 +179,7 @@ export default function CategoryManager({ categories }) {
             <span className="flex size-11 items-center justify-center rounded-md bg-store-surface-muted text-store-muted"><FolderTree size={20} /></span>
             <h3 className="mt-3 text-sm font-semibold text-store-text-secondary">{categories.length ? "No matching categories" : "Your catalog starts here"}</h3>
             <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">{categories.length ? "Try another search or status filter." : "Create your first category to organize products and storefront navigation."}</p>
-            {!categories.length && <button type="button" onClick={openCreate} className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><Plus size={14} /> Create category</button>}
+            {!categories.length && <Link href="/admin/categories/new" className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><Plus size={14} /> Create category</Link>}
           </div>
         )}
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-3" />
@@ -221,7 +187,6 @@ export default function CategoryManager({ categories }) {
 
       <p className="mt-2 text-[10px] leading-4 text-store-muted">Deactivate a category to hide it without deleting its history. Categories with products or child categories cannot be deleted.</p>
 
-      {formOpen && <CategoryForm category={editingCategory} roots={roots} onClose={closeForm} />}
     </div>
   );
 }
