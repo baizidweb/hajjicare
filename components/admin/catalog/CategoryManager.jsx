@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import CategoryFormModal from "@/components/admin/catalog/modals/CategoryFormModal";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
-import Pagination from "@/components/shared/Pagination";
+import Pagination from "@/components/store/shared/Pagination";
 import {
   Check,
   ChevronDown,
