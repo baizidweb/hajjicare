@@ -16,6 +16,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
   getProductReviewSummary,
+  getApprovedProductReviews,
 } from "@/services/catalog/product-service";
 
 function formatPrice(value) {
@@ -84,9 +85,10 @@ export default async function ProductPage({ params }) {
   const outOfStock = Number(product.stock) <= 0;
   const category = product.category;
   const brand = product.brand;
-  const [relatedProducts, reviewSummary] = await Promise.all([
+  const [relatedProducts, reviewSummary, reviews] = await Promise.all([
     getRelatedProducts(product._id, category?._id),
     getProductReviewSummary(product._id),
+    getApprovedProductReviews(product._id),
   ]);
 
   const cartProduct = {
@@ -239,7 +241,10 @@ export default async function ProductPage({ params }) {
 
         <ProductTabs
           description={product.description}
+          productId={String(product._id)}
+          productSlug={product.slug}
           reviewSummary={reviewSummary}
+          reviews={reviews}
         />
 
         {relatedProducts.length ? (
