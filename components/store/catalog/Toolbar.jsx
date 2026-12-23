@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Grid2X2, List, SlidersHorizontal } from "lucide-react";
+import { ArrowUpDown, Grid2X2, List, SlidersHorizontal } from "lucide-react";
 
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
@@ -42,8 +42,6 @@ export default function Toolbar({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const firstProduct = total === 0 ? 0 : (page - 1) * limit + 1;
-  const lastProduct = Math.min(page * limit, total);
   const selectedSort = searchParams.get("sort") || "featured";
 
   function handleSortChange(event) {
@@ -105,15 +103,18 @@ export default function Toolbar({
           Filters
         </button>
 
-        <label className="flex min-w-0 items-center gap-2">
-          <span className="hidden text-xs text-store-muted sm:inline">
-            Sort by
-          </span>
+        <label className="relative flex min-w-0 items-center">
           <span className="sr-only">Sort products</span>
+          <ArrowUpDown
+            size={14}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 text-store-primary"
+          />
           <select
             value={selectedSort}
             onChange={handleSortChange}
-            className="h-9 min-w-0 cursor-pointer rounded-md border border-store-border bg-white px-3 text-xs font-medium text-store-foreground outline-none transition-colors hover:border-store-primary/40 focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+            aria-label="Sort products"
+            className="h-9 min-w-0 cursor-pointer appearance-none rounded-md border border-store-border bg-white py-0 pl-9 pr-3 text-xs font-semibold text-store-text-secondary outline-none transition-colors hover:border-store-primary/40 hover:bg-store-background focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
