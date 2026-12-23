@@ -357,56 +357,44 @@ export default function ProductTabs({
 
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <section className="rounded-md border border-store-border bg-white p-3">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs font-medium text-store-muted">Average rating</p>
-                  <div className="mt-1 flex items-end gap-2">
-                    <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
-                      {averageRating.toFixed(1)}
-                    </span>
-                    <span className="pb-1 text-sm text-store-muted">/ 5</span>
-                  </div>
-                  <div className="mt-2">
-                    <RatingStars rating={averageRating} size={18} />
-                  </div>
-                  <p className="mt-1.5 text-xs text-store-muted">
-                    ({reviewCount} {reviewCount === 1 ? "Review" : "Reviews"})
-                  </p>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="text-2xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
+                    {averageRating.toFixed(1)}
+                  </span>
+                  <RatingStars rating={averageRating} size={16} />
+                  <span className="text-xs font-medium text-store-muted">
+                    Average Rating
+                  </span>
                 </div>
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.07] text-store-primary">
-                  <MessageSquareText size={16} strokeWidth={1.6} />
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-store-muted">
+                  <span>
+                    {reviewCount} {reviewCount === 1 ? "Review" : "Reviews"}
+                  </span>
+                  <span aria-hidden="true">|</span>
+                  <span className="font-semibold text-store-primary">
+                    {recommendationTotal
+                      ? recommendationPercentage.toFixed(2) + "% Recommended"
+                      : "No recommendation data"}
+                  </span>
+                  {recommendationTotal ? (
+                    <span>({recommendedCount} of {recommendationTotal})</span>
+                  ) : null}
                 </div>
               </div>
 
-              <div className="my-3 border-t border-store-border" />
-
-              <div className="mb-3">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xl font-bold leading-none tracking-tight text-store-primary tabular-nums">
-                    {recommendationTotal ? recommendationPercentage.toFixed(2) + "%" : "—"}
-                  </span>
-                  <span className="text-xs font-semibold text-store-foreground">
-                    Recommended
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-store-muted">
-                  {recommendationTotal
-                    ? recommendedCount + " of " + recommendationTotal + " customers recommend"
-                    : "No recommendation data yet"}
-                </p>
+              <div
+                className="mt-3 h-1.5 overflow-hidden rounded-full bg-store-border/70"
+                role="progressbar"
+                aria-label="Customers who recommend this product"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={recommendationPercentage}
+              >
                 <div
-                  className="mt-2 h-2 overflow-hidden rounded-full bg-store-border/70"
-                  role="progressbar"
-                  aria-label="Customers who recommend this product"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={recommendationPercentage}
-                >
-                  <div
-                    className="h-full rounded-full bg-store-primary transition-[width] duration-500"
-                    style={{ width: recommendationPercentage + "%" }}
-                  />
-                </div>
+                  className="h-full rounded-full bg-store-primary transition-[width] duration-500"
+                  style={{ width: recommendationPercentage + "%" }}
+                />
               </div>
 
               <div className="my-3 border-t border-store-border" />
