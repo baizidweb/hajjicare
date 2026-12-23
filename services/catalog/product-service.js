@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Brand from "@/models/Brand";
+import Review from "@/models/Review";
 import { getPagination } from "@/lib/utils/pagination";
 
 export async function getActiveProducts(options = {}) {
@@ -103,4 +104,14 @@ export async function getProductSearchSuggestions(query, limit = 6) {
       name: item.name,
       slug: item.slug,
     })));
+}
+
+
+export async function getProductReviewCount(productId) {
+  await connectDB();
+
+  return Review.countDocuments({
+    product: productId,
+    status: "approved",
+  });
 }
