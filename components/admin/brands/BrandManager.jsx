@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, LoaderCircle, Pencil, Plus, Search, Tag, Trash2, X, Package, Eye } from "lucide-react";
+import { CheckCircle2, Eye, LoaderCircle, Package, Pencil, Plus, Search, ShieldAlert, Tag, Trash2, X } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
 import BrandForm from "@/components/admin/brands/BrandForm";
@@ -52,19 +52,49 @@ function BrandActions({ brand, onEdit }) {
   );
 }
 
-function StatCard({ label, value, note, icon: Icon, percent, iconTone }) {
+function StatSparkline({ color, fill, path }) {
   return (
-    <article className="rounded-md border border-store-border bg-store-surface p-3">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-medium text-store-muted">{label}</p>
-        <span className={`flex size-8 items-center justify-center rounded-md ${iconTone}`}><Icon size={16} /></span>
+    <svg viewBox="0 0 120 38" preserveAspectRatio="none" className="h-10 w-28 shrink-0" aria-hidden="true">
+      <path d={`${path} L120 38 L0 38 Z`} fill={fill} />
+      <path d={path} fill="none" stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function StatCard({ label, value, note, icon: Icon, iconTone, color, fill, path }) {
+  return (
+    <article className="relative flex min-h-[116px] min-w-0 flex-col justify-between overflow-hidden rounded-md border border-store-border bg-store-surface px-4 py-3.5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className={`flex size-11 shrink-0 items-center justify-center rounded-full ${iconTone}`}>
+            <Icon size={19} strokeWidth={2.1} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-store-text-secondary">{label}</p>
+            <p className="mt-1 text-[23px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">{value.toLocaleString()}</p>
+          </div>
+        </div>
       </div>
-      <p className="mt-1 text-2xl font-semibold leading-none tabular-nums text-store-foreground">{value.toLocaleString()}</p>
-      <p className="mt-1.5 text-[10px] text-store-muted">{note}</p>
-      <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-store-surface-muted">
-        <div className="h-full rounded-full bg-store-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
+      <div className="mt-2 flex items-end justify-between gap-2">
+        <p className="max-w-[65%] truncate text-[10px] text-store-muted">{note}</p>
+        <StatSparkline color={color} fill={fill} path={path} />
       </div>
     </article>
+  );
+}
+
+function BrandLogo({ logo, name }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showLogo = logo && !imageFailed;
+
+  return (
+    <span className={`flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-store-border-muted ${showLogo ? "bg-white" : "bg-store-primary/10 text-store-primary"}`}>
+      {showLogo ? (
+        <img src={logo} alt={name} className="size-full object-contain p-1" onError={() => setImageFailed(true)} />
+      ) : (
+        <Tag size={16} aria-hidden="true" />
+      )}
+    </span>
   );
 }
 
@@ -95,6 +125,7 @@ export default function BrandManager({ brands }) {
   }, [brands, query, filter]);
 
   const activeCount = brands.filter((brand) => brand.isActive).length;
+  const inactiveCount = brands.length - activeCount;
   const productCount = brands.reduce((sum, brand) => sum + (brand.productCount || 0), 0);
   const pageCount = Math.ceil(visibleBrands.length / pageSize);
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
@@ -124,10 +155,11 @@ export default function BrandManager({ brands }) {
         action={<button type="button" onClick={openCreate} className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"><Plus size={15} /> Add brand</button>}
       />
 
-      <section className="grid gap-2.5 sm:grid-cols-3" aria-label="Brand statistics">
-        <StatCard label="Total brands" value={brands.length} note="Brands in your catalog" icon={Tag} percent={brands.length ? 100 : 0} iconTone="bg-blue-50 text-blue-700" />
-        <StatCard label="Active brands" value={activeCount} note="Visible in storefront browsing" icon={Eye} percent={brands.length ? (activeCount / brands.length) * 100 : 0} iconTone="bg-emerald-50 text-emerald-700" />
-        <StatCard label="Assigned products" value={productCount} note="Products linked to brands" icon={Package} percent={productCount ? 100 : 0} iconTone="bg-amber-50 text-amber-700" />
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Brand statistics">
+        <StatCard label="Total Brands" value={brands.length} note="Brands in your product catalog" icon={Tag} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
+        <StatCard label="Active Brands" value={activeCount} note="Visible in storefront browsing" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
+        <StatCard label="Inactive Brands" value={inactiveCount} note="Hidden from storefront browsing" icon={ShieldAlert} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
+        <StatCard label="Assigned Products" value={productCount} note="Products linked to brands" icon={Package} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />
       </section>
 
       <section className="mt-3 overflow-hidden rounded-md border border-store-border bg-store-surface">
@@ -161,9 +193,7 @@ export default function BrandManager({ brands }) {
                   <tr key={brand._id} className="transition-colors hover:bg-store-surface-muted/70">
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-store-border-muted bg-white text-store-primary">
-                          {brand.logo ? <img src={brand.logo} alt="" className="size-full object-contain p-1" /> : <Tag size={15} />}
-                        </span>
+                        <BrandLogo logo={brand.logo} name={brand.name} />
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-store-foreground">{brand.name}</p>
                           <p className="mt-0.5 truncate text-[10px] text-store-muted">/{brand.slug}</p>
