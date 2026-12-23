@@ -36,7 +36,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
   const selectedQuantity = Math.min(quantity, remainingStock);
   const whatsappNumber = "8801855466400";
 
-  function addSelectedQuantity() {
+  function addSelectedQuantity(showCart = true) {
     if (outOfStock || selectedQuantity < 1) return;
 
     for (let index = 0; index < selectedQuantity; index += 1) {
@@ -51,13 +51,13 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
     }
 
     setAdded(true);
-    openCart();
+    if (showCart) openCart();
   }
 
   function handleBuyNow() {
     if (outOfStock) return;
 
-    if (remainingStock > 0) addSelectedQuantity();
+    if (remainingStock > 0) addSelectedQuantity(false);
     router.push("/checkout");
   }
 
