@@ -60,7 +60,7 @@ export default function ProductCard({ product, view = "grid" }) {
         <div className="flex min-w-0 flex-1 flex-col items-start py-0.5">
           <Link
             href={"/product/" + product.slug}
-            className="line-clamp-2 text-sm font-semibold leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
+            className="line-clamp-2 cursor-pointer text-sm font-semibold leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
           >
             {product.name}
           </Link>
@@ -104,7 +104,7 @@ export default function ProductCard({ product, view = "grid" }) {
       <div className="flex flex-1 flex-col pt-3">
         <Link
           href={"/product/" + product.slug}
-          className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
+          className="line-clamp-2 min-h-10 cursor-pointer text-sm font-medium leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
         >
           {product.name}
         </Link>
