@@ -8,9 +8,9 @@ import {
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
-import ProductGallery from "@/components/store/product/ProductGallery";
-import ProductTabs from "@/components/store/product/ProductTabs";
-import ProductPurchaseActions from "@/components/store/product/ProductPurchaseActions";
+import ProductGallery from "@/components/store/pdp/ProductGallery";
+import ProductTabs from "@/components/store/pdp/ProductTabs";
+import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
 import ProductGrid from "@/components/store/catalog/ProductGrid";
 import {
   getProductBySlug,
