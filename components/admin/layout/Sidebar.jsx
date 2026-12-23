@@ -50,7 +50,7 @@ export const navigation = [
     items: [{ label: "Overview", href: "/admin", icon: LayoutDashboard }],
   },
   {
-    label: "Catalog",
+    label: "Products",
     icon: Package,
     items: [
       { label: "All Products", href: "/admin/products", icon: Package },
