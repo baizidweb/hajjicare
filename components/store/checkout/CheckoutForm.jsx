@@ -80,7 +80,9 @@ function SearchableLocationField({
           setQuery(value || "");
         }, 120)}
         placeholder={placeholder}
-        autoComplete="off"
+        autoComplete="new-password"
+        data-lpignore="true"
+        data-1p-ignore="true"
         disabled={disabled}
         required
         role="combobox"
