@@ -47,8 +47,6 @@ export async function getCatalogListing(options = {}) {
 
   const maxPrice = Number(options.maxPrice);
   if (Number.isFinite(maxPrice) && maxPrice >= 0) filter.price = { $lte: Math.min(maxPrice, 10000000) };
-  if (options.availability === "in-stock") filter.stock = { $gt: 0 };
-  if (options.availability === "out-of-stock") filter.stock = 0;
 
   const query = String(options.q || "").trim().slice(0, 80);
   if (query) filter.name = { $regex: query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
