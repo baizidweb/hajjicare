@@ -10,7 +10,7 @@ import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductGallery from "@/components/store/product/ProductGallery";
 import ProductTabs from "@/components/store/product/ProductTabs";
-import AddToCartButton from "@/components/store/cart/AddToCartButton";
+import ProductPurchaseActions from "@/components/store/product/ProductPurchaseActions";
 import ProductGrid from "@/components/store/catalog/ProductGrid";
 import {
   getProductBySlug,
@@ -193,21 +193,18 @@ export default async function ProductPage({ params }) {
                 )}
               </div>
 
-              <div className="mt-4 max-w-sm">
-                <AddToCartButton product={cartProduct} />
-              </div>
+              <ProductPurchaseActions
+                product={{ ...cartProduct, sku: product.sku }}
+                outOfStock={outOfStock}
+              />
 
-              <div className="mt-5 grid grid-cols-1 gap-3 border-t border-store-border pt-4 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 text-xs text-store-text-secondary">
-                  <ShieldCheck size={17} className="shrink-0 text-store-primary" />
-                  <span>Secure order experience</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-store-text-secondary">
-                  <Truck size={17} className="shrink-0 text-store-primary" />
-                  <Link href="/track-order" className="transition-colors hover:text-store-primary">
-                    Track your order
-                  </Link>
-                </div>
+              <div className="mt-3 flex items-center gap-2 text-xs text-store-text-secondary">
+                <Truck size={15} className="shrink-0 text-store-primary" />
+                <Link href="/track-order" className="font-medium transition-colors hover:text-store-primary">
+                  Track your order
+                </Link>
+                <span className="text-store-border">·</span>
+                <span className="text-store-muted">Need help? Contact us on WhatsApp.</span>
               </div>
             </div>
 
