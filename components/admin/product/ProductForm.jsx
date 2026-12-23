@@ -202,7 +202,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
               Image URLs <span className="font-normal text-store-muted">(up to 8)</span>
             </label>
             <textarea id="product-images" name="images" value={images} onChange={(event) => setImages(event.target.value)} rows={5} placeholder={"https://example.com/product-front.webp\nhttps://example.com/product-back.webp"} className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-[11px] leading-5 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
-            <div className="mt-2 flex items-center justify-between gap-2"><p className="text-[10px] leading-4 text-store-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-[10px] font-semibold tabular-nums text-store-muted">{images.split(/\\r?\\n/).filter((url) => url.trim()).length}/8</span></div>
+            <div className="mt-2 flex items-center justify-between gap-2"><p className="text-[10px] leading-4 text-store-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-[10px] font-semibold tabular-nums text-store-muted">{images.split("\n").filter((url) => url.trim()).length}/8</span></div>
           </section>
           <section className="rounded-md border border-store-border bg-store-surface p-4">
             <h2 className="text-xs font-semibold text-store-foreground">Product checklist</h2>
