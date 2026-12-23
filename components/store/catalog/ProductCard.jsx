@@ -32,7 +32,7 @@ export default function ProductCard({ product, view = "grid" }) {
           ? "(max-width: 639px) 112px, 144px"
           : "(max-width: 639px) 46vw, (max-width: 1023px) 30vw, (max-width: 1535px) 18vw, 15vw"
       }
-      className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04] sm:p-4"
+      className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
     />
   ) : (
     <div className="flex h-full flex-col items-center justify-center gap-2 text-store-muted">
@@ -47,7 +47,7 @@ export default function ProductCard({ product, view = "grid" }) {
         <Link
           href={"/product/" + product.slug}
           aria-label={"View " + product.name}
-          className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-store-border bg-store-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-36"
+          className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-store-border bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-36"
         >
           {imageContent}
           {hasDiscount ? (
@@ -86,7 +86,7 @@ export default function ProductCard({ product, view = "grid" }) {
       <Link
         href={"/product/" + product.slug}
         aria-label={"View " + product.name}
-        className="relative block aspect-square overflow-hidden rounded-sm bg-store-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
+        className="relative block aspect-square overflow-hidden rounded-sm bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
       >
         {imageContent}
         {hasDiscount ? (
