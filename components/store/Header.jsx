@@ -581,45 +581,37 @@ export default function Header({ categories = [] }) {
             </p>
             {[...headerActions, ...moreItems].map((item) => {
               const Icon = item.icon;
-              return (
-                {item.label === "Cart" ? (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      openCart();
-                    }}
-                    className="group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 border-b border-store-border px-3 text-left text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
-                  >
+              return item.label === "Cart" ? (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openCart();
+                  }}
+                  className="group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 border-b border-store-border px-3 text-left text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
+                >
                   <span className="flex items-center gap-2.5">
-                    <Icon
-                      size={16}
-                      className="text-store-muted group-hover:text-store-primary"
-                    />
+                    <Icon size={16} className="text-store-muted group-hover:text-store-primary" />
                     {item.label}
                   </span>
-                  <ChevronRight
-                    size={14}
-                    className="text-store-muted group-hover:text-store-primary"
-                  />
-                  </button>
-                ) : (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex min-h-10 items-center justify-between gap-2 border-b border-store-border px-3 text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Icon size={16} className="text-store-muted group-hover:text-store-primary" />
-                      {item.label}
-                    </span>
-                    <ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" />
-                  </Link>
-                )}
+                  <ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" />
+                </button>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="group flex min-h-10 items-center justify-between gap-2 border-b border-store-border px-3 text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon size={16} className="text-store-muted group-hover:text-store-primary" />
+                    {item.label}
+                  </span>
+                  <ChevronRight size={14} className="text-store-muted group-hover:text-store-primary" />
+                </Link>
               );
             })}
           </div>
