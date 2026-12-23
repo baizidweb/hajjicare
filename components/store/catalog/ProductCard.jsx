@@ -33,7 +33,7 @@ export default function ProductCard({ product, view = "grid" }) {
           ? "(max-width: 639px) 112px, 144px"
           : "(max-width: 639px) 46vw, (max-width: 1023px) 30vw, (max-width: 1535px) 18vw, 15vw"
       }
-      className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
     />
   ) : (
     <div className="flex h-full flex-col items-center justify-center gap-2 text-store-muted">
@@ -44,11 +44,11 @@ export default function ProductCard({ product, view = "grid" }) {
 
   if (view === "list") {
     return (
-      <article className="group flex min-w-0 gap-3 border-b border-store-border pb-4 sm:gap-5">
+      <article className="group flex min-w-0 gap-3 rounded-md border border-store-border bg-white p-2.5 transition-colors duration-200 hover:border-store-primary/40 sm:items-center sm:gap-5 sm:p-3.5">
         <Link
           href={"/product/" + product.slug}
           aria-label={"View " + product.name}
-          className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-md border border-store-border bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-36"
+          className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-sm border border-store-border/70 bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-36"
         >
           {imageContent}
           {hasDiscount ? (
@@ -56,22 +56,29 @@ export default function ProductCard({ product, view = "grid" }) {
               -{discount}%
             </span>
           ) : null}
-        </Link>
-
-        <div className="flex min-w-0 flex-1 flex-col items-start py-0.5">
-          <Link
-            href={"/product/" + product.slug}
-            className="line-clamp-2 cursor-pointer text-sm font-semibold leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
-          >
-            {product.name}
-          </Link>
           {outOfStock ? (
-            <span className="mt-2 text-xs font-medium text-store-danger">
+            <span className="absolute inset-x-1 bottom-1 rounded-sm bg-white/95 px-1.5 py-1 text-center text-[9px] font-semibold text-store-danger sm:inset-x-2 sm:bottom-2 sm:text-[10px]">
               Out of stock
             </span>
           ) : null}
+        </Link>
+
+        <div className="flex min-w-0 flex-1 flex-col items-start self-stretch py-0.5 sm:justify-center sm:py-1">
+          <Link
+            href={"/product/" + product.slug}
+            className="line-clamp-2 cursor-pointer text-sm font-semibold leading-5 text-store-foreground transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline sm:text-[15px]"
+          >
+            {product.name}
+          </Link>
+
+          {product.description ? (
+            <p className="mt-1.5 hidden max-w-2xl line-clamp-2 text-xs leading-5 text-store-muted sm:block">
+              {product.description}
+            </p>
+          ) : null}
+
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-sm font-bold text-store-primary">
+            <span className="text-sm font-bold text-store-primary sm:text-base">
               {formatPrice(price)}
             </span>
             {hasDiscount ? (
@@ -79,10 +86,20 @@ export default function ProductCard({ product, view = "grid" }) {
                 {formatPrice(compareAtPrice)}
               </span>
             ) : null}
+            {hasDiscount ? (
+              <span className="text-[10px] font-semibold text-store-success">
+                Save {discount}%
+              </span>
+            ) : null}
           </div>
-          <div className="mt-auto w-full pt-3 sm:w-auto">
+
+          <div className="mt-auto w-full pt-2 sm:hidden">
             <AddToCartButton product={product} view="list" />
           </div>
+        </div>
+
+        <div className="hidden shrink-0 sm:block">
+          <AddToCartButton product={product} view="list" />
         </div>
       </article>
     );
