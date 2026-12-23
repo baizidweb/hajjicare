@@ -102,6 +102,13 @@ async function attachBrandDetails(products) {
 }
 
 function serializeProduct(product) {
+  const stockQuantity = typeof product.stock === "object" && product.stock !== null
+    ? Number(product.stock.quantity || 0)
+    : Number(product.stock || 0);
+  const lowStockThreshold = typeof product.stock === "object" && product.stock !== null
+    ? Number(product.stock.lowStockThreshold ?? 5)
+    : 5;
+
   return {
     _id: String(product._id),
     name: product.name,
@@ -110,7 +117,8 @@ function serializeProduct(product) {
     sku: product.sku || "",
     price: product.price,
     compareAtPrice: product.compareAtPrice ?? null,
-    stock: product.stock || 0,
+    stock: stockQuantity,
+    lowStockThreshold,
     category: product.category ? String(product.category._id || product.category) : "",
     categoryName: product.category?.name || "",
     brand: product.brand ? String(product.brand._id || product.brand) : "",
@@ -152,8 +160,29 @@ export async function getAdminProducts(options = {}) {
     Product.countDocuments(),
     Product.countDocuments({ status: "active" }),
     Product.countDocuments({ status: "draft" }),
-    Product.countDocuments({ status: "active", stock: { $gt: 0, $lte: 5 } }),
-    Product.countDocuments({ status: "active", stock: 0 }),
+    Product.countDocuments({
+      status: "active",
+      $or: [
+        { stock: { $gt: 0, $lte: 5 } },
+        {
+          $expr: {
+            $and: [
+              { $gt: [{ $ifNull: ["$stock.quantity", 0] }, 0] },
+              {
+                $lte: [
+                  "$stock.quantity",
+                  { $ifNull: ["$stock.lowStockThreshold", 5] },
+                ],
+              },
+            ],
+          },
+        },
+      ],
+    }),
+    Product.countDocuments({
+      status: "active",
+      $or: [{ stock: 0 }, { "stock.quantity": 0 }],
+    }),
   ]);
 
   const productsWithBrands = await attachBrandDetails(products);
