@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import bangladeshLocations from "@/data/bangladesh-locations.json";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,6 +11,9 @@ import {
   CreditCard,
   LockKeyhole,
   MapPin,
+  Minus,
+  Plus,
+  Trash2,
   PackageCheck,
   ShieldCheck,
   Truck,
@@ -28,6 +32,85 @@ function formatPrice(value) {
 const inputClass =
   "h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10";
 
+function SearchableLocationField({
+  label,
+  value,
+  options,
+  placeholder,
+  disabled = false,
+  onChange,
+}) {
+  const [query, setQuery] = useState(value || "");
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) setQuery(value || "");
+  }, [value, open]);
+
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filteredOptions = options.filter((option) =>
+    (option.name + " " + option.bnName).toLocaleLowerCase().includes(normalizedQuery)
+  );
+
+  function selectOption(option) {
+    onChange(option.name);
+    setQuery(option.name);
+    setOpen(false);
+  }
+
+  return (
+    <label className="relative block">
+      <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+        {label}<span className="text-store-danger"> *</span>
+      </span>
+      <input
+        className={inputClass}
+        value={open ? query : value || query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setOpen(true);
+          if (!event.target.value) onChange("");
+        }}
+        onFocus={() => {
+          setQuery("");
+          setOpen(true);
+        }}
+        onBlur={() => window.setTimeout(() => {
+          setOpen(false);
+          setQuery(value || "");
+        }, 120)}
+        placeholder={placeholder}
+        autoComplete="new-password"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        disabled={disabled}
+        required
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+      />
+      {open && !disabled ? (
+        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-md border border-store-border bg-white py-1">
+          {filteredOptions.length ? filteredOptions.map((option) => (
+            <button
+              key={option.name}
+              type="button"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => selectOption(option)}
+              className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs text-store-foreground transition-colors hover:bg-store-background"
+            >
+              <span>{option.name}</span>
+              <span className="text-[10px] text-store-muted">{option.bnName} · {option.type === "thana" ? "Thana" : "Upazila"}</span>
+            </button>
+          )) : (
+            <p className="px-3 py-3 text-xs text-store-muted">No matching location found.</p>
+          )}
+        </div>
+      ) : null}
+    </label>
+  );
+}
+
 function AddressFields({ prefix = "shipping", values, onChange }) {
   const field = (name, label, placeholder, required = true, type = "text") => (
     <label className="block">
@@ -42,18 +125,83 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
         onChange={(event) => onChange(name, event.target.value)}
         placeholder={placeholder}
         required={required}
+        autoComplete={name === "name" ? "name" : name === "phone" ? "tel" : name === "email" ? "email" : "off"}
+        pattern={name === "phone" ? "^(\\+?88)?01[3-9]\\d{8}$" : undefined}
+        inputMode={name === "phone" ? "tel" : undefined}
       />
     </label>
   );
+
+  const selectedDivision = bangladeshLocations.divisions.find(
+    (division) => division.name === values.division
+  );
+  const districts = selectedDivision?.districts || [];
+  const selectedDistrict = districts.find(
+    (district) => district.name === values.district
+  );
+  const areas = selectedDistrict?.upazilas || [];
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {field("name", "Full name", "Enter recipient name")}
       {field("phone", "Phone number", "01XXXXXXXXX", true, "tel")}
       {field("email", "Email address", "name@example.com", false, "email")}
-      {field("division", "Division", "e.g. Dhaka")}
-      {field("district", "District", "Enter district")}
-      {field("area", "Area / Thana", "Enter area")}
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+          Division<span className="text-store-danger"> *</span>
+        </span>
+        <select
+          className={inputClass}
+          value={values.division}
+          onChange={(event) => {
+            onChange("division", event.target.value);
+            onChange("district", "");
+            onChange("area", "");
+          }}
+          required
+        >
+          <option value="">Select division</option>
+          {bangladeshLocations.divisions.map((division) => (
+            <option key={division.name} value={division.name}>
+              {division.name} — {division.bnName}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+          District<span className="text-store-danger"> *</span>
+        </span>
+        <select
+          className={inputClass}
+          name={prefix + "district"}
+          value={values.district}
+          onChange={(event) => {
+            onChange("district", event.target.value);
+            onChange("area", "");
+          }}
+          disabled={!selectedDivision}
+          required
+          autoComplete="off"
+        >
+          <option value="">
+            {selectedDivision ? "Select district" : "Select division first"}
+          </option>
+          {districts.map((district) => (
+            <option key={district.name} value={district.name}>
+              {district.name} — {district.bnName}
+            </option>
+          ))}
+        </select>
+      </label>
+      <SearchableLocationField
+        label="Area / Thana"
+        value={values.area}
+        options={areas}
+        placeholder={values.district ? "Search area / thana..." : "Select district first"}
+        disabled={!selectedDistrict}
+        onChange={(value) => onChange("area", value)}
+      />
       <label className="block sm:col-span-2">
         <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
           Street address <span className="text-store-danger">*</span>
@@ -83,7 +231,7 @@ const emptyAddress = {
 };
 
 export default function CheckoutForm() {
-  const { items, subtotal, ready } = useCart();
+  const { items, subtotal, ready, updateQuantity, removeItem } = useCart();
   const [shipping, setShipping] = useState(emptyAddress);
   const [billing, setBilling] = useState(emptyAddress);
   const [billingOpen, setBillingOpen] = useState(false);
@@ -98,7 +246,7 @@ export default function CheckoutForm() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    setNotice("Your checkout details are ready. Order placement and payment processing will be enabled when the order service and payment gateway are connected.");
+    setNotice("Your details are ready for review. Order placement is not active yet; the checkout service must be connected before a real order can be submitted.");
   }
 
   if (!ready) {
@@ -131,7 +279,7 @@ export default function CheckoutForm() {
 
   return (
     <main className="store-container py-7 sm:py-10">
-      <div className="mb-7">
+      <div className="mb-6">
         <Link href="/shop" className="inline-flex items-center gap-1.5 text-xs font-medium text-store-muted transition-colors hover:text-store-primary">
           <ArrowLeft size={14} /> Continue shopping
         </Link>
@@ -158,20 +306,51 @@ export default function CheckoutForm() {
                   <p className="mt-0.5 text-[11px] text-store-muted">{items.length} {items.length === 1 ? "product" : "products"} · {items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
                 </div>
               </div>
-              <Link href="/shop" className="text-xs font-semibold text-store-primary hover:underline">Edit cart</Link>
             </div>
             <div className="divide-y divide-store-border-muted px-4 sm:px-5">
               {items.map((item) => (
-                <article key={item.productId} className="flex items-center gap-3 py-4">
+                <article key={item.productId} className="flex gap-3 py-4 sm:gap-4">
                   <div className="relative size-[68px] shrink-0 overflow-hidden rounded-md bg-store-background">
                     {item.image ? <Image src={item.image} alt={item.name} fill unoptimized sizes="68px" className="object-cover" /> : null}
-                    <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-store-primary text-[10px] font-semibold text-white">{item.quantity}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-2 text-sm font-semibold leading-5 text-store-foreground">{item.name}</p>
-                    <p className="mt-1 text-xs text-store-muted">Qty: {item.quantity}</p>
+                    <p className="mt-1 text-xs text-store-muted">{formatPrice(item.price)} <span className="text-store-muted/70">/ unit</span></p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex h-8 items-center rounded-md border border-store-border">
+                        <button
+                          type="button"
+                          aria-label={`Decrease quantity of ${item.name}`}
+                          disabled={item.quantity <= 1}
+                          onClick={() => updateQuantity(item.productId, item.quantity - 1)}
+                          className="inline-flex size-8 cursor-pointer items-center justify-center text-store-muted transition-colors hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                          <Minus size={13} />
+                        </button>
+                        <span className="w-8 text-center text-xs font-semibold tabular-nums text-store-foreground">{item.quantity}</span>
+                        <button
+                          type="button"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          disabled={item.quantity >= (Number(item.stock) || 99)}
+                          onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                          className="inline-flex size-8 cursor-pointer items-center justify-center text-store-muted transition-colors hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                          <Plus size={13} />
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.productId)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-store-muted transition-colors hover:text-store-danger"
+                      >
+                        <Trash2 size={13} /> Remove
+                      </button>
+                    </div>
                   </div>
-                  <p className="shrink-0 text-sm font-semibold tabular-nums text-store-foreground">{formatPrice(item.price * item.quantity)}</p>
+                  <div className="shrink-0 text-right">
+                    <span className="block text-[10px] font-medium uppercase tracking-wide text-store-muted">Line total</span>
+                    <span className="mt-1 block text-sm font-bold tabular-nums text-store-primary">{formatPrice(item.price * item.quantity)}</span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -182,7 +361,7 @@ export default function CheckoutForm() {
               <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary"><MapPin size={18} /></span>
               <div>
                 <h2 className="text-sm font-semibold text-store-foreground">Shipping address</h2>
-                <p className="mt-0.5 text-[11px] text-store-muted">Where should we deliver your order?</p>
+                <p className="mt-0.5 text-[11px] text-store-muted">Enter the recipient and delivery location.</p>
               </div>
             </div>
             <AddressFields values={shipping} onChange={(field, value) => updateAddress(setShipping, field, value)} />
@@ -235,37 +414,38 @@ export default function CheckoutForm() {
                 </span>
                 <Truck size={17} className="shrink-0 text-store-primary" />
               </label>
-              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}>
-                <input type="radio" name="payment" value="online" checked={payment === "online"} onChange={() => setPayment("online")} className="mt-0.5 size-4 cursor-pointer accent-store-primary" />
+              <div className="flex items-start gap-3 rounded-md border border-store-border bg-store-background/50 p-3 opacity-75">
+                <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-store-border bg-white" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold text-store-foreground">Online payment</span>
-                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">bKash, Nagad and cards via secure gateway.</span>
+                  <span className="flex flex-wrap items-center gap-2 text-xs font-semibold text-store-foreground">
+                    Online payment
+                    <span className="rounded-sm bg-white px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-store-muted">Coming soon</span>
+                  </span>
+                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">bKash, Nagad and cards will be available after secure gateway setup.</span>
                   <span className="mt-2 flex flex-wrap gap-1.5">
                     <span className="rounded-sm bg-[#E2136E]/10 px-2 py-1 text-[10px] font-bold text-[#C2185B]">bKash</span>
                     <span className="rounded-sm bg-[#F58220]/10 px-2 py-1 text-[10px] font-bold text-[#C66A13]">Nagad</span>
-                    <span className="rounded-sm bg-store-background px-2 py-1 text-[10px] font-semibold text-store-text-secondary">Cards</span>
+                    <span className="rounded-sm bg-white px-2 py-1 text-[10px] font-semibold text-store-text-secondary">Cards</span>
                   </span>
                 </span>
-                <CreditCard size={17} className="shrink-0 text-store-primary" />
-              </label>
+                <CreditCard size={17} className="shrink-0 text-store-muted" />
+              </div>
             </div>
-            {payment === "online" ? <p className="mt-3 rounded-md bg-store-background p-3 text-[11px] leading-5 text-store-muted">Online payment gateway setup is required before this option can accept payments.</p> : null}
           </section>
 
           <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
             <h2 className="text-sm font-semibold text-store-foreground">Order summary</h2>
             <div className="mt-4 space-y-3 text-xs">
               <div className="flex items-center justify-between gap-3 text-store-text-secondary"><span>Subtotal</span><span className="font-semibold tabular-nums text-store-foreground">{formatPrice(subtotal)}</span></div>
-              <div className="flex items-center justify-between gap-3 text-store-text-secondary"><span>Shipping</span><span className="text-right text-[11px] text-store-muted">Confirmed after address</span></div>
+              <div className="flex items-center justify-between gap-3 text-store-text-secondary"><span>Delivery charge</span><span className="text-right text-[11px] text-store-muted">Calculated after address</span></div>
               <div className="border-t border-dashed border-store-border pt-3">
-                <div className="flex items-center justify-between gap-3"><span className="font-semibold text-store-foreground">Estimated total</span><span className="text-lg font-bold tabular-nums text-store-primary">{formatPrice(subtotal)}+</span></div>
-                <p className="mt-1 text-[10px] leading-4 text-store-muted">Final total includes the delivery charge, confirmed by our team.</p>
+                <div className="flex items-center justify-between gap-3"><span className="font-semibold text-store-foreground">Order subtotal</span><span className="text-lg font-bold tabular-nums text-store-primary">{formatPrice(subtotal)}</span></div>
+                <p className="mt-1 text-[10px] leading-4 text-store-muted">Delivery charge will be added once your address is confirmed.</p>
               </div>
             </div>
-            <button type="submit" disabled={payment === "online"} className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50">
-              Place order <span aria-hidden="true">→</span>
+            <button type="submit" className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
+              Review order <span aria-hidden="true">→</span>
             </button>
-            {payment === "online" ? <p className="mt-2 text-center text-[10px] text-store-muted">Online checkout is not active yet.</p> : null}
             {notice ? <p role="status" className="mt-3 rounded-md border border-store-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary">{notice}</p> : null}
             <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-store-muted"><ShieldCheck size={13} className="text-store-primary" /> Your information is kept secure.</div>
           </section>
