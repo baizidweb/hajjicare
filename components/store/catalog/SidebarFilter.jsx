@@ -359,7 +359,7 @@ export default function SidebarFilter({
         <button
           type="button"
           onClick={clearFilters}
-          className="cursor-pointer text-xs font-semibold text-store-accent transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
+          className="cursor-pointer text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green hover:underline focus-visible:outline-none focus-visible:underline"
         >
           Clear all filter
         </button>
@@ -400,7 +400,7 @@ export default function SidebarFilter({
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="cursor-pointer text-xs font-semibold text-store-accent transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
+                    className="cursor-pointer text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green hover:underline focus-visible:outline-none focus-visible:underline"
                   >
                     Clear all filter
                   </button>
