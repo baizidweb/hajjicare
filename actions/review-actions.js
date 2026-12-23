@@ -21,6 +21,7 @@ export async function submitProductReviewAction(_previousState, formData) {
   const productId = String(formData.get("productId") || "");
   const slug = String(formData.get("slug") || "");
   const rating = Number(formData.get("rating"));
+  const recommendValue = String(formData.get("recommend") || "");
   const title = String(formData.get("title") || "").trim();
   const comment = String(formData.get("comment") || "").trim();
 
@@ -30,6 +31,13 @@ export async function submitProductReviewAction(_previousState, formData) {
 
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return { success: false, message: "Please select a star rating." };
+  }
+
+  if (recommendValue !== "true" && recommendValue !== "false") {
+    return {
+      success: false,
+      message: "Please choose whether you recommend this product.",
+    };
   }
 
   if (title.length > 120) {
@@ -60,6 +68,7 @@ export async function submitProductReviewAction(_previousState, formData) {
       product: product._id,
       user: user._id,
       rating,
+      recommend: recommendValue === "true",
       title,
       comment,
       status: "pending",
