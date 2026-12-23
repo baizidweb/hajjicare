@@ -43,6 +43,11 @@ export default function Toolbar({
   const searchParams = useSearchParams();
 
   const selectedSort = searchParams.get("sort") || "featured";
+  const safePage = Math.max(1, Number(page) || 1);
+  const safeLimit = Math.max(1, Number(limit) || 24);
+  const safeTotal = Math.max(0, Number(total) || 0);
+  const firstProduct = safeTotal === 0 ? 0 : (safePage - 1) * safeLimit + 1;
+  const lastProduct = Math.min(safePage * safeLimit, safeTotal);
 
   function handleSortChange(event) {
     const params = new URLSearchParams(searchParams.toString());
