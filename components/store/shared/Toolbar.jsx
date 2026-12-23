@@ -151,14 +151,14 @@ export default function Toolbar({
           <ViewButton
             active={view === "grid"}
             label="Grid view"
-            onClick={() => onViewChange("grid")}
+            onClick={() => handleViewChange("grid")}
           >
             <Grid2X2 size={15} />
           </ViewButton>
           <ViewButton
             active={view === "list"}
             label="List view"
-            onClick={() => onViewChange("list")}
+            onClick={() => handleViewChange("list")}
           >
             <List size={16} />
           </ViewButton>
