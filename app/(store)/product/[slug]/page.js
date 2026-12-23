@@ -1,17 +1,16 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   CheckCircle2,
   Package,
   ShieldCheck,
   Truck,
 } from "lucide-react";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import ProductGallery from "@/components/store/product/ProductGallery";
-import ProductTabs from "@/components/store/product/ProductTabs";
-import AddToCartButton from "@/components/store/cart/AddToCartButton";
-import ProductGrid from "@/components/store/catalog/ProductGrid";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import ProductGallery from "@/components/store/pdp/ProductGallery";
+import ProductTabs from "@/components/store/pdp/ProductTabs";
+import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
+import RelatedProducts from "@/components/store/pdp/RelatedProducts";
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -193,21 +192,18 @@ export default async function ProductPage({ params }) {
                 )}
               </div>
 
-              <div className="mt-4 max-w-sm">
-                <AddToCartButton product={cartProduct} />
-              </div>
+              <ProductPurchaseActions
+                product={{ ...cartProduct, sku: product.sku }}
+                outOfStock={outOfStock}
+              />
 
-              <div className="mt-5 grid grid-cols-1 gap-3 border-t border-store-border pt-4 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 text-xs text-store-text-secondary">
-                  <ShieldCheck size={17} className="shrink-0 text-store-primary" />
-                  <span>Secure order experience</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-store-text-secondary">
-                  <Truck size={17} className="shrink-0 text-store-primary" />
-                  <Link href="/track-order" className="transition-colors hover:text-store-primary">
-                    Track your order
-                  </Link>
-                </div>
+              <div className="mt-3 flex items-center gap-2 text-xs text-store-text-secondary">
+                <Truck size={15} className="shrink-0 text-store-primary" />
+                <Link href="/track-order" className="font-medium transition-colors hover:text-store-primary">
+                  Track your order
+                </Link>
+                <span className="text-store-border">·</span>
+                <span className="text-store-muted">Need help? Contact us on WhatsApp.</span>
               </div>
             </div>
 
@@ -247,29 +243,7 @@ export default async function ProductPage({ params }) {
           reviews={reviews}
         />
 
-        {relatedProducts.length ? (
-          <section className="mt-12 border-t border-store-border pt-8 sm:mt-16 sm:pt-10">
-            <div className="mb-5 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-                  Keep exploring
-                </p>
-                <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
-                  Related products
-                </h2>
-              </div>
-              {category?.slug ? (
-                <Link
-                  href={"/collections/" + category.slug}
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
-                >
-                  View collection <ArrowUpRight size={14} />
-                </Link>
-              ) : null}
-            </div>
-            <ProductGrid products={relatedProducts} />
-          </section>
-        ) : null}
+        <RelatedProducts products={relatedProducts} categorySlug={category?.slug} />
       </div>
     </main>
   );

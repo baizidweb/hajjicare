@@ -1,5 +1,9 @@
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import CatalogExperience from "@/components/store/catalog/CatalogExperience";
+import { Suspense } from "react";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import SidebarFilter from "@/components/store/shared/SidebarFilter";
+import Toolbar from "@/components/store/shared/Toolbar";
+import ProductGrid from "@/components/store/shared/ProductGrid";
+import Pagination from "@/components/store/shared/Pagination";
 import {
   getCatalogFilters,
   getCatalogListing,
@@ -23,11 +27,36 @@ export default async function ShopPage({ searchParams }) {
     <main className="min-h-screen bg-store-background">
       <div className="store-container py-5 sm:py-7">
         <Breadcrumb className="mb-5" items={[{ label: "Shop" }]} />
-        <CatalogExperience
-          products={listing.products}
-          pagination={listing.pagination}
-          filters={filters}
-        />
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
+          <Suspense fallback={<div className="hidden lg:block" />}>
+            <SidebarFilter
+              categories={filters.categories}
+              brands={filters.brands}
+              maxPrice={filters.maxPrice}
+            />
+          </Suspense>
+          <section className="min-w-0">
+            <Suspense fallback={null}>
+              <Toolbar
+                total={listing.pagination.total}
+                page={listing.pagination.page}
+                limit={listing.pagination.limit}
+              />
+            </Suspense>
+            <div className="pt-5">
+              <ProductGrid
+                products={listing.products}
+                view={params?.view === "list" ? "list" : "grid"}
+              />
+            </div>
+            <div className="mt-8">
+              <Pagination
+                page={listing.pagination.page}
+                totalPages={listing.pagination.totalPages}
+              />
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   );

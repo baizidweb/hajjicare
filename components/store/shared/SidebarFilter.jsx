@@ -105,8 +105,6 @@ export default function SidebarFilter({
   categories = [],
   brands = [],
   maxPrice = 50000,
-  mobileOpen = false,
-  onClose,
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -116,6 +114,13 @@ export default function SidebarFilter({
   const selectedBrands = searchParams.getAll("brand");
   const selectedMinPrice = searchParams.get("minPrice");
   const selectedMaxPrice = searchParams.get("maxPrice");
+  const mobileOpen = searchParams.get("filters") === "1";
+
+  function closeMobileFilters() {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("filters");
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), { scroll: false });
+  }
 
   const [minPrice, setMinPrice] = useState(
     selectedMinPrice === null ? 0 : Number(selectedMinPrice),
@@ -372,7 +377,7 @@ export default function SidebarFilter({
           <button
             type="button"
             aria-label="Close filters"
-            onClick={onClose}
+            onClick={closeMobileFilters}
             className="absolute inset-0 cursor-pointer bg-black/40"
           />
           <aside
@@ -400,7 +405,7 @@ export default function SidebarFilter({
                 ) : null}
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={closeMobileFilters}
                   aria-label="Close filters"
                   className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-store-surface-muted"
                 >

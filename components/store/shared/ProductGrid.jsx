@@ -1,4 +1,4 @@
-import ProductCard from "@/components/store/catalog/ProductCard";
+import ProductCard from "@/components/store/shared/ProductCard";
 
 export default function ProductGrid({ products = [], view = "grid" }) {
   if (!products.length) {

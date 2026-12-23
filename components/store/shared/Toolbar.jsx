@@ -34,15 +34,26 @@ export default function Toolbar({
   total = 0,
   page = 1,
   limit = 24,
-  view = "grid",
-  onViewChange,
-  onFilterClick,
 }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const selectedSort = searchParams.get("sort") || "featured";
+  const view = searchParams.get("view") === "list" ? "list" : "grid";
+
+  function handleViewChange(nextView) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextView === "grid") params.delete("view");
+    else params.set("view", nextView);
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), { scroll: false });
+  }
+
+  function openFilters() {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("filters", "1");
+    router.replace(pathname + `?${params.toString()}`, { scroll: false });
+  }
   const safePage = Math.max(1, Number(page) || 1);
   const safeLimit = Math.max(1, Number(limit) || 24);
   const safeTotal = Math.max(0, Number(total) || 0);
@@ -88,14 +99,14 @@ export default function Toolbar({
           <ViewButton
             active={view === "grid"}
             label="Grid view"
-            onClick={() => onViewChange("grid")}
+            onClick={() => handleViewChange("grid")}
           >
             <Grid2X2 size={15} />
           </ViewButton>
           <ViewButton
             active={view === "list"}
             label="List view"
-            onClick={() => onViewChange("list")}
+            onClick={() => handleViewChange("list")}
           >
             <List size={16} />
           </ViewButton>
@@ -105,7 +116,7 @@ export default function Toolbar({
       <div className="flex items-center justify-between gap-2 sm:justify-end">
         <button
           type="button"
-          onClick={onFilterClick}
+          onClick={openFilters}
           className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-text-secondary transition-colors hover:border-store-primary/40 hover:bg-store-background hover:text-store-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/20 lg:hidden"
         >
           <SlidersHorizontal size={14} />
@@ -140,14 +151,14 @@ export default function Toolbar({
           <ViewButton
             active={view === "grid"}
             label="Grid view"
-            onClick={() => onViewChange("grid")}
+            onClick={() => handleViewChange("grid")}
           >
             <Grid2X2 size={15} />
           </ViewButton>
           <ViewButton
             active={view === "list"}
             label="List view"
-            onClick={() => onViewChange("list")}
+            onClick={() => handleViewChange("list")}
           >
             <List size={16} />
           </ViewButton>

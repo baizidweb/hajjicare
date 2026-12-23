@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  BookOpenText,
   CheckCircle2,
   MessageSquareText,
   Send,
@@ -57,8 +58,8 @@ function RatingBar({ rating, count, total }) {
           style={{ width: percentage + "%" }}
         />
       </div>
-      <span className="w-7 text-right text-xs tabular-nums text-store-muted">
-        {count}
+      <span className="w-10 text-right text-xs tabular-nums text-store-muted">
+        {Math.round(percentage)}%
       </span>
     </div>
   );
@@ -73,23 +74,25 @@ function ReviewForm({ productId, slug }) {
   );
 
   useEffect(() => {
-    if (state.success) setRating(0);
+    if (state.success) {
+      setRating(0);
+    }
   }, [state]);
 
   const activeRating = hoveredRating || rating;
 
   return (
-    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5 lg:p-6">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
 
-      <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm font-semibold text-store-foreground">
-          Share your experience
+      <div className="flex flex-col gap-1">
+        <h3 className="text-base font-semibold text-store-foreground">
+          Submit Your Review
         </h3>
-        <p className="text-[11px] leading-4 text-store-muted">
-          Your feedback helps other customers make confident decisions.
+        <p className="text-xs leading-5 text-store-muted">
+          Your email address will not be published. Required fields are marked *
         </p>
       </div>
 
@@ -111,7 +114,7 @@ function ReviewForm({ productId, slug }) {
               className="rounded-sm p-1 text-store-accent transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary"
             >
               <Star
-                size={28}
+                size={22}
                 strokeWidth={1.7}
                 className={value <= activeRating ? "fill-store-accent" : "fill-transparent"}
               />
@@ -125,7 +128,7 @@ function ReviewForm({ productId, slug }) {
 
       <div className="mt-3">
         <label htmlFor="review-comment" className="text-xs font-semibold text-store-foreground">
-          Your review <span className="text-store-danger">*</span>
+          Write your opinion about the product <span className="text-store-danger">*</span>
         </label>
         <textarea
           id="review-comment"
@@ -133,8 +136,8 @@ function ReviewForm({ productId, slug }) {
           required
           minLength={10}
           maxLength={2000}
-          rows={4}
-          placeholder="What did you like or dislike? How was the quality?"
+          rows={5}
+          placeholder="Share your experience with this product..."
           className="mt-2 w-full resize-y rounded-md border border-store-border bg-white px-3 py-3 text-sm leading-6 text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
         />
         <p className="mt-1.5 text-[11px] text-store-muted">
@@ -171,7 +174,7 @@ function ReviewForm({ productId, slug }) {
         </p>
       ) : null}
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-store-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-[11px] leading-5 text-store-muted">
           Reviews are checked by our team before appearing publicly.
         </p>
@@ -197,18 +200,26 @@ function CustomerReview({ review }) {
       }).format(new Date(review.createdAt))
     : "";
 
+  const customerName = review.customerName || "Verified customer";
+  const initial = customerName.trim().charAt(0).toUpperCase() || "C";
+
   return (
     <article className="border-b border-store-border py-5 last:border-b-0">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold text-store-foreground">
-            {review.customerName}
-          </p>
-          <div className="mt-1.5">
-            <RatingStars rating={review.rating} size={14} />
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-store-primary/[0.08] text-sm font-semibold text-store-primary">
+            {initial}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-store-foreground">
+              {customerName}
+            </p>
+            <div className="mt-1.5">
+              <RatingStars rating={review.rating} size={14} />
+            </div>
           </div>
         </div>
-        <span className="text-[11px] text-store-muted">{date}</span>
+        <span className="shrink-0 pt-0.5 text-[11px] text-store-muted">{date}</span>
       </div>
       {review.title ? (
         <h4 className="mt-3 text-sm font-semibold text-store-foreground">
@@ -234,6 +245,10 @@ export default function ProductTabs({
   const reviewCount = Number(reviewSummary.reviewCount) || 0;
   const averageRating = Number(reviewSummary.averageRating) || 0;
   const ratingCounts = reviewSummary.ratingCounts || [];
+  const recommendedCount = Number(reviewSummary.recommendedCount) || 0;
+  const recommendationTotal = Number(reviewSummary.recommendationTotal) || 0;
+  const recommendationPercentage =
+    Number(reviewSummary.recommendationPercentage) || 0;
 
   const tabs = [
     { id: "description", label: "Description" },
@@ -242,7 +257,7 @@ export default function ProductTabs({
 
   return (
     <section className="mt-10 sm:mt-14">
-      <div className="sticky top-20 z-30 border-b border-store-border bg-store-background/95 backdrop-blur-sm">
+      <div className="sticky top-20 z-30 border-y border-store-border bg-store-background/95 backdrop-blur-sm">
         <div className="flex gap-7 sm:gap-10" role="tablist" aria-label="Product information">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -286,13 +301,25 @@ export default function ProductTabs({
           id="product-panel-description"
           role="tabpanel"
           aria-labelledby="product-tab-description"
-          className="max-w-4xl py-7"
+          className="py-7 sm:py-9"
         >
-          <h2 className="text-lg font-semibold text-store-foreground">
-            Product Description
-          </h2>
-          <div className="mt-3 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
-            {description || "More product information will be available soon."}
+          <div className="max-w-4xl rounded-md border border-store-border bg-white p-5 sm:p-7">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
+                <BookOpenText size={19} strokeWidth={1.7} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
+                  Product details
+                </p>
+                <h2 className="mt-1 text-lg font-semibold tracking-tight text-store-foreground sm:text-xl">
+                  About this product
+                </h2>
+              </div>
+            </div>
+            <div className="mt-5 border-t border-store-border pt-5 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
+              {description || "More product information will be available soon."}
+            </div>
           </div>
         </div>
       ) : (
@@ -300,52 +327,91 @@ export default function ProductTabs({
           id="product-panel-reviews"
           role="tabpanel"
           aria-labelledby="product-tab-reviews"
-          className="py-7"
+          className="py-7 sm:py-9"
         >
-          <div className="mb-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-              Customer feedback
-            </p>
-            <h2 className="mt-0 text-base font-semibold leading-5 tracking-tight text-store-foreground sm:text-lg">
-              Customer Reviews
-            </h2>
-            <p className="mt-0 text-[11px] leading-4 text-store-muted">
-              Genuine customer feedback, published after our team reviews each submission.
-            </p>
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
+                Customer experience
+              </p>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
+                Customer Reviews
+              </h2>
+              <p className="mt-1 text-xs leading-5 text-store-muted">
+                Honest feedback from customers who have shared their experience.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-store-border bg-white px-3 py-2 text-xs font-semibold text-store-text-secondary">
+              <MessageSquareText size={14} className="text-store-primary" />
+              {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+            </span>
           </div>
 
-          <div className="grid items-start gap-4 lg:grid-cols-[200px_minmax(0,1fr)]">
-            <section className="rounded-md border border-store-border bg-white p-3">
-              <div className="flex items-start justify-between gap-2">
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,calc(33.333%_+_50px))_minmax(0,1fr)]">
+            <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-store-muted">
+                  Average rating
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
+                    {averageRating.toFixed(1)}
+                  </span>
+                  <div className="space-y-1">
+                    <RatingStars rating={averageRating} size={15} />
+                    <p className="text-[11px] text-store-muted">
+                      Based on {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="my-4 border-t border-store-border" />
+
+              <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-medium text-store-muted">Average rating</p>
-                  <div className="mt-1 flex items-end gap-2">
-                    <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
-                      {averageRating.toFixed(1)}
-                    </span>
-                    <span className="pb-1 text-sm text-store-muted">/ 5</span>
-                  </div>
-                  <div className="mt-2">
-                    <RatingStars rating={averageRating} size={18} />
-                  </div>
-                  <p className="mt-1.5 text-xs text-store-muted">
-                    {reviewCount} approved {reviewCount === 1 ? "review" : "reviews"}
+                  <h3 className="text-xs font-semibold text-store-foreground">
+                    Recommended
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-store-muted">
+                    {recommendationTotal
+                      ? recommendedCount + " of " + recommendationTotal + " customers"
+                      : "No recommendation data yet"}
                   </p>
                 </div>
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.07] text-store-primary">
-                  <MessageSquareText size={16} strokeWidth={1.6} />
-                </div>
+                <span className="text-lg font-bold tabular-nums text-store-primary">
+                  {recommendationTotal
+                    ? recommendationPercentage.toFixed(2) + "%"
+                    : "—"}
+                </span>
               </div>
+              {recommendationTotal ? (
+                <div
+                  className="mt-2 h-1.5 overflow-hidden rounded-full bg-store-border/70"
+                  role="progressbar"
+                  aria-label="Customers who recommend this product"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={recommendationPercentage}
+                >
+                  <div
+                    className="h-full rounded-full bg-store-primary transition-[width] duration-500"
+                    style={{ width: recommendationPercentage + "%" }}
+                  />
+                </div>
+              ) : null}
 
-              <div className="my-3 border-t border-store-border" />
+              <div className="my-4 border-t border-store-border" />
 
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-store-foreground">
+              <div className="mb-3">
+                <h3 className="text-xs font-semibold text-store-foreground">
                   Rating breakdown
                 </h3>
-                <span className="text-[11px] text-store-muted">By star</span>
+                <p className="mt-0.5 text-[11px] text-store-muted">
+                  Ratings by star
+                </p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {[5, 4, 3, 2, 1].map((rating) => {
                   const row = ratingCounts.find((item) => item.rating === rating);
                   return (
@@ -364,18 +430,18 @@ export default function ProductTabs({
           </div>
 
           <section className="mt-5 rounded-md border border-store-border bg-white px-5 sm:px-6">
-            <div className="flex items-center justify-between gap-3 border-b border-store-border py-4">
+            <div className="flex items-center gap-2 border-b border-store-border py-4">
+              <span className="flex size-8 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
+                <MessageSquareText size={16} />
+              </span>
               <div>
                 <h3 className="text-sm font-semibold text-store-foreground">
                   Customer feedback
                 </h3>
                 <p className="mt-0.5 text-[11px] text-store-muted">
-                  Experiences shared by our customers
+                  Recent experiences shared by our customers
                 </p>
               </div>
-              <span className="shrink-0 rounded-md bg-store-primary/[0.07] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-store-primary">
-                {reviewCount} reviews
-              </span>
             </div>
 
             {reviews.length ? (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ProductCard from "@/components/store/catalog/ProductCard";
+import ProductCard from "@/components/store/shared/ProductCard";
 import { getActiveCategories } from "@/services/catalog/category-service";
 import { getCatalogListing } from "@/services/catalog/catalog-service";
 import { getFeaturedProducts } from "@/services/catalog/product-service";

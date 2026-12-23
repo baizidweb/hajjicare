@@ -7,7 +7,7 @@ import {
   ChevronRight,
   ImageOff,
 } from "lucide-react";
-import Lightbox from "@/components/store/product/Lightbox";
+import Lightbox from "@/components/store/pdp/Lightbox";
 
 const SWIPE_THRESHOLD = 45;
 
