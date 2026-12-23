@@ -42,7 +42,7 @@ export default function BrandForm({ brand = null, onClose }) {
           value={slug}
           onChange={setSlug}
           sourceValue={name}
-          helperText="Used in the brand URL. Edit the generated slug or regenerate it from the brand name."
+          helperText="Automatically generated from the brand name. You can edit it if needed."
           placeholder="hajjicare-essentials"
         />
 
