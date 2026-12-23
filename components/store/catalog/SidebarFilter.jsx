@@ -5,7 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 
 const ITEMS_PER_PAGE = 7;
-const FILTER_KEYS = ["category", "brand", "maxPrice"];
+const FILTER_KEYS = ["category", "brand", "minPrice", "maxPrice"];
+const PRICE_STEP = 100;
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -97,10 +98,14 @@ export default function SidebarFilter({
 
   const selectedCategories = searchParams.getAll("category");
   const selectedBrands = searchParams.getAll("brand");
-  const selectedPrice = searchParams.get("maxPrice");
+  const selectedMinPrice = searchParams.get("minPrice");
+  const selectedMaxPrice = searchParams.get("maxPrice");
 
-  const [price, setPrice] = useState(
-    selectedPrice === null ? maxPrice : Number(selectedPrice),
+  const [minPrice, setMinPrice] = useState(
+    selectedMinPrice === null ? 0 : Number(selectedMinPrice),
+  );
+  const [currentMaxPrice, setCurrentMaxPrice] = useState(
+    selectedMaxPrice === null ? maxPrice : Number(selectedMaxPrice),
   );
   const [expandedSections, setExpandedSections] = useState({
     categories: true,
@@ -115,15 +120,25 @@ export default function SidebarFilter({
   const hasActiveFilters =
     selectedCategories.length > 0 ||
     selectedBrands.length > 0 ||
-    (selectedPrice !== null && Number(selectedPrice) < maxPrice);
+    (selectedMinPrice !== null && Number(selectedMinPrice) > 0) ||
+    (selectedMaxPrice !== null && Number(selectedMaxPrice) < maxPrice);
 
   useEffect(() => {
-    setPrice(selectedPrice === null ? maxPrice : Number(selectedPrice));
-  }, [selectedPrice, maxPrice]);
+    const nextMin = selectedMinPrice === null ? 0 : Number(selectedMinPrice);
+    const nextMax =
+      selectedMaxPrice === null ? maxPrice : Number(selectedMaxPrice);
+
+    setMinPrice(Number.isFinite(nextMin) ? Math.max(0, Math.min(nextMin, maxPrice)) : 0);
+    setCurrentMaxPrice(
+      Number.isFinite(nextMax)
+        ? Math.max(0, Math.min(nextMax, maxPrice))
+        : maxPrice,
+    );
+  }, [selectedMinPrice, selectedMaxPrice, maxPrice]);
 
   function navigateWithParams(params) {
     params.delete("page");
-    router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), {
       scroll: false,
     });
   }
@@ -164,17 +179,26 @@ export default function SidebarFilter({
     navigateWithParams(params);
   }
 
-  function applyPrice() {
-    const params = new URLSearchParams(searchParams.toString());
+  function updatePriceRange(nextMin, nextMax) {
+    const safeMin = Math.max(0, Math.min(nextMin, maxPrice - PRICE_STEP));
+    const safeMax = Math.max(safeMin + PRICE_STEP, Math.min(nextMax, maxPrice));
+    setMinPrice(safeMin);
+    setCurrentMaxPrice(safeMax);
 
-    if (price >= maxPrice) {
-      params.delete("maxPrice");
+    const params = new URLSearchParams(searchParams.toString());
+    if (safeMin > 0) {
+      params.set("minPrice", String(safeMin));
     } else {
-      params.set("maxPrice", String(price));
+      params.delete("minPrice");
+    }
+
+    if (safeMax < maxPrice) {
+      params.set("maxPrice", String(safeMax));
+    } else {
+      params.delete("maxPrice");
     }
 
     navigateWithParams(params);
-    onClose?.();
   }
 
   function clearFilters() {
@@ -182,9 +206,13 @@ export default function SidebarFilter({
 
     FILTER_KEYS.forEach((key) => params.delete(key));
     params.delete("page");
-    setPrice(maxPrice);
+    setMinPrice(0);
+    setCurrentMaxPrice(maxPrice);
     navigateWithParams(params);
   }
+
+  const minPercent = (minPrice / maxPrice) * 100;
+  const maxPercent = (currentMaxPrice / maxPrice) * 100;
 
   const filterContent = (
     <div className="space-y-4">
@@ -225,28 +253,52 @@ export default function SidebarFilter({
         open={expandedSections.price}
         onToggle={() => toggleSection("price")}
       >
-        <div className="flex items-center justify-end">
-          <span className="text-xs font-semibold tabular-nums text-store-primary">
-            ৳{price.toLocaleString("en-BD")}
-          </span>
+        <div className="flex items-center justify-between gap-2 text-xs font-semibold tabular-nums text-store-primary">
+          <span>৳{minPrice.toLocaleString("en-BD")}</span>
+          <span>৳{currentMaxPrice.toLocaleString("en-BD")}</span>
         </div>
-        <input
-          aria-label="Maximum price"
-          type="range"
-          min="0"
-          max={maxPrice}
-          step="100"
-          value={price}
-          onChange={(event) => setPrice(Number(event.target.value))}
-          className="w-full cursor-pointer accent-store-primary"
-        />
-        <button
-          type="button"
-          onClick={applyPrice}
-          className="h-8 rounded-md border border-store-primary px-3 text-xs font-semibold text-store-primary transition-colors hover:bg-store-primary hover:text-white"
-        >
-          Apply price
-        </button>
+        <div className="relative flex h-7 items-center">
+          <div className="absolute h-1 w-full rounded-full bg-store-border" />
+          <div
+            className="absolute h-1 rounded-full bg-store-primary"
+            style={{
+              left: `${minPercent}%`,
+              right: `${100 - maxPercent}%`,
+            }}
+          />
+          <input
+            aria-label="Minimum price"
+            aria-valuetext={`৳${minPrice.toLocaleString("en-BD")}`}
+            type="range"
+            min="0"
+            max={maxPrice - PRICE_STEP}
+            step={PRICE_STEP}
+            value={minPrice}
+            onChange={(event) =>
+              updatePriceRange(
+                Math.min(Number(event.target.value), currentMaxPrice - PRICE_STEP),
+                currentMaxPrice,
+              )
+            }
+            className="pointer-events-none absolute h-7 w-full cursor-pointer appearance-none bg-transparent accent-store-primary [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-5px] [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary"
+          />
+          <input
+            aria-label="Maximum price"
+            aria-valuetext={`৳${currentMaxPrice.toLocaleString("en-BD")}`}
+            type="range"
+            min={PRICE_STEP}
+            max={maxPrice}
+            step={PRICE_STEP}
+            value={currentMaxPrice}
+            onChange={(event) =>
+              updatePriceRange(
+                minPrice,
+                Math.max(Number(event.target.value), minPrice + PRICE_STEP),
+              )
+            }
+            className="pointer-events-none absolute h-7 w-full cursor-pointer appearance-none bg-transparent accent-store-primary [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-5px] [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary"
+          />
+        </div>
       </FilterSection>
     </div>
   );
