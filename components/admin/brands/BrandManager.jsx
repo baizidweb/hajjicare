@@ -46,8 +46,16 @@ export default function BrandManager({ brands }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const searchParams = useSearchParams();
-  const [formOpen, setFormOpen] = useState(searchParams.get("action") === "create");
+  const router = useRouter();
+  const [formOpen, setFormOpen] = useState(false);
   const [editingBrand, setEditingBrand] = useState(null);
+  useEffect(() => {
+    if (searchParams.get("action") === "create") {
+      setEditingBrand(null);
+      setFormOpen(true);
+    }
+  }, [searchParams]);
+
   const pageSize = 10;
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
 
@@ -97,7 +105,11 @@ export default function BrandManager({ brands }) {
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-4" />
       </section>
       <p className="mt-3 text-[10px] leading-5 text-store-muted">Tip: Deactivate a brand to hide it from storefront browsing. Brands assigned to products cannot be deleted.</p>
-      {formOpen && <BrandForm brand={editingBrand} onClose={() => setFormOpen(false)} />}
+      {formOpen && <BrandForm brand={editingBrand} onClose={() => {
+        setFormOpen(false);
+        setEditingBrand(null);
+        if (searchParams.has("action")) router.replace("/admin/brands", { scroll: false });
+      }} />}
     </div>
   );
 }
