@@ -50,7 +50,7 @@ function SearchableLocationField({
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const filteredOptions = options.filter((option) =>
     (option.name + " " + option.bnName).toLocaleLowerCase().includes(normalizedQuery)
-  ).slice(0, 80);
+  );
 
   function selectOption(option) {
     onChange(option.name);
@@ -72,7 +72,7 @@ function SearchableLocationField({
           if (!event.target.value) onChange("");
         }}
         onFocus={() => {
-          setQuery(value || "");
+          setQuery("");
           setOpen(true);
         }}
         onBlur={() => window.setTimeout(() => {
