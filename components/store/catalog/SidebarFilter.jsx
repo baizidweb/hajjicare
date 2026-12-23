@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 
@@ -132,6 +132,7 @@ export default function SidebarFilter({
     categories: ITEMS_PER_PAGE,
     brands: ITEMS_PER_PAGE,
   });
+  const skipPriceSyncRef = useRef(false);
 
   const hasActiveFilters =
     selectedCategories.length > 0 ||
@@ -157,6 +158,11 @@ export default function SidebarFilter({
   }, [selectedMinPrice, selectedMaxPrice, maxPrice]);
 
   useEffect(() => {
+    if (skipPriceSyncRef.current) {
+      skipPriceSyncRef.current = false;
+      return;
+    }
+
     const params = new URLSearchParams(searchParams.toString());
     const nextMin = minPrice > 0 ? String(minPrice) : null;
     const nextMax = currentMaxPrice < maxPrice ? String(currentMaxPrice) : null;
@@ -249,6 +255,9 @@ export default function SidebarFilter({
 
     FILTER_KEYS.forEach((key) => params.delete(key));
     params.delete("page");
+    if (minPrice !== 0 || currentMaxPrice !== maxPrice) {
+      skipPriceSyncRef.current = true;
+    }
     setMinPrice(0);
     setCurrentMaxPrice(maxPrice);
     navigateWithParams(params);
