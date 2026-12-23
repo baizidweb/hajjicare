@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  CheckCircle2,
-  Package,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
+import { CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/store/shared/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
@@ -107,14 +102,22 @@ export default async function ProductPage({ params }) {
           items={[
             { label: "Shop", href: "/shop" },
             ...(category?.name
-              ? [{ label: category.name, href: "/collections/" + category.slug }]
+              ? [
+                  {
+                    label: category.name,
+                    href: "/collections/" + category.slug,
+                  },
+                ]
               : []),
             { label: product.name },
           ]}
         />
 
         <section className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-10 xl:gap-14">
-          <ProductGallery images={product.images || []} productName={product.name} />
+          <ProductGallery
+            images={product.images || []}
+            productName={product.name}
+          />
 
           <div className="min-w-0">
             <div className="border-b border-store-border pb-5">
@@ -144,7 +147,10 @@ export default async function ProductPage({ params }) {
 
               {product.sku ? (
                 <p className="mt-2 text-[11px] text-store-muted">
-                  SKU: <span className="font-medium text-store-text-secondary">{product.sku}</span>
+                  SKU:{" "}
+                  <span className="font-medium text-store-text-secondary">
+                    {product.sku}
+                  </span>
                 </p>
               ) : null}
 
@@ -165,7 +171,8 @@ export default async function ProductPage({ params }) {
               </div>
               {discount > 0 ? (
                 <p className="mt-1.5 text-xs text-store-success">
-                  You save {formatPrice(compareAtPrice - price)} on this product.
+                  You save {formatPrice(compareAtPrice - price)} on this
+                  product.
                 </p>
               ) : null}
             </div>
@@ -182,7 +189,9 @@ export default async function ProductPage({ params }) {
                 ) : (
                   <>
                     <span className="size-2 rounded-full bg-store-success" />
-                    <span className="text-xs font-semibold text-store-success">In stock</span>
+                    <span className="text-xs font-semibold text-store-success">
+                      In stock
+                    </span>
                     {Number(product.stock) <= 5 ? (
                       <span className="text-[11px] text-store-muted">
                         · Only {product.stock} left
@@ -199,16 +208,25 @@ export default async function ProductPage({ params }) {
 
               <div className="mt-3 flex items-center gap-2 text-xs text-store-text-secondary">
                 <Truck size={15} className="shrink-0 text-store-primary" />
-                <Link href="/track-order" className="font-medium transition-colors hover:text-store-primary">
+                <Link
+                  href="/track-order"
+                  className="font-medium transition-colors hover:text-store-primary"
+                >
                   Track your order
                 </Link>
                 <span className="text-store-border">·</span>
-                <span className="text-store-muted">Need help? Contact us on WhatsApp.</span>
+                <span className="text-store-muted">
+                  Need help? Contact us on WhatsApp.
+                </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-store-border pt-5">
-              <ProductFact icon={Package} label="Product" value="HajjiCare selection" />
+              <ProductFact
+                icon={Package}
+                label="Product"
+                value="HajjiCare selection"
+              />
               <ProductFact
                 icon={CheckCircle2}
                 label="Availability"
@@ -229,7 +247,11 @@ export default async function ProductPage({ params }) {
                 />
               ) : null}
               {brand?.name ? (
-                <ProductFact icon={ShieldCheck} label="Brand" value={brand.name} />
+                <ProductFact
+                  icon={ShieldCheck}
+                  label="Brand"
+                  value={brand.name}
+                />
               ) : null}
             </div>
           </div>
@@ -243,7 +265,10 @@ export default async function ProductPage({ params }) {
           reviews={reviews}
         />
 
-        <RelatedProducts products={relatedProducts} categorySlug={category?.slug} />
+        <RelatedProducts
+          products={relatedProducts}
+          categorySlug={category?.slug}
+        />
       </div>
     </main>
   );
