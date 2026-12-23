@@ -4,7 +4,7 @@ import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { useCart } from "@/components/store/cart/CartProvider";
 
 export default function AddToCartButton({ product, view = "grid" }) {
-  const { items, addItem, updateQuantity, removeItem } = useCart();
+  const { items, addItem, updateQuantity, removeItem, openCart } = useCart();
   const productId = String(product._id);
   const cartItem = items.find((item) => item.productId === productId);
   const quantity = cartItem?.quantity || 0;
@@ -24,6 +24,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
       image: product.images?.[0]?.url || "",
       stock: maxStock,
     });
+    openCart();
   }
 
   function handleDecrease() {
