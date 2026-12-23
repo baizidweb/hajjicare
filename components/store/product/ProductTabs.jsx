@@ -178,7 +178,7 @@ function ReviewForm({ productId, slug }) {
         <button
           type="submit"
           disabled={isPending || rating === 0}
-          className="inline-flex h-11 shrink- md:w-auto shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-11 w-full shrink-0 sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Submitting..." : "Submit review"}
           <Send size={14} />
