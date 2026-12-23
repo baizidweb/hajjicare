@@ -59,19 +59,74 @@ function CategoryActions({ category }) {
   );
 }
 
-function StatCard({ label, value, note, icon: Icon, percent, tone }) {
+function CategoryInsights({ stats, topCategories }) {
+  const activePercent = stats.total ? (stats.active / stats.total) * 100 : 0;
+  const inactivePercent = stats.total ? 100 - activePercent : 0;
+  const maxProducts = Math.max(1, ...topCategories.map((item) => item.productCount || 0));
+
   return (
-    <article className="rounded-md border border-store-border bg-store-surface p-3">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-medium text-store-muted">{label}</p>
-        <span className={`flex size-8 items-center justify-center rounded-md ${tone}`}><Icon size={16} /></span>
-      </div>
-      <p className="mt-1 text-2xl font-semibold leading-none tabular-nums text-store-foreground">{value.toLocaleString()}</p>
-      <p className="mt-1.5 text-[10px] text-store-muted">{note}</p>
-      <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-store-surface-muted">
-        <div className="h-full rounded-full bg-store-primary transition-[width] duration-300" style={{ width: `${percent}%` }} />
-      </div>
-    </article>
+    <section className="grid gap-3 lg:grid-cols-[minmax(220px,0.8fr)_minmax(280px,1.2fr)_minmax(280px,1.2fr)]" aria-label="Category insights">
+      <article className="flex items-center gap-4 rounded-md border border-store-border bg-store-surface p-3.5">
+        <div className="relative flex size-[76px] shrink-0 items-center justify-center rounded-full" style={{ background: `conic-gradient(var(--store-primary) 0% ${activePercent}%, #e5e7eb ${activePercent}% 100%)` }}>
+          <div className="flex size-[58px] flex-col items-center justify-center rounded-full bg-store-surface">
+            <span className="text-lg font-semibold leading-none tabular-nums text-store-foreground">{stats.total}</span>
+            <span className="mt-1 text-[9px] text-store-muted">Total</span>
+          </div>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xs font-semibold text-store-foreground">Category health</h2>
+          <p className="mt-1 text-[10px] text-store-muted">{stats.topLevel} parent · {stats.subcategories} subcategories</p>
+          <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+            <span className="inline-flex items-center gap-1.5 text-store-text-secondary"><span className="size-1.5 rounded-full bg-store-primary" />{stats.active} active</span>
+            <span className="inline-flex items-center gap-1.5 text-store-muted"><span className="size-1.5 rounded-full bg-gray-300" />{stats.inactive} inactive</span>
+          </div>
+        </div>
+      </article>
+
+      <article className="rounded-md border border-store-border bg-store-surface p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xs font-semibold text-store-foreground">Status distribution</h2>
+            <p className="mt-0.5 text-[10px] text-store-muted">Active vs inactive categories</p>
+          </div>
+          <span className="text-xs font-semibold tabular-nums text-store-foreground">{Math.round(activePercent)}%</span>
+        </div>
+        <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-store-surface-muted" role="img" aria-label={`${stats.active} active and ${stats.inactive} inactive categories`}>
+          <div className="h-full bg-store-primary transition-[width] duration-300" style={{ width: `${activePercent}%` }} />
+          <div className="h-full bg-gray-300 transition-[width] duration-300" style={{ width: `${inactivePercent}%` }} />
+        </div>
+        <div className="mt-3 flex items-center justify-between text-[10px]">
+          <span className="text-store-text-secondary">Active <strong className="ml-1 tabular-nums">{stats.active}</strong></span>
+          <span className="text-store-muted">Inactive <strong className="ml-1 tabular-nums">{stats.inactive}</strong></span>
+        </div>
+        <div className="mt-2 border-t border-store-border-muted pt-2 text-[10px] text-store-muted">Products assigned: <strong className="font-semibold text-store-text-secondary">{stats.products.toLocaleString()}</strong></div>
+      </article>
+
+      <article className="rounded-md border border-store-border bg-store-surface p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xs font-semibold text-store-foreground">Top categories</h2>
+            <p className="mt-0.5 text-[10px] text-store-muted">By assigned product count</p>
+          </div>
+          <span className="text-[10px] text-store-muted">Top {topCategories.length}</span>
+        </div>
+        {topCategories.length ? (
+          <div className="mt-3 space-y-2.5">
+            {topCategories.map((item) => (
+              <div key={item._id} className="grid grid-cols-[minmax(0,1fr)_minmax(54px,1fr)_28px] items-center gap-2">
+                <span className="truncate text-[10px] text-store-text-secondary" title={item.name}>{item.name}</span>
+                <span className="h-1.5 overflow-hidden rounded-full bg-store-surface-muted">
+                  <span className="block h-full rounded-full bg-store-primary" style={{ width: `${((item.productCount || 0) / maxProducts) * 100}%` }} />
+                </span>
+                <span className="text-right text-[10px] tabular-nums text-store-muted">{item.productCount || 0}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-5 text-center text-[10px] text-store-muted">No product assignments yet.</p>
+        )}
+      </article>
+    </section>
   );
 }
 
@@ -106,6 +161,10 @@ export default function CategoryManager({ categories }) {
     const topLevel = roots.length;
     return { total, active, inactive: total - active, products, topLevel, subcategories: total - topLevel };
   }, [categories, roots]);
+  const topCategories = useMemo(
+    () => [...categories].sort((a, b) => (b.productCount || 0) - (a.productCount || 0)).slice(0, 4),
+    [categories]
+  );
 
   const pageCount = Math.ceil(visibleCategories.length / pageSize);
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
@@ -119,12 +178,7 @@ export default function CategoryManager({ categories }) {
         action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"><Plus size={15} /> Add category</Link>}
       />
 
-      <section className="grid gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Category statistics">
-        <StatCard label="Total categories" value={stats.total} note={`${stats.topLevel} parent · ${stats.subcategories} subcategories`} icon={FolderTree} percent={stats.total ? 100 : 0} tone="bg-blue-50 text-blue-700" />
-        <StatCard label="Active categories" value={stats.active} note="Visible in the storefront" icon={Check} percent={stats.total ? (stats.active / stats.total) * 100 : 0} tone="bg-emerald-50 text-emerald-700" />
-        <StatCard label="Inactive categories" value={stats.inactive} note="Hidden from the storefront" icon={ShieldAlert} percent={stats.total ? (stats.inactive / stats.total) * 100 : 0} tone="bg-amber-50 text-amber-700" />
-        <StatCard label="Assigned products" value={stats.products} note="Products across all categories" icon={ImageIcon} percent={stats.products ? 100 : 0} tone="bg-violet-50 text-violet-700" />
-      </section>
+      <CategoryInsights stats={stats} topCategories={topCategories} />
 
       <section className="mt-3 overflow-hidden rounded-md border border-store-border bg-store-surface">
         <div className="flex flex-col gap-3 border-b border-store-border-muted p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
