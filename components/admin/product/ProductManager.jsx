@@ -139,7 +139,7 @@ export default function ProductManager({ items = [], pagination, stats, filters 
       </header>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Product statistics">
-        <StatCard label="Total Products" value={stats?.total} note="All catalog products" icon={Package} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
+        <StatCard label="Total Products" value={stats?.total} note="All products" icon={Package} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
         <StatCard label="Active Products" value={stats?.active} note="Visible in the storefront" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
         <StatCard label="Draft Products" value={stats?.drafts} note="Saved but not published" icon={Clock3} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
         <StatCard label="Low Stock" value={(stats?.lowStock || 0) + (stats?.outOfStock || 0)} note={(stats?.outOfStock || 0) + " out of stock · threshold 5"} icon={AlertTriangle} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />
@@ -217,8 +217,8 @@ export default function ProductManager({ items = [], pagination, stats, filters 
         ) : (
           <div className="flex flex-col items-center px-5 py-12 text-center">
             <span className="flex size-12 items-center justify-center rounded-full bg-store-primary/10 text-store-primary"><Package size={22} /></span>
-            <h3 className="mt-3 text-sm font-semibold text-store-foreground">{query || status !== "all" ? "No matching products" : "Your catalog is ready for its first product"}</h3>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">{query || status !== "all" ? "Try another search term or clear the current filters." : "Create a product to start building your storefront catalog."}</p>
+            <h3 className="mt-3 text-sm font-semibold text-store-foreground">{query || status !== "all" ? "No matching products" : "Your products are ready to grow"}</h3>
+            <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">{query || status !== "all" ? "Try another search term or clear the current filters." : "Add your first product to start building your storefront."}</p>
             {query || status !== "all" ? (
               <Link href="/admin/products" className="mt-3 text-xs font-semibold text-store-primary hover:underline">Clear filters</Link>
             ) : (
