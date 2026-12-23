@@ -122,6 +122,14 @@ export async function getProductReviewSummary(productId) {
         _id: "$rating",
         count: { $sum: 1 },
         totalRating: { $sum: "$rating" },
+        recommendedCount: {
+          $sum: { $cond: [{ $eq: ["$recommend", true] }, 1, 0] },
+        },
+        recommendationTotal: {
+          $sum: {
+            $cond: [{ $in: ["$recommend", [true, false]] }, 1, 0],
+          },
+        },
       },
     },
   ]);
@@ -144,6 +152,14 @@ export async function getProductReviewSummary(productId) {
     (total, item) => total + item.totalRating,
     0
   );
+  const recommendedCount = ratings.reduce(
+    (total, item) => total + item.recommendedCount,
+    0
+  );
+  const recommendationTotal = ratings.reduce(
+    (total, item) => total + item.recommendationTotal,
+    0
+  );
 
   return {
     reviewCount,
@@ -151,6 +167,11 @@ export async function getProductReviewSummary(productId) {
       ? Number((totalRating / reviewCount).toFixed(1))
       : 0,
     ratingCounts,
+    recommendedCount,
+    recommendationTotal,
+    recommendationPercentage: recommendationTotal
+      ? Number(((recommendedCount / recommendationTotal) * 100).toFixed(2))
+      : 0,
   };
 }
 
