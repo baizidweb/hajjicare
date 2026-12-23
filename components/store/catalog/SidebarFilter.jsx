@@ -13,7 +13,7 @@ function formatPrice(value) {
 }
 
 const RANGE_THUMB_CLASS =
-  "pointer-events-none absolute left-[9px] h-9 w-[calc(100%-18px)] cursor-pointer appearance-none accent-transparent bg-transparent focus-visible:outline-none [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent [&::-moz-range-progress]:bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B]";
+  "pointer-events-none absolute left-[7px] h-9 w-[calc(100%-14px)] cursor-pointer appearance-none accent-transparent bg-transparent focus-visible:outline-none [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent [&::-moz-range-progress]:bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[14px] [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-4px] [&::-webkit-slider-thumb]:size-[14px] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B]";
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -318,8 +318,8 @@ export default function SidebarFilter({
           <div
             className="absolute h-1.5 rounded-full bg-store-primary"
             style={{
-              left: `calc(9px + (100% - 18px) * ${minPercent / 100})`,
-              right: `calc(9px + (100% - 18px) * ${1 - maxPercent / 100})`,
+              left: `calc(7px + (100% - 14px) * ${minPercent / 100})`,
+              right: `calc(7px + (100% - 14px) * ${1 - maxPercent / 100})`,
             }}
           />
           <input
