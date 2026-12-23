@@ -15,12 +15,13 @@ function ViewButton({ active, label, onClick, children }) {
   return (
     <button
       type="button"
+      title={label}
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
       className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/30 focus-visible:ring-offset-1 ${
         active
-          ? "bg-store-primary text-white"
+          ? "bg-store-primary/10 text-store-primary"
           : "text-store-muted hover:bg-store-surface-muted hover:text-store-primary"
       }`}
     >
@@ -66,16 +67,11 @@ export default function Toolbar({
   return (
     <div className="flex flex-col gap-3 rounded-md border border-store-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <p className="text-xs text-store-muted">
-          Showing{" "}
-          <span className="font-semibold tabular-nums text-store-foreground">
-            {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
-          </span>{" "}
-          of{" "}
+        <p className="text-sm font-medium text-store-text-secondary">
           <span className="font-semibold tabular-nums text-store-primary">
             {total.toLocaleString("en-BD")}
           </span>{" "}
-          products
+          products found
         </p>
 
         <div
