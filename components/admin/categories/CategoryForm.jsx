@@ -134,7 +134,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
           <section className="rounded-md border border-store-border bg-store-surface p-4">
             <h2 className="text-xs font-semibold text-store-foreground">URL preview</h2>
             <p className="mt-2 break-all rounded-md bg-store-surface-muted px-3 py-2.5 text-[11px] leading-5 text-store-muted">
-              /collection/<span className="font-semibold text-store-primary">{slug || "your-category-slug"}</span>
+              /collections/<span className="font-semibold text-store-primary">{slug || "your-category-slug"}</span>
             </p>
             <p className="mt-2 text-[10px] leading-4 text-store-muted">Keep URLs short, descriptive and easy to read. Changing a published slug may affect existing links.</p>
           </section>
