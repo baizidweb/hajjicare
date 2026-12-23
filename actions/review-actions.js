@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/lib/auth/get-current-user";
 export async function submitProductReviewAction(_previousState, formData) {
   const user = await getCurrentUser();
 
-  if (!user) {
+  if (!user || user.role !== "user") {
     return {
       success: false,
       code: "UNAUTHENTICATED",
