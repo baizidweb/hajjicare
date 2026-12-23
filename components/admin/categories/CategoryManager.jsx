@@ -35,7 +35,7 @@ function CategoryActions({ category }) {
   }, [deleteState, statusState, router]);
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex items-center justify-end gap-1.5">
       {message && <span role="status" className="max-w-[220px] text-right text-[10px] leading-4 text-rose-600">{message}</span>}
       <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
         <Pencil size={14} />
@@ -79,8 +79,13 @@ export default function CategoryManager({ categories }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const searchParams = useSearchParams();
+  const router = useRouter();
   const pageSize = 10;
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  function resetPagination() {
+    if (searchParams.has("page")) router.replace("/admin/categories", { scroll: false });
+  }
 
   const roots = useMemo(() => categories.filter((item) => !item.parent), [categories]);
   const parentNames = useMemo(() => new Map(categories.map((item) => [item._id, item.name])), [categories]);
@@ -130,11 +135,11 @@ export default function CategoryManager({ categories }) {
           <div className="flex flex-col gap-2 sm:flex-row">
             <label className="flex h-9 min-w-0 items-center gap-2 rounded-md border border-store-border bg-white px-3 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 sm:w-64">
               <Search size={14} className="shrink-0 text-store-muted" />
-              <input type="search" aria-label="Search categories" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-xs text-store-text-secondary outline-none placeholder:text-store-muted" />
-              {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="cursor-pointer text-store-muted hover:text-store-text-secondary"><X size={13} /></button>}
+              <input type="search" aria-label="Search categories" value={query} onChange={(event) => { setQuery(event.target.value); resetPagination(); }} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-xs text-store-text-secondary outline-none placeholder:text-store-muted" />
+              {query && <button type="button" onClick={() => { setQuery(""); resetPagination(); }} aria-label="Clear search" className="cursor-pointer text-store-muted hover:text-store-text-secondary"><X size={13} /></button>}
             </label>
             <div className="relative">
-              <select value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter categories" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-store-border bg-white pl-3 pr-8 text-xs font-medium text-store-text-secondary outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15 sm:w-36">
+              <select value={filter} onChange={(event) => { setFilter(event.target.value); resetPagination(); }} aria-label="Filter categories" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-store-border bg-white pl-3 pr-8 text-xs font-medium text-store-text-secondary outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15 sm:w-36">
                 <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option>
               </select>
               <ChevronDown size={13} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-store-muted" />
@@ -144,10 +149,10 @@ export default function CategoryManager({ categories }) {
 
         {pageCategories.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
+            <table className="w-full min-w-[820px] text-left">
               <thead className="bg-store-surface-muted">
                 <tr className="text-[10px] font-semibold uppercase tracking-wider text-store-muted">
-                  <th className="px-4 py-2.5">Category</th><th className="px-3 py-2.5">Parent</th><th className="px-3 py-2.5">Products</th><th className="px-3 py-2.5">Order</th><th className="px-3 py-2.5">Status</th><th className="px-4 py-2.5 text-right">Actions</th>
+                  <th className="px-4 py-2.5">Category</th><th className="px-3 py-2.5">Parent</th><th className="px-3 py-2.5">Products</th><th className="px-3 py-2.5">Order</th><th className="px-3 py-2.5">Status</th><th className="w-[150px] px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
