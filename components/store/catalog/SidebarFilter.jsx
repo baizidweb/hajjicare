@@ -13,7 +13,7 @@ function formatPrice(value) {
 }
 
 const RANGE_THUMB_CLASS =
-  "pointer-events-none absolute h-9 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:hover:scale-110 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:hover:scale-110";
+  "pointer-events-none absolute h-9 w-full cursor-pointer appearance-none accent-transparent bg-transparent focus-visible:outline-none [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent [&::-moz-range-progress]:bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B]";
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -22,7 +22,7 @@ function FilterSection({ title, open, onToggle, children }) {
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 text-left"
+        className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
       >
         <span className="text-sm font-semibold text-store-foreground">
           {title}
@@ -82,7 +82,7 @@ function FilterOptions({
         <button
           type="button"
           onClick={onShowMore}
-          className="pt-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
+          className="cursor-pointer pt-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
         >
           See more {filterKey === "category" ? "categories" : "brands"}
         </button>
@@ -324,7 +324,7 @@ export default function SidebarFilter({
   );
 
   const header = (
-    <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="mb-4 flex items-center justify-between gap-3 border-b border-store-border-muted pb-4">
       <div className="flex items-center gap-2">
         <SlidersHorizontal size={16} className="text-store-primary" />
         <h2 className="text-sm font-semibold text-store-foreground">Filters</h2>
@@ -333,9 +333,9 @@ export default function SidebarFilter({
         <button
           type="button"
           onClick={clearFilters}
-          className="inline-flex min-h-8 items-center rounded-md border border-store-primary/20 bg-store-primary/5 px-3 text-xs font-semibold text-store-primary transition-colors duration-200 hover:border-store-primary hover:bg-store-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
+          className="cursor-pointer text-xs font-semibold text-store-accent transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
         >
-          Clear filters
+          Clear all filter
         </button>
       ) : null}
     </div>
@@ -354,7 +354,7 @@ export default function SidebarFilter({
             type="button"
             aria-label="Close filters"
             onClick={onClose}
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 cursor-pointer bg-black/40"
           />
           <aside
             role="dialog"
@@ -362,7 +362,7 @@ export default function SidebarFilter({
             aria-label="Product filters"
             className="absolute inset-y-0 left-0 w-[min(88vw,340px)] overflow-y-auto bg-white p-5"
           >
-            <div className="mb-5 flex items-center justify-between gap-3">
+            <div className="mb-5 flex items-center justify-between gap-3 border-b border-store-border-muted pb-4">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal size={16} className="text-store-primary" />
                 <h2 className="text-sm font-semibold text-store-foreground">
@@ -374,16 +374,16 @@ export default function SidebarFilter({
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
+                    className="cursor-pointer text-xs font-semibold text-store-accent transition-colors hover:text-store-primary focus-visible:outline-none focus-visible:underline"
                   >
-                    Clear all
+                    Clear all filter
                   </button>
                 ) : null}
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close filters"
-                  className="inline-flex size-8 items-center justify-center rounded-md transition-colors hover:bg-store-surface-muted"
+                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-store-surface-muted"
                 >
                   <X size={17} />
                 </button>
