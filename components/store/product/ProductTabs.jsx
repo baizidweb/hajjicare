@@ -66,7 +66,6 @@ function RatingBar({ rating, count, total }) {
 
 function ReviewForm({ productId, slug }) {
   const [rating, setRating] = useState(0);
-  const [recommend, setRecommend] = useState("");
   const [hoveredRating, setHoveredRating] = useState(0);
   const [state, formAction, isPending] = useActionState(
     submitProductReviewAction,
@@ -76,7 +75,6 @@ function ReviewForm({ productId, slug }) {
   useEffect(() => {
     if (state.success) {
       setRating(0);
-      setRecommend("");
     }
   }, [state]);
 
@@ -88,12 +86,12 @@ function ReviewForm({ productId, slug }) {
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
 
-      <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm font-semibold text-store-foreground">
-          Share your experience
+      <div className="flex flex-col gap-1">
+        <h3 className="text-base font-semibold text-store-foreground">
+          Submit Your Review
         </h3>
-        <p className="text-[11px] leading-4 text-store-muted">
-          Your feedback helps other customers make confident decisions.
+        <p className="text-xs leading-5 text-store-muted">
+          Your email address will not be published. Required fields are marked *
         </p>
       </div>
 
@@ -127,42 +125,9 @@ function ReviewForm({ productId, slug }) {
         </div>
       </fieldset>
 
-      <fieldset className="mt-3">
-        <legend className="text-xs font-semibold text-store-foreground">
-          Would you recommend this product? <span className="text-store-danger">*</span>
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {[
-            { value: "true", label: "Yes, I recommend it" },
-            { value: "false", label: "No, I do not" },
-          ].map((option) => (
-            <label
-              key={option.value}
-              className={
-                "inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium transition-colors " +
-                (recommend === option.value
-                  ? "border-store-primary bg-store-primary/[0.06] text-store-primary"
-                  : "border-store-border text-store-text-secondary hover:border-store-primary/50")
-              }
-            >
-              <input
-                type="radio"
-                name="recommend"
-                value={option.value}
-                required
-                checked={recommend === option.value}
-                onChange={(event) => setRecommend(event.target.value)}
-                className="accent-store-primary"
-              />
-              {option.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
       <div className="mt-3">
         <label htmlFor="review-comment" className="text-xs font-semibold text-store-foreground">
-          Your review <span className="text-store-danger">*</span>
+          Write your opinion about the product <span className="text-store-danger">*</span>
         </label>
         <textarea
           id="review-comment"
@@ -214,7 +179,7 @@ function ReviewForm({ productId, slug }) {
         </p>
         <button
           type="submit"
-          disabled={isPending || rating === 0 || recommend === ""}
+          disabled={isPending || rating === 0}
           className="inline-flex h-11 w-full shrink-0 sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Submitting..." : "Submit review"}
