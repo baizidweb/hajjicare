@@ -18,6 +18,7 @@ function readProductForm(formData) {
     price: formData.get("price"),
     compareAtPrice: formData.get("compareAtPrice"),
     stock: formData.get("stock"),
+    lowStockThreshold: formData.get("lowStockThreshold"),
     category: formData.get("category"),
     brand: formData.get("brand"),
     images: String(formData.get("images") || "")
@@ -26,6 +27,21 @@ function readProductForm(formData) {
       .filter(Boolean),
     status: formData.get("status"),
     isFeatured: formData.get("isFeatured") === "true",
+    isBestSeller: formData.get("isBestSeller") === "true",
+    isNewArrival: formData.get("isNewArrival") === "true",
+    tags: formData.get("tags"),
+    specifications: String(formData.get("specifications") || "")
+      .split(/\r?\n/)
+      .map((line) => {
+        const separator = line.indexOf(":");
+        return separator < 1 ? null : {
+          name: line.slice(0, separator).trim(),
+          value: line.slice(separator + 1).trim(),
+        };
+      })
+      .filter(Boolean),
+    seoTitle: formData.get("seoTitle"),
+    seoDescription: formData.get("seoDescription"),
   };
 }
 
