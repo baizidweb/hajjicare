@@ -4,10 +4,11 @@ import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { saveCategoryAction } from "@/actions/category-actions";
+import AdminFormModal from "@/components/admin/shared/AdminFormModal";
 
 const initialActionState = { success: false, message: "" };
 
-export default function CategoryForm({ category = null, roots = [] }) {
+export default function CategoryForm({ category = null, roots = [], onClose }) {
   const [state, formAction, pending] = useActionState(saveCategoryAction, initialActionState);
   const [name, setName] = useState(category?.name || "");
   const [slug, setSlug] = useState(category?.slug || "");
@@ -21,9 +22,9 @@ export default function CategoryForm({ category = null, roots = [] }) {
   useEffect(() => {
     if (state.success) {
       router.refresh();
-      router.push("/admin/categories");
+      onClose?.();
     }
-  }, [state, router]);
+  }, [state, router, onClose]);
 
   function handleNameChange(value) {
     setName(value);
@@ -33,7 +34,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
   }
 
   const formContent = (
-        <form action={formAction} className="space-y-5 px-6 py-6 sm:px-8 sm:py-7">
+        <form action={formAction} className="space-y-4 px-5 pb-5 sm:px-6 sm:pb-6">
           <input type="hidden" name="categoryId" value={category?._id || ""} />
           <div>
             <label htmlFor="category-name" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">Category name <span className="text-rose-500">*</span></label>
@@ -105,21 +106,16 @@ export default function CategoryForm({ category = null, roots = [] }) {
         </form>
   );
 
+
   return (
-      <div className="mx-auto w-full max-w-4xl">
-        <div className="mb-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-primary">Catalog management</p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground">{category ? "Edit category" : "Create category"}</h1>
-          <p className="mt-1 text-xs text-store-muted">{category ? "Update category details and storefront settings." : "Add a category to organize products and storefront navigation."}</p>
-        </div>
-        <section className="overflow-hidden rounded-md border border-store-border bg-store-surface">
-          <div className="border-b border-store-border-muted px-6 py-4">
-            <h2 className="text-sm font-semibold text-store-foreground">Category details</h2>
-            <p className="mt-1 text-[11px] text-store-muted">Fields marked with * are required.</p>
-          </div>
-          {formContent}
-        </section>
-      </div>
+    <AdminFormModal
+      eyebrow="Catalog management"
+      title={category ? "Edit category" : "Create category"}
+      description={category ? "Update category details and storefront settings." : "Add a category to organize products and storefront navigation."}
+      onClose={onClose}
+      maxWidth="max-w-2xl"
+    >
+      {formContent}
+    </AdminFormModal>
   );
 }
-
