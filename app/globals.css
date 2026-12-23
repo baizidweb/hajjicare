@@ -91,19 +91,19 @@ html {
   padding-inline: 12px;
 
   /* Small mobile */
-  @media (width >= 576px) {
-    max-width: 540px;
-  }
+  /* @media (width >= 576px) {
+    max-width: 580px;
+  } */
 
   /* Tablet */
-  @media (width >= 768px) {
+  /* @media (width >= 768px) {
     max-width: 720px;
-  }
+  } */
 
   /* Small laptop */
-  @media (width >= 992px) {
+  /* @media (width >= 992px) {
     max-width: 1000px;
-  }
+  } */
 
   /* Desktop */
   @media (width >= 1200px) {
@@ -127,6 +127,6 @@ html {
 
   /* 2K / 4K displays */
   @media (width >= 2560px) {
-    max-width: 1720px;
+    max-width: 2000px;
   }
 }

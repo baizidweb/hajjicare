@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
+import { useCart } from "@/components/store/cart/CartProvider";
 
 const staticNavigationItems = [
   { label: "Offer Zone", href: "/shop?offer=true" },
@@ -272,7 +273,7 @@ function SearchBox({ mobile = false, onNavigate }) {
   );
 }
 
-function ActionLink({ item }) {
+function ActionLink({ item, itemCount = 0 }) {
   const Icon = item.icon;
 
   return (
@@ -280,12 +281,10 @@ function ActionLink({ item }) {
       href={item.href}
       className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
-      <Icon
-        aria-hidden="true"
-        size={23}
-        strokeWidth={1.8}
-        className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6"
-      />
+      <span className="relative inline-flex">
+        <Icon aria-hidden="true" size={23} strokeWidth={1.8} className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6" />
+        {item.label === "Cart" && itemCount > 0 ? <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">{itemCount > 99 ? "99+" : itemCount}</span> : null}
+      </span>
       <span>{item.label}</span>
     </Link>
   );
@@ -293,6 +292,7 @@ function ActionLink({ item }) {
 
 export default function Header({ categories = [] }) {
   const pathname = usePathname();
+  const { itemCount } = useCart();
   const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState({});
@@ -380,7 +380,7 @@ export default function Header({ categories = [] }) {
 
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
             {headerActions.map((item) => (
-              <ActionLink key={item.label} item={item} />
+              <ActionLink key={item.label} item={item} itemCount={itemCount} />
             ))}
 
             <div
@@ -569,7 +569,7 @@ export default function Header({ categories = [] }) {
           </nav>
           <div className="mt-4 overflow-hidden rounded-lg border border-store-primary/20 bg-white">
             <p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-store-primary">
-              <span className="size-1.5 rounded-full bg-store-accent" />
+              <span className="size-1.5 rounded-md bg-store-accent" />
               Quick links
             </p>
             {[...headerActions, ...moreItems].map((item) => {
