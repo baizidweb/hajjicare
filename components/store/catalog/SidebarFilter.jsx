@@ -182,10 +182,9 @@ export default function SidebarFilter({
       else params.set("maxPrice", nextMax);
 
       params.delete("page");
-      router.replace(
-        pathname + (params.size ? `?${params.toString()}` : ""),
-        { scroll: false },
-      );
+      router.replace(pathname + (params.size ? `?${params.toString()}` : ""), {
+        scroll: false,
+      });
     }, 220);
 
     return () => window.clearTimeout(timeoutId);
@@ -235,18 +234,12 @@ export default function SidebarFilter({
   }
 
   function updateMinPrice(value) {
-    const safeMin = Math.max(
-      0,
-      Math.min(value, currentMaxPrice - PRICE_STEP),
-    );
+    const safeMin = Math.max(0, Math.min(value, currentMaxPrice - PRICE_STEP));
     setMinPrice(safeMin);
   }
 
   function updateMaxPrice(value) {
-    const safeMax = Math.max(
-      minPrice + PRICE_STEP,
-      Math.min(value, maxPrice),
-    );
+    const safeMax = Math.max(minPrice + PRICE_STEP, Math.min(value, maxPrice));
     setCurrentMaxPrice(safeMax);
   }
 

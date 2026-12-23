@@ -56,16 +56,20 @@ export default function Toolbar({
 
     params.delete("page");
 
-    router.replace(
-      pathname + (params.size ? `?${params.toString()}` : ""),
-      { scroll: false },
-    );
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), {
+      scroll: false,
+    });
   }
 
   return (
     <div className="flex flex-col gap-3 rounded-md border border-store-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <p className="text-sm font-medium text-store-text-secondary">
+        <p className="text-xs text-store-muted">
+          Showing{" "}
+          <span className="font-semibold tabular-nums text-store-foreground">
+            {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
+          </span>{" "}
+          of{" "}
           <span className="font-semibold tabular-nums text-store-primary">
             {total.toLocaleString("en-BD")}
           </span>{" "}
