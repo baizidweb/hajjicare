@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import bangladeshLocations from "@/data/bangladesh-locations.json";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,6 +11,9 @@ import {
   CreditCard,
   LockKeyhole,
   MapPin,
+  Minus,
+  Plus,
+  Trash2,
   PackageCheck,
   ShieldCheck,
   Truck,
@@ -27,6 +31,75 @@ function formatPrice(value) {
 
 const inputClass =
   "h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10";
+
+function SearchableLocationField({
+  label,
+  value,
+  options,
+  placeholder,
+  disabled = false,
+  onChange,
+}) {
+  const [query, setQuery] = useState(value || "");
+  const [open, setOpen] = useState(false);
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filteredOptions = options.filter((option) =>
+    (option.name + " " + option.bnName).toLocaleLowerCase().includes(normalizedQuery)
+  ).slice(0, 80);
+
+  function selectOption(option) {
+    onChange(option.name);
+    setQuery(option.name);
+    setOpen(false);
+  }
+
+  return (
+    <label className="relative block">
+      <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+        {label}<span className="text-store-danger"> *</span>
+      </span>
+      <input
+        className={inputClass}
+        value={open ? query : value || query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setOpen(true);
+          if (!event.target.value) onChange("");
+        }}
+        onFocus={() => {
+          setQuery(value || "");
+          setOpen(true);
+        }}
+        onBlur={() => window.setTimeout(() => setOpen(false), 120)}
+        placeholder={placeholder}
+        autoComplete="off"
+        disabled={disabled}
+        required
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+      />
+      {open && !disabled ? (
+        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-md border border-store-border bg-white py-1">
+          {filteredOptions.length ? filteredOptions.map((option) => (
+            <button
+              key={option.name}
+              type="button"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => selectOption(option)}
+              className="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-xs text-store-foreground transition-colors hover:bg-store-background"
+            >
+              <span>{option.name}</span>
+              <span className="text-[10px] text-store-muted">{option.bnName}</span>
+            </button>
+          )) : (
+            <p className="px-3 py-3 text-xs text-store-muted">No matching location found.</p>
+          )}
+        </div>
+      ) : null}
+    </label>
+  );
+}
 
 function AddressFields({ prefix = "shipping", values, onChange }) {
   const field = (name, label, placeholder, required = true, type = "text") => (
@@ -49,14 +122,61 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
     </label>
   );
 
+  const selectedDivision = bangladeshLocations.divisions.find(
+    (division) => division.name === values.division
+  );
+  const districts = selectedDivision?.districts || [];
+  const selectedDistrict = districts.find(
+    (district) => district.name === values.district
+  );
+  const areas = selectedDistrict?.upazilas || [];
+
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {field("name", "Full name", "Enter recipient name")}
       {field("phone", "Phone number", "01XXXXXXXXX", true, "tel")}
       {field("email", "Email address", "name@example.com", false, "email")}
-      {field("division", "Division", "e.g. Dhaka")}
-      {field("district", "District", "Enter district")}
-      {field("area", "Area / Thana", "Enter area")}
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+          Division<span className="text-store-danger"> *</span>
+        </span>
+        <select
+          className={inputClass}
+          value={values.division}
+          onChange={(event) => {
+            onChange("division", event.target.value);
+            onChange("district", "");
+            onChange("area", "");
+          }}
+          required
+        >
+          <option value="">Select division</option>
+          {bangladeshLocations.divisions.map((division) => (
+            <option key={division.name} value={division.name}>
+              {division.name} — {division.bnName}
+            </option>
+          ))}
+        </select>
+      </label>
+      <SearchableLocationField
+        label="District"
+        value={values.district}
+        options={districts}
+        placeholder={values.division ? "Search district..." : "Select division first"}
+        disabled={!selectedDivision}
+        onChange={(value) => {
+          onChange("district", value);
+          onChange("area", "");
+        }}
+      />
+      <SearchableLocationField
+        label="Area / Thana"
+        value={values.area}
+        options={areas}
+        placeholder={values.district ? "Search area / thana..." : "Select district first"}
+        disabled={!selectedDistrict}
+        onChange={(value) => onChange("area", value)}
+      />
       <label className="block sm:col-span-2">
         <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
           Street address <span className="text-store-danger">*</span>
@@ -86,7 +206,7 @@ const emptyAddress = {
 };
 
 export default function CheckoutForm() {
-  const { items, subtotal, ready, openCart } = useCart();
+  const { items, subtotal, ready, updateQuantity, removeItem } = useCart();
   const [shipping, setShipping] = useState(emptyAddress);
   const [billing, setBilling] = useState(emptyAddress);
   const [billingOpen, setBillingOpen] = useState(false);
@@ -148,20 +268,6 @@ export default function CheckoutForm() {
             <LockKeyhole size={13} className="text-store-primary" /> Secure checkout
           </div>
         </div>
-        <div className="mt-5 grid max-w-xl grid-cols-3 gap-2" aria-label="Checkout progress">
-          {[
-            ["01", "Your details", true],
-            ["02", "Delivery", false],
-            ["03", "Review", false],
-          ].map(([number, label, active]) => (
-            <div key={number} className="min-w-0">
-              <div className={`h-1 rounded-full ${active ? "bg-store-primary" : "bg-store-border"}`} />
-              <p className={`mt-2 truncate text-[10px] font-semibold ${active ? "text-store-primary" : "text-store-muted"}`}>
-                <span className="mr-1 tabular-nums">{number}</span>{label}
-              </p>
-            </div>
-          ))}
-        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]">
@@ -175,20 +281,51 @@ export default function CheckoutForm() {
                   <p className="mt-0.5 text-[11px] text-store-muted">{items.length} {items.length === 1 ? "product" : "products"} · {items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
                 </div>
               </div>
-              <button type="button" onClick={openCart} className="cursor-pointer text-xs font-semibold text-store-primary hover:underline">Edit cart</button>
             </div>
             <div className="divide-y divide-store-border-muted px-4 sm:px-5">
               {items.map((item) => (
-                <article key={item.productId} className="flex items-center gap-3 py-4">
+                <article key={item.productId} className="flex gap-3 py-4 sm:gap-4">
                   <div className="relative size-[68px] shrink-0 overflow-hidden rounded-md bg-store-background">
                     {item.image ? <Image src={item.image} alt={item.name} fill unoptimized sizes="68px" className="object-cover" /> : null}
-                    <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-store-primary text-[10px] font-semibold text-white">{item.quantity}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-2 text-sm font-semibold leading-5 text-store-foreground">{item.name}</p>
-                    <p className="mt-1 text-xs text-store-muted">Qty: {item.quantity}</p>
+                    <p className="mt-1 text-xs text-store-muted">{formatPrice(item.price)} <span className="text-store-muted/70">/ unit</span></p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex h-8 items-center rounded-md border border-store-border">
+                        <button
+                          type="button"
+                          aria-label={`Decrease quantity of ${item.name}`}
+                          disabled={item.quantity <= 1}
+                          onClick={() => updateQuantity(item.productId, item.quantity - 1)}
+                          className="inline-flex size-8 cursor-pointer items-center justify-center text-store-muted transition-colors hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                          <Minus size={13} />
+                        </button>
+                        <span className="w-8 text-center text-xs font-semibold tabular-nums text-store-foreground">{item.quantity}</span>
+                        <button
+                          type="button"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          disabled={item.quantity >= (Number(item.stock) || 99)}
+                          onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                          className="inline-flex size-8 cursor-pointer items-center justify-center text-store-muted transition-colors hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-35"
+                        >
+                          <Plus size={13} />
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.productId)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-store-muted transition-colors hover:text-store-danger"
+                      >
+                        <Trash2 size={13} /> Remove
+                      </button>
+                    </div>
                   </div>
-                  <p className="shrink-0 text-sm font-semibold tabular-nums text-store-foreground">{formatPrice(item.price * item.quantity)}</p>
+                  <div className="shrink-0 text-right">
+                    <span className="block text-[10px] font-medium uppercase tracking-wide text-store-muted">Line total</span>
+                    <span className="mt-1 block text-sm font-bold tabular-nums text-store-primary">{formatPrice(item.price * item.quantity)}</span>
+                  </div>
                 </article>
               ))}
             </div>
