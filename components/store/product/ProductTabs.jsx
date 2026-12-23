@@ -81,7 +81,7 @@ function ReviewForm({ productId, slug }) {
   const activeRating = hoveredRating || rating;
 
   return (
-    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5 lg:p-6">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
@@ -135,8 +135,8 @@ function ReviewForm({ productId, slug }) {
           required
           minLength={10}
           maxLength={2000}
-          rows={4}
-          placeholder="What did you like or dislike? How was the quality?"
+          rows={5}
+          placeholder="Share your experience with this product..."
           className="mt-2 w-full resize-y rounded-md border border-store-border bg-white px-3 py-3 text-sm leading-6 text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
         />
         <p className="mt-1.5 text-[11px] text-store-muted">
@@ -173,7 +173,7 @@ function ReviewForm({ productId, slug }) {
         </p>
       ) : null}
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-store-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-[11px] leading-5 text-store-muted">
           Reviews are checked by our team before appearing publicly.
         </p>
@@ -308,7 +308,7 @@ export default function ProductTabs({
           aria-labelledby="product-tab-reviews"
           className="py-7"
         >
-          <div className="mb-3">
+          <div className="mb-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
               Customer feedback
             </p>
@@ -321,56 +321,70 @@ export default function ProductTabs({
           </div>
 
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <section className="rounded-md border border-store-border bg-white p-3">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-2xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
+            <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-store-muted">
+                  Average rating
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
                     {averageRating.toFixed(1)}
                   </span>
-                  <RatingStars rating={averageRating} size={16} />
-                  <span className="text-xs font-medium text-store-muted">
-                    Average Rating
-                  </span>
+                  <div className="space-y-1">
+                    <RatingStars rating={averageRating} size={15} />
+                    <p className="text-[11px] text-store-muted">
+                      Based on {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-store-muted">
-                  <span>
-                    {reviewCount} {reviewCount === 1 ? "Review" : "Reviews"}
-                  </span>
-                  <span aria-hidden="true">|</span>
-                  <span className="font-semibold text-store-primary">
+              </div>
+
+              <div className="my-4 border-t border-store-border" />
+
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-xs font-semibold text-store-foreground">
+                    Recommended
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-store-muted">
                     {recommendationTotal
-                      ? recommendationPercentage.toFixed(2) + "% Recommended"
-                      : "No recommendation data"}
-                  </span>
-                  {recommendationTotal ? (
-                    <span>({recommendedCount} of {recommendationTotal})</span>
-                  ) : null}
+                      ? recommendedCount + " of " + recommendationTotal + " customers"
+                      : "No recommendation data yet"}
+                  </p>
                 </div>
+                <span className="text-lg font-bold tabular-nums text-store-primary">
+                  {recommendationTotal
+                    ? recommendationPercentage.toFixed(2) + "%"
+                    : "—"}
+                </span>
               </div>
-
-              <div
-                className="mt-3 h-1.5 overflow-hidden rounded-full bg-store-border/70"
-                role="progressbar"
-                aria-label="Customers who recommend this product"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={recommendationPercentage}
-              >
+              {recommendationTotal ? (
                 <div
-                  className="h-full rounded-full bg-store-primary transition-[width] duration-500"
-                  style={{ width: recommendationPercentage + "%" }}
-                />
-              </div>
+                  className="mt-2 h-1.5 overflow-hidden rounded-full bg-store-border/70"
+                  role="progressbar"
+                  aria-label="Customers who recommend this product"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={recommendationPercentage}
+                >
+                  <div
+                    className="h-full rounded-full bg-store-primary transition-[width] duration-500"
+                    style={{ width: recommendationPercentage + "%" }}
+                  />
+                </div>
+              ) : null}
 
-              <div className="my-3 border-t border-store-border" />
+              <div className="my-4 border-t border-store-border" />
 
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-store-foreground">
+              <div className="mb-3">
+                <h3 className="text-xs font-semibold text-store-foreground">
                   Rating breakdown
                 </h3>
-                <span className="text-[11px] text-store-muted">By star</span>
+                <p className="mt-0.5 text-[11px] text-store-muted">
+                  Ratings by star
+                </p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {[5, 4, 3, 2, 1].map((rating) => {
                   const row = ratingCounts.find((item) => item.rating === rating);
                   return (
