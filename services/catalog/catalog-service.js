@@ -45,10 +45,17 @@ export async function getCatalogListing(options = {}) {
     filter.brand = { $in: selectedBrands.map((item) => item._id) };
   }
 
+  const minPrice = Number(options.minPrice);
   const maxPrice = Number(options.maxPrice);
-  if (Number.isFinite(maxPrice) && maxPrice >= 0) filter.price = { $lte: Math.min(maxPrice, 10000000) };
-  if (options.availability === "in-stock") filter.stock = { $gt: 0 };
-  if (options.availability === "out-of-stock") filter.stock = 0;
+  const priceFilter = {};
+
+  if (Number.isFinite(minPrice) && minPrice > 0) {
+    priceFilter.$gte = Math.min(minPrice, 10000000);
+  }
+  if (Number.isFinite(maxPrice) && maxPrice >= 0) {
+    priceFilter.$lte = Math.min(maxPrice, 10000000);
+  }
+  if (Object.keys(priceFilter).length) filter.price = priceFilter;
 
   const query = String(options.q || "").trim().slice(0, 80);
   if (query) filter.name = { $regex: query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
