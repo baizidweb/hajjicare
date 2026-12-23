@@ -308,19 +308,7 @@ export default function ProductTabs({
           aria-labelledby="product-tab-reviews"
           className="py-7"
         >
-          <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-              Customer feedback
-            </p>
-            <h2 className="mt-0 text-base font-semibold leading-5 tracking-tight text-store-foreground sm:text-lg">
-              Customer Reviews
-            </h2>
-            <p className="mt-0 text-[11px] leading-4 text-store-muted">
-              Genuine customer feedback, published after our team reviews each submission.
-            </p>
-          </div>
-
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,calc(33.333%_+_50px))_minmax(0,1fr)]">
             <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-store-muted">
