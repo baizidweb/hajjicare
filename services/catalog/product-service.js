@@ -43,7 +43,7 @@ export async function getProductBySlug(slug) {
     product.brand = await Brand.findOne({
       $or: [
         { name: product.brand },
-        { slug: product.brand.toLowerCase().replace(/\\s+/g, "-") },
+        { slug: product.brand.toLowerCase().replace(/\s+/g, "-") },
       ],
       isActive: true,
     })
