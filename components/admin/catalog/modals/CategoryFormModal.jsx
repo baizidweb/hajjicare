@@ -8,7 +8,7 @@ import AdminFormModal from "@/components/admin/AdminFormModal";
 
 const initialActionState = { success: false, message: "" };
 
-export default function CategoryFormModal({ category, roots, onClose }) {
+export default function CategoryFormModal({ category, roots, onClose, asPage = false }) {
   const [state, formAction, pending] = useActionState(saveCategoryAction, initialActionState);
   const [name, setName] = useState(category?.name || "");
   const [slug, setSlug] = useState(category?.slug || "");
@@ -17,13 +17,21 @@ export default function CategoryFormModal({ category, roots, onClose }) {
   const router = useRouter();
 
   function handleClose() {
+    if (asPage) {
+      router.push("/admin/categories");
+      return;
+    }
     setCloseRequest(true);
   }
 
   useEffect(() => {
     if (state.success) {
       router.refresh();
-      setCloseRequest(true);
+      if (asPage) {
+        router.push("/admin/categories");
+      } else {
+        setCloseRequest(true);
+      }
     }
   }, [state, router]);
 
@@ -34,8 +42,7 @@ export default function CategoryFormModal({ category, roots, onClose }) {
     }
   }
 
-  return (
-    <AdminFormModal eyebrow="Catalog management" title={category ? "Edit category" : "Create category"} description="Keep your product catalog easy to browse." onClose={onClose} closeRequest={closeRequest}>
+  const formContent = (
         <form action={formAction} className="space-y-5 px-6 py-6 sm:px-8 sm:py-7">
           <input type="hidden" name="categoryId" value={category?._id || ""} />
           <div>
@@ -106,7 +113,31 @@ export default function CategoryFormModal({ category, roots, onClose }) {
             </button>
           </div>
         </form>
-      </AdminFormModal>
+  );
+
+  if (asPage) {
+    return (
+      <div className="mx-auto w-full max-w-4xl">
+        <div className="mb-4">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-primary">Catalog management</p>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground">Create category</h1>
+          <p className="mt-1 text-xs text-store-muted">Add a category to organize products and storefront navigation.</p>
+        </div>
+        <section className="overflow-hidden rounded-md border border-store-border bg-store-surface">
+          <div className="border-b border-store-border-muted px-6 py-4">
+            <h2 className="text-sm font-semibold text-store-foreground">Category details</h2>
+            <p className="mt-1 text-[11px] text-store-muted">Fields marked with * are required.</p>
+          </div>
+          {formContent}
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <AdminFormModal eyebrow="Catalog management" title="Edit category" description="Keep your product catalog easy to browse." onClose={onClose} closeRequest={closeRequest}>
+      {formContent}
+    </AdminFormModal>
   );
 }
 

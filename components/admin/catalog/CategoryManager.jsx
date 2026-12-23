@@ -86,12 +86,6 @@ export default function CategoryManager({ categories }) {
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const pageSize = 10;
 
-  useEffect(() => {
-    if (searchParams.get("action") !== "create") return;
-    setEditingCategory(null);
-    setDialogOpen(true);
-    router.replace("/admin/categories", { scroll: false });
-  }, [searchParams, router]);
   const visibleCategories = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return categories.filter((item) => {
@@ -131,8 +125,7 @@ export default function CategoryManager({ categories }) {
   const parentNames = new Map(categories.map((item) => [item._id, item.name]));
 
   function openCreate() {
-    setEditingCategory(null);
-    setDialogOpen(true);
+    router.push("/admin/categories/new");
   }
 
   function openEdit(category) {
