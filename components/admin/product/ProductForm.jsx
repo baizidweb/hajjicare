@@ -50,21 +50,21 @@ export default function ProductForm({ product = null, categories = [], brands = 
   }, [state, router]);
 
   return (
-    <div className="mx-auto w-full max-w-[1200px]">
+    <div className="mx-auto w-full max-w-[1320px]">
       <Link href="/admin/products" className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-store-muted transition-colors hover:text-store-primary">
         <ArrowLeft size={14} /> Back to products
       </Link>
 
       <header className="mb-5 flex flex-col gap-2 border-b border-store-border-muted pb-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">Catalog management</p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">{product ? "Edit product" : "Create product"}</h1>
-          <p className="mt-1 text-xs leading-5 text-store-muted">{product ? "Update product information, pricing and inventory." : "Add a product to your HajjiCare catalog."}</p>
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-store-primary/10 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-store-primary"><Package size={12} /> Product management</div>
+          <h1 className="text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">{product ? "Edit product" : "Add a new product"}</h1>
+          <p className="mt-1 text-xs leading-5 text-store-muted">{product ? "Update product information, pricing and inventory." : "Create a product listing for your HajjiCare store."}</p>
         </div>
-        {product && <span className="inline-flex w-fit items-center rounded-md bg-store-surface-muted px-2.5 py-1 text-[10px] font-semibold text-store-muted">Editing {product.sku || product.slug}</span>}
+        {product && <span className="inline-flex w-fit items-center rounded-md bg-store-surface-muted px-2.5 py-1 text-[10px] font-semibold text-store-muted">{product.sku || product.slug}</span>}
       </header>
 
-      <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_290px]">
+      <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <input type="hidden" name="productId" value={product?._id || ""} />
         <input type="hidden" name="isFeatured" value={String(isFeatured)} />
 
@@ -72,7 +72,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
           <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-store-foreground">Basic information</h2>
-              <p className="mt-1 text-[11px] text-store-muted">Add a clear product name and useful details for customers.</p>
+              <p className="mt-1 text-[11px] text-store-muted">Start with the details customers need to identify this product.</p>
             </div>
             <div className="space-y-4">
               <div>
@@ -91,7 +91,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
           <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-store-foreground">Pricing and inventory</h2>
-              <p className="mt-1 text-[11px] text-store-muted">Set the selling price and keep stock quantities accurate.</p>
+              <p className="mt-1 text-[11px] text-store-muted">Set your selling price and current available quantity.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -116,8 +116,8 @@ export default function ProductForm({ product = null, categories = [], brands = 
 
           <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
             <div className="mb-4">
-              <h2 className="text-sm font-semibold text-store-foreground">Catalog organization</h2>
-              <p className="mt-1 text-[11px] text-store-muted">Choose where customers can discover this product.</p>
+              <h2 className="text-sm font-semibold text-store-foreground">Product organization</h2>
+              <p className="mt-1 text-[11px] text-store-muted">Organize this product so customers can find it easily.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -202,7 +202,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
               Image URLs <span className="font-normal text-store-muted">(up to 8)</span>
             </label>
             <textarea id="product-images" name="images" value={images} onChange={(event) => setImages(event.target.value)} rows={5} placeholder={"https://example.com/product-front.webp\nhttps://example.com/product-back.webp"} className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-[11px] leading-5 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
-            <p className="mt-1 text-[10px] leading-4 text-store-muted">Add one public image URL per line. Use optimized WebP images when possible.</p>
+            <div className="mt-2 flex items-center justify-between gap-2"><p className="text-[10px] leading-4 text-store-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-[10px] font-semibold tabular-nums text-store-muted">{images.split(/\\r?\\n/).filter((url) => url.trim()).length}/8</span></div>
           </section>
           <section className="rounded-md border border-store-border bg-store-surface p-4">
             <h2 className="text-xs font-semibold text-store-foreground">Product checklist</h2>
