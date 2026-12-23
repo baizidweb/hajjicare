@@ -65,7 +65,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
         onClick={handleAdd}
         aria-hidden={quantity > 0}
         tabIndex={quantity > 0 ? -1 : 0}
-        className={`group absolute inset-0 inline-flex h-full w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md border border-store-primary/25 bg-white px-3 text-xs font-semibold text-store-primary transition-[opacity,transform,background-color,border-color,color] duration-300 ease-out hover:border-store-primary hover:bg-store-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/30 focus-visible:ring-offset-2 motion-reduce:transition-none ${
+        className={`group absolute inset-0 inline-flex h-full w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-md border border-store-primary/25 bg-white px-3 text-xs font-semibold text-store-primary transition-[opacity,transform,background-color,border-color,color] duration-500 ease-out hover:border-store-primary hover:bg-store-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/30 focus-visible:ring-offset-2 motion-reduce:transition-none ${
           quantity > 0
             ? "pointer-events-none scale-95 opacity-0"
             : "scale-100 opacity-100"
