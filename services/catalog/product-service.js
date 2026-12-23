@@ -1,5 +1,6 @@
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
+import Brand from "@/models/Brand";
 import { getPagination } from "@/lib/utils/pagination";
 
 export async function getActiveProducts(options = {}) {
@@ -31,10 +32,35 @@ export async function getFeaturedProducts(limit = 8) {
 export async function getProductBySlug(slug) {
   await connectDB();
 
-  return Product.findOne({ slug, status: "active" })
+  const product = await Product.findOne({ slug, status: "active" })
     .populate("category", "name slug")
-    .populate("brand", "name slug")
     .lean();
+
+  if (!product || !product.brand) return product;
+
+  // Older product records may contain a brand name instead of a Brand ObjectId.
+  if (typeof product.brand === "string") {
+    product.brand = await Brand.findOne({
+      $or: [
+        { name: product.brand },
+        { slug: product.brand.toLowerCase().replace(/\\s+/g, "-") },
+      ],
+      isActive: true,
+    })
+      .select("name slug")
+      .lean();
+
+    return product;
+  }
+
+  product.brand = await Brand.findOne({
+    _id: product.brand,
+    isActive: true,
+  })
+    .select("name slug")
+    .lean();
+
+  return product;
 }
 
 export async function getRelatedProducts(productId, categoryId, limit = 4) {
