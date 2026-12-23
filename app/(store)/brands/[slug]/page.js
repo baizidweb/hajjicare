@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import CatalogExperience from "@/components/store/catalog/CatalogExperience";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import CatalogExperience from "@/components/store/shared/CatalogExperience";
 import { getBrandBySlug, getCatalogFilters, getCatalogListing } from "@/services/catalog/catalog-service";
 
 export async function generateMetadata({ params }) {
