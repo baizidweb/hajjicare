@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Compass,
-  House,
-  SearchX,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Compass, House, SearchX } from "lucide-react";
 
 export default function AdminNotFound() {
   return (
@@ -18,11 +12,15 @@ export default function AdminNotFound() {
         </div>
 
         <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.28em] text-[#0B5B3B]/65">
-          HajjiCare <span className="px-1.5 text-store-accent">/</span> Admin workspace
+          HajjiCare <span className="px-1.5 text-store-accent">/</span> Admin
+          workspace
         </p>
 
         <div className="relative mt-2 inline-block">
-          <span aria-hidden="true" className="select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]">
+          <span
+            aria-hidden="true"
+            className="select-none text-[104px] font-bold leading-none tracking-[-0.09em] text-[#0B5B3B] sm:text-[136px]"
+          >
             404
           </span>
           <span className="absolute -right-5 bottom-3 flex size-9 items-center justify-center rounded-md border-2 border-store-background bg-store-accent text-store-primary-foreground sm:-right-7 sm:bottom-5 sm:size-11">
@@ -34,8 +32,8 @@ export default function AdminNotFound() {
           This page wandered off.
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-store-muted">
-          We couldn’t find the admin page you requested. It may have moved,
-          been removed, or the address may be incorrect.
+          We couldn’t find the admin page you requested. It may have moved, been
+          removed, or the address may be incorrect.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -64,7 +62,10 @@ export default function AdminNotFound() {
           </span>
           <p className="text-left text-[11px] leading-5 text-[#66736B]">
             Need a fresh start?
-            <Link href="/admin" className="ml-1 font-semibold text-[#0B5B3B] underline decoration-store-accent underline-offset-4 transition-colors hover:text-brand-deep-green">
+            <Link
+              href="/admin"
+              className="ml-1 font-semibold text-[#0B5B3B] underline decoration-store-accent underline-offset-4 transition-colors hover:text-brand-deep-green"
+            >
               Return to admin home
             </Link>
           </p>
