@@ -1,5 +1,6 @@
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
+import Brand from "@/models/Brand";
 import { getPagination } from "@/lib/utils/pagination";
 
 export async function getActiveProducts(options = {}) {
@@ -30,7 +31,54 @@ export async function getFeaturedProducts(limit = 8) {
 
 export async function getProductBySlug(slug) {
   await connectDB();
-  return Product.findOne({ slug, status: "active" }).lean();
+
+  const product = await Product.findOne({ slug, status: "active" })
+    .populate("category", "name slug")
+    .lean();
+
+  if (!product || !product.brand) return product;
+
+  // Older product records may contain a brand name instead of a Brand ObjectId.
+  if (typeof product.brand === "string") {
+    product.brand = await Brand.findOne({
+      $or: [
+        { name: product.brand },
+        { slug: product.brand.toLowerCase().replace(/\s+/g, "-") },
+      ],
+      isActive: true,
+    })
+      .select("name slug")
+      .lean();
+
+    return product;
+  }
+
+  product.brand = await Brand.findOne({
+    _id: product.brand,
+    isActive: true,
+  })
+    .select("name slug")
+    .lean();
+
+  return product;
+}
+
+export async function getRelatedProducts(productId, categoryId, limit = 4) {
+  if (!categoryId) return [];
+
+  await connectDB();
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 4, 1), 8);
+
+  return Product.find({
+    _id: { $ne: productId },
+    category: categoryId,
+    status: "active",
+  })
+    .select("name slug price compareAtPrice images stock")
+    .sort({ isFeatured: -1, createdAt: -1 })
+    .limit(safeLimit)
+    .lean();
 }
 
 export async function getProductSearchSuggestions(query, limit = 6) {
@@ -39,7 +87,7 @@ export async function getProductSearchSuggestions(query, limit = 6) {
 
   await connectDB();
 
-  const escapedQuery = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedQuery = searchTerm.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
   const safeLimit = Math.min(Math.max(Number(limit) || 6, 1), 10);
 
   return Product.find({

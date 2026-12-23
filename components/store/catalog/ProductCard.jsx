@@ -22,6 +22,16 @@ export default function ProductCard({ product, view = "grid" }) {
   const outOfStock =
     Number.isFinite(Number(product.stock)) && Number(product.stock) <= 0;
 
+  // Pass only serializable values across the Server/Client Component boundary.
+  const cartProduct = {
+    _id: String(product._id),
+    name: product.name,
+    slug: product.slug,
+    price,
+    stock: Number(product.stock) || 0,
+    images: image?.url ? [{ url: image.url }] : [],
+  };
+
   const imageContent = image?.url ? (
     <Image
       src={image.url}
@@ -94,7 +104,7 @@ export default function ProductCard({ product, view = "grid" }) {
           </div>
 
           <div className="mt-auto pt-3">
-            <AddToCartButton product={product} view="list" />
+            <AddToCartButton product={cartProduct} view="list" />
           </div>
         </div>
       </article>
@@ -141,7 +151,7 @@ export default function ProductCard({ product, view = "grid" }) {
         </div>
 
         <div className="mt-auto pt-3">
-          <AddToCartButton product={product} />
+          <AddToCartButton product={cartProduct} />
         </div>
       </div>
     </article>
