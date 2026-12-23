@@ -73,14 +73,14 @@ export default function AddToCartButton({ product, view = "grid" }) {
       >
         <ShoppingCart
           size={15}
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+          className="transition-transform duration-500 group-hover:-translate-y-0.5 motion-reduce:transition-none"
         />
         <span>Add to cart</span>
       </button>
 
       <div
         aria-hidden={quantity === 0}
-        className={`absolute inset-0 inline-flex h-full items-center justify-between overflow-hidden rounded-md border border-store-primary/30 bg-store-primary/[0.06] text-store-primary transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+        className={`absolute inset-0 inline-flex h-full items-center justify-between overflow-hidden rounded-md border border-store-primary/30 bg-store-primary/[0.06] text-store-primary transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
           quantity > 0
             ? "scale-100 opacity-100"
             : "pointer-events-none scale-95 opacity-0"
@@ -91,7 +91,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
           onClick={handleDecrease}
           tabIndex={quantity > 0 ? 0 : -1}
           aria-label={quantity === 1 ? "Remove from cart" : "Decrease quantity"}
-          className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-l-md transition-colors duration-200 hover:bg-store-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary"
+          className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-l-md bg-store-primary/10 transition-colors duration-300 hover:bg-store-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary"
         >
           <Minus size={14} strokeWidth={2} />
         </button>
@@ -110,7 +110,7 @@ export default function AddToCartButton({ product, view = "grid" }) {
           disabled={quantity >= maxStock}
           tabIndex={quantity > 0 ? 0 : -1}
           aria-label="Increase quantity"
-          className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-r-md transition-colors duration-200 hover:bg-store-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-r-md bg-store-primary/10 transition-colors duration-300 hover:bg-store-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary disabled:cursor-not-allowed disabled:opacity-35"
         >
           <Plus size={14} strokeWidth={2} />
         </button>
