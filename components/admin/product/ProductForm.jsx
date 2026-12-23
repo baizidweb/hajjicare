@@ -55,7 +55,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         <ArrowLeft size={14} /> Back to products
       </Link>
 
-      <header className="mb-5 flex flex-col gap-2 border-b border-store-border-muted pb-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+      <header className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-store-primary/10 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-store-primary"><Package size={12} /> Product management</div>
           <h1 className="text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">{product ? "Edit product" : "Add a new product"}</h1>
