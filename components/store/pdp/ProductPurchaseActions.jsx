@@ -24,7 +24,7 @@ function formatPrice(value) {
 
 export default function ProductPurchaseActions({ product, outOfStock }) {
   const router = useRouter();
-  const { items, addItem } = useCart();
+  const { items, addItem, openCart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -51,6 +51,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
     }
 
     setAdded(true);
+    openCart();
   }
 
   function handleBuyNow() {
