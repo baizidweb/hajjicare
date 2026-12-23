@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 
 const ITEMS_PER_PAGE = 7;
+const FILTER_KEYS = ["category", "brand", "maxPrice"];
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -35,16 +36,18 @@ function FilterOptions({
   visibleCount,
   onChange,
   onShowMore,
+  onShowLess,
 }) {
   const visibleItems = items.slice(0, visibleCount);
   const hasMore = visibleCount < items.length;
+  const canShowLess = visibleCount > ITEMS_PER_PAGE;
 
   return (
     <>
       {visibleItems.map((item) => (
         <label
           key={item.slug}
-          className="flex cursor-pointer items-center gap-2 text-xs text-store-text-secondary"
+          className="flex cursor-pointer items-center gap-2.5 text-xs text-store-text-secondary transition-colors hover:text-store-primary"
         >
           <input
             type="checkbox"
@@ -52,18 +55,29 @@ function FilterOptions({
             onChange={(event) =>
               onChange(filterKey, item.slug, event.target.checked)
             }
-            className="size-3.5 cursor-pointer accent-store-primary"
+            className="size-3.5 shrink-0 cursor-pointer accent-store-primary"
           />
-          <span>{item.name}</span>
+          <span className="min-w-0 flex-1">{item.name}</span>
         </label>
       ))}
+
       {hasMore ? (
         <button
           type="button"
           onClick={onShowMore}
-          className="pt-1 text-xs font-semibold text-store-primary hover:underline"
+          className="pt-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
         >
           See more {filterKey === "category" ? "categories" : "brands"}
+        </button>
+      ) : null}
+
+      {!hasMore && canShowLess ? (
+        <button
+          type="button"
+          onClick={onShowLess}
+          className="pt-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
+        >
+          See less
         </button>
       ) : null}
     </>
@@ -84,6 +98,7 @@ export default function SidebarFilter({
   const selectedCategories = searchParams.getAll("category");
   const selectedBrands = searchParams.getAll("brand");
   const selectedPrice = searchParams.get("maxPrice");
+
   const [price, setPrice] = useState(
     Number(selectedPrice) || maxPrice,
   );
@@ -102,6 +117,13 @@ export default function SidebarFilter({
     selectedBrands.length > 0 ||
     (selectedPrice !== null && Number(selectedPrice) < maxPrice);
 
+  function navigateWithParams(params) {
+    params.delete("page");
+    router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
+      scroll: false,
+    });
+  }
+
   function toggleSection(section) {
     setExpandedSections((current) => ({
       ...current,
@@ -112,7 +134,15 @@ export default function SidebarFilter({
   function showMore(section) {
     setVisibleCounts((current) => ({
       ...current,
-      [section]: current[section] + ITEMS_PER_PAGE,
+      [section]: Math.min(current[section] + ITEMS_PER_PAGE,
+        section === "categories" ? categories.length : brands.length),
+    }));
+  }
+
+  function showLess(section) {
+    setVisibleCounts((current) => ({
+      ...current,
+      [section]: ITEMS_PER_PAGE,
     }));
   }
 
@@ -124,11 +154,8 @@ export default function SidebarFilter({
     [...selectedValues, ...(checked ? [value] : [])].forEach((item) => {
       params.append(key, item);
     });
-    params.delete("page");
 
-    router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
-      scroll: false,
-    });
+    navigateWithParams(params);
   }
 
   function applyPrice() {
@@ -140,24 +167,17 @@ export default function SidebarFilter({
       params.set("maxPrice", String(price));
     }
 
-    params.delete("page");
-    router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
-      scroll: false,
-    });
+    navigateWithParams(params);
     onClose?.();
   }
 
   function clearFilters() {
     const params = new URLSearchParams(searchParams.toString());
 
-    ["category", "brand", "maxPrice", "availability", "page"].forEach((key) => {
-      params.delete(key);
-    });
-
+    FILTER_KEYS.forEach((key) => params.delete(key));
+    params.delete("page");
     setPrice(maxPrice);
-    router.push(pathname + (params.size ? `?${params.toString()}` : ""), {
-      scroll: false,
-    });
+    navigateWithParams(params);
   }
 
   const filterContent = (
@@ -174,6 +194,7 @@ export default function SidebarFilter({
           visibleCount={visibleCounts.categories}
           onChange={updateFilter}
           onShowMore={() => showMore("categories")}
+          onShowLess={() => showLess("categories")}
         />
       </FilterSection>
 
@@ -189,16 +210,16 @@ export default function SidebarFilter({
           visibleCount={visibleCounts.brands}
           onChange={updateFilter}
           onShowMore={() => showMore("brands")}
+          onShowLess={() => showLess("brands")}
         />
       </FilterSection>
 
       <FilterSection
-        title="Maximum price"
+        title="Price range"
         open={expandedSections.price}
         onToggle={() => toggleSection("price")}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-store-muted">Up to</span>
+        <div className="flex items-center justify-end">
           <span className="text-xs font-semibold tabular-nums text-store-primary">
             ৳{price.toLocaleString("en-BD")}
           </span>
@@ -234,7 +255,7 @@ export default function SidebarFilter({
         <button
           type="button"
           onClick={clearFilters}
-          className="text-xs font-semibold text-store-primary hover:underline"
+          className="text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
         >
           Clear all
         </button>
@@ -265,8 +286,8 @@ export default function SidebarFilter({
           >
             <div className="mb-5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal size={17} className="text-store-primary" />
-                <h2 className="text-base font-semibold text-store-foreground">
+                <SlidersHorizontal size={16} className="text-store-primary" />
+                <h2 className="text-sm font-semibold text-store-foreground">
                   Filters
                 </h2>
               </div>
@@ -275,7 +296,7 @@ export default function SidebarFilter({
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="text-xs font-semibold text-store-primary hover:underline"
+                    className="text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
                   >
                     Clear all
                   </button>
@@ -284,7 +305,7 @@ export default function SidebarFilter({
                   type="button"
                   onClick={onClose}
                   aria-label="Close filters"
-                  className="inline-flex size-8 items-center justify-center rounded-md hover:bg-store-surface-muted"
+                  className="inline-flex size-8 items-center justify-center rounded-md transition-colors hover:bg-store-surface-muted"
                 >
                   <X size={17} />
                 </button>
