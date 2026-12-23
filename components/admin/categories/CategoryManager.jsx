@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
-import CategoryForm from "@/components/admin/categories/CategoryForm";
 import Pagination from "@/components/store/shared/Pagination";
 import {
   Check,
@@ -39,7 +39,7 @@ function StatusBadge({ active }) {
 }
 
 
-function CategoryRowActions({ category, onEdit }) {
+function CategoryRowActions({ category }) {
   const [deleteState, deleteAction, deleting] = useActionState(deleteCategoryAction, initialActionState);
   const [statusState, statusAction, changingStatus] = useActionState(toggleCategoryStatusAction, initialActionState);
   const [message, setMessage] = useState("");
@@ -54,9 +54,9 @@ function CategoryRowActions({ category, onEdit }) {
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-1.5">
-      <button type="button" onClick={() => onEdit(category)} aria-label={`Edit ${category.name}`} className="flex size-9 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
+      <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-9 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
         <Pencil size={15} />
-      </button>
+      </Link>
       <form action={statusAction}>
         <input type="hidden" name="categoryId" value={category._id} />
         <input type="hidden" name="isActive" value={String(!category.isActive)} />
@@ -78,8 +78,6 @@ function CategoryRowActions({ category, onEdit }) {
 export default function CategoryManager({ categories }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
-  const [editingCategory, setEditingCategory] = useState(null);
-  const [formOpen, setFormOpen] = useState(false);
   const searchParams = useSearchParams();
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const pageSize = 10;
@@ -122,25 +120,15 @@ export default function CategoryManager({ categories }) {
 
   const parentNames = new Map(categories.map((item) => [item._id, item.name]));
 
-  function openCreate() {
-    setEditingCategory(null);
-    setFormOpen(true);
-  }
-
-  function openEdit(category) {
-    setEditingCategory(category);
-    setFormOpen(true);
-  }
-
   return (
     <div className="mx-auto w-full max-w-[1600px]">
       <AdminPageHeader
         title="Categories"
         description="Organize your storefront categories."
         action={
-          <button type="button" onClick={openCreate} className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
+          <Link href="/admin/categories/new" className="inline-flex h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2">
             <Plus size={16} /> Add category
-          </button>
+          </Link>
         }
       />
 
@@ -287,7 +275,7 @@ export default function CategoryManager({ categories }) {
                     <td className="px-4 py-3.5 text-xs font-medium tabular-nums text-store-text-secondary">{category.productCount.toLocaleString()}</td>
                     <td className="px-4 py-3.5 text-xs tabular-nums text-store-muted">{category.sortOrder}</td>
                     <td className="px-4 py-3.5"><StatusBadge active={category.isActive} /></td>
-                    <td className="px-5 py-3.5"><CategoryRowActions category={category} onEdit={openEdit} /></td>
+                    <td className="px-5 py-3.5"><CategoryRowActions category={category} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -298,20 +286,13 @@ export default function CategoryManager({ categories }) {
             <span className="flex size-12 items-center justify-center rounded-md bg-store-surface-muted text-store-muted"><FolderTree size={21} /></span>
             <h3 className="mt-3 text-sm font-semibold text-store-text-secondary">{categories.length ? "No matching categories" : "Your catalog starts here"}</h3>
             <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">{categories.length ? "Try a different search or status filter." : "Create your first category to organize products and populate the storefront navigation."}</p>
-            {!categories.length && <button type="button" onClick={openCreate} className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><CirclePlus size={14} /> Create first category</button>}
+            {!categories.length && <Link href="/admin/categories/new" className="mt-4 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"><CirclePlus size={14} /> Create first category</Link>}
           </div>
         )}
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-4" />
       </section>
 
       <p className="mt-3 text-[10px] leading-5 text-store-muted">Tip: Deactivate a category to hide it from the storefront without deleting its history. Categories assigned to products cannot be deleted.</p>
-      {formOpen && (
-        <CategoryForm
-          category={editingCategory}
-          roots={categories.filter((item) => !item.parent)}
-          onClose={() => setFormOpen(false)}
-        />
-      )}
     </div>
   );
 }
