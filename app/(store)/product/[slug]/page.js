@@ -1,17 +1,16 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   CheckCircle2,
   Package,
   ShieldCheck,
   Truck,
 } from "lucide-react";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
+import Breadcrumb from "@/components/store/shared/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
 import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
-import ProductGrid from "@/components/store/catalog/ProductGrid";
+import RelatedProducts from "@/components/store/pdp/RelatedProducts";
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -244,25 +243,7 @@ export default async function ProductPage({ params }) {
           reviews={reviews}
         />
 
-        {relatedProducts.length ? (
-          <section className="mt-12 border-t border-store-border pt-8 sm:mt-16 sm:pt-10">
-            <div className="mb-5 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-                  Keep exploring
-                </p>
-                <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
-                  Related products
-                </h2>
-              </div>
-              {category?.slug ? (
-                <Link
-                  href={"/collections/" + category.slug}
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-store-primary transition-colors hover:text-brand-deep-green"
-                >
-                  View collection <ArrowUpRight size={14} />
-                </Link>
-              ) : null}
+        <RelatedProducts products={relatedProducts} categorySlug={category?.slug} />
             </div>
             <ProductGrid products={relatedProducts} />
           </section>
