@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ImageOff,
-  ZoomIn,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
 import Lightbox from "@/components/store/product/Lightbox";
 
 const SWIPE_THRESHOLD = 45;
@@ -26,13 +21,13 @@ export default function ProductGallery({ images = [], productName }) {
 
   const showPrevious = useCallback(() => {
     setActiveIndex((current) =>
-      current === 0 ? validImages.length - 1 : current - 1
+      current === 0 ? validImages.length - 1 : current - 1,
     );
   }, [validImages.length]);
 
   const showNext = useCallback(() => {
     setActiveIndex((current) =>
-      current === validImages.length - 1 ? 0 : current + 1
+      current === validImages.length - 1 ? 0 : current + 1,
     );
   }, [validImages.length]);
 

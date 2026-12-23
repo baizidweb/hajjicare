@@ -122,7 +122,7 @@ html {
 
   /* Ultra-wide */
   @media (width >= 1920px) {
-    max-width: 1600px;
+    max-width: 1500px;
   }
 
   /* 2K / 4K displays */
