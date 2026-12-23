@@ -295,7 +295,6 @@ export default function SidebarFilter({
           <input
             aria-label="Minimum price"
             aria-valuetext={formatPrice(minPrice)}
-            aria-valuetext={`৳${minPrice.toLocaleString("en-BD")}`}
             type="range"
             min="0"
             max={Math.max(0, currentMaxPrice - PRICE_STEP)}
@@ -304,12 +303,11 @@ export default function SidebarFilter({
             onChange={(event) =>
               updatePriceRange(Number(event.target.value), currentMaxPrice)
             }
-            className={RANGE_THUMB_CLASS}
+            className={`${RANGE_THUMB_CLASS} z-10 focus-visible:z-30`}
           />
           <input
             aria-label="Maximum price"
             aria-valuetext={formatPrice(currentMaxPrice)}
-            aria-valuetext={`৳${currentMaxPrice.toLocaleString("en-BD")}`}
             type="range"
             min={Math.min(maxPrice, minPrice + PRICE_STEP)}
             max={maxPrice}
@@ -318,7 +316,7 @@ export default function SidebarFilter({
             onChange={(event) =>
               updatePriceRange(minPrice, Number(event.target.value))
             }
-            className={RANGE_THUMB_CLASS}
+            className={`${RANGE_THUMB_CLASS} z-20 focus-visible:z-30`}
           />
         </div>
         <p className="text-[10px] leading-relaxed text-store-muted">
