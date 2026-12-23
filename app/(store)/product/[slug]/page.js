@@ -33,15 +33,17 @@ export async function generateMetadata({ params }) {
   if (!product) return { title: "Product not found | HajjiCare" };
 
   const description =
+    product.seoDescription ||
     product.description?.slice(0, 155) ||
     "Shop " + product.name + " at HajjiCare.";
+  const title = product.seoTitle || product.name + " | HajjiCare";
 
   return {
-    title: product.name + " | HajjiCare",
+    title,
     description,
     alternates: { canonical: "/product/" + product.slug },
     openGraph: {
-      title: product.name + " | HajjiCare",
+      title,
       description,
       images: product.images?.[0]?.url ? [product.images[0].url] : [],
       type: "website",
@@ -135,9 +137,13 @@ export default async function ProductPage({ params }) {
                   </span>
                 )}
                 {product.isFeatured ? (
-                  <span className="rounded-sm bg-store-accent/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-brand-bronze">
-                    Featured
-                  </span>
+                  <span className="rounded-sm bg-store-accent/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-brand-bronze">Featured</span>
+                ) : null}
+                {product.isBestSeller ? (
+                  <span className="rounded-sm bg-amber-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-amber-700">Best seller</span>
+                ) : null}
+                {product.isNewArrival ? (
+                  <span className="rounded-sm bg-sky-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-sky-700">New arrival</span>
                 ) : null}
               </div>
 
@@ -192,7 +198,7 @@ export default async function ProductPage({ params }) {
                     <span className="text-xs font-semibold text-store-success">
                       In stock
                     </span>
-                    {Number(product.stock) <= 5 ? (
+                    {Number(product.stock) <= Number(product.lowStockThreshold ?? 5) ? (
                       <span className="text-[11px] text-store-muted">
                         · Only {product.stock} left
                       </span>
@@ -259,6 +265,7 @@ export default async function ProductPage({ params }) {
 
         <ProductTabs
           description={product.description}
+          specifications={product.specifications || []}
           productId={String(product._id)}
           productSlug={product.slug}
           reviewSummary={reviewSummary}

@@ -18,10 +18,21 @@ function normalizeProductInput(input = {}) {
     ? null
     : Number(input.compareAtPrice);
   const stock = Number(input.stock);
+  const lowStockThreshold = Number(input.lowStockThreshold ?? 5);
   const category = String(input.category ?? "").trim();
   const brand = String(input.brand ?? "").trim();
   const status = String(input.status || "draft");
   const isFeatured = input.isFeatured === true || input.isFeatured === "true";
+  const isBestSeller = input.isBestSeller === true || input.isBestSeller === "true";
+  const isNewArrival = input.isNewArrival === true || input.isNewArrival === "true";
+  const seoTitle = String(input.seoTitle ?? "").trim();
+  const seoDescription = String(input.seoDescription ?? "").trim();
+  const tags = (Array.isArray(input.tags) ? input.tags : String(input.tags ?? "").split(","))
+    .map((tag) => String(tag).trim().toLowerCase())
+    .filter(Boolean);
+  const specifications = (Array.isArray(input.specifications) ? input.specifications : [])
+    .map((item) => ({ name: String(item.name ?? "").trim(), value: String(item.value ?? "").trim() }))
+    .filter((item) => item.name && item.value);
   const imageUrls = Array.isArray(input.images) ? input.images : [];
 
   if (name.length < 2 || name.length > 160) throw new Error("Product name must be between 2 and 160 characters.");
@@ -33,6 +44,11 @@ function normalizeProductInput(input = {}) {
     throw new Error("Compare-at price must be greater than or equal to the selling price.");
   }
   if (!Number.isInteger(stock) || stock < 0 || stock > 10000000) throw new Error("Stock must be a whole number between 0 and 10,000,000.");
+  if (!Number.isInteger(lowStockThreshold) || lowStockThreshold < 0 || lowStockThreshold > 10000000) throw new Error("Low-stock threshold must be a whole number between 0 and 10,000,000.");
+  if (seoTitle.length > 70) throw new Error("SEO title cannot exceed 70 characters.");
+  if (seoDescription.length > 160) throw new Error("SEO description cannot exceed 160 characters.");
+  if (tags.length > 20 || tags.some((tag) => tag.length > 40)) throw new Error("Add up to 20 tags, with no more than 40 characters each.");
+  if (specifications.length > 30 || specifications.some((item) => item.name.length > 80 || item.value.length > 200)) throw new Error("Add up to 30 valid product specifications.");
   if (!validateObjectId(category)) throw new Error("Choose a valid product category.");
   if (brand && !validateObjectId(brand)) throw new Error("Choose a valid product brand.");
   if (!["draft", "active", "archived"].includes(status)) throw new Error("Choose a valid product status.");
@@ -47,11 +63,18 @@ function normalizeProductInput(input = {}) {
     price,
     compareAtPrice,
     stock,
+    lowStockThreshold,
     category,
     brand: brand || null,
-    images: imageUrls.map((url) => ({ url, alt: name })),
+    images: imageUrls.map((image) => typeof image === "string" ? ({ url: image, alt: name }) : ({ url: image.url, alt: String(image.alt || name).slice(0, 160) })),
+    tags: [...new Set(tags)],
+    specifications,
+    seoTitle,
+    seoDescription,
     status,
     isFeatured,
+    isBestSeller,
+    isNewArrival,
   };
 }
 
@@ -105,10 +128,6 @@ function serializeProduct(product) {
   const stockQuantity = typeof product.stock === "object" && product.stock !== null
     ? Number(product.stock.quantity || 0)
     : Number(product.stock || 0);
-  const lowStockThreshold = typeof product.stock === "object" && product.stock !== null
-    ? Number(product.stock.lowStockThreshold ?? 5)
-    : 5;
-
   return {
     _id: String(product._id),
     name: product.name,
@@ -118,7 +137,7 @@ function serializeProduct(product) {
     price: product.price,
     compareAtPrice: product.compareAtPrice ?? null,
     stock: stockQuantity,
-    lowStockThreshold,
+    lowStockThreshold: Number(product.lowStockThreshold ?? (typeof product.stock === "object" && product.stock !== null ? product.stock.lowStockThreshold : 5)),
     category: product.category ? String(product.category._id || product.category) : "",
     categoryName: product.category?.name || "",
     brand: product.brand ? String(product.brand._id || product.brand) : "",
@@ -126,6 +145,15 @@ function serializeProduct(product) {
     images: (product.images || []).map((image) => ({ url: image.url, alt: image.alt || product.name })),
     status: product.status,
     isFeatured: Boolean(product.isFeatured),
+    isBestSeller: Boolean(product.isBestSeller),
+    isNewArrival: Boolean(product.isNewArrival),
+    tags: product.tags || [],
+    specifications: (product.specifications || []).map((item) => ({
+      name: item.name,
+      value: item.value,
+    })),
+    seoTitle: product.seoTitle || "",
+    seoDescription: product.seoDescription || "",
     createdAt: product.createdAt?.toISOString?.() || null,
     updatedAt: product.updatedAt?.toISOString?.() || null,
   };
@@ -150,7 +178,7 @@ export async function getAdminProducts(options = {}) {
 
   const [products, total, totalProducts, activeProducts, draftProducts, lowStockProducts, outOfStockProducts] = await Promise.all([
     Product.find(filter)
-      .select("name slug sku price compareAtPrice stock category brand images status isFeatured createdAt updatedAt")
+      .select("name slug sku price compareAtPrice stock lowStockThreshold category brand images status isFeatured isBestSeller isNewArrival createdAt updatedAt")
       .populate("category", "name")
       .sort({ createdAt: -1 })
       .skip(skip)
@@ -164,6 +192,15 @@ export async function getAdminProducts(options = {}) {
       status: "active",
       $or: [
         { stock: { $gt: 0, $lte: 5 } },
+        {
+          $expr: {
+            $and: [
+              { $isNumber: "$stock" },
+              { $gt: ["$stock", 0] },
+              { $lte: ["$stock", { $ifNull: ["$lowStockThreshold", 5] }] },
+            ],
+          },
+        },
         {
           $expr: {
             $and: [

@@ -39,6 +39,8 @@ export default function ProductForm({ product = null, categories = [], brands = 
   const [slug, setSlug] = useState(product?.slug || "");
   const [images, setImages] = useState((product?.images || []).map((image) => image.url).join("\n"));
   const [isFeatured, setIsFeatured] = useState(Boolean(product?.isFeatured));
+  const [isBestSeller, setIsBestSeller] = useState(Boolean(product?.isBestSeller));
+  const [isNewArrival, setIsNewArrival] = useState(Boolean(product?.isNewArrival));
   const router = useRouter();
   const firstImage = images.split(/\r?\n/).map((url) => url.trim()).find(Boolean) || "";
 
@@ -67,6 +69,8 @@ export default function ProductForm({ product = null, categories = [], brands = 
       <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <input type="hidden" name="productId" value={product?._id || ""} />
         <input type="hidden" name="isFeatured" value={String(isFeatured)} />
+        <input type="hidden" name="isBestSeller" value={String(isBestSeller)} />
+        <input type="hidden" name="isNewArrival" value={String(isNewArrival)} />
 
         <div className="space-y-4">
           <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
@@ -111,6 +115,11 @@ export default function ProductForm({ product = null, categories = [], brands = 
                 <FieldLabel htmlFor="product-stock">Available stock <span className="text-rose-500">*</span></FieldLabel>
                 <input id="product-stock" name="stock" type="number" min="0" max="10000000" step="1" required defaultValue={product?.stock ?? 0} className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
               </div>
+              <div>
+                <FieldLabel htmlFor="product-low-stock">Low-stock alert threshold</FieldLabel>
+                <input id="product-low-stock" name="lowStockThreshold" type="number" min="0" max="10000000" step="1" defaultValue={product?.lowStockThreshold ?? 5} className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <p className="mt-1 text-[10px] text-store-muted">Show a warning when available stock reaches this quantity.</p>
+              </div>
             </div>
           </section>
 
@@ -146,6 +155,44 @@ export default function ProductForm({ product = null, categories = [], brands = 
 
           <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
             <div className="mb-4">
+              <h2 className="text-sm font-semibold text-store-foreground">Specifications and tags</h2>
+              <p className="mt-1 text-[11px] text-store-muted">Add searchable keywords and clear product details for shoppers.</p>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <FieldLabel htmlFor="product-tags">Product tags</FieldLabel>
+                <input id="product-tags" name="tags" defaultValue={(product?.tags || []).join(", ")} maxLength={1000} placeholder="ihram, cotton, hajj essentials" className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <p className="mt-1 text-[10px] text-store-muted">Separate tags with commas. Add up to 20 tags.</p>
+              </div>
+              <div>
+                <FieldLabel htmlFor="product-specifications">Specifications</FieldLabel>
+                <textarea id="product-specifications" name="specifications" rows={5} defaultValue={(product?.specifications || []).map((item) => item.name + ": " + item.value).join("\n")} placeholder={"Material: 100% cotton\nSize: 110 × 210 cm\nPackage: 2 pieces"} className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm leading-6 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <p className="mt-1 text-[10px] text-store-muted">One item per line in “Name: Value” format. Up to 30 specifications.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
+            <div className="mb-4">
+              <h2 className="text-sm font-semibold text-store-foreground">SEO settings</h2>
+              <p className="mt-1 text-[11px] text-store-muted">Write search-friendly metadata for the product page.</p>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <FieldLabel htmlFor="product-seo-title">Meta title</FieldLabel>
+                <input id="product-seo-title" name="seoTitle" maxLength={70} defaultValue={product?.seoTitle || ""} placeholder={name || "Product name for search results"} className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <p className="mt-1 text-[10px] text-store-muted">Recommended: up to 60–70 characters.</p>
+              </div>
+              <div>
+                <FieldLabel htmlFor="product-seo-description">Meta description</FieldLabel>
+                <textarea id="product-seo-description" name="seoDescription" rows={3} maxLength={160} defaultValue={product?.seoDescription || ""} placeholder="A concise summary to help customers understand this product from search results." className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm leading-6 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <p className="mt-1 text-[10px] text-store-muted">Keep it clear and within 160 characters.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-md border border-store-border bg-store-surface p-4 sm:p-5">
+            <div className="mb-4">
               <h2 className="text-sm font-semibold text-store-foreground">Publishing</h2>
               <p className="mt-1 text-[11px] text-store-muted">Control product visibility and storefront promotion.</p>
             </div>
@@ -169,6 +216,14 @@ export default function ProductForm({ product = null, categories = [], brands = 
                 <span className={"relative h-5 w-9 shrink-0 rounded-full transition-colors " + (isFeatured ? "bg-amber-500" : "bg-slate-300")}>
                   <span className={"absolute top-0.5 size-4 rounded-full bg-white transition-transform " + (isFeatured ? "translate-x-4" : "translate-x-0.5")} />
                 </span>
+              </button>
+              <button type="button" onClick={() => setIsBestSeller((current) => !current)} aria-pressed={isBestSeller} className={"flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md border px-3 text-left transition-colors " + (isBestSeller ? "border-amber-300 bg-amber-50 text-amber-800" : "border-store-border bg-white text-store-text-secondary")}>
+                <span className="text-xs font-semibold">Best seller</span>
+                <span className={"relative h-5 w-9 shrink-0 rounded-full transition-colors " + (isBestSeller ? "bg-amber-500" : "bg-slate-300")}><span className={"absolute top-0.5 size-4 rounded-full bg-white transition-transform " + (isBestSeller ? "translate-x-4" : "translate-x-0.5")} /></span>
+              </button>
+              <button type="button" onClick={() => setIsNewArrival((current) => !current)} aria-pressed={isNewArrival} className={"flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md border px-3 text-left transition-colors " + (isNewArrival ? "border-sky-300 bg-sky-50 text-sky-800" : "border-store-border bg-white text-store-text-secondary")}>
+                <span className="text-xs font-semibold">New arrival</span>
+                <span className={"relative h-5 w-9 shrink-0 rounded-full transition-colors " + (isNewArrival ? "bg-sky-500" : "bg-slate-300")}><span className={"absolute top-0.5 size-4 rounded-full bg-white transition-transform " + (isNewArrival ? "translate-x-4" : "translate-x-0.5")} /></span>
               </button>
             </div>
           </section>
@@ -202,7 +257,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
               Image URLs <span className="font-normal text-store-muted">(up to 8)</span>
             </label>
             <textarea id="product-images" name="images" value={images} onChange={(event) => setImages(event.target.value)} rows={5} placeholder={"https://example.com/product-front.webp\nhttps://example.com/product-back.webp"} className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-[11px] leading-5 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
-            <div className="mt-2 flex items-center justify-between gap-2"><p className="text-[10px] leading-4 text-store-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-[10px] font-semibold tabular-nums text-store-muted">{images.split(/\\r?\\n/).filter((url) => url.trim()).length}/8</span></div>
+            <div className="mt-2 flex items-center justify-between gap-2"><p className="text-[10px] leading-4 text-store-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-[10px] font-semibold tabular-nums text-store-muted">{images.split("\n").filter((url) => url.trim()).length}/8</span></div>
           </section>
           <section className="rounded-md border border-store-border bg-store-surface p-4">
             <h2 className="text-xs font-semibold text-store-foreground">Product checklist</h2>

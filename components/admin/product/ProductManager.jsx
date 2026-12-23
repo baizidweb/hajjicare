@@ -134,7 +134,7 @@ export default function ProductManager({ items = [], pagination, stats, filters 
           <p className="mt-1 text-xs leading-5 text-store-muted">Manage product details, pricing, inventory and storefront visibility.</p>
         </div>
         <Link href="/admin/products/new" className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green">
-          <Plus size={15} /> Add product
+          <Plus size={15} /> Add new product
         </Link>
       </header>
 
@@ -142,7 +142,7 @@ export default function ProductManager({ items = [], pagination, stats, filters 
         <StatCard label="Total Products" value={stats?.total} note="All products" icon={Package} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
         <StatCard label="Active Products" value={stats?.active} note="Visible in the storefront" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
         <StatCard label="Draft Products" value={stats?.drafts} note="Saved but not published" icon={Clock3} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
-        <StatCard label="Low Stock" value={(stats?.lowStock || 0) + (stats?.outOfStock || 0)} note={(stats?.outOfStock || 0) + " out of stock · threshold 5"} icon={AlertTriangle} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />
+        <StatCard label="Low Stock" value={(stats?.lowStock || 0) + (stats?.outOfStock || 0)} note={(stats?.outOfStock || 0) + " out of stock · custom alert thresholds"} icon={AlertTriangle} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />
       </section>
 
       <section className="mt-3 overflow-hidden rounded-md border border-store-border bg-store-surface">
@@ -192,6 +192,12 @@ export default function ProductManager({ items = [], pagination, stats, filters 
                             {product.isFeatured && <Star size={12} className="shrink-0 fill-amber-400 text-amber-500" aria-label="Featured" />}
                           </div>
                           <p className="mt-0.5 text-[10px] text-store-muted">{product.sku || "No SKU"} · /{product.slug}</p>
+                          {(product.isBestSeller || product.isNewArrival) && (
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {product.isBestSeller && <span className="rounded-sm bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">Best seller</span>}
+                              {product.isNewArrival && <span className="rounded-sm bg-sky-50 px-1.5 py-0.5 text-[9px] font-semibold text-sky-700">New arrival</span>}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </td>
