@@ -204,8 +204,8 @@ export default function ProductManager({ items = [], pagination, stats, filters 
                       {product.compareAtPrice != null && <p className="mt-0.5 text-[10px] text-store-muted line-through">{formatPrice(product.compareAtPrice)}</p>}
                     </td>
                     <td className="px-3 py-2.5 text-center">
-                      <span className={"text-xs font-semibold tabular-nums " + (product.stock === 0 ? "text-rose-600" : product.stock <= 5 ? "text-amber-600" : "text-store-text-secondary")}>{product.stock}</span>
-                      <p className="mt-0.5 text-[10px] text-store-muted">{product.stock === 0 ? "Out of stock" : product.stock <= 5 ? "Low stock" : "In stock"}</p>
+                      <span className={"text-xs font-semibold tabular-nums " + (product.stock === 0 ? "text-rose-600" : product.stock <= (product.lowStockThreshold ?? 5) ? "text-amber-600" : "text-store-text-secondary")}>{Number(product.stock || 0).toLocaleString()}</span>
+                      <p className="mt-0.5 text-[10px] text-store-muted">{product.stock === 0 ? "Out of stock" : product.stock <= (product.lowStockThreshold ?? 5) ? "Low stock" : "In stock"}</p>
                     </td>
                     <td className="px-3 py-2.5"><StatusBadge status={product.status} /></td>
                     <td className="px-4 py-2.5"><ProductActions product={product} /></td>
