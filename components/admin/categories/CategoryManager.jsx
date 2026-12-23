@@ -80,7 +80,6 @@ export default function CategoryManager({ categories }) {
   const [filter, setFilter] = useState("all");
   const [editingCategory, setEditingCategory] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const pageSize = 10;

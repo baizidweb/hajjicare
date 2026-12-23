@@ -16,7 +16,7 @@ export default function CategoryForm({ category = null, roots = [], onClose }) {
   const router = useRouter();
 
   function handleCancel() {
-    router.push("/admin/categories");
+    onClose?.();
   }
 
   useEffect(() => {

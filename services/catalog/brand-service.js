@@ -1,4 +1,3 @@
-"use server";
 import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
 import Product from "@/models/Product";
@@ -14,7 +13,7 @@ function normalizeBrandInput(input = {}) {
   if (name.length < 2 || name.length > 100) throw new Error("Brand name must be between 2 and 100 characters.");
   if (!slug || slug.length > 120) throw new Error("Enter a valid brand slug.");
   if (description.length > 500) throw new Error("Description cannot exceed 500 characters.");
-  if (logo && !/^https?:\\/\\//i.test(logo)) throw new Error("Logo URL must start with http:// or https://.");
+  if (logo && !/^https?:\/\//i.test(logo)) throw new Error("Logo URL must start with http:// or https://.");
 
   return { name, slug, description, logo };
 }

@@ -24,7 +24,7 @@ export default function BrandForm({ brand = null, onClose }) {
   function handleNameChange(value) {
     setName(value);
     if (!slugEdited) {
-      setSlug(value.toLowerCase().trim().replace(/[^\\p{L}\\p{N}]+/gu, "-").replace(/^-+|-+$/g, ""));
+      setSlug(value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, ""));
     }
   }
 

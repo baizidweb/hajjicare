@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Check, LoaderCircle, Pencil, Plus, Search, ShieldAlert, Tag, Trash2, X } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Check, LoaderCircle, Pencil, Plus, Search, Tag, Trash2, X } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/store/shared/Pagination";
 import BrandForm from "@/components/admin/brands/BrandForm";
@@ -47,9 +47,9 @@ export default function BrandManager({ brands }) {
   const [filter, setFilter] = useState("all");
   const [formOpen, setFormOpen] = useState(false);
   const [editingBrand, setEditingBrand] = useState(null);
-  const [page, setPage] = useState(1);
   const pageSize = 10;
-  const router = useRouter();
+  const searchParams = useSearchParams();
+  const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
 
   const visibleBrands = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -63,7 +63,7 @@ export default function BrandManager({ brands }) {
   const activeCount = brands.filter((brand) => brand.isActive).length;
   const productCount = brands.reduce((sum, brand) => sum + brand.productCount, 0);
   const pageCount = Math.ceil(visibleBrands.length / pageSize);
-  const activePage = Math.min(page, Math.max(1, pageCount));
+  const activePage = Math.min(currentPage, Math.max(1, pageCount));
   const pageBrands = visibleBrands.slice((activePage - 1) * pageSize, activePage * pageSize);
 
   function openCreate() {
@@ -76,9 +76,6 @@ export default function BrandManager({ brands }) {
     setFormOpen(true);
   }
 
-  useEffect(() => {
-    setPage(1);
-  }, [query, filter]);
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
