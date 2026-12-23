@@ -244,10 +244,6 @@ export default async function ProductPage({ params }) {
         />
 
         <RelatedProducts products={relatedProducts} categorySlug={category?.slug} />
-            </div>
-            <ProductGrid products={relatedProducts} />
-          </section>
-        ) : null}
       </div>
     </main>
   );
