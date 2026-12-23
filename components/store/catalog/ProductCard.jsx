@@ -93,13 +93,9 @@ export default function ProductCard({ product, view = "grid" }) {
             ) : null}
           </div>
 
-          <div className="mt-auto w-full pt-2 sm:hidden">
+          <div className="mt-auto pt-3">
             <AddToCartButton product={product} view="list" />
           </div>
-        </div>
-
-        <div className="hidden shrink-0 sm:block">
-          <AddToCartButton product={product} view="list" />
         </div>
       </article>
     );
@@ -115,7 +111,7 @@ export default function ProductCard({ product, view = "grid" }) {
         {imageContent}
         {hasDiscount ? (
           <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
-            -{discount}%
+            Save {discount}%
           </span>
         ) : null}
         {outOfStock ? (
