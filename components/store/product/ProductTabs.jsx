@@ -88,7 +88,7 @@ function ReviewForm({ productId, slug }) {
         <h3 className="text-sm font-semibold text-store-foreground">
           Share your experience
         </h3>
-        <p className="text-xs leading-5 text-store-muted">
+        <p className="text-[11px] leading-4 text-store-muted">
           Your feedback helps other customers make confident decisions.
         </p>
       </div>
@@ -306,10 +306,10 @@ export default function ProductTabs({
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
               Customer feedback
             </p>
-            <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-store-foreground sm:text-xl">
+            <h2 className="mt-0 text-base font-semibold leading-5 tracking-tight text-store-foreground sm:text-lg">
               Customer Reviews
             </h2>
-            <p className="mt-0.5 text-xs text-store-muted">
+            <p className="mt-0 text-[11px] leading-4 text-store-muted">
               Genuine customer feedback, published after our team reviews each submission.
             </p>
           </div>
@@ -319,7 +319,7 @@ export default function ProductTabs({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-xs font-medium text-store-muted">Average rating</p>
-                  <div className="mt-1.5 flex items-end gap-2">
+                  <div className="mt-1 flex items-end gap-2">
                     <span className="text-3xl font-bold leading-none tracking-tight text-store-foreground tabular-nums">
                       {averageRating.toFixed(1)}
                     </span>
