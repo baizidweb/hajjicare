@@ -8,6 +8,7 @@ const STORAGE_KEY = "hajjicare_cart";
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -45,14 +46,20 @@ export function CartProvider({ children }) {
     setItems((current) => current.filter((item) => item.productId !== productId));
   }, []);
 
+  const openCart = useCallback(() => setIsCartOpen(true), []);
+  const closeCart = useCallback(() => setIsCartOpen(false), []);
+
   const value = useMemo(() => ({
     items,
+    isCartOpen,
+    openCart,
+    closeCart,
     itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
     subtotal: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     addItem,
     updateQuantity,
     removeItem,
-  }), [items, addItem, updateQuantity, removeItem]);
+  }), [items, isCartOpen, openCart, closeCart, addItem, updateQuantity, removeItem]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
