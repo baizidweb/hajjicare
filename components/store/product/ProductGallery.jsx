@@ -19,6 +19,7 @@ export default function ProductGallery({ images = [], productName }) {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const pointerStart = useRef(null);
+  const suppressClick = useRef(false);
 
   const activeImage = validImages[activeIndex];
   const hasMultipleImages = validImages.length > 1;
@@ -64,6 +65,8 @@ export default function ProductGallery({ images = [], productName }) {
 
   function handlePointerUp() {
     if (!pointerStart.current) return;
+
+    suppressClick.current = Math.abs(dragOffset) > SWIPE_THRESHOLD;
 
     if (dragOffset < -SWIPE_THRESHOLD) {
       showNext();
@@ -156,9 +159,12 @@ export default function ProductGallery({ images = [], productName }) {
           <button
             type="button"
             onClick={() => {
-              if (!isDragging && Math.abs(dragOffset) < 8) {
-                setIsLightboxOpen(true);
+              if (suppressClick.current) {
+                suppressClick.current = false;
+                return;
               }
+
+              setIsLightboxOpen(true);
             }}
             aria-label="Open product image viewer"
             className="absolute inset-0 z-10 flex cursor-zoom-in items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary"
