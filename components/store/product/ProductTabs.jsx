@@ -173,6 +173,18 @@ function ReviewForm({ productId, slug }) {
         </div>
       ) : null}
 
+      {state.code === "UNAUTHENTICATED" ? (
+        <p className="mt-3 text-xs text-store-text-secondary">
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="font-semibold text-store-primary underline-offset-4 hover:underline"
+          >
+            Sign in to continue
+          </Link>
+        </p>
+      ) : null}
+
       <div className="mt-5 flex flex-col gap-3 border-t border-store-border pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-[11px] leading-5 text-store-muted">
           Reviews are checked by our team before appearing publicly.
