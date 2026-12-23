@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  BookOpenText,
   CheckCircle2,
   MessageSquareText,
   Send,
@@ -199,18 +200,26 @@ function CustomerReview({ review }) {
       }).format(new Date(review.createdAt))
     : "";
 
+  const customerName = review.customerName || "Verified customer";
+  const initial = customerName.trim().charAt(0).toUpperCase() || "C";
+
   return (
     <article className="border-b border-store-border py-5 last:border-b-0">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold text-store-foreground">
-            {review.customerName}
-          </p>
-          <div className="mt-1.5">
-            <RatingStars rating={review.rating} size={14} />
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-store-primary/[0.08] text-sm font-semibold text-store-primary">
+            {initial}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-store-foreground">
+              {customerName}
+            </p>
+            <div className="mt-1.5">
+              <RatingStars rating={review.rating} size={14} />
+            </div>
           </div>
         </div>
-        <span className="text-[11px] text-store-muted">{date}</span>
+        <span className="shrink-0 pt-0.5 text-[11px] text-store-muted">{date}</span>
       </div>
       {review.title ? (
         <h4 className="mt-3 text-sm font-semibold text-store-foreground">
@@ -248,7 +257,7 @@ export default function ProductTabs({
 
   return (
     <section className="mt-10 sm:mt-14">
-      <div className="sticky top-20 z-30 border-b border-store-border bg-store-background/95 backdrop-blur-sm">
+      <div className="sticky top-20 z-30 border-y border-store-border bg-store-background/95 backdrop-blur-sm">
         <div className="flex gap-7 sm:gap-10" role="tablist" aria-label="Product information">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -292,13 +301,25 @@ export default function ProductTabs({
           id="product-panel-description"
           role="tabpanel"
           aria-labelledby="product-tab-description"
-          className="max-w-4xl py-7"
+          className="py-7 sm:py-9"
         >
-          <h2 className="text-lg font-semibold text-store-foreground">
-            Product Description
-          </h2>
-          <div className="mt-3 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
-            {description || "More product information will be available soon."}
+          <div className="max-w-4xl rounded-md border border-store-border bg-white p-5 sm:p-7">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
+                <BookOpenText size={19} strokeWidth={1.7} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
+                  Product details
+                </p>
+                <h2 className="mt-1 text-lg font-semibold tracking-tight text-store-foreground sm:text-xl">
+                  About this product
+                </h2>
+              </div>
+            </div>
+            <div className="mt-5 border-t border-store-border pt-5 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
+              {description || "More product information will be available soon."}
+            </div>
           </div>
         </div>
       ) : (
@@ -306,8 +327,26 @@ export default function ProductTabs({
           id="product-panel-reviews"
           role="tabpanel"
           aria-labelledby="product-tab-reviews"
-          className="py-7"
+          className="py-7 sm:py-9"
         >
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
+                Customer experience
+              </p>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
+                Customer Reviews
+              </h2>
+              <p className="mt-1 text-xs leading-5 text-store-muted">
+                Honest feedback from customers who have shared their experience.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-store-border bg-white px-3 py-2 text-xs font-semibold text-store-text-secondary">
+              <MessageSquareText size={14} className="text-store-primary" />
+              {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
+            </span>
+          </div>
+
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,calc(33.333%_+_50px))_minmax(0,1fr)]">
             <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
               <div>
@@ -391,18 +430,18 @@ export default function ProductTabs({
           </div>
 
           <section className="mt-5 rounded-md border border-store-border bg-white px-5 sm:px-6">
-            <div className="flex items-center justify-between gap-3 border-b border-store-border py-4">
+            <div className="flex items-center gap-2 border-b border-store-border py-4">
+              <span className="flex size-8 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
+                <MessageSquareText size={16} />
+              </span>
               <div>
                 <h3 className="text-sm font-semibold text-store-foreground">
                   Customer feedback
                 </h3>
                 <p className="mt-0.5 text-[11px] text-store-muted">
-                  Experiences shared by our customers
+                  Recent experiences shared by our customers
                 </p>
               </div>
-              <span className="shrink-0 rounded-md bg-store-primary/[0.07] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-store-primary">
-                {reviewCount} reviews
-              </span>
             </div>
 
             {reviews.length ? (
