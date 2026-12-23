@@ -113,7 +113,7 @@ function ReviewForm({ productId, slug }) {
               className="rounded-sm p-1 text-store-accent transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary"
             >
               <Star
-                size={28}
+                size={22}
                 strokeWidth={1.7}
                 className={value <= activeRating ? "fill-store-accent" : "fill-transparent"}
               />
