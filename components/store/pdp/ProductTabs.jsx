@@ -235,6 +235,7 @@ function CustomerReview({ review }) {
 
 export default function ProductTabs({
   description,
+  specifications = [],
   productId,
   productSlug,
   reviewSummary = {},
@@ -320,6 +321,19 @@ export default function ProductTabs({
             <div className="mt-5 border-t border-store-border pt-5 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
               {description || "More product information will be available soon."}
             </div>
+            {specifications.length > 0 ? (
+              <div className="mt-7">
+                <h3 className="text-sm font-semibold text-store-foreground">Product specifications</h3>
+                <dl className="mt-3 divide-y divide-store-border border-y border-store-border">
+                  {specifications.map((item, index) => (
+                    <div key={item._id || item.name + index} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 py-3 text-xs">
+                      <dt className="font-medium text-store-muted">{item.name}</dt>
+                      <dd className="break-words font-medium text-store-text-secondary">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
           </div>
         </div>
       ) : (

@@ -37,7 +37,17 @@ export async function getProductBySlug(slug) {
     .populate("category", "name slug")
     .lean();
 
-  if (!product || !product.brand) return product;
+  if (!product) return null;
+
+  const storedStock = product.stock;
+  product.stock = typeof storedStock === "object" && storedStock !== null
+    ? Number(storedStock.quantity || 0)
+    : Number(storedStock || 0);
+  product.lowStockThreshold = Number(
+    product.lowStockThreshold ?? (typeof storedStock === "object" && storedStock !== null ? storedStock.lowStockThreshold : 5),
+  );
+
+  if (!product.brand) return product;
 
   // Older product records may contain a brand name instead of a Brand ObjectId.
   if (typeof product.brand === "string") {

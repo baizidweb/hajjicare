@@ -18,12 +18,19 @@ export default function Breadcrumb({ navigation = [] }) {
   const items = pathname === "/admin" ? [{ label: "Dashboard" }] : [];
   if (pathname !== "/admin") {
     items.push({ label: "Dashboard", href: "/admin" });
-    if (matchingItem) {
-      if (matchingItem.groupLabel !== "Dashboard") items.push({ label: matchingItem.groupLabel });
-      items.push({ label: matchingItem.label, href: matchingItem.path });
+
+    if (pathname === "/admin/products/new") {
+      items.push({ label: "Products" });
+      items.push({ label: "All Products", href: "/admin/products" });
+      items.push({ label: "New" });
+    } else {
+      if (matchingItem) {
+        if (matchingItem.groupLabel !== "Dashboard") items.push({ label: matchingItem.groupLabel });
+        items.push({ label: matchingItem.label, href: matchingItem.path });
+      }
+      const basePath = matchingItem?.path || "/admin";
+      pathname.slice(basePath.length).split("/").filter(Boolean).forEach((segment) => items.push({ label: formatSegment(segment) }));
     }
-    const basePath = matchingItem?.path || "/admin";
-    pathname.slice(basePath.length).split("/").filter(Boolean).forEach((segment) => items.push({ label: formatSegment(segment) }));
   }
 
   return <SharedBreadcrumb showHome={false} items={items} className="mb-5 min-w-0" />;

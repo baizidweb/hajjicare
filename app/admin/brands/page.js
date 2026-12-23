@@ -1,18 +1,9 @@
-import AdminPageHeader from "@/components/admin/AdminPageHeader";
+import BrandManager from "@/components/admin/brands/BrandManager";
+import { getAdminBrands } from "@/services/catalog/brand-service";
 
 export const metadata = { title: "Brands | HajjiCare" };
 
-export default function BrandsPage() {
-  return (
-    <div className="mx-auto w-full max-w-[1600px]">
-      <AdminPageHeader
-        title="Brands"
-        description="Manage product brands and storefront visibility."
-      />
-      <section className="rounded-md border border-store-border bg-white px-5 py-8">
-        <p className="text-sm font-medium text-store-foreground">Brand management is coming next.</p>
-        <p className="mt-1 text-xs leading-5 text-store-muted">Your brand list and management tools will appear here.</p>
-      </section>
-    </div>
-  );
+export default async function BrandsPage() {
+  const brands = await getAdminBrands();
+  return <BrandManager brands={brands} />;
 }

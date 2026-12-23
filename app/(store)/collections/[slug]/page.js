@@ -15,8 +15,8 @@ export async function generateMetadata({ params }) {
   const data = await getCategoryCollectionBySlug(slug);
   if (!data) return { title: "Category not found | HajjiCare" };
   return {
-    title: data.category.name + " | HajjiCare",
-    description: data.category.description || "Explore " + data.category.name + " products at HajjiCare.",
+    title: data.category.seoTitle || data.category.name + " | HajjiCare",
+    description: data.category.seoDescription || data.category.description || "Explore " + data.category.name + " products at HajjiCare.",
     alternates: { canonical: "/collections/" + data.category.slug },
   };
 }

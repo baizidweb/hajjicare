@@ -28,7 +28,7 @@ const staticNavigationItems = [
 ];
 
 function categoryHref(category) {
-  return "/shop?category=" + encodeURIComponent(category.slug);
+  return "/collections/" + encodeURIComponent(category.slug);
 }
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
