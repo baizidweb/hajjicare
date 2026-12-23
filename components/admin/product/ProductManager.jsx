@@ -134,7 +134,7 @@ export default function ProductManager({ items = [], pagination, stats, filters 
           <p className="mt-1 text-xs leading-5 text-store-muted">Manage product details, pricing, inventory and storefront visibility.</p>
         </div>
         <Link href="/admin/products/new" className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green">
-          <Plus size={15} /> Add product
+          <Plus size={15} /> Add new product
         </Link>
       </header>
 
