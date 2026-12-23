@@ -166,17 +166,32 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
           ))}
         </select>
       </label>
-      <SearchableLocationField
-        label="District"
-        value={values.district}
-        options={districts}
-        placeholder={values.division ? "Search district..." : "Select division first"}
-        disabled={!selectedDivision}
-        onChange={(value) => {
-          onChange("district", value);
-          onChange("area", "");
-        }}
-      />
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
+          District<span className="text-store-danger"> *</span>
+        </span>
+        <select
+          className={inputClass}
+          name={prefix + "district"}
+          value={values.district}
+          onChange={(event) => {
+            onChange("district", event.target.value);
+            onChange("area", "");
+          }}
+          disabled={!selectedDivision}
+          required
+          autoComplete="off"
+        >
+          <option value="">
+            {selectedDivision ? "Select district" : "Select division first"}
+          </option>
+          {districts.map((district) => (
+            <option key={district.name} value={district.name}>
+              {district.name} — {district.bnName}
+            </option>
+          ))}
+        </select>
+      </label>
       <SearchableLocationField
         label="Area / Thana"
         value={values.area}
