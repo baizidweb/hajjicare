@@ -15,7 +15,7 @@ export default function StoreNotFound() {
 
         <h1
           aria-label="404"
-          className="mt-5 text-[clamp(7rem,22vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.09em] text-store-primary"
+          className="mt-5 text-[clamp(5rem,14vw,9rem)] font-extrabold leading-[0.8] tracking-[-0.09em] text-store-primary"
         >
           404
         </h1>
