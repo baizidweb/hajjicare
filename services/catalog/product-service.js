@@ -153,3 +153,28 @@ export async function getProductReviewSummary(productId) {
     ratingCounts,
   };
 }
+
+
+export async function getApprovedProductReviews(productId, limit = 10) {
+  await connectDB();
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 10, 1), 30);
+  const reviews = await Review.find({
+    product: productId,
+    status: "approved",
+  })
+    .select("rating title comment user createdAt")
+    .populate("user", "name")
+    .sort({ createdAt: -1 })
+    .limit(safeLimit)
+    .lean();
+
+  return reviews.map((review) => ({
+    _id: String(review._id),
+    rating: review.rating,
+    title: review.title,
+    comment: review.comment,
+    customerName: review.user?.name || "HajjiCare customer",
+    createdAt: review.createdAt?.toISOString?.() || null,
+  }));
+}
