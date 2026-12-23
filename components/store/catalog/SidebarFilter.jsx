@@ -13,7 +13,7 @@ function formatPrice(value) {
 }
 
 const RANGE_THUMB_CLASS =
-  "pointer-events-none absolute h-9 w-full cursor-pointer appearance-none accent-transparent bg-transparent focus-visible:outline-none [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent [&::-moz-range-progress]:bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B]";
+  "pointer-events-none absolute left-[9px] h-9 w-[calc(100%-18px)] cursor-pointer appearance-none accent-transparent bg-transparent focus-visible:outline-none [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:border-0 [&::-moz-range-track]:bg-transparent [&::-moz-range-progress]:bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-store-primary [&::-moz-range-thumb]:shadow-[0_0_0_1px_#0B5B3B] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:mt-[-6px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-store-primary [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_#0B5B3B]";
 
 function FilterSection({ title, open, onToggle, children }) {
   return (
@@ -144,13 +144,46 @@ export default function SidebarFilter({
     const nextMax =
       selectedMaxPrice === null ? maxPrice : Number(selectedMaxPrice);
 
-    setMinPrice(Number.isFinite(nextMin) ? Math.max(0, Math.min(nextMin, maxPrice)) : 0);
+    setMinPrice(
+      Number.isFinite(nextMin)
+        ? Math.max(0, Math.min(nextMin, maxPrice - PRICE_STEP))
+        : 0,
+    );
     setCurrentMaxPrice(
       Number.isFinite(nextMax)
-        ? Math.max(0, Math.min(nextMax, maxPrice))
+        ? Math.max(PRICE_STEP, Math.min(nextMax, maxPrice))
         : maxPrice,
     );
   }, [selectedMinPrice, selectedMaxPrice, maxPrice]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    const nextMin = minPrice > 0 ? String(minPrice) : null;
+    const nextMax = currentMaxPrice < maxPrice ? String(currentMaxPrice) : null;
+
+    if (
+      params.get("minPrice") === nextMin &&
+      params.get("maxPrice") === nextMax
+    ) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      if (nextMin === null) params.delete("minPrice");
+      else params.set("minPrice", nextMin);
+
+      if (nextMax === null) params.delete("maxPrice");
+      else params.set("maxPrice", nextMax);
+
+      params.delete("page");
+      router.replace(
+        pathname + (params.size ? `?${params.toString()}` : ""),
+        { scroll: false },
+      );
+    }, 220);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [minPrice, currentMaxPrice, maxPrice, pathname, router, searchParams]);
 
   function navigateWithParams(params) {
     params.delete("page");
@@ -195,32 +228,20 @@ export default function SidebarFilter({
     navigateWithParams(params);
   }
 
-  function updatePriceRange(nextMin, nextMax) {
-    const safeMax = Math.max(
-      PRICE_STEP,
-      Math.min(nextMax, maxPrice),
-    );
+  function updateMinPrice(value) {
     const safeMin = Math.max(
       0,
-      Math.min(nextMin, safeMax - PRICE_STEP),
+      Math.min(value, currentMaxPrice - PRICE_STEP),
     );
     setMinPrice(safeMin);
+  }
+
+  function updateMaxPrice(value) {
+    const safeMax = Math.max(
+      minPrice + PRICE_STEP,
+      Math.min(value, maxPrice),
+    );
     setCurrentMaxPrice(safeMax);
-
-    const params = new URLSearchParams(searchParams.toString());
-    if (safeMin > 0) {
-      params.set("minPrice", String(safeMin));
-    } else {
-      params.delete("minPrice");
-    }
-
-    if (safeMax < maxPrice) {
-      params.set("maxPrice", String(safeMax));
-    } else {
-      params.delete("maxPrice");
-    }
-
-    navigateWithParams(params);
   }
 
   function clearFilters() {
@@ -288,8 +309,8 @@ export default function SidebarFilter({
           <div
             className="absolute h-1.5 rounded-full bg-store-primary"
             style={{
-              left: `calc(8px + (100% - 16px) * ${minPercent / 100})`,
-              right: `calc(8px + (100% - 16px) * ${1 - maxPercent / 100})`,
+              left: `calc(9px + (100% - 18px) * ${minPercent / 100})`,
+              right: `calc(9px + (100% - 18px) * ${1 - maxPercent / 100})`,
             }}
           />
           <input
@@ -297,25 +318,21 @@ export default function SidebarFilter({
             aria-valuetext={formatPrice(minPrice)}
             type="range"
             min="0"
-            max={Math.max(0, currentMaxPrice - PRICE_STEP)}
+            max={maxPrice}
             step={PRICE_STEP}
             value={minPrice}
-            onChange={(event) =>
-              updatePriceRange(Number(event.target.value), currentMaxPrice)
-            }
+            onChange={(event) => updateMinPrice(Number(event.target.value))}
             className={`${RANGE_THUMB_CLASS} z-10 focus-visible:z-30`}
           />
           <input
             aria-label="Maximum price"
             aria-valuetext={formatPrice(currentMaxPrice)}
             type="range"
-            min={Math.min(maxPrice, minPrice + PRICE_STEP)}
+            min="0"
             max={maxPrice}
             step={PRICE_STEP}
             value={currentMaxPrice}
-            onChange={(event) =>
-              updatePriceRange(minPrice, Number(event.target.value))
-            }
+            onChange={(event) => updateMaxPrice(Number(event.target.value))}
             className={`${RANGE_THUMB_CLASS} z-20 focus-visible:z-30`}
           />
         </div>
