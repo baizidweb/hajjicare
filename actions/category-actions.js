@@ -15,6 +15,8 @@ function readCategoryForm(formData) {
     slug: formData.get("slug"),
     description: formData.get("description"),
     image: formData.get("image"),
+    seoTitle: formData.get("seoTitle"),
+    seoDescription: formData.get("seoDescription"),
     parent: formData.get("parent"),
     sortOrder: formData.get("sortOrder"),
   };

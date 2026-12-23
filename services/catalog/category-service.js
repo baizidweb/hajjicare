@@ -9,6 +9,8 @@ function normalizeCategoryInput(input = {}) {
   const slug = createSlug(input.slug || name);
   const description = String(input.description ?? "").trim();
   const image = String(input.image ?? "").trim();
+  const seoTitle = String(input.seoTitle ?? "").trim();
+  const seoDescription = String(input.seoDescription ?? "").trim();
   const parent = String(input.parent ?? "").trim();
   const sortOrder = Number(input.sortOrder ?? 0);
 
@@ -21,6 +23,12 @@ function normalizeCategoryInput(input = {}) {
   if (description.length > 500) {
     throw new Error("Description cannot exceed 500 characters.");
   }
+  if (seoTitle.length > 70) {
+    throw new Error("SEO title cannot exceed 70 characters.");
+  }
+  if (seoDescription.length > 160) {
+    throw new Error("SEO description cannot exceed 160 characters.");
+  }
   if (image && !/^https?:\/\//i.test(image)) {
     throw new Error("Image URL must start with http:// or https://.");
   }
@@ -28,7 +36,7 @@ function normalizeCategoryInput(input = {}) {
     throw new Error("Sort order must be a whole number between 0 and 9999.");
   }
 
-  return { name, slug, description, image, parent: parent || null, sortOrder };
+  return { name, slug, description, image, seoTitle, seoDescription, parent: parent || null, sortOrder };
 }
 
 async function validateParent(parentId, categoryId = null) {
@@ -59,7 +67,7 @@ export async function getAdminCategories() {
 
   const [categories, productCounts] = await Promise.all([
     Category.find({})
-      .select("name slug description image parent isActive sortOrder createdAt updatedAt")
+      .select("name slug description image seoTitle seoDescription parent isActive sortOrder createdAt updatedAt")
       .sort({ sortOrder: 1, name: 1 })
       .lean(),
     Product.aggregate([
@@ -75,6 +83,8 @@ export async function getAdminCategories() {
     slug: category.slug,
     description: category.description || "",
     image: category.image || "",
+    seoTitle: category.seoTitle || "",
+    seoDescription: category.seoDescription || "",
     parent: category.parent ? String(category.parent) : null,
     isActive: category.isActive,
     sortOrder: category.sortOrder,
@@ -158,7 +168,7 @@ export async function getCategoryCollectionBySlug(slug) {
   await connectDB();
 
   const category = await Category.findOne({ slug, isActive: true })
-    .select("name slug description image")
+    .select("name slug description image seoTitle seoDescription")
     .lean();
 
   if (!category) return null;
@@ -189,6 +199,8 @@ export async function getCategoryCollectionBySlug(slug) {
       slug: category.slug,
       description: category.description || "",
       image: category.image || "",
+      seoTitle: category.seoTitle || "",
+      seoDescription: category.seoDescription || "",
     },
     subcategories: subcategories.map((item) => ({
       name: item.name,

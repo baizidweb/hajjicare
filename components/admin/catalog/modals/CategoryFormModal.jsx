@@ -77,6 +77,21 @@ export default function CategoryFormModal({ category, roots, onClose }) {
             <textarea id="category-description" name="description" rows={3} maxLength={500} defaultValue={category?.description || ""} placeholder="A short introduction shown on the storefront category page." className="w-full resize-y rounded-md border border-store-border bg-store-surface px-3 py-2.5 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
           </div>
 
+          <section className="space-y-3 rounded-md border border-store-border bg-store-surface-muted/40 p-4">
+            <div>
+              <h3 className="text-xs font-semibold text-store-foreground">Search engine settings</h3>
+              <p className="mt-1 text-[10px] leading-4 text-store-muted">Optional metadata for this category page. Leave blank to use the category name and description.</p>
+            </div>
+            <div>
+              <label htmlFor="category-seo-title" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO title <span className="font-normal text-store-muted">(max 70 characters)</span></label>
+              <input id="category-seo-title" name="seoTitle" maxLength={70} defaultValue={category?.seoTitle || ""} placeholder="Category name | HajjiCare" className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+            </div>
+            <div>
+              <label htmlFor="category-seo-description" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO description <span className="font-normal text-store-muted">(max 160 characters)</span></label>
+              <textarea id="category-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={category?.seoDescription || ""} placeholder="A concise search result description for this category." className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+            </div>
+          </section>
+
           {state.message && !state.success && (
             <p role="alert" className="flex items-start gap-2 rounded-md border border-rose-100 bg-rose-50 px-3 py-2.5 text-xs leading-5 text-rose-700">
               <AlertCircle size={15} className="mt-0.5 shrink-0" /> {state.message}
