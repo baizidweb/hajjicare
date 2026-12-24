@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight, Compass, House, SearchX } from "lucide-react";
 
 export default function AdminNotFound() {
   return (
-    <section className="relative flex min-h-[calc(100svh-136px)] items-center justify-center overflow-hidden rounded-md border border-store-border bg-store-background px-5 py-12 sm:px-10">
+    <section className="relative flex min-h-[calc(100svh-150px)] items-center justify-center overflow-hidden bg-store-background p-4  sm:px-10">
       <div className="relative z-10 mx-auto w-full max-w-xl text-center">
         <div className="mx-auto flex size-14 items-center justify-center rounded-md border border-store-border-accent bg-white text-store-primary">
           <Compass className="size-6" strokeWidth={1.6} />

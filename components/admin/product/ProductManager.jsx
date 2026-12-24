@@ -266,7 +266,7 @@ export default function ProductManager({
           </p>
         </div>
         <Link href="/admin/products/new" className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green">
-          <Plus size={15} /> Add new product
+          <Plus size={15} /> Add product
         </Link>
       </header>
 
@@ -453,7 +453,7 @@ export default function ProductManager({
                 href="/admin/products/new"
                 className="mt-3 inline-flex h-9 items-center gap-2 rounded-md bg-store-primary px-3.5 text-xs font-semibold text-white hover:bg-brand-deep-green"
               >
-                <Plus size={14} /> Add first product
+                <Plus size={14} /> Add product
               </Link>
             )}
           </div>
