@@ -23,7 +23,10 @@ function readProductForm(formData) {
     lowStockThreshold: formData.get("lowStockThreshold"),
     category: formData.get("category"),
     brand: formData.get("brand"),
-    images: String(formData.get("images") || "").split(/\r?\n/).map((url) => url.trim()).filter(Boolean),
+    images: String(formData.get("images") || "")
+      .split(/\r?\n/)
+      .map((url) => url.trim())
+      .filter(Boolean),
     status: formData.get("status"),
     isFeatured: formData.get("isFeatured") === "true",
     isBestSeller: formData.get("isBestSeller") === "true",
@@ -33,10 +36,12 @@ function readProductForm(formData) {
       .split(/\r?\n/)
       .map((line) => {
         const separator = line.indexOf(":");
-        return separator < 1 ? null : {
-          name: line.slice(0, separator).trim(),
-          value: line.slice(separator + 1).trim(),
-        };
+        return separator < 1
+          ? null
+          : {
+              name: line.slice(0, separator).trim(),
+              value: line.slice(separator + 1).trim(),
+            };
       })
       .filter(Boolean),
     seoTitle: formData.get("seoTitle"),
@@ -60,20 +65,34 @@ export async function saveProductAction(_previousState, formData) {
     else await createProduct(input, admin._id);
 
     refreshProductViews();
-    return { success: true, message: productId ? "Product updated successfully." : "Product created successfully." };
+    return {
+      success: true,
+      message: productId
+        ? "Product updated successfully."
+        : "Product created successfully.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to save this product." };
+    return {
+      success: false,
+      message: error.message || "Unable to save this product.",
+    };
   }
 }
 
 export async function deleteProductAction(_previousState, formData) {
   try {
     const admin = await requireAdmin();
-    await moveProductToTrash(String(formData.get("productId") || ""), admin._id);
+    await moveProductToTrash(
+      String(formData.get("productId") || ""),
+      admin._id,
+    );
     refreshProductViews();
     return { success: true, message: "Product moved to trash." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to move this product to trash." };
+    return {
+      success: false,
+      message: error.message || "Unable to move this product to trash.",
+    };
   }
 }
 
@@ -84,7 +103,10 @@ export async function restoreProductAction(_previousState, formData) {
     refreshProductViews();
     return { success: true, message: "Product restored as a draft." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to restore this product." };
+    return {
+      success: false,
+      message: error.message || "Unable to restore this product.",
+    };
   }
 }
 
@@ -95,7 +117,10 @@ export async function permanentlyDeleteProductAction(_previousState, formData) {
     refreshProductViews();
     return { success: true, message: "Product permanently deleted." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to permanently delete this product." };
+    return {
+      success: false,
+      message: error.message || "Unable to permanently delete this product.",
+    };
   }
 }
 
@@ -108,6 +133,9 @@ export async function setProductStatusAction(_previousState, formData) {
     refreshProductViews();
     return { success: true, message: "Product status updated successfully." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to update product status." };
+    return {
+      success: false,
+      message: error.message || "Unable to update product status.",
+    };
   }
 }
