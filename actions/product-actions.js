@@ -34,10 +34,12 @@ function readProductForm(formData) {
       .split(/\r?\n/)
       .map((line) => {
         const separator = line.indexOf(":");
-        return separator < 1 ? null : {
-          name: line.slice(0, separator).trim(),
-          value: line.slice(separator + 1).trim(),
-        };
+        return separator < 1
+          ? null
+          : {
+              name: line.slice(0, separator).trim(),
+              value: line.slice(separator + 1).trim(),
+            };
       })
       .filter(Boolean),
     seoTitle: formData.get("seoTitle"),
@@ -62,9 +64,17 @@ export async function saveProductAction(_previousState, formData) {
     else await createProduct(input);
 
     refreshProductViews();
-    return { success: true, message: productId ? "Product updated successfully." : "Product created successfully." };
+    return {
+      success: true,
+      message: productId
+        ? "Product updated successfully."
+        : "Product created successfully.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to save this product." };
+    return {
+      success: false,
+      message: error.message || "Unable to save this product.",
+    };
   }
 }
 
@@ -75,7 +85,10 @@ export async function deleteProductAction(_previousState, formData) {
     refreshProductViews();
     return { success: true, message: "Product deleted successfully." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to delete this product." };
+    return {
+      success: false,
+      message: error.message || "Unable to delete this product.",
+    };
   }
 }
 
@@ -88,6 +101,9 @@ export async function setProductStatusAction(_previousState, formData) {
     refreshProductViews();
     return { success: true, message: "Product status updated successfully." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to update product status." };
+    return {
+      success: false,
+      message: error.message || "Unable to update product status.",
+    };
   }
 }
