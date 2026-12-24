@@ -8,6 +8,8 @@ import { createSlug } from "@/lib/utils/slug";
 import { validateObjectId } from "@/lib/validation/common";
 import { getPagination } from "@/lib/utils/pagination";
 
+const PRODUCT_STATUSES = ["draft", "active", "archived"];
+
 function normalizeProductInput(input = {}) {
   const name = String(input.name ?? "").trim();
   const slug = createSlug(input.slug || name);
@@ -33,7 +35,7 @@ function normalizeProductInput(input = {}) {
   const specifications = (Array.isArray(input.specifications) ? input.specifications : [])
     .map((item) => ({ name: String(item.name ?? "").trim(), value: String(item.value ?? "").trim() }))
     .filter((item) => item.name && item.value);
-  const imageUrls = Array.isArray(input.images) ? input.images : [];
+  const imageItems = Array.isArray(input.images) ? input.images : [];
 
   if (name.length < 2 || name.length > 160) throw new Error("Product name must be between 2 and 160 characters.");
   if (!slug || slug.length > 180) throw new Error("Enter a valid product URL slug.");
@@ -51,41 +53,54 @@ function normalizeProductInput(input = {}) {
   if (specifications.length > 30 || specifications.some((item) => item.name.length > 80 || item.value.length > 200)) throw new Error("Add up to 30 valid product specifications.");
   if (!validateObjectId(category)) throw new Error("Choose a valid product category.");
   if (brand && !validateObjectId(brand)) throw new Error("Choose a valid product brand.");
-  if (!["draft", "active", "archived"].includes(status)) throw new Error("Choose a valid product status.");
-  if (imageUrls.length > 8) throw new Error("A product can have up to 8 images.");
-  if (imageUrls.some((url) => !/^https?:\/\//i.test(url))) throw new Error("Every product image must use a valid http:// or https:// URL.");
+  if (!PRODUCT_STATUSES.includes(status)) throw new Error("Choose a valid product status.");
+  if (imageItems.length > 8) throw new Error("A product can have up to 8 images.");
+
+  const images = imageItems.map((image) => {
+    const url = String(typeof image === "string" ? image : image?.url || "").trim();
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      throw new Error("Every product image must use a valid public URL.");
+    }
+    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+      throw new Error("Product images must use HTTP or HTTPS URLs.");
+    }
+    return {
+      url,
+      alt: String(typeof image === "string" ? name : image?.alt || name).trim().slice(0, 160),
+    };
+  });
+
+  if (new Set(images.map((image) => image.url)).size !== images.length) {
+    throw new Error("Remove duplicate product image URLs.");
+  }
 
   return {
-    name,
-    slug,
-    description,
-    sku: sku || undefined,
-    price,
-    compareAtPrice,
-    stock,
-    lowStockThreshold,
-    category,
-    brand: brand || null,
-    images: imageUrls.map((image) => typeof image === "string" ? ({ url: image, alt: name }) : ({ url: image.url, alt: String(image.alt || name).slice(0, 160) })),
-    tags: [...new Set(tags)],
-    specifications,
-    seoTitle,
-    seoDescription,
-    status,
-    isFeatured,
-    isBestSeller,
-    isNewArrival,
+    name, slug, description, sku: sku || undefined, price, compareAtPrice,
+    stock, lowStockThreshold, category, brand: brand || null, images,
+    tags: [...new Set(tags)], specifications, seoTitle, seoDescription,
+    status, isFeatured, isBestSeller, isNewArrival,
   };
 }
 
-async function validateProductRelations(data) {
+async function validateProductRelations(data, requireActive = false) {
   const [category, brand] = await Promise.all([
-    Category.findById(data.category).select("_id").lean(),
-    data.brand ? Brand.findById(data.brand).select("_id").lean() : null,
+    Category.findById(data.category).select("_id isActive").lean(),
+    data.brand ? Brand.findById(data.brand).select("_id isActive").lean() : null,
   ]);
 
   if (!category) throw new Error("The selected category no longer exists.");
+  if (requireActive && !category.isActive) throw new Error("Activate the selected category before publishing this product.");
   if (data.brand && !brand) throw new Error("The selected brand no longer exists.");
+  if (requireActive && data.brand && !brand.isActive) throw new Error("Activate the selected brand before publishing this product.");
+
+  if (requireActive) {
+    if (data.images.length === 0) throw new Error("Add at least one product image before publishing.");
+    if (data.description.length < 20) throw new Error("Add a product description of at least 20 characters before publishing.");
+    if (data.price <= 0) throw new Error("A published product must have a valid selling price.");
+  }
 }
 
 async function ensureUniqueProductFields(data, productId = null) {
@@ -106,10 +121,7 @@ async function ensureUniqueProductFields(data, productId = null) {
 
 async function attachBrandDetails(products) {
   const items = Array.isArray(products) ? products : [products];
-  const brandIds = [...new Set(items
-    .map((product) => String(product.brand || ""))
-    .filter((id) => validateObjectId(id)))];
-
+  const brandIds = [...new Set(items.map((product) => String(product.brand || "")).filter(validateObjectId))];
   const brands = brandIds.length
     ? await Brand.find({ _id: { $in: brandIds } }).select("name").lean()
     : [];
@@ -128,6 +140,7 @@ function serializeProduct(product) {
   const stockQuantity = typeof product.stock === "object" && product.stock !== null
     ? Number(product.stock.quantity || 0)
     : Number(product.stock || 0);
+
   return {
     _id: String(product._id),
     name: product.name,
@@ -144,14 +157,16 @@ function serializeProduct(product) {
     brandName: product.brand?.name || "",
     images: (product.images || []).map((image) => ({ url: image.url, alt: image.alt || product.name })),
     status: product.status,
+    isDeleted: Boolean(product.deletedAt),
+    deletedAt: product.deletedAt?.toISOString?.() || null,
+    publishedAt: product.publishedAt?.toISOString?.() || null,
+    archivedAt: product.archivedAt?.toISOString?.() || null,
+    statusChangedAt: product.statusChangedAt?.toISOString?.() || null,
     isFeatured: Boolean(product.isFeatured),
     isBestSeller: Boolean(product.isBestSeller),
     isNewArrival: Boolean(product.isNewArrival),
     tags: product.tags || [],
-    specifications: (product.specifications || []).map((item) => ({
-      name: item.name,
-      value: item.value,
-    })),
+    specifications: (product.specifications || []).map((item) => ({ name: item.name, value: item.value })),
     seoTitle: product.seoTitle || "",
     seoDescription: product.seoDescription || "",
     createdAt: product.createdAt?.toISOString?.() || null,
@@ -161,13 +176,12 @@ function serializeProduct(product) {
 
 export async function getAdminProducts(options = {}) {
   await connectDB();
-
   const { page, limit, skip } = getPagination({ page: options.page, limit: options.limit || 10, maxLimit: 50 });
   const query = String(options.query || "").trim().slice(0, 80);
-  const status = ["draft", "active", "archived"].includes(options.status) ? options.status : "all";
-  const filter = {};
+  const status = options.status === "trash" ? "trash" : PRODUCT_STATUSES.includes(options.status) ? options.status : "all";
+  const filter = status === "trash" ? { deletedAt: { $ne: null } } : { deletedAt: null };
 
-  if (status !== "all") filter.status = status;
+  if (status !== "all" && status !== "trash") filter.status = status;
   if (query) {
     const escaped = query.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
     filter.$or = [
@@ -176,54 +190,34 @@ export async function getAdminProducts(options = {}) {
     ];
   }
 
-  const [products, total, totalProducts, activeProducts, draftProducts, lowStockProducts, outOfStockProducts] = await Promise.all([
+  const activeFilter = { status: "active", deletedAt: null };
+  const [products, total, totalProducts, activeProducts, draftProducts, archivedProducts, trashProducts, lowStockProducts, outOfStockProducts] = await Promise.all([
     Product.find(filter)
-      .select("name slug sku price compareAtPrice stock lowStockThreshold category brand images status isFeatured isBestSeller isNewArrival createdAt updatedAt")
+      .select("name slug sku price compareAtPrice stock lowStockThreshold category brand images status deletedAt publishedAt archivedAt statusChangedAt isFeatured isBestSeller isNewArrival createdAt updatedAt")
       .populate("category", "name")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
     Product.countDocuments(filter),
-    Product.countDocuments(),
-    Product.countDocuments({ status: "active" }),
-    Product.countDocuments({ status: "draft" }),
+    Product.countDocuments({ deletedAt: null }),
+    Product.countDocuments(activeFilter),
+    Product.countDocuments({ status: "draft", deletedAt: null }),
+    Product.countDocuments({ status: "archived", deletedAt: null }),
+    Product.countDocuments({ deletedAt: { $ne: null } }),
     Product.countDocuments({
-      status: "active",
-      $or: [
-        { stock: { $gt: 0, $lte: 5 } },
-        {
-          $expr: {
-            $and: [
-              { $isNumber: "$stock" },
-              { $gt: ["$stock", 0] },
-              { $lte: ["$stock", { $ifNull: ["$lowStockThreshold", 5] }] },
-            ],
-          },
-        },
-        {
-          $expr: {
-            $and: [
-              { $gt: [{ $ifNull: ["$stock.quantity", 0] }, 0] },
-              {
-                $lte: [
-                  "$stock.quantity",
-                  { $ifNull: ["$stock.lowStockThreshold", 5] },
-                ],
-              },
-            ],
-          },
-        },
-      ],
+      ...activeFilter,
+      $expr: {
+        $and: [
+          { $gt: [{ $ifNull: ["$stock.quantity", "$stock"] }, 0] },
+          { $lte: [{ $ifNull: ["$stock.quantity", "$stock"] }, { $ifNull: ["$lowStockThreshold", 5] }] },
+        ],
+      },
     }),
-    Product.countDocuments({
-      status: "active",
-      $or: [{ stock: 0 }, { "stock.quantity": 0 }],
-    }),
+    Product.countDocuments({ ...activeFilter, $or: [{ stock: 0 }, { "stock.quantity": 0 }] }),
   ]);
 
   const productsWithBrands = await attachBrandDetails(products);
-
   return {
     items: productsWithBrands.map(serializeProduct),
     pagination: { page, limit, total, pages: Math.ceil(total / limit) },
@@ -231,6 +225,8 @@ export async function getAdminProducts(options = {}) {
       total: totalProducts,
       active: activeProducts,
       drafts: draftProducts,
+      archived: archivedProducts,
+      trash: trashProducts,
       lowStock: lowStockProducts,
       outOfStock: outOfStockProducts,
     },
@@ -241,13 +237,10 @@ export async function getAdminProducts(options = {}) {
 export async function getAdminProductById(productId) {
   await connectDB();
   if (!validateObjectId(productId)) return null;
-
-  const product = await Product.findById(productId)
+  const product = await Product.findOne({ _id: productId, deletedAt: null })
     .populate("category", "name")
     .lean();
-
   if (!product) return null;
-
   const [productWithBrand] = await attachBrandDetails([product]);
   return serializeProduct(productWithBrand);
 }
@@ -258,63 +251,174 @@ export async function getAdminProductFormOptions() {
     Category.find({}).select("name isActive").sort({ name: 1 }).lean(),
     Brand.find({}).select("name isActive").sort({ name: 1 }).lean(),
   ]);
-
   return {
     categories: categories.map((item) => ({ _id: String(item._id), name: item.name, isActive: item.isActive })),
     brands: brands.map((item) => ({ _id: String(item._id), name: item.name, isActive: item.isActive })),
   };
 }
 
-export async function createProduct(input) {
+export async function createProduct(input, actorId = null) {
   await connectDB();
   const data = normalizeProductInput(input);
-  await validateProductRelations(data);
+  await validateProductRelations(data, data.status === "active");
   await ensureUniqueProductFields(data);
-  return Product.create(data);
+  const now = new Date();
+  return Product.create({
+    ...data,
+    statusChangedAt: now,
+    publishedAt: data.status === "active" ? now : null,
+    archivedAt: data.status === "archived" ? now : null,
+    createdBy: actorId || null,
+    updatedBy: actorId || null,
+    publishedBy: data.status === "active" ? actorId || null : null,
+    archivedBy: data.status === "archived" ? actorId || null : null,
+  });
 }
 
-export async function updateProduct(productId, input) {
+export async function updateProduct(productId, input, actorId = null) {
   await connectDB();
   if (!validateObjectId(productId)) throw new Error("Invalid product.");
-
-  const existing = await Product.findById(productId).select("_id").lean();
+  const existing = await Product.findOne({ _id: productId, deletedAt: null }).lean();
   if (!existing) throw new Error("Product not found.");
 
   const data = normalizeProductInput(input);
-  await validateProductRelations(data);
+  await validateProductRelations(data, data.status === "active");
   await ensureUniqueProductFields(data, productId);
-  const update = { ...data };
+
+  const now = new Date();
+  const statusChanged = existing.status !== data.status;
+  const update = {
+    ...data,
+    updatedBy: actorId || null,
+  };
   delete update.sku;
+
+  if (statusChanged) update.statusChangedAt = now;
+  if (data.status === "active" && existing.status !== "active") {
+    update.publishedAt = now;
+    update.publishedBy = actorId || null;
+  }
+  if (data.status === "archived" && existing.status !== "archived") {
+    update.archivedAt = now;
+    update.archivedBy = actorId || null;
+  } else if (data.status !== "archived") {
+    update.archivedAt = null;
+    update.archivedBy = null;
+  }
+
   const updateOperation = { $set: update };
   if (data.sku) updateOperation.$set.sku = data.sku;
   else updateOperation.$unset = { sku: 1 };
-  await Product.updateOne({ _id: productId }, updateOperation);
+
+  const result = await Product.updateOne(
+    { _id: productId, status: existing.status, deletedAt: null },
+    updateOperation,
+    { runValidators: true },
+  );
+  if (!result.matchedCount) throw new Error("This product changed while you were editing it. Refresh and try again.");
 }
 
-export async function setProductStatus(productId, status) {
+export async function setProductStatus(productId, nextStatus, actorId = null) {
   await connectDB();
   if (!validateObjectId(productId)) throw new Error("Invalid product.");
-  if (!["draft", "active", "archived"].includes(status)) throw new Error("Choose a valid product status.");
+  if (!PRODUCT_STATUSES.includes(nextStatus)) throw new Error("Choose a valid product status.");
 
-  const result = await Product.updateOne({ _id: productId }, { $set: { status } });
-  if (!result.matchedCount) throw new Error("Product not found.");
-}
-
-export async function deleteProduct(productId) {
-  await connectDB();
-  if (!validateObjectId(productId)) throw new Error("Invalid product.");
-
-  const product = await Product.findById(productId).select("_id").lean();
+  const product = await Product.findOne({ _id: productId, deletedAt: null }).lean();
   if (!product) throw new Error("Product not found.");
+  if (product.status === nextStatus) return;
+
+  if (product.status === "archived" && nextStatus === "active") {
+    throw new Error("Restore this product as a draft first, then review and publish it.");
+  }
+
+  if (nextStatus === "active") {
+    await validateProductRelations({
+      category: String(product.category || ""),
+      brand: String(product.brand || ""),
+      images: product.images || [],
+      description: product.description || "",
+      price: Number(product.price),
+    }, true);
+  }
+
+  const now = new Date();
+  const update = {
+    status: nextStatus,
+    statusChangedAt: now,
+    updatedBy: actorId || null,
+    archivedAt: nextStatus === "archived" ? now : null,
+    archivedBy: nextStatus === "archived" ? actorId || null : null,
+  };
+  if (nextStatus === "active") {
+    update.publishedAt = now;
+    update.publishedBy = actorId || null;
+  }
+
+  const result = await Product.updateOne(
+    { _id: productId, status: product.status, deletedAt: null },
+    { $set: update },
+  );
+  if (!result.matchedCount) throw new Error("This product changed before the status update. Refresh and try again.");
+}
+
+export async function moveProductToTrash(productId, actorId = null) {
+  await connectDB();
+  if (!validateObjectId(productId)) throw new Error("Invalid product.");
+  const product = await Product.findOne({ _id: productId, deletedAt: null }).select("_id status").lean();
+  if (!product) throw new Error("Product not found.");
+
+  const result = await Product.updateOne(
+    { _id: productId, status: product.status, deletedAt: null },
+    {
+      $set: {
+        deletedAt: new Date(),
+        deletedFromStatus: product.status,
+        deletedBy: actorId || null,
+        status: "draft",
+        statusChangedAt: new Date(),
+        updatedBy: actorId || null,
+        archivedAt: null,
+        archivedBy: null,
+      },
+    },
+  );
+  if (!result.matchedCount) throw new Error("This product changed before it could be moved to trash.");
+}
+
+export async function restoreProduct(productId, actorId = null) {
+  await connectDB();
+  if (!validateObjectId(productId)) throw new Error("Invalid product.");
+  const result = await Product.updateOne(
+    { _id: productId, deletedAt: { $ne: null } },
+    {
+      $set: {
+        status: "draft",
+        statusChangedAt: new Date(),
+        updatedBy: actorId || null,
+      },
+      $unset: {
+        deletedAt: 1,
+        deletedFromStatus: 1,
+        deletedBy: 1,
+      },
+    },
+  );
+  if (!result.matchedCount) throw new Error("Trashed product not found.");
+}
+
+export async function permanentlyDeleteProduct(productId) {
+  await connectDB();
+  if (!validateObjectId(productId)) throw new Error("Invalid product.");
+  const product = await Product.findOne({ _id: productId, deletedAt: { $ne: null } }).select("_id").lean();
+  if (!product) throw new Error("Move this product to trash before permanently deleting it.");
 
   const [orderCount, reviewCount] = await Promise.all([
     Order.countDocuments({ "items.product": productId }),
     Review.countDocuments({ product: productId }),
   ]);
-
   if (orderCount || reviewCount) {
-    throw new Error("This product has order or review history. Archive it instead to preserve records.");
+    throw new Error("This product has order or review history. It cannot be permanently deleted; keep it in trash or restore it.");
   }
 
-  await Product.deleteOne({ _id: productId });
+  await Product.deleteOne({ _id: productId, deletedAt: { $ne: null } });
 }
