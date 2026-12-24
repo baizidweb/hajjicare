@@ -200,16 +200,16 @@ export default function CategoryManager({ categories }) {
 
         {pageCategories.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left">
+            <table aria-label="Category list" className="w-full min-w-[960px] table-auto border-separate border-spacing-0 text-left">
               <thead className="bg-store-surface-muted">
                 <tr className="text-[10px] font-semibold uppercase tracking-wider text-store-muted">
-                  <th className="px-4 py-3">Category</th><th className="px-3 py-3">Parent category</th><th className="px-3 py-3 text-right">Products</th><th className="px-3 py-3 text-center">Sort order</th><th className="px-3 py-3">Status</th><th className="w-[150px] px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3 whitespace-nowrap">Category</th><th className="px-3 py-3 whitespace-nowrap">Parent category</th><th className="px-3 py-3 text-right whitespace-nowrap">Products</th><th className="px-3 py-3 text-center whitespace-nowrap">Sort order</th><th className="px-3 py-3 whitespace-nowrap">Status</th><th className="w-[150px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
                 {pageCategories.map((category) => (
-                  <tr key={category._id} className="transition-colors hover:bg-store-surface-muted/70">
-                    <td className="px-4 py-2.5">
+                  <tr key={category._id} className="transition-colors hover:bg-store-surface-muted/70 [&>td]:border-b [&>td]:border-store-border-muted last:[&>td]:border-b-0">
+                    <td className="px-4 py-3 align-middle">
                       <div className="flex items-center gap-2.5">
                         <CategoryImage image={category.image} name={category.name} isSubcategory={Boolean(category.parent)} />
                         <div className="min-w-0">
@@ -218,11 +218,11 @@ export default function CategoryManager({ categories }) {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-[11px] text-store-muted">{category.parent ? parentNames.get(category.parent) || "—" : "Top level"}</td>
-                    <td className="px-3 py-2.5 text-right text-xs font-medium tabular-nums text-store-text-secondary">{(category.productCount || 0).toLocaleString()}</td>
-                    <td className="px-3 py-2.5 text-center text-xs tabular-nums text-store-muted">{category.sortOrder}</td>
-                    <td className="px-3 py-2.5"><StatusBadge active={category.isActive} /></td>
-                    <td className="px-4 py-2.5"><CategoryActions category={category} /></td>
+                    <td className="px-3 py-3 align-middle text-[11px] text-store-muted">{category.parent ? parentNames.get(category.parent) || "—" : "Top level"}</td>
+                    <td className="px-3 py-3 align-middle text-right text-xs font-medium tabular-nums text-store-text-secondary">{(category.productCount || 0).toLocaleString()}</td>
+                    <td className="px-3 py-3 align-middle text-center text-xs tabular-nums text-store-muted">{category.sortOrder}</td>
+                    <td className="px-3 py-3 align-middle"><StatusBadge active={category.isActive} /></td>
+                    <td className="px-4 py-3 align-middle"><CategoryActions category={category} /></td>
                   </tr>
                 ))}
               </tbody>
