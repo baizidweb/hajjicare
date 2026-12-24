@@ -2,7 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import Sidebar, { getPath, navigation } from "@/components/admin/layout/Sidebar";
+import Sidebar, {
+  getPath,
+  navigation,
+} from "@/components/admin/layout/Sidebar";
 import Topbar from "@/components/admin/layout/Topbar";
 import Breadcrumb from "@/components/admin/Breadcrumb";
 export default function AdminShell({ children }) {
