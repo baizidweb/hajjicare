@@ -257,10 +257,7 @@ export default function ProductManager({
     <div className="mx-auto w-full max-w-[1600px]">
       <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-            Product management
-          </p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
+          <h1 className="text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
             Products
           </h1>
           <p className="mt-1 text-xs leading-5 text-store-muted">
