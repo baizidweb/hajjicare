@@ -32,9 +32,9 @@ export default function LoginForm({ redirectTo = "/account/profile", authError =
       </div>
       <button disabled={pending} className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-store-primary/90 disabled:cursor-not-allowed disabled:opacity-60">{pending ? "Signing in..." : "Sign in"}</button>
       <div className="relative py-1 text-center text-xs text-store-muted"><span className="bg-white px-3">OR CONTINUE WITH</span><span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-store-border" /></div>
-      <Link href="/api/auth/google" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-store-border bg-white text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background">
+      <a href="/api/auth/google" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-store-border bg-white text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background">
         <GoogleIcon /> Continue with Google
-      </Link>
+      </a>
       <div className="text-center text-sm text-store-muted">New to HajjiCare? <Link href="/register" className="font-semibold text-store-primary hover:underline">Create an account</Link></div>
     </form>
   );
