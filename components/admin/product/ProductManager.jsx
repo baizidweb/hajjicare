@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import {
   deleteProductAction,
+  permanentlyDeleteProductAction,
+  restoreProductAction,
   setProductStatusAction,
 } from "@/actions/product-actions";
 import Pagination from "@/components/store/shared/Pagination";
@@ -112,8 +114,9 @@ function StatusBadge({ status }) {
     active: "bg-emerald-50 text-emerald-700",
     draft: "bg-amber-50 text-amber-700",
     archived: "bg-slate-100 text-slate-600",
+    trash: "bg-rose-50 text-rose-700",
   };
-  const labels = { active: "Active", draft: "Draft", archived: "Archived" };
+  const labels = { active: "Active", draft: "Draft", archived: "Archived", trash: "Trash" };
 
   return (
     <span
@@ -129,7 +132,9 @@ function StatusBadge({ status }) {
             ? "bg-emerald-500"
             : status === "archived"
               ? "bg-slate-400"
-              : "bg-amber-500")
+              : status === "trash"
+                ? "bg-rose-500"
+                : "bg-amber-500")
         }
       />
       {labels[status] || "Draft"}
@@ -146,14 +151,18 @@ function ProductActions({ product }) {
     setProductStatusAction,
     initialState,
   );
+  const [restoreState, restoreAction, restoring] = useActionState(restoreProductAction, initialState);
+  const [permanentState, permanentAction, permanentlyDeleting] = useActionState(permanentlyDeleteProductAction, initialState);
   const [message, setMessage] = useState("");
   const router = useRouter();
 
   useEffect(() => {
-    if (deleteState.success || statusState.success) router.refresh();
+    if (deleteState.success || statusState.success || restoreState.success || permanentState.success) router.refresh();
     if (deleteState.message) setMessage(deleteState.message);
     if (statusState.message) setMessage(statusState.message);
-  }, [deleteState, statusState, router]);
+    if (restoreState.message) setMessage(restoreState.message);
+    if (permanentState.message) setMessage(permanentState.message);
+  }, [deleteState, statusState, restoreState, permanentState, router]);
 
   const nextStatus =
     product.status === "active"
@@ -178,14 +187,14 @@ function ProductActions({ product }) {
           {message}
         </span>
       )}
-      <Link
+      {!product.isDeleted && <Link
         href={"/admin/products/" + product._id + "/edit"}
         aria-label={"Edit " + product.name}
         className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary"
       >
         <Pencil size={14} />
-      </Link>
-      <form action={statusAction}>
+      </Link>}
+      {!product.isDeleted && <form action={statusAction}>
         <input type="hidden" name="productId" value={product._id} />
         <input type="hidden" name="status" value={nextStatus} />
         <button
@@ -203,15 +212,29 @@ function ProductActions({ product }) {
           )}
           {statusLabel}
         </button>
-      </form>
+      </form>}
+      {product.isDeleted ? (
+        <>
+          <form action={restoreAction}>
+            <input type="hidden" name="productId" value={product._id} />
+            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-text-secondary hover:bg-store-surface-muted disabled:cursor-not-allowed disabled:opacity-50">
+              {restoring ? <LoaderCircle size={12} className="animate-spin" /> : <CheckCircle2 size={12} />} Restore
+            </button>
+          </form>
+          <form action={permanentAction} onSubmit={(event) => { if (!window.confirm("Permanently delete this product? This cannot be undone.")) event.preventDefault(); }}>
+            <input type="hidden" name="productId" value={product._id} />
+            <button type="submit" disabled={permanentlyDeleting} aria-label={"Permanently delete " + product.name} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-rose-600 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50">
+              {permanentlyDeleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}
+            </button>
+          </form>
+        </>
+      ) : (
       <form
         action={deleteAction}
         onSubmit={(event) => {
           if (
             !window.confirm(
-              'Permanently delete "' +
-                product.name +
-                '"? Products with order or review history cannot be deleted; archive them instead.',
+              'Move "' + product.name + '" to trash? You can restore it later.',
             )
           )
             event.preventDefault();
@@ -221,7 +244,7 @@ function ProductActions({ product }) {
         <button
           type="submit"
           disabled={deleting}
-          aria-label={"Delete " + product.name}
+          aria-label={"Move " + product.name + " to trash"}
           className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {deleting ? (
@@ -230,7 +253,7 @@ function ProductActions({ product }) {
             <Trash2 size={14} />
           )}
         </button>
-      </form>
+      </form>)}
     </div>
   );
 }
@@ -285,7 +308,7 @@ export default function ProductManager({
         >
           <div>
             <h2 className="text-sm font-semibold text-store-foreground">
-              All products
+              {status === "trash" ? "Trash" : "All products"}
             </h2>
             <p className="mt-0.5 text-[10px] text-store-muted">
               Showing {items.length} of {pagination?.total || 0} products
@@ -313,6 +336,7 @@ export default function ProductManager({
               <option value="active">Active</option>
               <option value="draft">Draft</option>
               <option value="archived">Archived</option>
+              <option value="trash">Trash</option>
             </select>
             <button
               type="submit"
@@ -398,25 +422,28 @@ export default function ProductManager({
                       <span
                         className={
                           "text-xs font-semibold tabular-nums " +
-                          (product.stock === 0
+                          (product.availableStock === 0
                             ? "text-rose-600"
-                            : product.stock <= (product.lowStockThreshold ?? 5)
+                            : product.availableStock <= (product.lowStockThreshold ?? 5)
                               ? "text-amber-600"
                               : "text-store-text-secondary")
                         }
                       >
-                        {Number(product.stock || 0).toLocaleString()}
+                        {Number(product.availableStock ?? product.stock ?? 0).toLocaleString()}
                       </span>
                       <p className="mt-0.5 text-[10px] text-store-muted">
-                        {product.stock === 0
+                        {product.stock} on hand · {product.reservedStock || 0} reserved
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-store-muted">
+                        {product.availableStock === 0
                           ? "Out of stock"
-                          : product.stock <= (product.lowStockThreshold ?? 5)
+                          : product.availableStock <= (product.lowStockThreshold ?? 5)
                             ? "Low stock"
                             : "In stock"}
                       </p>
                     </td>
                     <td className="px-3 py-2.5 align-middle">
-                      <StatusBadge status={product.status} />
+                      <StatusBadge status={product.isDeleted ? "trash" : product.status} />
                     </td>
                     <td className="px-4 py-2.5 align-middle">
                       <ProductActions product={product} />

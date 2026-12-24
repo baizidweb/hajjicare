@@ -17,7 +17,7 @@ export async function getCatalogFilters() {
   const [categories, brands, priceStats] = await Promise.all([
     Category.find({ isActive: true }).select("name slug parent").sort({ sortOrder: 1, name: 1 }).lean(),
     Brand.find({ isActive: true }).select("name slug").sort({ name: 1 }).lean(),
-    Product.aggregate([{ $match: { status: "active" } }, { $group: { _id: null, maxPrice: { $max: "$price" } } }]),
+    Product.aggregate([{ $match: { status: "active", deletedAt: null } }, { $group: { _id: null, maxPrice: { $max: "$price" } } }]),
   ]);
   return {
     categories: categories.map((item) => ({ name: item.name, slug: item.slug, parent: item.parent ? String(item.parent) : null })),
@@ -29,7 +29,7 @@ export async function getCatalogFilters() {
 export async function getCatalogListing(options = {}) {
   await connectDB();
   const { page, limit, skip } = getPagination({ page: options.page, limit: options.limit || 24, maxLimit: 48 });
-  const filter = { status: "active" };
+  const filter = { status: "active", deletedAt: null };
 
   const categorySlugs = (Array.isArray(options.category) ? options.category : options.category ? [options.category] : []).slice(0, 20);
   if (categorySlugs.length) {
@@ -62,12 +62,17 @@ export async function getCatalogListing(options = {}) {
 
   const sort = SORTS[options.sort] || SORTS.featured;
   const [products, total] = await Promise.all([
-    Product.find(filter).select("name slug price compareAtPrice images stock brand category createdAt isFeatured").sort(sort).skip(skip).limit(limit).lean(),
+    Product.find(filter).select("name slug price compareAtPrice images stock reservedStock brand category createdAt isFeatured").sort(sort).skip(skip).limit(limit).lean(),
     Product.countDocuments(filter),
   ]);
 
   return {
-    products: products.map((item) => ({ ...item, _id: String(item._id), brand: item.brand ? String(item.brand) : null, category: item.category ? String(item.category) : null })),
+    products: products.map((item) => {
+      const onHand = typeof item.stock === "object" && item.stock !== null ? Number(item.stock.quantity || 0) : Number(item.stock || 0);
+      const available = Math.max(0, onHand - Number(item.reservedStock || 0));
+      const { reservedStock, ...publicProduct } = item;
+      return { ...publicProduct, stock: available, _id: String(item._id), brand: item.brand ? String(item.brand) : null, category: item.category ? String(item.category) : null };
+    }),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
   };
 }

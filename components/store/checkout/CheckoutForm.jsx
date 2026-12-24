@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { placeOrderAction } from "@/actions/checkout-actions";
 import bangladeshLocations from "@/data/bangladesh-locations.json";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,9 +12,6 @@ import {
   CreditCard,
   LockKeyhole,
   MapPin,
-  Minus,
-  Plus,
-  Trash2,
   PackageCheck,
   ShieldCheck,
   Truck,
@@ -232,25 +230,60 @@ const emptyAddress = {
 };
 
 export default function CheckoutForm() {
-  const { items, subtotal, ready, updateQuantity, removeItem } = useCart();
+  const { items, subtotal, ready, clearCart } = useCart();
+  const [orderState, formAction, pending] = useActionState(placeOrderAction, { success: false, message: "", orderNumber: "" });
+  const [checkoutToken, setCheckoutToken] = useState("");
   const [shipping, setShipping] = useState(emptyAddress);
   const [billing, setBilling] = useState(emptyAddress);
   const [billingOpen, setBillingOpen] = useState(false);
   const [sameAsShipping, setSameAsShipping] = useState(true);
   const [payment, setPayment] = useState("cod");
   const [notes, setNotes] = useState("");
-  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (!ready || orderState.success || !items.length) return;
+
+    const storageKey = "hajjicare_checkout_token";
+    const fingerprintKey = "hajjicare_checkout_fingerprint";
+    const fingerprint = JSON.stringify(
+      items.map((item) => ({ productId: item.productId, quantity: item.quantity, expectedPrice: item.price }))
+        .sort((a, b) => a.productId.localeCompare(b.productId)),
+    );
+
+    try {
+      const savedToken = window.sessionStorage.getItem(storageKey);
+      const savedFingerprint = window.sessionStorage.getItem(fingerprintKey);
+      if (savedToken && savedFingerprint === fingerprint) {
+        setCheckoutToken(savedToken);
+        return;
+      }
+
+      const token = window.crypto?.randomUUID?.() || (
+        Date.now().toString(16) + "-" + Math.random().toString(16).slice(2) + "-" + Math.random().toString(16).slice(2)
+      );
+      window.sessionStorage.setItem(storageKey, token);
+      window.sessionStorage.setItem(fingerprintKey, fingerprint);
+      setCheckoutToken(token);
+    } catch {
+      setCheckoutToken(window.crypto?.randomUUID?.() || "");
+    }
+  }, [ready, items, orderState.success]);
+
+  useEffect(() => {
+    if (orderState.success) {
+      clearCart();
+      try {
+        window.sessionStorage.removeItem("hajjicare_checkout_token");
+        window.sessionStorage.removeItem("hajjicare_checkout_fingerprint");
+      } catch {
+        // Storage may be unavailable in private browsing contexts.
+      }
+    }
+  }, [orderState.success, clearCart]);
 
   function updateAddress(setter, field, value) {
     setter((current) => ({ ...current, [field]: value }));
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    setNotice(
-      "Your checkout details are ready. Order placement and payment processing will be enabled when the order service and payment gateway are connected.",
-    );
-  }
 
   if (!ready) {
     return (
@@ -259,6 +292,18 @@ export default function CheckoutForm() {
           <div className="h-8 w-48 rounded-md bg-store-background" />
           <div className="h-56 rounded-md bg-store-background" />
         </div>
+      </main>
+    );
+  }
+
+  if (orderState.success) {
+    return (
+      <main className="store-container flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
+        <span className="inline-flex size-16 items-center justify-center rounded-full bg-store-background text-store-primary"><PackageCheck size={28} /></span>
+        <h1 className="mt-5 text-xl font-semibold text-store-foreground">Order placed successfully</h1>
+        <p className="mt-2 text-sm text-store-muted">Your order number is <strong className="text-store-foreground">{orderState.orderNumber}</strong>.</p>
+        <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">We will contact you to confirm delivery details and the shipping charge.</p>
+        <Link href="/shop" className="mt-5 inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">Continue shopping</Link>
       </main>
     );
   }
@@ -314,9 +359,15 @@ export default function CheckoutForm() {
       </div>
 
       <form
-        onSubmit={handleSubmit}
+        action={formAction}
         className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]"
       >
+        <input type="hidden" name="cartItems" value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity })))} />
+        <input type="hidden" name="shippingAddress" value={JSON.stringify(shipping)} />
+        <input type="hidden" name="billingAddress" value={JSON.stringify(sameAsShipping ? shipping : billing)} />
+        <input type="hidden" name="paymentMethod" value={payment} />
+        <input type="hidden" name="notes" value={notes} />
+        <input type="hidden" name="checkoutToken" value={checkoutToken} />
         <div className="min-w-0 space-y-5">
           <section className="rounded-md border border-store-border bg-white">
             <div className="flex items-center justify-between border-b border-store-border-muted px-4 py-4 sm:px-5">
@@ -403,7 +454,7 @@ export default function CheckoutForm() {
               <input
                 type="checkbox"
                 checked={sameAsShipping}
-                onChange={(event) => setSameAsShipping(event.target.checked)}
+                onChange={(event) => { setSameAsShipping(event.target.checked); if (!event.target.checked) setBillingOpen(true); }}
                 className="mt-0.5 size-4 cursor-pointer accent-store-primary"
               />
               Billing address is the same as shipping address
@@ -441,9 +492,10 @@ export default function CheckoutForm() {
                   <input
                     type="checkbox"
                     checked={sameAsShipping}
-                    onChange={(event) =>
-                      setSameAsShipping(event.target.checked)
-                    }
+                    onChange={(event) => {
+                      setSameAsShipping(event.target.checked);
+                      if (!event.target.checked) setBillingOpen(true);
+                    }}
                     className="size-4 cursor-pointer accent-store-primary"
                   />
                   Same as shipping address
@@ -515,6 +567,7 @@ export default function CheckoutForm() {
                 <Truck size={17} className="shrink-0 text-store-primary" />
               </label>
             
+              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}>
                 <input
                   type="radio"
                   name="payment"
@@ -524,27 +577,16 @@ export default function CheckoutForm() {
                   className="mt-0.5 size-4 cursor-pointer accent-store-primary"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold text-store-foreground">
-                    Online payment
-                  </span>
-                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">
-                    bKash, Nagad and cards via secure gateway.
-                  </span>
+                  <span className="block text-xs font-semibold text-store-foreground">Online payment</span>
+                  <span className="mt-1 block text-[11px] leading-4 text-store-muted">bKash, Nagad and cards via secure gateway.</span>
                   <span className="mt-2 flex flex-wrap gap-1.5">
-                    <span className="rounded-sm bg-[#E2136E]/10 px-2 py-1 text-[10px] font-bold text-[#C2185B]">
-                      bKash
-                    </span>
-                    <span className="rounded-sm bg-[#F58220]/10 px-2 py-1 text-[10px] font-bold text-[#C66A13]">
-                      Nagad
-                    </span>
-                    <span className="rounded-sm bg-store-background px-2 py-1 text-[10px] font-semibold text-store-text-secondary">
-                      Cards
-                    </span>
+                    <span className="rounded-sm bg-[#E2136E]/10 px-2 py-1 text-[10px] font-bold text-[#C2185B]">bKash</span>
+                    <span className="rounded-sm bg-[#F58220]/10 px-2 py-1 text-[10px] font-bold text-[#C66A13]">Nagad</span>
+                    <span className="rounded-sm bg-store-background px-2 py-1 text-[10px] font-semibold text-store-text-secondary">Cards</span>
                   </span>
                 </span>
                 <CreditCard size={17} className="shrink-0 text-store-muted" />
-              </div>
-           
+              </label>           
             {payment === "online" ? (
               <p className="mt-3 rounded-md bg-store-background p-3 text-[11px] leading-5 text-store-muted">
                 Online payment gateway setup is required before this option can
@@ -587,22 +629,19 @@ export default function CheckoutForm() {
             </div>
             <button
               type="submit"
-              disabled={payment === "online"}
+              disabled={payment !== "cod" || pending || !checkoutToken}
               className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Place order <span aria-hidden="true">→</span>
+              {pending ? "Placing order..." : "Place order"} <span aria-hidden="true">→</span>
             </button>
             {payment === "online" ? (
               <p className="mt-2 text-center text-[10px] text-store-muted">
                 Online checkout is not active yet.
               </p>
             ) : null}
-            {notice ? (
-              <p
-                role="status"
-                className="mt-3 rounded-md border border-store-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary"
-              >
-                {notice}
+            {orderState.message ? (
+              <p role="alert" className="mt-3 rounded-md border border-store-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary">
+                {orderState.message}
               </p>
             ) : null}
             <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-store-muted">
