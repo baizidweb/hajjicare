@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { saveCategoryAction } from "@/actions/category-actions";
-import SlugField from "@/components/admin/shared/SlugField";
+import SlugField from "@/components/shared/SlugField";
 
 const initialActionState = { success: false, message: "" };
 

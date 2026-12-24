@@ -4,8 +4,8 @@ import { useActionState, useEffect, useState } from "react";
 import { AlertCircle, Check, Image as ImageIcon, LoaderCircle, Tag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { saveBrandAction } from "@/actions/brand-actions";
-import AdminFormModal from "@/components/admin/shared/AdminFormModal";
-import SlugField from "@/components/admin/shared/SlugField";
+import AdminFormModal from "@/components/shared/AdminFormModal";
+import SlugField from "@/components/shared/SlugField";
 
 const initialState = { success: false, message: "" };
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, Check, ChevronDown, Image as ImageIcon, LoaderCircle, Package, Star } from "lucide-react";
 import { saveProductAction } from "@/actions/product-actions";
-import SlugField from "@/components/admin/shared/SlugField";
+import SlugField from "@/components/shared/SlugField";
 
 const initialState = { success: false, message: "" };
 
