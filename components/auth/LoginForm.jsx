@@ -6,7 +6,7 @@ import { loginAction } from "@/actions/auth/auth-actions";
 
 const initialState = { success: false, errors: {}, values: {} };
 
-export default function LoginForm({ redirectTo = "/account/profile", authError = "" }) {
+export default function LoginForm({ redirectTo = "/account/profile", authError = "", notice = "" }) {
   const [state, action, pending] = useActionState(loginAction, initialState);
   const googleMessage = authError === "google_not_configured"
     ? "Google sign-in is not configured yet."
@@ -18,15 +18,19 @@ export default function LoginForm({ redirectTo = "/account/profile", authError =
 
   return (
     <form action={action} className="space-y-4">
-      <input type="hidden" name="redirect" value={redirectTo} />
+      {notice && <p role="status" className="rounded-lg bg-store-background px-3 py-2 text-sm text-store-foreground">{notice}</p>}
       {(state.message || googleMessage) && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{state.message || googleMessage}</p>}
+      {state.showResend && <Link href="/verify-email" className="block text-sm font-semibold text-store-primary hover:underline">Resend verification email</Link>}
       <div>
         <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-store-foreground">Email address</label>
         <input id="login-email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email || ""} className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
         {state.errors?.email && <p className="mt-1 text-xs text-red-600">{state.errors.email}</p>}
       </div>
       <div>
-        <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-store-foreground">Password</label>
+        <div className="mb-1.5 flex items-center justify-between gap-3">
+          <label htmlFor="login-password" className="block text-sm font-medium text-store-foreground">Password</label>
+          <Link href="/forgot-password" className="text-xs font-semibold text-store-primary hover:underline">Forgot password?</Link>
+        </div>
         <input id="login-password" name="password" type="password" autoComplete="current-password" required className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
         {state.errors?.password && <p className="mt-1 text-xs text-red-600">{state.errors.password}</p>}
       </div>
