@@ -2,10 +2,14 @@ import Header from "@/components/store/Header";
 import Footer from "@/components/store/Footer";
 import { CartProvider } from "@/components/store/cart/CartProvider";
 import { getActiveCategories } from "@/services/category/category-service";
-
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 
 export default async function StoreLayout({ children }) {
-  const records = await getActiveCategories();
+  const [records, currentUser] = await Promise.all([
+    getActiveCategories(),
+    getCurrentUser(),
+  ]);
+
   const categories = records.map((category) => ({
     _id: category._id.toString(),
     name: category.name,
@@ -15,7 +19,7 @@ export default async function StoreLayout({ children }) {
 
   return (
     <CartProvider>
-      <Header categories={categories} />
+      <Header categories={categories} currentUser={currentUser ? { name: currentUser.name, email: currentUser.email } : null} />
       <main>{children}</main>
       <Footer />
     </CartProvider>

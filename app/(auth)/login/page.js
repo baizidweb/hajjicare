@@ -1,10 +1,21 @@
+import LoginForm from "@/components/auth/LoginForm";
+
 export const metadata = { title: "Sign in | HajjiCare" };
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }) {
+  const params = await searchParams;
+  const redirectTo = typeof params?.redirect === "string" ? params.redirect : "/account/profile";
+  const authError = typeof params?.error === "string" ? params.error : "";
+
   return (
-    <main className="store-container min-h-[50vh] py-12">
-      <h1 className="text-2xl font-semibold tracking-tight text-store-foreground">Sign in</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-store-muted">Sign in to your HajjiCare account.</p>
+    <main className="store-container flex min-h-[65vh] items-center justify-center py-12">
+      <section className="w-full max-w-md rounded-lg border border-store-border bg-white p-6 sm:p-8">
+        <div className="mb-6 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-store-foreground">Welcome back</h1>
+          <p className="mt-2 text-sm text-store-muted">Sign in to your HajjiCare account.</p>
+        </div>
+        <LoginForm redirectTo={redirectTo} authError={authError} />
+      </section>
     </main>
   );
 }
