@@ -6,11 +6,6 @@ export default async function LoginPage({ searchParams }) {
   const params = await searchParams;
   const redirectTo = typeof params?.redirect === "string" ? params.redirect : "/account/profile";
   const authError = typeof params?.error === "string" ? params.error : "";
-  const notice = params?.verified === "1"
-    ? "Your email has been verified. You can now sign in."
-    : params?.password_reset === "1"
-      ? "Your password has been updated. Sign in with your new password."
-      : "";
 
   return (
     <main className="store-container flex min-h-[65vh] items-center justify-center py-12">
@@ -19,7 +14,7 @@ export default async function LoginPage({ searchParams }) {
           <h1 className="text-2xl font-semibold tracking-tight text-store-foreground">Welcome back</h1>
           <p className="mt-2 text-sm text-store-muted">Sign in to your HajjiCare account.</p>
         </div>
-        <LoginForm redirectTo={redirectTo} authError={authError} notice={notice} />
+        <LoginForm redirectTo={redirectTo} authError={authError} />
       </section>
     </main>
   );
