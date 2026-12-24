@@ -10,7 +10,9 @@ export async function placeOrderAction(_previousState, formData) {
       try {
         return JSON.parse(String(formData.get(name) || "null"));
       } catch {
-        throw new Error("Checkout information is invalid. Refresh the page and try again.");
+        throw new Error(
+          "Checkout information is invalid. Refresh the page and try again.",
+        );
       }
     };
 

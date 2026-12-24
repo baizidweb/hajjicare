@@ -42,9 +42,17 @@ export async function saveCategoryAction(_previousState, formData) {
     }
 
     refreshCategoryViews();
-    return { success: true, message: categoryId ? "Category updated successfully." : "Category created successfully." };
+    return {
+      success: true,
+      message: categoryId
+        ? "Category updated successfully."
+        : "Category created successfully.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to save this category." };
+    return {
+      success: false,
+      message: error.message || "Unable to save this category.",
+    };
   }
 }
 
@@ -55,7 +63,10 @@ export async function deleteCategoryAction(_previousState, formData) {
     refreshCategoryViews();
     return { success: true, message: "Category deleted successfully." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to delete this category." };
+    return {
+      success: false,
+      message: error.message || "Unable to delete this category.",
+    };
   }
 }
 
@@ -66,8 +77,16 @@ export async function toggleCategoryStatusAction(_previousState, formData) {
     const isActive = formData.get("isActive") === "true";
     await setCategoryStatus(categoryId, isActive);
     refreshCategoryViews();
-    return { success: true, message: isActive ? "Category is now active." : "Category has been deactivated." };
+    return {
+      success: true,
+      message: isActive
+        ? "Category is now active."
+        : "Category has been deactivated.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to update category status." };
+    return {
+      success: false,
+      message: error.message || "Unable to update category status.",
+    };
   }
 }
