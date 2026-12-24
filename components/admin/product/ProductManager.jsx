@@ -234,9 +234,7 @@ function ProductActions({ product }) {
         onSubmit={(event) => {
           if (
             !window.confirm(
-              'Permanently delete "' +
-                product.name +
-                '"? Products with order or review history cannot be deleted; archive them instead.',
+              'Move "' + product.name + '" to trash? You can restore it later.',
             )
           )
             event.preventDefault();
@@ -246,7 +244,7 @@ function ProductActions({ product }) {
         <button
           type="submit"
           disabled={deleting}
-          aria-label={"Delete " + product.name}
+          aria-label={"Move " + product.name + " to trash"}
           className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {deleting ? (
@@ -310,7 +308,7 @@ export default function ProductManager({
         >
           <div>
             <h2 className="text-sm font-semibold text-store-foreground">
-              All products
+              {status === "trash" ? "Trash" : "All products"}
             </h2>
             <p className="mt-0.5 text-[10px] text-store-muted">
               Showing {items.length} of {pagination?.total || 0} products
