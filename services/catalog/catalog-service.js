@@ -17,7 +17,7 @@ export async function getCatalogFilters() {
   const [categories, brands, priceStats] = await Promise.all([
     Category.find({ isActive: true }).select("name slug parent").sort({ sortOrder: 1, name: 1 }).lean(),
     Brand.find({ isActive: true }).select("name slug").sort({ name: 1 }).lean(),
-    Product.aggregate([{ $match: { status: "active" } }, { $group: { _id: null, maxPrice: { $max: "$price" } } }]),
+    Product.aggregate([{ $match: { status: "active", deletedAt: null } }, { $group: { _id: null, maxPrice: { $max: "$price" } } }]),
   ]);
   return {
     categories: categories.map((item) => ({ name: item.name, slug: item.slug, parent: item.parent ? String(item.parent) : null })),
@@ -29,7 +29,7 @@ export async function getCatalogFilters() {
 export async function getCatalogListing(options = {}) {
   await connectDB();
   const { page, limit, skip } = getPagination({ page: options.page, limit: options.limit || 24, maxLimit: 48 });
-  const filter = { status: "active" };
+  const filter = { status: "active", deletedAt: null };
 
   const categorySlugs = (Array.isArray(options.category) ? options.category : options.category ? [options.category] : []).slice(0, 20);
   if (categorySlugs.length) {
