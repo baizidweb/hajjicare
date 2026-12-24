@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { createBrand, deleteBrand, setBrandStatus, updateBrand } from "@/services/catalog/brand-service";
+import { createBrand, deleteBrand, setBrandStatus, updateBrand } from "@/services/brand/brand-service";
 
 function readBrandForm(formData) {
   return {

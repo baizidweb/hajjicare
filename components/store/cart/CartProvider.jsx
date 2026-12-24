@@ -46,6 +46,8 @@ export function CartProvider({ children }) {
     setItems((current) => current.filter((item) => item.productId !== productId));
   }, []);
 
+  const clearCart = useCallback(() => setItems([]), []);
+
   const openCart = useCallback(() => setIsCartOpen(true), []);
   const closeCart = useCallback(() => setIsCartOpen(false), []);
 
@@ -60,7 +62,8 @@ export function CartProvider({ children }) {
     addItem,
     updateQuantity,
     removeItem,
-  }), [items, isCartOpen, openCart, closeCart, addItem, updateQuantity, removeItem]);
+    clearCart,
+  }), [items, isCartOpen, openCart, closeCart, addItem, updateQuantity, removeItem, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

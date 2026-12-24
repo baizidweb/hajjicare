@@ -73,3 +73,8 @@ export async function deleteBrand(brandId) {
   if (productCount) throw new Error("This brand is assigned to products. Reassign those products first.");
   await Brand.deleteOne({ _id: brandId });
 }
+
+export async function getBrandBySlug(slug) {
+  await connectDB();
+  return Brand.findOne({ slug, isActive: true }).select("name slug description logo").lean();
+}

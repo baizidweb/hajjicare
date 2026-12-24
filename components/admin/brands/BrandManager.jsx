@@ -182,16 +182,16 @@ export default function BrandManager({ brands }) {
 
         {pageBrands.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
+            <table aria-label="Brand list" className="w-full min-w-[800px] table-auto border-separate border-spacing-0 text-left">
               <thead className="bg-store-surface-muted">
                 <tr className="text-[10px] font-semibold uppercase tracking-wider text-store-muted">
-                  <th className="px-4 py-3">Brand</th><th className="px-3 py-3 text-right">Products</th><th className="px-3 py-3">Status</th><th className="w-[150px] px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3 whitespace-nowrap">Brand</th><th className="px-3 py-3 text-right whitespace-nowrap">Products</th><th className="px-3 py-3 whitespace-nowrap">Status</th><th className="w-[150px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
                 {pageBrands.map((brand) => (
-                  <tr key={brand._id} className="transition-colors hover:bg-store-surface-muted/70">
-                    <td className="px-4 py-2.5">
+                  <tr key={brand._id} className="transition-colors hover:bg-store-surface-muted/70 [&>td]:border-b [&>td]:border-store-border-muted last:[&>td]:border-b-0">
+                    <td className="px-4 py-3 align-middle">
                       <div className="flex items-center gap-2.5">
                         <BrandLogo logo={brand.logo} name={brand.name} />
                         <div className="min-w-0">
@@ -200,9 +200,9 @@ export default function BrandManager({ brands }) {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right text-xs font-medium tabular-nums text-store-text-secondary">{(brand.productCount || 0).toLocaleString()}</td>
-                    <td className="px-3 py-2.5"><StatusBadge active={brand.isActive} /></td>
-                    <td className="px-4 py-2.5"><BrandActions brand={brand} onEdit={openEdit} /></td>
+                    <td className="px-3 py-3 align-middle text-right text-xs font-medium tabular-nums text-store-text-secondary">{(brand.productCount || 0).toLocaleString()}</td>
+                    <td className="px-3 py-3 align-middle"><StatusBadge active={brand.isActive} /></td>
+                    <td className="px-4 py-3 align-middle"><BrandActions brand={brand} onEdit={openEdit} /></td>
                   </tr>
                 ))}
               </tbody>

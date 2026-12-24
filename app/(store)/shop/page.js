@@ -5,9 +5,9 @@ import Toolbar from "@/components/store/shared/Toolbar";
 import ProductGrid from "@/components/store/shared/ProductGrid";
 import Pagination from "@/components/store/shared/Pagination";
 import {
-  getCatalogFilters,
-  getCatalogListing,
-} from "@/services/catalog/catalog-service";
+  getProductFilters,
+  getProductListing,
+} from "@/services/product/product-listing-service";
 
 export const metadata = {
   title: "Shop Hajj, Umrah & Islamic Essentials | HajjiCare",
@@ -19,8 +19,8 @@ export const metadata = {
 export default async function ShopPage({ searchParams }) {
   const params = await searchParams;
   const [filters, listing] = await Promise.all([
-    getCatalogFilters(),
-    getCatalogListing(params || {}),
+    getProductFilters(),
+    getProductListing(params || {}),
   ]);
 
   return (

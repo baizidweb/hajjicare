@@ -111,8 +111,9 @@ export default function ProductForm({ product = null, categories = [], brands = 
                 <input id="product-sku" name="sku" maxLength={64} defaultValue={product?.sku || ""} placeholder="e.g. HC-IHR-001" className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm uppercase text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
               </div>
               <div>
-                <FieldLabel htmlFor="product-stock">Available stock <span className="text-rose-500">*</span></FieldLabel>
-                <input id="product-stock" name="stock" type="number" min="0" max="10000000" step="1" required defaultValue={product?.stock ?? 0} className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                <FieldLabel htmlFor="product-stock">{product ? "On-hand stock" : "Initial stock"} <span className="text-rose-500">*</span></FieldLabel>
+                <input id="product-stock" name="stock" type="number" min="0" max="10000000" step="1" required readOnly={Boolean(product)} defaultValue={product?.stock ?? 0} className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none read-only:bg-store-surface-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+                {product && <p className="mt-1 text-[10px] text-store-muted">For stock changes, use Inventory so each adjustment is recorded in the movement history.</p>}
               </div>
               <div>
                 <FieldLabel htmlFor="product-low-stock">Low-stock alert threshold</FieldLabel>
