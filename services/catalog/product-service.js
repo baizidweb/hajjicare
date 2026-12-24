@@ -7,7 +7,7 @@ import { getPagination } from "@/lib/utils/pagination";
 export async function getActiveProducts(options = {}) {
   await connectDB();
   const { page, limit, skip } = getPagination(options);
-  const filter = { status: "active" };
+  const filter = { status: "active", deletedAt: null };
 
   const [items, total] = await Promise.all([
     Product.find(filter).select("-__v").sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
@@ -23,7 +23,7 @@ export async function getActiveProducts(options = {}) {
 export async function getFeaturedProducts(limit = 8) {
   await connectDB();
   const safeLimit = Math.min(Math.max(Number(limit) || 8, 1), 24);
-  return Product.find({ status: "active", isFeatured: true })
+  return Product.find({ status: "active", deletedAt: null, isFeatured: true })
     .select("name slug price compareAtPrice images stock")
     .sort({ createdAt: -1 })
     .limit(safeLimit)
@@ -33,7 +33,7 @@ export async function getFeaturedProducts(limit = 8) {
 export async function getProductBySlug(slug) {
   await connectDB();
 
-  const product = await Product.findOne({ slug, status: "active" })
+  const product = await Product.findOne({ slug, status: "active", deletedAt: null })
     .populate("category", "name slug")
     .lean();
 
@@ -85,6 +85,7 @@ export async function getRelatedProducts(productId, categoryId, limit = 4) {
     _id: { $ne: productId },
     category: categoryId,
     status: "active",
+    deletedAt: null,
   })
     .select("name slug price compareAtPrice images stock")
     .sort({ isFeatured: -1, createdAt: -1 })
@@ -103,6 +104,7 @@ export async function getProductSearchSuggestions(query, limit = 6) {
 
   return Product.find({
     status: "active",
+    deletedAt: null,
     name: { $regex: escapedQuery, $options: "i" },
   })
     .select("name slug")
