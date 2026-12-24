@@ -90,7 +90,7 @@ export default function AdminShell({ children }) {
           onToggle={handleSidebarToggle}
         />
 
-        <main className="min-h-[calc(100vh-72px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <main className="admin-content min-h-[calc(100vh-72px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
           <Breadcrumb navigation={navigation} />
           {children}
         </main>
