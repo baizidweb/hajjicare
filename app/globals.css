@@ -164,6 +164,64 @@ select {
   opacity: 0.8;
 }
 
+/*
+ * Admin typography scale
+ * Scoped to the admin content area so storefront typography stays unchanged.
+ */
+.admin-content .text-xs {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.admin-content .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.admin-content .text-base {
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.admin-content .text-lg {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.admin-content .text-xl {
+  font-size: 1.5625rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.admin-content .text-2xl {
+  font-size: 1.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.admin-content .text-3xl {
+  font-size: 2.4375rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.admin-content .text-4xl {
+  font-size: 3.0625rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Bengali and Arabic need natural script spacing. */
+.admin-content :lang(bn),
+.admin-content :lang(ar) {
+  letter-spacing: 0;
+}
+
 /* Shared storefront container */
 @utility store-container {
   width: 100%;
