@@ -23,7 +23,11 @@ export async function getAdminInventoryData() {
   ]);
 
   const inventory = products.map((product) => {
-    const onHand = Number(typeof product.stock === "object" && product.stock !== null ? product.stock.quantity || 0 : product.stock || 0);
+    const onHand = Number(
+      typeof product.stock === "object" && product.stock !== null
+        ? product.stock.quantity || 0
+        : product.stock || 0,
+    );
     const reserved = Number(product.reservedStock || 0);
     return {
       _id: String(product._id),
@@ -58,9 +62,16 @@ export async function getAdminInventoryData() {
     transactions: movements,
     stats: {
       products: inventory.length,
-      lowStock: inventory.filter((item) => item.availableStock > 0 && item.availableStock <= item.lowStockThreshold).length,
+      lowStock: inventory.filter(
+        (item) =>
+          item.availableStock > 0 &&
+          item.availableStock <= item.lowStockThreshold,
+      ).length,
       outOfStock: inventory.filter((item) => item.availableStock === 0).length,
-      reservedUnits: inventory.reduce((total, item) => total + item.reservedStock, 0),
+      reservedUnits: inventory.reduce(
+        (total, item) => total + item.reservedStock,
+        0,
+      ),
     },
   };
 }

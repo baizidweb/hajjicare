@@ -1,8 +1,20 @@
 const ROLE_PERMISSIONS = {
-  user: ["store:read", "cart:manage", "order:create", "order:read:own", "review:create"],
+  user: [
+    "store:read",
+    "cart:manage",
+    "order:create",
+    "order:read:own",
+    "review:create",
+  ],
   delivery: ["order:read:assigned", "order:update:delivery"],
   staff: ["order:read", "order:update", "customer:read"],
-  manager: ["order:manage", "product:manage", "inventory:manage", "customer:read", "report:read"],
+  manager: [
+    "order:manage",
+    "product:manage",
+    "inventory:manage",
+    "customer:read",
+    "report:read",
+  ],
   admin: ["*"],
 };
 

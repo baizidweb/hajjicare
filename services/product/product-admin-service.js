@@ -8,9 +8,9 @@ import Brand from "@/models/Brand";
 import Order from "@/models/Order";
 import Review from "@/models/Review";
 import InventoryTransaction from "@/models/InventoryTransaction";
-import { createSlug } from "@/lib/utils/slug";
+import { createSlug } from "@/utils/slug";
 import { validateObjectId } from "@/lib/validation/common";
-import { getPagination } from "@/lib/utils/pagination";
+import { getPagination } from "@/utils/pagination";
 import { requireAdmin } from "@/lib/auth/require-admin";
 
 const PRODUCT_STATUSES = ["draft", "active", "archived"];

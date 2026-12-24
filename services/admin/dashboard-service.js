@@ -6,7 +6,13 @@ import Order from "@/models/Order";
 export async function getAdminDashboardStats() {
   await connectDB();
 
-  const [categoryCount, activeCategoryCount, productCount, activeProductCount, orderCount] = await Promise.all([
+  const [
+    categoryCount,
+    activeCategoryCount,
+    productCount,
+    activeProductCount,
+    orderCount,
+  ] = await Promise.all([
     Category.countDocuments(),
     Category.countDocuments({ isActive: true }),
     Product.countDocuments(),
