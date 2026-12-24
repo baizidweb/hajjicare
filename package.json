@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "migrate:inventory": "node scripts/migrate-inventory.mjs"
   },
   "dependencies": {
     "lucide-react": "latest",

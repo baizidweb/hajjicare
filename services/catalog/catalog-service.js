@@ -62,12 +62,17 @@ export async function getCatalogListing(options = {}) {
 
   const sort = SORTS[options.sort] || SORTS.featured;
   const [products, total] = await Promise.all([
-    Product.find(filter).select("name slug price compareAtPrice images stock brand category createdAt isFeatured").sort(sort).skip(skip).limit(limit).lean(),
+    Product.find(filter).select("name slug price compareAtPrice images stock reservedStock brand category createdAt isFeatured").sort(sort).skip(skip).limit(limit).lean(),
     Product.countDocuments(filter),
   ]);
 
   return {
-    products: products.map((item) => ({ ...item, _id: String(item._id), brand: item.brand ? String(item.brand) : null, category: item.category ? String(item.category) : null })),
+    products: products.map((item) => {
+      const onHand = typeof item.stock === "object" && item.stock !== null ? Number(item.stock.quantity || 0) : Number(item.stock || 0);
+      const available = Math.max(0, onHand - Number(item.reservedStock || 0));
+      const { reservedStock, ...publicProduct } = item;
+      return { ...publicProduct, stock: available, _id: String(item._id), brand: item.brand ? String(item.brand) : null, category: item.category ? String(item.category) : null };
+    }),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
   };
 }

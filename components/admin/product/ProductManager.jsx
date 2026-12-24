@@ -422,19 +422,22 @@ export default function ProductManager({
                       <span
                         className={
                           "text-xs font-semibold tabular-nums " +
-                          (product.stock === 0
+                          (product.availableStock === 0
                             ? "text-rose-600"
-                            : product.stock <= (product.lowStockThreshold ?? 5)
+                            : product.availableStock <= (product.lowStockThreshold ?? 5)
                               ? "text-amber-600"
                               : "text-store-text-secondary")
                         }
                       >
-                        {Number(product.stock || 0).toLocaleString()}
+                        {Number(product.availableStock ?? product.stock ?? 0).toLocaleString()}
                       </span>
                       <p className="mt-0.5 text-[10px] text-store-muted">
-                        {product.stock === 0
+                        {product.stock} on hand · {product.reservedStock || 0} reserved
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-store-muted">
+                        {product.availableStock === 0
                           ? "Out of stock"
-                          : product.stock <= (product.lowStockThreshold ?? 5)
+                          : product.availableStock <= (product.lowStockThreshold ?? 5)
                             ? "Low stock"
                             : "In stock"}
                       </p>

@@ -4,6 +4,14 @@ import Brand from "@/models/Brand";
 import Review from "@/models/Review";
 import { getPagination } from "@/lib/utils/pagination";
 
+function withAvailableStock(product) {
+  const storedStock = product.stock;
+  const onHand = typeof storedStock === "object" && storedStock !== null ? Number(storedStock.quantity || 0) : Number(storedStock || 0);
+  const reserved = Number(product.reservedStock || 0);
+  const { reservedStock, ...publicProduct } = product;
+  return { ...publicProduct, stock: Math.max(0, onHand - reserved) };
+}
+
 export async function getActiveProducts(options = {}) {
   await connectDB();
   const { page, limit, skip } = getPagination(options);
@@ -15,7 +23,7 @@ export async function getActiveProducts(options = {}) {
   ]);
 
   return {
-    items,
+    items: items.map(withAvailableStock),
     pagination: { page, limit, total, pages: Math.ceil(total / limit) },
   };
 }
@@ -24,10 +32,11 @@ export async function getFeaturedProducts(limit = 8) {
   await connectDB();
   const safeLimit = Math.min(Math.max(Number(limit) || 8, 1), 24);
   return Product.find({ status: "active", deletedAt: null, isFeatured: true })
-    .select("name slug price compareAtPrice images stock")
+    .select("name slug price compareAtPrice images stock reservedStock")
     .sort({ createdAt: -1 })
     .limit(safeLimit)
-    .lean();
+    .lean()
+    .then((items) => items.map(withAvailableStock));
 }
 
 export async function getProductBySlug(slug) {
@@ -40,9 +49,12 @@ export async function getProductBySlug(slug) {
   if (!product) return null;
 
   const storedStock = product.stock;
-  product.stock = typeof storedStock === "object" && storedStock !== null
+  const onHandStock = typeof storedStock === "object" && storedStock !== null
     ? Number(storedStock.quantity || 0)
     : Number(storedStock || 0);
+  const reservedStock = Number(product.reservedStock || 0);
+  product.stock = Math.max(0, onHandStock - reservedStock);
+  delete product.reservedStock;
   product.lowStockThreshold = Number(
     product.lowStockThreshold ?? (typeof storedStock === "object" && storedStock !== null ? storedStock.lowStockThreshold : 5),
   );
@@ -87,10 +99,11 @@ export async function getRelatedProducts(productId, categoryId, limit = 4) {
     status: "active",
     deletedAt: null,
   })
-    .select("name slug price compareAtPrice images stock")
+    .select("name slug price compareAtPrice images stock reservedStock")
     .sort({ isFeatured: -1, createdAt: -1 })
     .limit(safeLimit)
-    .lean();
+    .lean()
+    .then((items) => items.map(withAvailableStock));
 }
 
 export async function getProductSearchSuggestions(query, limit = 6) {
