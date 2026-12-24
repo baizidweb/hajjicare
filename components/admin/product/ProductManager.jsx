@@ -29,7 +29,7 @@ function StatSparkline({ color, fill, path }) {
     <svg
       viewBox="0 0 120 38"
       preserveAspectRatio="none"
-      className="h-10 w-28 shrink-0"
+      className="h-8 w-20 shrink-0"
       aria-hidden="true"
     >
       <path d={path + " L120 38 L0 38 Z"} fill={fill} />
@@ -56,26 +56,26 @@ function StatCard({
   path,
 }) {
   return (
-    <article className="flex min-h-[116px] min-w-0 flex-col justify-between overflow-hidden rounded-md border border-store-border bg-store-surface px-4 py-3.5">
+    <article className="flex min-h-[98px] min-w-0 flex-col justify-between overflow-hidden rounded-md border border-store-border bg-store-surface px-3.5 py-3">
       <div className="flex items-center gap-3">
         <span
           className={
-            "flex size-11 shrink-0 items-center justify-center rounded-full " +
+            "flex size-9 shrink-0 items-center justify-center rounded-full " +
             iconTone
           }
         >
-          <Icon size={19} strokeWidth={2.1} />
+          <Icon size={17} strokeWidth={2.1} />
         </span>
         <div className="min-w-0">
           <p className="truncate text-xs font-medium text-store-text-secondary">
             {label}
           </p>
-          <p className="mt-1 text-[23px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">
+          <p className="mt-1 text-[21px] font-semibold leading-none tracking-tight tabular-nums text-store-foreground">
             {Number(value || 0).toLocaleString()}
           </p>
         </div>
       </div>
-      <div className="mt-2 flex items-end justify-between gap-2">
+      <div className="mt-1.5 flex items-end justify-between gap-2">
         <p className="max-w-[65%] truncate text-[10px] text-store-muted">
           {note}
         </p>
@@ -255,12 +255,9 @@ export default function ProductManager({
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <header className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">
-            Product management
-          </p>
-          <h1 className="mt-1 text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
+          <h1 className="text-xl font-semibold tracking-tight text-store-foreground sm:text-2xl">
             Products
           </h1>
           <p className="mt-1 text-xs leading-5 text-store-muted">
@@ -273,7 +270,7 @@ export default function ProductManager({
         </Link>
       </header>
 
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Product statistics">
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Product statistics">
         <StatCard label="Total Products" value={stats?.total} note="All products" icon={Package} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
         <StatCard label="Active Products" value={stats?.active} note="Visible in the storefront" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
         <StatCard label="Draft Products" value={stats?.drafts} note="Saved but not published" icon={Clock3} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
@@ -284,7 +281,7 @@ export default function ProductManager({
         <form
           method="get"
           action="/admin/products"
-          className="flex flex-col gap-3 border-b border-store-border-muted p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4"
+          className="flex flex-col gap-3 border-b border-store-border-muted px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"
         >
           <div>
             <h2 className="text-sm font-semibold text-store-foreground">
@@ -294,7 +291,7 @@ export default function ProductManager({
               Showing {items.length} of {pagination?.total || 0} products
             </p>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-row">
             <label className="flex h-9 min-w-0 items-center gap-2 rounded-md border border-store-border bg-white px-3 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 sm:w-64">
               <Search size={14} className="shrink-0 text-store-muted" />
               <input
@@ -336,15 +333,15 @@ export default function ProductManager({
 
         {items.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-left">
-              <thead className="bg-store-surface-muted">
-                <tr className="text-[10px] font-semibold uppercase tracking-wider text-store-muted">
-                  <th className="px-4 py-3">Product</th>
-                  <th className="px-3 py-3">Category / Brand</th>
-                  <th className="px-3 py-3 text-right">Price</th>
-                  <th className="px-3 py-3 text-center">Stock</th>
-                  <th className="px-3 py-3">Status</th>
-                  <th className="w-[190px] px-4 py-3 text-right">Actions</th>
+            <table className="w-full min-w-[900px] text-left">
+              <thead className="sticky top-0 bg-store-surface-muted">
+                <tr className="text-[10px] font-semibold uppercase tracking-[0.08em] text-store-muted">
+                  <th scope="col" className="px-4 py-2.5 align-middle">Product</th>
+                  <th scope="col" className="px-3 py-2.5 align-middle">Category / Brand</th>
+                  <th scope="col" className="px-3 py-2.5 text-right align-middle">Price</th>
+                  <th scope="col" className="px-3 py-2.5 text-center align-middle">Stock</th>
+                  <th scope="col" className="px-3 py-2.5 align-middle">Status</th>
+                  <th scope="col" className="w-[180px] px-4 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
@@ -353,7 +350,7 @@ export default function ProductManager({
                     key={product._id}
                     className="transition-colors hover:bg-store-surface-muted/70"
                   >
-                    <td className="px-4 py-2.5">
+                    <td className="px-4 py-2.5 align-middle">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <ProductImage product={product} />
                         <div className="min-w-0">
@@ -379,7 +376,7 @@ export default function ProductManager({
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-2.5 align-middle">
                       <p className="text-xs text-store-text-secondary">
                         {product.categoryName || "Uncategorized"}
                       </p>
@@ -387,7 +384,7 @@ export default function ProductManager({
                         {product.brandName || "No brand"}
                       </p>
                     </td>
-                    <td className="px-3 py-2.5 text-right">
+                    <td className="px-3 py-2.5 text-right align-middle">
                       <p className="text-xs font-semibold tabular-nums text-store-foreground">
                         {formatPrice(product.price)}
                       </p>
@@ -397,7 +394,7 @@ export default function ProductManager({
                         </p>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 text-center">
+                    <td className="px-3 py-2.5 text-center align-middle">
                       <span
                         className={
                           "text-xs font-semibold tabular-nums " +
@@ -418,10 +415,10 @@ export default function ProductManager({
                             : "In stock"}
                       </p>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className="px-3 py-2.5 align-middle">
                       <StatusBadge status={product.status} />
                     </td>
-                    <td className="px-4 py-2.5">
+                    <td className="px-4 py-2.5 align-middle">
                       <ProductActions product={product} />
                     </td>
                   </tr>
