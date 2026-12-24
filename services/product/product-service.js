@@ -2,7 +2,7 @@ import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Brand from "@/models/Brand";
 import Review from "@/models/Review";
-import { getPagination } from "@/lib/utils/pagination";
+import { getPagination } from "@/utils/pagination";
 
 function withAvailableStock(product) {
   const storedStock = product.stock;

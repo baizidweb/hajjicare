@@ -1,7 +1,7 @@
 import connectDB from "@/lib/db";
 import Category from "@/models/Category";
 import Product from "@/models/Product";
-import { createSlug } from "@/lib/utils/slug";
+import { createSlug } from "@/utils/slug";
 import { validateObjectId } from "@/lib/validation/common";
 
 function normalizeCategoryInput(input = {}) {

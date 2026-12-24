@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createSlug } from "@/lib/utils/slug";
+import { createSlug } from "@/utils/slug";
 
 export default function SlugField({
   id,

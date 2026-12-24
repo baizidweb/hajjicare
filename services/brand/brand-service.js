@@ -1,7 +1,7 @@
 import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
 import Product from "@/models/Product";
-import { createSlug } from "@/lib/utils/slug";
+import { createSlug } from "@/utils/slug";
 import { validateObjectId } from "@/lib/validation/common";
 
 function normalizeBrandInput(input = {}) {
