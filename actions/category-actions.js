@@ -7,7 +7,7 @@ import {
   deleteCategory,
   setCategoryStatus,
   updateCategory,
-} from "@/services/catalog/category-service";
+} from "@/services/category/category-service";
 
 function readCategoryForm(formData) {
   return {

@@ -7,8 +7,8 @@ import SidebarFilter from "@/components/store/shared/SidebarFilter";
 import Toolbar from "@/components/store/shared/Toolbar";
 import ProductGrid from "@/components/store/shared/ProductGrid";
 import Pagination from "@/components/store/shared/Pagination";
-import { getCatalogFilters, getCatalogListing } from "@/services/catalog/catalog-service";
-import { getCategoryCollectionBySlug } from "@/services/catalog/category-service";
+import { getProductFilters, getProductListing } from "@/services/product/product-listing-service";
+import { getCategoryCollectionBySlug } from "@/services/category/category-service";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -33,8 +33,8 @@ export default async function CollectionPage({ params, searchParams }) {
       : [];
   const options = { ...(query || {}), category: [slug, ...extraCategories] };
   const [filters, listing] = await Promise.all([
-    getCatalogFilters(),
-    getCatalogListing(options),
+    getProductFilters(),
+    getProductListing(options),
   ]);
   const { category, subcategories } = data;
 

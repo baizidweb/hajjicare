@@ -12,7 +12,7 @@ const SORTS = {
   name: { name: 1 },
 };
 
-export async function getCatalogFilters() {
+export async function getProductFilters() {
   await connectDB();
   const [categories, brands, priceStats] = await Promise.all([
     Category.find({ isActive: true }).select("name slug parent").sort({ sortOrder: 1, name: 1 }).lean(),
@@ -26,7 +26,7 @@ export async function getCatalogFilters() {
   };
 }
 
-export async function getCatalogListing(options = {}) {
+export async function getProductListing(options = {}) {
   await connectDB();
   const { page, limit, skip } = getPagination({ page: options.page, limit: options.limit || 24, maxLimit: 48 });
   const filter = { status: "active", deletedAt: null };
@@ -75,9 +75,4 @@ export async function getCatalogListing(options = {}) {
     }),
     pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
   };
-}
-
-export async function getBrandBySlug(slug) {
-  await connectDB();
-  return Brand.findOne({ slug, isActive: true }).select("name slug description logo").lean();
 }

@@ -3,7 +3,7 @@ import ProductForm from "@/components/admin/product/ProductForm";
 import {
   getAdminProductById,
   getAdminProductFormOptions,
-} from "@/services/catalog/product-admin-service";
+} from "@/services/product/product-admin-service";
 
 export const metadata = { title: "Edit Product | HajjiCare" };
 

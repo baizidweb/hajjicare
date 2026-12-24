@@ -15,8 +15,6 @@ import { requireAdmin } from "@/lib/auth/require-admin";
 
 const PRODUCT_STATUSES = ["draft", "active", "archived"];
 
-const PRODUCT_STATUSES = ["draft", "active", "archived"];
-
 function normalizeProductInput(input = {}) {
   const name = String(input.name ?? "").trim();
   const slug = createSlug(input.slug || name);

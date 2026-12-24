@@ -6,11 +6,8 @@ import SidebarFilter from "@/components/store/shared/SidebarFilter";
 import Toolbar from "@/components/store/shared/Toolbar";
 import ProductGrid from "@/components/store/shared/ProductGrid";
 import Pagination from "@/components/store/shared/Pagination";
-import {
-  getBrandBySlug,
-  getCatalogFilters,
-  getCatalogListing,
-} from "@/services/catalog/catalog-service";
+import { getBrandBySlug } from "@/services/brand/brand-service";
+import { getProductFilters, getProductListing } from "@/services/product/product-listing-service";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -35,8 +32,8 @@ export default async function BrandPage({ params, searchParams }) {
       : [];
   const options = { ...(query || {}), brand: [slug, ...selectedBrands] };
   const [filters, listing] = await Promise.all([
-    getCatalogFilters(),
-    getCatalogListing(options),
+    getProductFilters(),
+    getProductListing(options),
   ]);
 
   return (
