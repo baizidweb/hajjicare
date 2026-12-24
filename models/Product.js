@@ -9,6 +9,7 @@ const productSchema = new mongoose.Schema(
     price: { type: Number, required: true, min: 0 },
     compareAtPrice: { type: Number, min: 0, default: null },
     stock: { type: Number, min: 0, default: 0 },
+    reservedStock: { type: Number, min: 0, default: 0 },
     lowStockThreshold: { type: Number, min: 0, default: 5 },
     category: { type: mongoose.Schema.Types.ObjectId, ref: "Category", index: true },
     brand: { type: mongoose.Schema.Types.ObjectId, ref: "Brand", default: null, index: true },
@@ -26,23 +27,12 @@ const productSchema = new mongoose.Schema(
     isBestSeller: { type: Boolean, default: false, index: true },
     isNewArrival: { type: Boolean, default: false, index: true },
     isFeatured: { type: Boolean, default: false, index: true },
-
-    status: {
-      type: String,
-      enum: ["draft", "active", "archived"],
-      default: "draft",
-      index: true,
-    },
+    status: { type: String, enum: ["draft", "active", "archived"], default: "draft", index: true },
     publishedAt: { type: Date, default: null },
     archivedAt: { type: Date, default: null },
     statusChangedAt: { type: Date, default: Date.now },
     deletedAt: { type: Date, default: null, index: true },
-    deletedFromStatus: {
-      type: String,
-      enum: ["draft", "active", "archived", null],
-      default: null,
-    },
-
+    deletedFromStatus: { type: String, enum: ["draft", "active", "archived", null], default: null },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     publishedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
