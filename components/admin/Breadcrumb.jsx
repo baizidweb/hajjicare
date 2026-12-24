@@ -33,5 +33,5 @@ export default function Breadcrumb({ navigation = [] }) {
     }
   }
 
-  return <SharedBreadcrumb showHome={false} items={items} className="mb-5 min-w-0" />;
+  return <SharedBreadcrumb showHome={false} items={items} className="mb-3 min-w-0" />;
 }
