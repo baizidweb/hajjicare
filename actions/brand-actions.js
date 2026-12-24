@@ -1,7 +1,12 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { createBrand, deleteBrand, setBrandStatus, updateBrand } from "@/services/brand/brand-service";
+import {
+  createBrand,
+  deleteBrand,
+  setBrandStatus,
+  updateBrand,
+} from "@/services/brand/brand-service";
 
 function readBrandForm(formData) {
   return {
@@ -26,9 +31,17 @@ export async function saveBrandAction(_previousState, formData) {
     if (brandId) await updateBrand(brandId, input);
     else await createBrand(input);
     refreshBrandViews();
-    return { success: true, message: brandId ? "Brand updated successfully." : "Brand created successfully." };
+    return {
+      success: true,
+      message: brandId
+        ? "Brand updated successfully."
+        : "Brand created successfully.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to save this brand." };
+    return {
+      success: false,
+      message: error.message || "Unable to save this brand.",
+    };
   }
 }
 
@@ -39,7 +52,10 @@ export async function deleteBrandAction(_previousState, formData) {
     refreshBrandViews();
     return { success: true, message: "Brand deleted successfully." };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to delete this brand." };
+    return {
+      success: false,
+      message: error.message || "Unable to delete this brand.",
+    };
   }
 }
 
@@ -49,8 +65,16 @@ export async function toggleBrandStatusAction(_previousState, formData) {
     const isActive = formData.get("isActive") === "true";
     await setBrandStatus(String(formData.get("brandId") || ""), isActive);
     refreshBrandViews();
-    return { success: true, message: isActive ? "Brand is now active." : "Brand has been deactivated." };
+    return {
+      success: true,
+      message: isActive
+        ? "Brand is now active."
+        : "Brand has been deactivated.",
+    };
   } catch (error) {
-    return { success: false, message: error.message || "Unable to update brand status." };
+    return {
+      success: false,
+      message: error.message || "Unable to update brand status.",
+    };
   }
 }
