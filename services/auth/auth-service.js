@@ -63,6 +63,7 @@ export async function createPasswordUser({ name, email, password }) {
     email: email.trim().toLowerCase(),
     password: passwordHash,
     authProviders: ["password"],
+    emailVerified: true,
     role: "user",
   });
 }
