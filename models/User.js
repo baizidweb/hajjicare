@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, select: false },
     phone: { type: String, trim: true, default: null },
     googleId: { type: String, unique: true, sparse: true, select: false },
-    emailVerified: { type: Boolean, default: false },
+    emailVerified: { type: Boolean, default: true },
     authProviders: {
       type: [String],
       enum: ["password", "google"],
