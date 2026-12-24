@@ -333,24 +333,24 @@ export default function ProductManager({
 
         {items.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left">
-              <thead className="sticky top-0 bg-store-surface-muted">
+            <table aria-label="Product list" className="w-full min-w-[980px] table-auto border-separate border-spacing-0 text-left">
+              <thead className="bg-store-surface-muted">
                 <tr className="text-[10px] font-semibold uppercase tracking-[0.08em] text-store-muted">
-                  <th scope="col" className="px-4 py-2.5 align-middle">Product</th>
-                  <th scope="col" className="px-3 py-2.5 align-middle">Category / Brand</th>
-                  <th scope="col" className="px-3 py-2.5 text-right align-middle">Price</th>
-                  <th scope="col" className="px-3 py-2.5 text-center align-middle">Stock</th>
-                  <th scope="col" className="px-3 py-2.5 align-middle">Status</th>
-                  <th scope="col" className="w-[180px] px-4 py-2.5 text-right">Actions</th>
+                  <th scope="col" className="px-4 py-3 align-middle whitespace-nowrap">Product</th>
+                  <th scope="col" className="px-3 py-3 align-middle whitespace-nowrap">Category / Brand</th>
+                  <th scope="col" className="px-3 py-3 text-right align-middle whitespace-nowrap">Price</th>
+                  <th scope="col" className="px-3 py-3 text-center align-middle whitespace-nowrap">Stock</th>
+                  <th scope="col" className="px-3 py-3 align-middle whitespace-nowrap">Status</th>
+                  <th scope="col" className="w-[180px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-store-border-muted">
                 {items.map((product) => (
                   <tr
                     key={product._id}
-                    className="transition-colors hover:bg-store-surface-muted/70"
+                    className="transition-colors hover:bg-store-surface-muted/70 [&>td]:border-b [&>td]:border-store-border-muted last:[&>td]:border-b-0"
                   >
-                    <td className="px-4 py-2.5 align-middle">
+                    <td className="px-4 py-3 align-middle">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <ProductImage product={product} />
                         <div className="min-w-0">
@@ -376,7 +376,7 @@ export default function ProductManager({
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 align-middle">
+                    <td className="px-3 py-3 align-middle">
                       <p className="text-xs text-store-text-secondary">
                         {product.categoryName || "Uncategorized"}
                       </p>
@@ -384,7 +384,7 @@ export default function ProductManager({
                         {product.brandName || "No brand"}
                       </p>
                     </td>
-                    <td className="px-3 py-2.5 text-right align-middle">
+                    <td className="px-3 py-3 text-right align-middle">
                       <p className="text-xs font-semibold tabular-nums text-store-foreground">
                         {formatPrice(product.price)}
                       </p>
@@ -394,7 +394,7 @@ export default function ProductManager({
                         </p>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 text-center align-middle">
+                    <td className="px-3 py-3 text-center align-middle">
                       <span
                         className={
                           "text-xs font-semibold tabular-nums " +
