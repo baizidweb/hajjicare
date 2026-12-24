@@ -297,9 +297,13 @@ function ActionLink({ item, itemCount = 0 }) {
   );
 }
 
-export default function Header({ categories = [] }) {
+export default function Header({ categories = [], currentUser = null }) {
   const pathname = usePathname();
   const { itemCount, openCart } = useCart();
+  const accountAction = currentUser
+    ? { label: "My Account", href: "/account/profile", icon: UserRound }
+    : headerActions[1];
+  const visibleHeaderActions = [headerActions[0], accountAction, ...headerActions.slice(2)];
   const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState({});
@@ -386,7 +390,7 @@ export default function Header({ categories = [] }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-            {headerActions.map((item) => (
+            {visibleHeaderActions.map((item) => (
               <ActionLink key={item.label} item={item} itemCount={itemCount} />
             ))}
 
@@ -579,7 +583,7 @@ export default function Header({ categories = [] }) {
               <span className="size-1.5 rounded-md bg-store-accent" />
               Quick links
             </p>
-            {[...headerActions, ...moreItems].map((item) => {
+            {[...visibleHeaderActions, ...moreItems].map((item) => {
               const Icon = item.icon;
               return item.label === "Cart" ? (
                 <button

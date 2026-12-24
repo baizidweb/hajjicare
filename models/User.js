@@ -13,6 +13,7 @@ const userSchema = new mongoose.Schema(
       enum: ["password", "google"],
       default: ["password"],
     },
+    sessionVersion: { type: Number, default: 0, select: false },
     role: { type: String, enum: ["user", "staff", "manager", "admin", "delivery"], default: "user", index: true },
     status: { type: String, enum: ["active", "blocked"], default: "active", index: true },
   },
