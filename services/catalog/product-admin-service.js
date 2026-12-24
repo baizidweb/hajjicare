@@ -282,6 +282,9 @@ export async function updateProduct(productId, input, actorId = null) {
   if (!existing) throw new Error("Product not found.");
 
   const data = normalizeProductInput(input);
+  if (existing.status === "archived" && data.status === "active") {
+    throw new Error("Restore this product as a draft first, then review and publish it.");
+  }
   await validateProductRelations(data, data.status === "active");
   await ensureUniqueProductFields(data, productId);
 
