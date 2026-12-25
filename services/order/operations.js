@@ -212,7 +212,7 @@ export async function createCheckoutOrder({
               },
             },
           ],
-          { session },
+          { session, updatePipeline: true },
         );
         if (!result.modifiedCount) {
           const latestProduct = await Product.findById(product._id)
@@ -456,7 +456,7 @@ export async function adjustProductStock(
           },
         },
         [{ $set: { stock: { $add: [stockExpression(), delta] } } }],
-        { session },
+        { session, updatePipeline: true },
       );
       if (!result.modifiedCount)
         throw new Error(
@@ -555,7 +555,7 @@ export async function setOrderStatus(orderId, nextStatus, actorId) {
                 },
               },
             ],
-            { session },
+            { session, updatePipeline: true },
           );
           if (!result.modifiedCount)
             throw new Error(
