@@ -13,7 +13,6 @@ import {
   setCustomerWishlist,
   setDefaultCustomerAddress,
   updateCustomerProfile,
-  trackOrderByPhone,
 } from "@/services/customer/account";
 
 async function getCustomer() {
@@ -99,18 +98,6 @@ export async function updateWishlistAction(_previousState, formData) {
     return { success: true, saved, message: saved ? "Added to your wishlist." : "Removed from your wishlist." };
   } catch (error) {
     return { success: false, message: error.message || "Unable to update your wishlist." };
-  }
-}
-
-export async function trackOrderAction(_previousState, formData) {
-  try {
-    const order = await trackOrderByPhone(
-      formData.get("orderNumber"),
-      formData.get("phone"),
-    );
-    return { success: true, order };
-  } catch (error) {
-    return { success: false, message: error.message || "Unable to find this order." };
   }
 }
 

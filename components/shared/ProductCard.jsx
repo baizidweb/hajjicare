@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import AddToCartButton from "@/components/store/cart/AddToCartButton";
+import WishlistButton from "@/components/store/account/WishlistButton";
 
 function formatPrice(value) {
   return new Intl.NumberFormat("en-BD", {
@@ -11,7 +12,11 @@ function formatPrice(value) {
   }).format(Number(value) || 0);
 }
 
-export default function ProductCard({ product, view = "grid" }) {
+export default function ProductCard({
+  product,
+  view = "grid",
+  showWishlistAction = false,
+}) {
   const image = product.images?.[0];
   const price = Number(product.price) || 0;
   const compareAtPrice = Number(product.compareAtPrice) || 0;
@@ -55,23 +60,30 @@ export default function ProductCard({ product, view = "grid" }) {
   if (view === "list") {
     return (
       <article className="group flex min-w-0 gap-3 rounded-md border border-store-border bg-white p-2.5 transition-colors duration-200 hover:border-store-primary/40 sm:items-center sm:gap-5 sm:p-3.5">
-        <Link
-          href={"/product/" + product.slug}
-          aria-label={"View " + product.name}
-          className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-sm border border-store-border/70 bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 sm:w-36"
-        >
-          {imageContent}
-          {hasDiscount ? (
-            <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
-              -{discount}%
-            </span>
+        <div className="relative w-28 shrink-0 sm:w-36">
+          <Link
+            href={"/product/" + product.slug}
+            aria-label={"View " + product.name}
+            className="relative block aspect-square overflow-hidden rounded-sm border border-store-border/70 bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
+          >
+            {imageContent}
+            {hasDiscount ? (
+              <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
+                -{discount}%
+              </span>
+            ) : null}
+            {outOfStock ? (
+              <span className="absolute inset-x-1 bottom-1 rounded-sm bg-white/95 px-1.5 py-1 text-center text-[9px] font-semibold text-store-danger sm:inset-x-2 sm:bottom-2 sm:text-[10px]">
+                Out of stock
+              </span>
+            ) : null}
+          </Link>
+          {showWishlistAction ? (
+            <div className="absolute right-1.5 top-1.5 z-10">
+              <WishlistButton productId={product._id} isWishlisted />
+            </div>
           ) : null}
-          {outOfStock ? (
-            <span className="absolute inset-x-1 bottom-1 rounded-sm bg-white/95 px-1.5 py-1 text-center text-[9px] font-semibold text-store-danger sm:inset-x-2 sm:bottom-2 sm:text-[10px]">
-              Out of stock
-            </span>
-          ) : null}
-        </Link>
+        </div>
 
         <div className="flex min-w-0 flex-1 flex-col items-start self-stretch py-0.5 sm:justify-center sm:py-1">
           <Link
@@ -113,23 +125,30 @@ export default function ProductCard({ product, view = "grid" }) {
 
   return (
     <article className="group flex min-w-0 flex-col rounded-md border border-store-border bg-white p-2 transition-colors duration-200 hover:border-store-primary/40 sm:p-3">
-      <Link
-        href={"/product/" + product.slug}
-        aria-label={"View " + product.name}
-        className="relative block aspect-square overflow-hidden rounded-sm bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
-      >
-        {imageContent}
-        {hasDiscount ? (
-          <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
-            Save {discount}%
-          </span>
+      <div className="relative">
+        <Link
+          href={"/product/" + product.slug}
+          aria-label={"View " + product.name}
+          className="relative block aspect-square overflow-hidden rounded-sm bg-store-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2"
+        >
+          {imageContent}
+          {hasDiscount ? (
+            <span className="absolute left-2 top-2 rounded-sm bg-store-primary px-2 py-1 text-[10px] font-bold text-white">
+              Save {discount}%
+            </span>
+          ) : null}
+          {outOfStock ? (
+            <span className="absolute bottom-2 left-2 rounded-sm bg-white/95 px-2 py-1 text-[10px] font-semibold text-store-danger">
+              Out of stock
+            </span>
+          ) : null}
+        </Link>
+        {showWishlistAction ? (
+          <div className="absolute right-2 top-2 z-10">
+            <WishlistButton productId={product._id} isWishlisted />
+          </div>
         ) : null}
-        {outOfStock ? (
-          <span className="absolute bottom-2 left-2 rounded-sm bg-white/95 px-2 py-1 text-[10px] font-semibold text-store-danger">
-            Out of stock
-          </span>
-        ) : null}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col pt-3">
         <Link

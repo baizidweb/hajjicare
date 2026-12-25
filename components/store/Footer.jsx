@@ -16,7 +16,6 @@ const footerGroups = [
     links: [
       { label: "Support Center", href: "/page/support-center" },
       { label: "Frequently Asked Questions", href: "/page/faq" },
-      { label: "Track Your Order", href: "/track-order" },
       { label: "My Account", href: "/account" },
     ],
   },

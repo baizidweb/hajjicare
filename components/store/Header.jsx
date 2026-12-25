@@ -11,7 +11,6 @@ import {
   Info,
   ListTree,
   Menu,
-  PackageCheck,
   Phone,
   Search,
   ShoppingBag,
@@ -35,7 +34,6 @@ const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 const headerActions = [
-  { label: "Track Order", href: "/track-order", icon: PackageCheck },
   { label: "Sign in", href: "/login", icon: UserRound },
   { label: "Wishlist", href: "/wishlist", icon: Heart },
   { label: "Cart", icon: ShoppingBag },
@@ -286,7 +284,7 @@ function ActionLink({ item, itemCount = 0 }) {
   return (
     <Action
       {...actionProps}
-      className={`${item.label === "Track Order" || item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
+      className={`${item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
       <span className="relative inline-flex">
         <Icon
@@ -312,11 +310,11 @@ export default function Header({ categories = [], currentUser = null }) {
   const isCustomer = currentUser?.role === "user";
   const accountAction = isCustomer
     ? { label: "My Account", href: "/account", icon: UserRound }
-    : headerActions[1];
+    : headerActions[0];
   const wishlistAction = isCustomer
     ? { label: "Wishlist", href: "/account/wishlist", icon: Heart }
-    : headerActions[2];
-  const visibleHeaderActions = [headerActions[0], accountAction, wishlistAction, headerActions[3]];
+    : headerActions[1];
+  const visibleHeaderActions = [accountAction, wishlistAction, headerActions[2]];
   const accountMoreItems = isCustomer
     ? moreItems.map((item) => item.label === "Wishlists" ? { ...item, href: "/account/wishlist" } : item)
     : moreItems;

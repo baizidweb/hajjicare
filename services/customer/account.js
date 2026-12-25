@@ -51,15 +51,17 @@ export async function getCustomerOverview(userId) {
   const customerId = requireUserId(userId);
   const filter = { customer: customerId };
 
-  const [user, totalOrders, activeOrders, deliveredOrders, reviewCount, recent] =
+  const [user, totalOrders, runningOrders, amountSpent, recent] =
     await Promise.all([
       User.findOne({ _id: customerId, role: "user", status: "active" })
         .select("name email phone addresses wishlist")
         .lean(),
       Order.countDocuments(filter),
       Order.countDocuments({ ...filter, status: { $in: activeOrderStatuses } }),
-      Order.countDocuments({ ...filter, status: "delivered" }),
-      Review.countDocuments({ user: customerId }),
+      Order.aggregate([
+        { $match: { ...filter, status: { $nin: ["cancelled", "refunded"] } } },
+        { $group: { _id: null, total: { $sum: "$total" } } },
+      ]),
       Order.find(filter).select("orderNumber status total items createdAt")
         .sort({ createdAt: -1 }).limit(5).lean(),
     ]);
@@ -74,10 +76,9 @@ export async function getCustomerOverview(userId) {
     },
     stats: {
       totalOrders,
-      activeOrders,
-      deliveredOrders,
+      runningOrders,
+      amountSpent: Number(amountSpent[0]?.total) || 0,
       wishlistCount: user.wishlist?.length || 0,
-      reviewCount,
       addressCount: user.addresses?.length || 0,
     },
     recentOrders: recent.map(serializeOrder),
@@ -337,22 +338,27 @@ export async function getCustomerWishlist(userId) {
     _id: { $in: customer.wishlist || [] },
     status: "active",
     deletedAt: null,
-  }).select("name slug price compareAtPrice images stock reservedStock").lean();
+  }).select("name slug description price compareAtPrice images stock reservedStock").lean();
 
   const productMap = new Map(products.map((product) => [String(product._id), product]));
   return (customer.wishlist || [])
     .map((id) => productMap.get(String(id)))
     .filter(Boolean)
     .map((product) => {
-      const stock = Math.max(0, Number(product.stock || 0) - Number(product.reservedStock || 0));
+      const onHand =
+        typeof product.stock === "object" && product.stock !== null
+          ? Number(product.stock.quantity || 0)
+          : Number(product.stock || 0);
       return {
+        ...product,
         _id: String(product._id),
-        name: product.name,
-        slug: product.slug,
         price: Number(product.price) || 0,
         compareAtPrice: Number(product.compareAtPrice) || 0,
-        image: product.images?.[0]?.url || "",
-        stock,
+        images: (product.images || []).map((image) => ({
+          url: image.url || "",
+          alt: image.alt || product.name,
+        })),
+        stock: Math.max(0, onHand - Number(product.reservedStock || 0)),
       };
     });
 }
@@ -390,39 +396,4 @@ export async function setCustomerWishlist(userId, productId, shouldSave) {
 
   await User.updateOne({ _id: customerId, role: "user" }, { $pull: { wishlist: productId } });
   return false;
-}
-
-export async function trackOrderByPhone(orderNumber, phoneInput) {
-  await connectDB();
-  const number = String(orderNumber || "").trim().toUpperCase();
-  const phone = normalizePhone(phoneInput);
-  if (!/^HC-[A-Z0-9]+-[A-F0-9]{6}$/.test(number)) throw new Error("Enter a valid HajjiCare order number.");
-  if (!phonePattern.test(phone)) throw new Error("Enter the mobile number used at checkout.");
-
-  const digits = phone.replace(/\D/g, "");
-  const candidates = new Set([phone, digits]);
-  if (digits.startsWith("880")) candidates.add("0" + digits.slice(3));
-  if (digits.startsWith("0")) candidates.add("88" + digits.slice(1));
-  const order = await Order.findOne({
-    orderNumber: number,
-    $or: [
-      { "customerDetails.phone": { $in: [...candidates] } },
-      { "shippingAddress.phone": { $in: [...candidates] } },
-    ],
-  }).select("orderNumber status items total createdAt updatedAt").lean();
-
-  if (!order) throw new Error("We couldn't find an order matching those details.");
-  return {
-    orderNumber: order.orderNumber,
-    status: order.status,
-    total: Number(order.total) || 0,
-    createdAt: order.createdAt?.toISOString?.() || null,
-    updatedAt: order.updatedAt?.toISOString?.() || null,
-    items: (order.items || []).map((item) => ({
-      name: item.name,
-      quantity: item.quantity,
-      unitPrice: Number(item.unitPrice) || 0,
-      image: item.image || "",
-    })),
-  };
 }
