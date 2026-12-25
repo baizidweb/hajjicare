@@ -54,7 +54,7 @@ export function OrderList({ orders, compact = false }) {
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[700px] border-separate border-spacing-0 text-left">
         <thead>
-          <tr className="text-[10px] font-semibold uppercase tracking-[0.1em] text-store-muted">
+          <tr className="text-sm font-semibold text-store-muted">
             <th scope="col" className="px-3 py-2 font-semibold">Order</th>
             <th scope="col" className="px-3 py-2 font-semibold">Date</th>
             <th scope="col" className="px-3 py-2 font-semibold">Items</th>

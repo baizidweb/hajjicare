@@ -60,7 +60,7 @@ export default function Footer() {
             </p>
 
             <div className="mt-6 border-l-2 border-[#C8A96B] pl-4">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#E2C991]">
+              <p className="text-sm font-semibold text-[#E2C991]">
                 Your journey matters
               </p>
               <p className="mt-1 text-sm leading-6 text-white/65">
@@ -75,7 +75,7 @@ export default function Footer() {
               aria-label={group.title}
               className="min-w-0"
             >
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#E2C991]">
+              <h2 className="text-sm font-bold text-[#E2C991]">
                 {group.title}
               </h2>
               <ul className="mt-5 space-y-3">
