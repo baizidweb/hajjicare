@@ -25,7 +25,7 @@ function statusClass(status) {
 function CancelOrderButton({ orderId }) {
   const [state, formAction, pending] = useActionState(cancelCustomerOrderAction, { success: false, message: "" });
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex shrink-0 items-center gap-2">
       <form action={formAction}>
         <input type="hidden" name="orderId" value={orderId} />
         <button disabled={pending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-store-danger/25 px-2.5 text-[11px] font-semibold text-store-danger hover:bg-store-danger/5 disabled:cursor-not-allowed disabled:opacity-50">
@@ -50,28 +50,30 @@ export function OrderList({ orders, compact = false }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 divide-y-0">
       {orders.map((order) => (
-        <article key={order._id} className="rounded-lg border border-store-border bg-white p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-store-muted">Order number</p>
-              <Link href={"/account/orders/" + order.orderNumber} className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-store-primary hover:underline">{order.orderNumber}<ArrowRight size={13} /></Link>
+        <div key={order._id} className="overflow-x-auto">
+          <article className="flex min-w-[620px] items-center gap-5 py-3 sm:gap-7 sm:py-3.5">
+            <div className="min-w-0 flex-1">
+              <Link href={"/account/orders/" + order.orderNumber} className="inline-flex items-center gap-1 text-xs font-bold text-store-primary hover:underline">
+                {order.orderNumber}<ArrowRight size={12} />
+              </Link>
               <p className="mt-1 text-[11px] text-store-muted">{order.createdAt ? new Date(order.createdAt).toLocaleDateString("en-BD", { day: "numeric", month: "short", year: "numeric" }) : "Date unavailable"}</p>
             </div>
-            <div className="flex flex-col items-end gap-2">
-              <span className={"rounded-full px-2.5 py-1 text-[10px] font-bold capitalize " + statusClass(order.status)}>{order.status}</span>
-              <p className="text-sm font-bold tabular-nums text-store-foreground">{formatPrice(order.total)}</p>
+            <p className="w-28 shrink-0 text-[11px] text-store-muted">
+              {order.items.length} {order.items.length === 1 ? "product" : "products"} · {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
+            </p>
+            <span className={"w-24 shrink-0 rounded-full px-2.5 py-1 text-center text-[10px] font-bold capitalize " + statusClass(order.status)}>{order.status}</span>
+            <p className="w-28 shrink-0 text-right text-xs font-bold tabular-nums text-store-foreground">{formatPrice(order.total)}</p>
+            <div className="flex w-28 shrink-0 justify-end">
+              {!compact && ["pending", "confirmed", "processing"].includes(order.status) ? (
+                <CancelOrderButton orderId={order._id} />
+              ) : (
+                <Link href={"/account/orders/" + order.orderNumber} className="text-[11px] font-semibold text-store-primary hover:underline">View details</Link>
+              )}
             </div>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-store-border pt-3">
-            <p className="text-xs text-store-muted">{order.items.length} {order.items.length === 1 ? "product" : "products"} · {order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
-            <div className="flex flex-wrap items-center gap-3">
-              {!compact && ["pending", "confirmed", "processing"].includes(order.status) ? <CancelOrderButton orderId={order._id} /> : null}
-              <Link href={"/account/orders/" + order.orderNumber} className="text-xs font-semibold text-store-primary hover:underline">View details</Link>
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
       ))}
     </div>
   );
