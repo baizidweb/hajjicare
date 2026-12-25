@@ -1,5 +1,5 @@
 import BrandManager from "@/components/admin/brands/BrandManager";
-import { getAdminBrands } from "@/services/brand/brand-service";
+import { getAdminBrands } from "@/services/brand/management";
 
 export const metadata = { title: "Brands | HajjiCare" };
 

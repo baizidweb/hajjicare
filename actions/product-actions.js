@@ -9,7 +9,7 @@ import {
   restoreProduct,
   updateProduct,
   setProductStatus,
-} from "@/services/product/product-admin-service";
+} from "@/services/product/admin";
 
 function readProductForm(formData) {
   return {

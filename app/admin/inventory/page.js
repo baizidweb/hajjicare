@@ -1,5 +1,5 @@
 import InventoryManager from "@/components/admin/inventory/InventoryManager";
-import { getAdminInventoryData } from "@/services/admin/inventory-admin-service";
+import { getAdminInventoryData } from "@/services/admin/inventory";
 
 export const metadata = { title: "Inventory | HajjiCare" };
 

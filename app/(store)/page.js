@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/shared/ProductCard";
-import { getActiveCategories } from "@/services/category/category-service";
-import { getProductListing } from "@/services/product/product-listing-service";
-import { getFeaturedProducts } from "@/services/product/product-service";
+import { getActiveCategories } from "@/services/category/management";
+import { getProductListing } from "@/services/product/listing";
+import { getFeaturedProducts } from "@/services/product/queries";
 
 export const metadata = {
   title: "HajjiCare | Hajj, Umrah & Islamic Essentials",

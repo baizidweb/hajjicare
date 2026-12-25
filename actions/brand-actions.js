@@ -6,7 +6,7 @@ import {
   deleteBrand,
   setBrandStatus,
   updateBrand,
-} from "@/services/brand/brand-service";
+} from "@/services/brand/management";
 
 function readBrandForm(formData) {
   return {

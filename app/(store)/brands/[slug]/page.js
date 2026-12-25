@@ -6,8 +6,8 @@ import SidebarFilter from "@/components/shared/SidebarFilter";
 import Toolbar from "@/components/shared/Toolbar";
 import ProductGrid from "@/components/shared/ProductGrid";
 import Pagination from "@/components/shared/Pagination";
-import { getBrandBySlug } from "@/services/brand/brand-service";
-import { getProductFilters, getProductListing } from "@/services/product/product-listing-service";
+import { getBrandBySlug } from "@/services/brand/management";
+import { getProductFilters, getProductListing } from "@/services/product/listing";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
