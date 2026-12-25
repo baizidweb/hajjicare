@@ -56,9 +56,13 @@ async function verifyGoogleIdToken(token, expectedNonce) {
     ? claims.aud.includes(process.env.GOOGLE_CLIENT_ID) && claims.azp === process.env.GOOGLE_CLIENT_ID
     : claims.aud === process.env.GOOGLE_CLIENT_ID;
   const timeValid = Number(claims.exp) > Math.floor(Date.now() / 1000);
+  const now = Math.floor(Date.now() / 1000);
+  const issuedAtValid = Number.isFinite(claims.iat) && claims.iat <= now + 60;
+  const notBeforeValid = claims.nbf === undefined || Number(claims.nbf) <= now + 60;
+  const authorizedPartyValid = !claims.azp || claims.azp === process.env.GOOGLE_CLIENT_ID;
   const nonceValid = claims.nonce === expectedNonce;
 
-  if (!issuerValid || !audienceValid || !timeValid || !nonceValid || claims.email_verified !== true) {
+  if (!issuerValid || !audienceValid || !timeValid || !issuedAtValid || !notBeforeValid || !authorizedPartyValid || !nonceValid || claims.email_verified !== true) {
     throw new Error("Google account verification failed.");
   }
 
@@ -66,8 +70,43 @@ async function verifyGoogleIdToken(token, expectedNonce) {
   return claims;
 }
 
+function clearOAuthCookies(response) {
+  for (const name of [
+    "hajjicare_oauth_state",
+    "hajjicare_oauth_nonce",
+    "hajjicare_oauth_verifier",
+    "hajjicare_oauth_return_to",
+  ]) {
+    response.cookies.set(name, "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+    });
+  }
+  return response;
+}
+
 function loginError(request, reason = "google") {
-  return NextResponse.redirect(new URL(`/login?error=${reason}`, request.url));
+  return clearOAuthCookies(
+    NextResponse.redirect(new URL(`/login?error=${reason}`, request.url)),
+  );
+}
+
+function getSafeReturnTo(value) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
+    return "/account";
+  }
+
+  try {
+    const target = new URL(value, "https://hajjicare.local");
+    return target.origin === "https://hajjicare.local"
+      ? `${target.pathname}${target.search}${target.hash}`
+      : "/account";
+  } catch {
+    return "/account";
+  }
 }
 
 export async function GET(request) {
@@ -78,6 +117,7 @@ export async function GET(request) {
   const savedState = cookieStore.get("hajjicare_oauth_state")?.value;
   const nonce = cookieStore.get("hajjicare_oauth_nonce")?.value;
   const verifier = cookieStore.get("hajjicare_oauth_verifier")?.value;
+  const returnTo = getSafeReturnTo(cookieStore.get("hajjicare_oauth_return_to")?.value);
 
   if (!code || !state || !savedState || state !== savedState || !nonce || !verifier) {
     return loginError(request, "google_invalid_state");
@@ -100,6 +140,7 @@ export async function GET(request) {
 
     if (!tokenResponse.ok) throw new Error("Google token exchange failed.");
     const tokenData = await tokenResponse.json();
+    if (!tokenData.id_token) throw new Error("Google did not return an identity token.");
     const claims = await verifyGoogleIdToken(tokenData.id_token, nonce);
 
     await connectDB();
@@ -129,12 +170,9 @@ export async function GET(request) {
 
     if (user.status !== "active") return loginError(request, "account_unavailable");
 
-    const response = NextResponse.redirect(new URL("/account", request.url));
+    const response = NextResponse.redirect(new URL(returnTo, request.url));
     response.cookies.set(SESSION_COOKIE_NAME, createSessionToken(user), sessionCookieOptions());
-    for (const name of ["hajjicare_oauth_state", "hajjicare_oauth_nonce", "hajjicare_oauth_verifier"]) {
-      response.cookies.set(name, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 0 });
-    }
-    return response;
+    return clearOAuthCookies(response);
   } catch {
     return loginError(request, "google");
   }
