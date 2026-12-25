@@ -3,9 +3,25 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+function getSafeReturnTo(value) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\\\")) {
+    return "/account";
+  }
+
+  try {
+    const target = new URL(value, "https://hajjicare.local");
+    return target.origin === "https://hajjicare.local"
+      ? `${target.pathname}${target.search}${target.hash}`
+      : "/account";
+  } catch {
+    return "/account";
+  }
+}
+
 export async function GET(request) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const redirectUri = process.env.GOOGLE_REDIRECT_URI;
+  const returnTo = getSafeReturnTo(new URL(request.url).searchParams.get("returnTo"));
 
   if (!clientId || !process.env.GOOGLE_CLIENT_SECRET || !redirectUri) {
     return NextResponse.redirect(new URL("/login?error=google_not_configured", request.url));
@@ -41,6 +57,7 @@ export async function GET(request) {
   response.cookies.set("hajjicare_oauth_state", state, cookieOptions);
   response.cookies.set("hajjicare_oauth_nonce", nonce, cookieOptions);
   response.cookies.set("hajjicare_oauth_verifier", verifier, cookieOptions);
+  response.cookies.set("hajjicare_oauth_return_to", returnTo, cookieOptions);
 
   return response;
 }
