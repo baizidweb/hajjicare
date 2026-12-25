@@ -299,10 +299,10 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
   if (orderState.success) {
     return (
       <main className="store-container flex min-h-[68vh] items-center justify-center py-10 sm:py-16">
-        <section className="w-full max-w-2xl overflow-hidden rounded-lg border border-store-border bg-white">
+        <section className="w-full max-w-2xl overflow-hidden bg-white">
           <div className="border-b border-store-border bg-store-background/70 px-5 py-10 text-center sm:px-10 sm:py-12">
             <span className="mx-auto inline-flex size-[76px] items-center justify-center rounded-full border border-store-primary/15 bg-white text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
-              <Check size={36} strokeWidth={2.5} />
+              <Check size={36} strokeWidth={2.5} className="animate-[bounce_700ms_ease-in-out_1]" />
             </span>
             <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
               Order confirmed
@@ -316,7 +316,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
           </div>
 
           <div className="px-5 py-6 sm:px-10 sm:py-8">
-            <div className="mx-auto max-w-lg rounded-lg border border-store-primary/15 bg-store-background/60 p-4 sm:p-5">
+            <div className="mx-auto max-w-lg bg-store-background/60 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
                   Your Order Number
