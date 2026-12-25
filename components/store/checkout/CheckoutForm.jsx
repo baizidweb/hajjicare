@@ -298,62 +298,54 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   if (orderState.success) {
     return (
-      <main className="store-container flex min-h-[68vh] items-center justify-center py-10 sm:py-16">
-        <section className="w-full max-w-2xl overflow-hidden bg-white">
-          <div className="border-b border-store-border bg-store-background/70 px-5 py-10 text-center sm:px-10 sm:py-12">
-            <span className="mx-auto inline-flex size-[76px] items-center justify-center rounded-full border border-store-primary/15 bg-white text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
-              <Check size={36} strokeWidth={2.5} className="animate-[bounce_700ms_ease-in-out_1]" />
+      <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
+        <section className="w-full max-w-xl rounded-lg border border-store-border bg-white px-5 py-9 text-center sm:px-10 sm:py-12">
+          <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-store-primary/10 text-store-primary">
+            <Check size={28} strokeWidth={2.5} />
+          </span>
+
+          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-store-foreground sm:text-3xl">
+            Your Order Has Been Received
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-store-muted">
+            Thank you for shopping with HajjiCare. Your order has been placed successfully.
+          </p>
+
+          <div className="mx-auto mt-7 max-w-sm rounded-md border border-store-border bg-store-background/50 px-4 py-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
+              Your Order Number
+            </p>
+            <p className="mt-2 break-all text-xl font-semibold tracking-wide text-store-foreground sm:text-2xl">
+              {orderState.orderNumber}
+            </p>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-store-primary">
+              <span className="size-1.5 rounded-full bg-store-primary" />
+              Order Received
             </span>
-            <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
-              Order confirmed
-            </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
-              Your Order Has Been Received
-            </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
-              Thank you for shopping with HajjiCare. Your order has been placed successfully.
-            </p>
           </div>
 
-          <div className="px-5 py-6 sm:px-10 sm:py-8">
-            <div className="mx-auto max-w-lg bg-store-background/60 p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
-                  Your Order Number
-                </p>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-store-primary/10 px-2.5 py-1 text-[10px] font-semibold text-store-primary">
-                  <span className="size-1.5 rounded-full bg-store-primary" />
-                  Order Received
-                </span>
-              </div>
-              <p className="mt-2 break-all text-xl font-bold tracking-wide text-store-foreground sm:text-2xl">
-                {orderState.orderNumber}
-              </p>
-            </div>
-
-            <div className="mx-auto mt-6 grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
-              {currentUser ? (
-                <Link
-                  href={"/account/orders/" + orderState.orderNumber}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-                >
-                  View Order Details <ArrowRight size={16} />
-                </Link>
-              ) : (
-                <Link
-                  href="/track-order"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-                >
-                  Track Order <ArrowRight size={16} />
-                </Link>
-              )}
+          <div className="mx-auto mt-7 grid max-w-sm gap-2 sm:grid-cols-2">
+            {currentUser ? (
               <Link
-                href="/shop"
-                className="inline-flex h-12 items-center justify-center rounded-md border border-store-border bg-white px-5 text-sm font-semibold text-store-foreground transition-colors hover:border-store-primary/40 hover:bg-store-background"
+                href={"/account/orders/" + orderState.orderNumber}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
               >
-                Continue Shopping
+                View Order Details <ArrowRight size={16} />
               </Link>
-            </div>
+            ) : (
+              <Link
+                href="/track-order"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+              >
+                Track Order <ArrowRight size={16} />
+              </Link>
+            )}
+            <Link
+              href="/shop"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-4 text-sm font-semibold text-store-foreground transition-colors hover:border-store-primary/40 hover:bg-store-background"
+            >
+              Continue Shopping
+            </Link>
           </div>
         </section>
       </main>
