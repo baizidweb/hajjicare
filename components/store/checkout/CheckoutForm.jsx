@@ -299,7 +299,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
     return (
       <main className="store-container flex min-h-[68vh] items-center justify-center py-14 sm:py-20">
         <section className="w-full max-w-xl text-center">
-          <div className="mx-auto flex size-[76px] items-center justify-center rounded-full bg-[#F0F4F0] text-[#64816D]">
+          <div className="mx-auto flex size-[76px] items-center justify-center rounded-full bg-[#F0F4F0] text-[#64816D] shadow-md shadow-[#64816D]/15">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -328,7 +328,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             Your order has been placed successfully. We appreciate your trust in HajjiCare.
           </p>
 
-          <div className="mx-auto mt-8 max-w-sm border-y border-store-border-muted py-5">
+          <div className="mx-auto mt-8 max-w-sm border-t border-store-border-muted py-5">
             <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-store-muted">
               Order number
             </p>
