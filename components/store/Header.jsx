@@ -309,14 +309,17 @@ function ActionLink({ item, itemCount = 0 }) {
 export default function Header({ categories = [], currentUser = null }) {
   const pathname = usePathname();
   const { itemCount, openCart } = useCart();
-  const accountAction = currentUser
-    ? { label: "My Account", href: "/account/profile", icon: UserRound }
+  const isCustomer = currentUser?.role === "user";
+  const accountAction = isCustomer
+    ? { label: "My Account", href: "/account", icon: UserRound }
     : headerActions[1];
-  const visibleHeaderActions = [
-    headerActions[0],
-    accountAction,
-    ...headerActions.slice(2),
-  ];
+  const wishlistAction = isCustomer
+    ? { label: "Wishlist", href: "/account/wishlist", icon: Heart }
+    : headerActions[2];
+  const visibleHeaderActions = [headerActions[0], accountAction, wishlistAction, headerActions[3]];
+  const accountMoreItems = isCustomer
+    ? moreItems.map((item) => item.label === "Wishlists" ? { ...item, href: "/account/wishlist" } : item)
+    : moreItems;
   const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState({});
@@ -436,7 +439,7 @@ export default function Header({ categories = [], currentUser = null }) {
                   id="header-more-menu"
                   className="absolute right-0 top-full z-[70] mt-2 w-60 overflow-hidden rounded-lg border border-store-border bg-white p-1"
                 >
-                  {moreItems.map((item) => {
+                  {accountMoreItems.map((item) => {
                     const Icon = item.icon;
 
                     return (

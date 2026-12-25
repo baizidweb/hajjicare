@@ -6,6 +6,9 @@ import ProductGallery from "@/components/store/pdp/ProductGallery";
 import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
 import RelatedProducts from "@/components/store/pdp/RelatedProducts";
+import WishlistButton from "@/components/store/account/WishlistButton";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { isProductWishlisted } from "@/services/customer/account";
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -81,11 +84,15 @@ export default async function ProductPage({ params }) {
   const outOfStock = Number(product.stock) <= 0;
   const category = product.category;
   const brand = product.brand;
-  const [relatedProducts, reviewSummary, reviews] = await Promise.all([
+  const [relatedProducts, reviewSummary, reviews, currentUser] = await Promise.all([
     getRelatedProducts(product._id, category?._id),
     getProductReviewSummary(product._id),
     getApprovedProductReviews(product._id),
+    getCurrentUser(),
   ]);
+  const isWishlisted = currentUser?.role === "user"
+    ? await isProductWishlisted(currentUser._id, product._id)
+    : false;
 
   const cartProduct = {
     _id: String(product._id),
@@ -147,9 +154,14 @@ export default async function ProductPage({ params }) {
                 ) : null}
               </div>
 
-              <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-store-foreground sm:text-3xl xl:text-[34px]">
-                {product.name}
-              </h1>
+              <div className="mt-3 flex items-start justify-between gap-3">
+                <h1 className="min-w-0 text-2xl font-semibold leading-tight tracking-tight text-store-foreground sm:text-3xl xl:text-[34px]">
+                  {product.name}
+                </h1>
+                {currentUser?.role === "user" ? (
+                  <WishlistButton productId={String(product._id)} isWishlisted={isWishlisted} />
+                ) : null}
+              </div>
 
               {product.sku ? (
                 <p className="mt-2 text-[11px] text-store-muted">
