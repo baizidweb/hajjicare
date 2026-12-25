@@ -344,53 +344,6 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </p>
             </div>
 
-            <div className="mx-auto mt-7 max-w-md text-left">
-              <h2 className="text-sm font-semibold text-store-foreground">
-                What happens next?
-              </h2>
-              <ol className="mt-4 grid gap-4 sm:grid-cols-3">
-                <li className="flex gap-3 sm:block">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-store-background text-store-primary">
-                    <Check size={15} />
-                  </span>
-                  <span className="block">
-                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
-                      Order received
-                    </span>
-                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
-                      Your order is safely submitted.
-                    </span>
-                  </span>
-                </li>
-                <li className="flex gap-3 sm:block">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-store-border bg-white text-store-primary">
-                    <span className="text-xs font-bold">2</span>
-                  </span>
-                  <span className="block">
-                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
-                      Confirmation call
-                    </span>
-                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
-                      Our team will verify your order and address.
-                    </span>
-                  </span>
-                </li>
-                <li className="flex gap-3 sm:block">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-store-border bg-white text-store-primary">
-                    <span className="text-xs font-bold">3</span>
-                  </span>
-                  <span className="block">
-                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
-                      Delivery
-                    </span>
-                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
-                      Pay on delivery when your parcel arrives.
-                    </span>
-                  </span>
-                </li>
-              </ol>
-            </div>
-
             <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
               {currentUser ? (
                 <Link
