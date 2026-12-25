@@ -2,15 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, MapPin, Heart, Star, UserRound } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  MapPin,
+  Heart,
+  Star,
+  UserRound,
+  Truck,
+} from "lucide-react";
 
 const links = [
   { label: "Overview", href: "/account", icon: LayoutDashboard },
   { label: "My orders", href: "/account/orders", icon: Package },
+  { label: "Track an order", href: "/track-order", icon: Truck },
   { label: "Saved addresses", href: "/account/addresses", icon: MapPin },
   { label: "Wishlist", href: "/account/wishlist", icon: Heart },
   { label: "My reviews", href: "/account/reviews", icon: Star },
-  { label: "Profile", href: "/account/profile", icon: UserRound },
+  { label: "Profile & settings", href: "/account/profile", icon: UserRound },
 ];
 
 export default function AccountNavigation({ onNavigate }) {
