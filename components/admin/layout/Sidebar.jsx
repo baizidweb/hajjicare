@@ -50,6 +50,16 @@ export const navigation = [
     items: [{ label: "Overview", href: "/admin", icon: LayoutDashboard }],
   },
   {
+    label: "Sales",
+    icon: ChartNoAxesCombined,
+    items: [
+      { label: "Sales Overview", href: "/admin/reports/sales", icon: ChartNoAxesCombined },
+      { label: "Order Management", href: "/admin/orders", icon: ShoppingBag },
+      { label: "Abandoned Carts", href: "/admin/marketing/abandoned-carts", icon: Activity },
+      { label: "Coupons & Offers", href: "/admin/coupons", icon: TicketPercent },
+    ],
+  },
+  {
     label: "Products",
     icon: Package,
     items: [
@@ -175,7 +185,7 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className={`relative flex h-[76px] shrink-0 items-center bg-brand-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
+      className={`relative flex h-[76px] shrink-0 items-center rounded-b-none bg-brand-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
       aria-label="HajjiCare admin home"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">

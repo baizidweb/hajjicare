@@ -8,6 +8,7 @@ import Sidebar, {
 } from "@/components/admin/layout/Sidebar";
 import Topbar from "@/components/admin/layout/Topbar";
 import Breadcrumb from "@/components/admin/Breadcrumb";
+
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -57,8 +58,15 @@ export default function AdminShell({ children }) {
 
   return (
     <div className="min-h-screen bg-store-background text-store-foreground">
+      <Topbar
+        pageTitle={pageTitle}
+        collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onToggle={handleSidebarToggle}
+      />
+
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-brand-deep-green text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-brand-deep-green pt-[84px] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
       >
         <Sidebar collapsed={collapsed} />
       </aside>
@@ -81,16 +89,9 @@ export default function AdminShell({ children }) {
       </aside>
 
       <div
-        className={`min-h-screen min-w-0 transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}
+        className={`min-h-screen min-w-0 pt-[84px] transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}
       >
-        <Topbar
-          pageTitle={pageTitle}
-          collapsed={collapsed}
-          mobileOpen={mobileOpen}
-          onToggle={handleSidebarToggle}
-        />
-
-        <main className="admin-content min-h-[calc(100vh-72px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <main className="admin-content min-h-[calc(100vh-84px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
           <Breadcrumb navigation={navigation} />
           {children}
         </main>
