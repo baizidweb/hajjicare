@@ -153,7 +153,9 @@ export async function GET(request) {
         if (user.googleId && user.googleId !== claims.sub) throw new Error("Google account is already linked.");
         user.googleId = claims.sub;
         user.emailVerified = true;
-        if (!user.authProviders.includes("google")) user.authProviders.push("google");
+        // Older accounts may not have authProviders populated yet.
+        const authProviders = Array.isArray(user.authProviders) ? user.authProviders : [];
+        if (!authProviders.includes("google")) user.authProviders = [...authProviders, "google"];
         if (!user.name && claims.name) user.name = claims.name;
         await user.save();
       } else {
@@ -173,7 +175,9 @@ export async function GET(request) {
     const response = NextResponse.redirect(new URL(returnTo, request.url));
     response.cookies.set(SESSION_COOKIE_NAME, createSessionToken(user), sessionCookieOptions());
     return clearOAuthCookies(response);
-  } catch {
+  } catch (error) {
+    // Keep provider/database failures visible in server logs without exposing details to the browser.
+    console.error("[Google OAuth] Callback failed:", error instanceof Error ? error.message : "Unknown error");
     return loginError(request, "google");
   }
 }
