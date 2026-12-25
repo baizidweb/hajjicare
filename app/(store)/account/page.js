@@ -47,13 +47,14 @@ export default async function AccountPage() {
   ];
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <section className="relative isolate overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-6 text-white sm:px-7 sm:py-8 lg:px-9 lg:py-9">
+    <div>
+      <section className="relative isolate min-h-[270px] overflow-hidden bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 pb-8 pt-20 text-white sm:min-h-[290px] sm:px-8 sm:pb-10 sm:pt-10 lg:px-10 xl:px-12">
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.22)_1px,transparent_1px)] [background-size:34px_34px]" />
-        <div className="pointer-events-none absolute -right-12 -top-20 -z-10 size-64 rotate-12 rounded-[2rem] border-[26px] border-white/[0.08] sm:size-80" />
+        <div className="pointer-events-none absolute -right-16 -top-28 -z-10 size-72 rotate-12 rounded-[2rem] border-[28px] border-white/[0.08] sm:size-[26rem]" />
         <div className="pointer-events-none absolute right-[18%] top-1/2 -z-10 size-36 -translate-y-1/2 rotate-45 rounded-2xl border border-[#C8A96B]/30 bg-white/[0.035] sm:size-48" />
-        <div className="pointer-events-none absolute -bottom-20 right-[38%] -z-10 size-44 -rotate-12 rounded-full border-[18px] border-white/[0.045]" />
-        <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="pointer-events-none absolute -bottom-24 right-[38%] -z-10 size-48 -rotate-12 rounded-full border-[18px] border-white/[0.045]" />
+        <div className="pointer-events-none absolute bottom-6 right-8 hidden size-3 rotate-45 bg-[#C8A96B]/80 sm:block" />
+        <div className="relative mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#E7D4A9]">
               <span className="size-1.5 rounded-full bg-[#D8BD80]" /> Customer dashboard
@@ -63,39 +64,40 @@ export default async function AccountPage() {
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             <Link href="/account/orders" className="inline-flex h-10 items-center gap-2 rounded-md bg-white px-4 text-xs font-semibold text-[#0B5B3B] transition-colors hover:bg-[#F7F8F5]">View orders <ArrowRight size={14} /></Link>
-            <Link href="/shop" className="inline-flex h-10 items-center gap-2 rounded-md border border-white/25 bg-white/[0.08] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.15]">Explore shop <ArrowUpRight size={14} /></Link>
+            <Link href="/shop" className="inline-flex h-10 items-center gap-2 rounded-md border border-white/25 bg-white/[0.08] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.15]">Explore shop <ArrowRight size={14} /></Link>
           </div>
         </div>
-        <div className="pointer-events-none absolute bottom-5 right-7 hidden size-3 rotate-45 bg-[#C8A96B]/80 sm:block" />
       </section>
 
-      <section aria-label="Account statistics" className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
-        {statCards.map((item) => <StatCard key={item.label} {...item} />)}
-      </section>
+      <div className="mx-auto w-full max-w-[1600px] space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+        <section aria-label="Account statistics" className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
+          {statCards.map((item) => <StatCard key={item.label} {...item} />)}
+        </section>
 
-      <section className="rounded-lg border border-store-border bg-white p-4 sm:p-5">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold text-store-foreground">Recent orders</h2>
-            <p className="mt-1 text-[11px] text-store-muted">Your latest purchases and their current status.</p>
+        <section className="rounded-lg border border-store-border bg-white p-4 sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-semibold text-store-foreground">Recent orders</h2>
+              <p className="mt-1 text-[11px] text-store-muted">Your latest purchases and their current status.</p>
+            </div>
+            <Link href="/account/orders" className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-store-primary hover:underline">View all <ArrowRight size={13} /></Link>
           </div>
-          <Link href="/account/orders" className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-store-primary hover:underline">View all <ArrowRight size={13} /></Link>
-        </div>
-        <OrderList orders={recentOrders} compact />
-      </section>
+          <OrderList orders={recentOrders} compact />
+        </section>
 
-      <section className="grid gap-3 sm:grid-cols-2">
-        <Link href="/account/addresses" className="group flex items-center gap-3 rounded-lg border border-store-border bg-white p-4 transition-colors hover:border-store-primary/40">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#E8F0EB] text-[#0B5B3B]"><MapPin size={18} /></span>
-          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-store-foreground">Saved addresses</span><span className="mt-1 block text-[11px] text-store-muted">{stats.addressCount} saved delivery addresses</span></span>
-          <ArrowRight size={15} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
-        </Link>
-        <Link href="/account/profile" className="group flex items-center gap-3 rounded-lg border border-store-border bg-white p-4 transition-colors hover:border-store-primary/40">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#F7F0E2] text-[#9B7738]"><Star size={18} /></span>
-          <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-store-foreground">Profile & preferences</span><span className="mt-1 block text-[11px] text-store-muted">Keep your contact details up to date</span></span>
-          <ArrowRight size={15} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
-        </Link>
-      </section>
+        <section className="grid gap-3 sm:grid-cols-2">
+          <Link href="/account/addresses" className="group flex items-center gap-3 rounded-lg border border-store-border bg-white p-4 transition-colors hover:border-store-primary/40">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#E8F0EB] text-[#0B5B3B]"><MapPin size={18} /></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-store-foreground">Saved addresses</span><span className="mt-1 block text-[11px] text-store-muted">{stats.addressCount} saved delivery addresses</span></span>
+            <ArrowRight size={15} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
+          </Link>
+          <Link href="/account/profile" className="group flex items-center gap-3 rounded-lg border border-store-border bg-white p-4 transition-colors hover:border-store-primary/40">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-[#F7F0E2] text-[#9B7738]"><Star size={18} /></span>
+            <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-store-foreground">Profile & preferences</span><span className="mt-1 block text-[11px] text-store-muted">Keep your contact details up to date</span></span>
+            <ArrowRight size={15} className="text-store-muted transition-transform group-hover:translate-x-0.5 group-hover:text-store-primary" />
+          </Link>
+        </section>
+      </div>
     </div>
   );
 }
