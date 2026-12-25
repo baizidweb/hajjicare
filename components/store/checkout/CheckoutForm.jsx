@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Check,
   ChevronDown,
   ChevronUp,
   CreditCard,
@@ -308,15 +309,120 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   if (orderState.success) {
     return (
-      <main className="store-container flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
-        <span className="inline-flex size-16 items-center justify-center rounded-full bg-store-background text-store-primary"><PackageCheck size={28} /></span>
-        <h1 className="mt-5 text-xl font-semibold text-store-foreground">Order placed successfully</h1>
-        <p className="mt-2 text-sm text-store-muted">Your order number is <strong className="text-store-foreground">{orderState.orderNumber}</strong>.</p>
-        <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">We will contact you to confirm delivery details and the shipping charge.</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {currentUser ? <Link href={"/account/orders/" + orderState.orderNumber} className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">View order details</Link> : <Link href="/track-order" className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">Track your order</Link>}
-          <Link href="/shop" className="inline-flex h-10 items-center rounded-md border border-store-border px-5 text-sm font-semibold text-store-foreground hover:bg-store-background">Continue shopping</Link>
-        </div>
+      <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
+        <section className="w-full max-w-2xl overflow-hidden rounded-lg border border-store-border bg-white">
+          <div className="px-5 pb-7 pt-9 text-center sm:px-10 sm:pb-9 sm:pt-12">
+            <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
+              <Check size={34} strokeWidth={2.5} />
+            </span>
+            <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] text-store-primary">
+              Thank you for shopping with HajjiCare
+            </p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
+              Your order is confirmed!
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
+              We have received your order. Our team will contact you shortly to
+              confirm your delivery details.
+            </p>
+
+            <div className="mx-auto mt-7 max-w-md rounded-lg border border-store-border bg-store-background/70 px-4 py-4 text-left sm:px-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
+                Your order number
+              </p>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                <p className="break-all text-lg font-bold tracking-wide text-store-foreground sm:text-xl">
+                  {orderState.orderNumber}
+                </p>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-store-primary/10 px-2.5 py-1 text-[10px] font-semibold text-store-primary">
+                  <span className="size-1.5 rounded-full bg-store-primary" />
+                  Order received
+                </span>
+              </div>
+              <p className="mt-2 text-[11px] leading-5 text-store-muted">
+                Keep this number handy to track your order or contact our team.
+              </p>
+            </div>
+
+            <div className="mx-auto mt-7 max-w-md text-left">
+              <h2 className="text-sm font-semibold text-store-foreground">
+                What happens next?
+              </h2>
+              <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+                <li className="flex gap-3 sm:block">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-store-background text-store-primary">
+                    <Check size={15} />
+                  </span>
+                  <span className="block">
+                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
+                      Order received
+                    </span>
+                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
+                      Your order is safely submitted.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-3 sm:block">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-store-border bg-white text-store-primary">
+                    <span className="text-xs font-bold">2</span>
+                  </span>
+                  <span className="block">
+                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
+                      Confirmation call
+                    </span>
+                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
+                      Our team will verify your order and address.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-3 sm:block">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-store-border bg-white text-store-primary">
+                    <span className="text-xs font-bold">3</span>
+                  </span>
+                  <span className="block">
+                    <span className="mt-0.5 block text-xs font-semibold text-store-foreground sm:mt-3">
+                      Delivery
+                    </span>
+                    <span className="mt-1 block text-[11px] leading-4 text-store-muted">
+                      Pay on delivery when your parcel arrives.
+                    </span>
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
+              {currentUser ? (
+                <Link
+                  href={"/account/orders/" + orderState.orderNumber}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+                >
+                  View order details <ArrowLeft size={15} className="rotate-180" />
+                </Link>
+              ) : (
+                <Link
+                  href="/track-order"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+                >
+                  Track your order <ArrowLeft size={15} className="rotate-180" />
+                </Link>
+              )}
+              <Link
+                href="/shop"
+                className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
+              >
+                Continue shopping
+              </Link>
+            </div>
+            <p className="mt-5 text-[11px] leading-5 text-store-muted">
+              Need help? Please keep your order number ready when contacting
+              customer support.
+            </p>
+          </div>
+          <div className="border-t border-store-border bg-store-background/50 px-5 py-3 text-center text-[10px] text-store-muted sm:px-8">
+            Thank you for choosing HajjiCare for your Hajj and Umrah essentials.
+          </div>
+        </section>
       </main>
     );
   }
