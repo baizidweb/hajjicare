@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
@@ -280,12 +281,27 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
   }, [ready, items, orderState.success]);
 
   useEffect(() => {
-    if (orderState.success) {
+    if (!orderState.success) return;
+
+    clearCart();
+    try {
+      window.sessionStorage.removeItem("hajjicare_checkout_token");
+      window.sessionStorage.removeItem("hajjicare_checkout_fingerprint");
+    } catch {
+      // Storage may be unavailable in private browsing contexts.
+    }
+  }, [orderState.success, clearCart]);
+
+  function updateAddress(setAddress, field, value) {
+    setAddress((current) => ({ ...current, [field]: value }));
+  }
+
+  if (orderState.success) {
     return (
       <main className="store-container flex min-h-[68vh] items-center justify-center py-10 sm:py-16">
-        <section className="w-full max-w-xl overflow-hidden rounded-lg border border-store-border bg-white">
-          <div className="px-5 py-9 text-center sm:px-10 sm:py-12">
-            <span className="mx-auto inline-flex size-[72px] items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
+        <section className="w-full max-w-2xl overflow-hidden rounded-lg border border-store-border bg-white">
+          <div className="border-b border-store-border bg-store-background/70 px-5 py-10 text-center sm:px-10 sm:py-12">
+            <span className="mx-auto inline-flex size-[76px] items-center justify-center rounded-full border border-store-primary/15 bg-white text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
               <Check size={36} strokeWidth={2.5} />
             </span>
             <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
@@ -294,11 +310,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
               Your Order Has Been Received
             </h1>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-store-muted">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
               Thank you for shopping with HajjiCare. Your order has been placed successfully.
             </p>
+          </div>
 
-            <div className="mx-auto mt-8 max-w-md rounded-lg border border-store-primary/15 bg-store-background/70 px-4 py-4 text-left sm:px-5 sm:py-5">
+          <div className="px-5 py-6 sm:px-10 sm:py-8">
+            <div className="mx-auto max-w-lg rounded-lg border border-store-primary/15 bg-store-background/60 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
                   Your Order Number
@@ -313,20 +331,20 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </p>
             </div>
 
-            <div className="mx-auto mt-8 grid w-full max-w-md grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="mx-auto mt-6 grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
               {currentUser ? (
                 <Link
                   href={"/account/orders/" + orderState.orderNumber}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
                 >
-                  View Order Details <ArrowLeft size={15} className="rotate-180" />
+                  View Order Details <ArrowRight size={16} />
                 </Link>
               ) : (
                 <Link
                   href="/track-order"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-store-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
                 >
-                  Track Order <ArrowLeft size={15} className="rotate-180" />
+                  Track Order <ArrowRight size={16} />
                 </Link>
               )}
               <Link
