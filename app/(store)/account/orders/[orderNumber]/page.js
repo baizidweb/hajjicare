@@ -103,8 +103,7 @@ export default async function CustomerOrderDetailsPage({ params, searchParams })
           </div>
         </section>
       ) : null}
-      <div className="flex flex-wrap gap-3">
-        <Link href="/track-order" className="inline-flex h-10 items-center rounded-md bg-store-primary px-4 text-xs font-semibold text-white hover:bg-brand-deep-green">Track this order</Link>
+      <div>
         <Link href="/page/support-center" className="inline-flex h-10 items-center rounded-md border border-store-border bg-white px-4 text-xs font-semibold text-store-text-secondary hover:border-store-primary hover:text-store-primary">Need help?</Link>
       </div>
     </div>

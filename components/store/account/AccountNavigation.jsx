@@ -9,13 +9,11 @@ import {
   Heart,
   Star,
   UserRound,
-  Truck,
 } from "lucide-react";
 
 const links = [
-  { label: "Overview", href: "/account", icon: LayoutDashboard },
+  { label: "Dashboard", href: "/account", icon: LayoutDashboard },
   { label: "My orders", href: "/account/orders", icon: Package },
-  { label: "Track an order", href: "/track-order", icon: Truck },
   { label: "Saved addresses", href: "/account/addresses", icon: MapPin },
   { label: "Wishlist", href: "/account/wishlist", icon: Heart },
   { label: "My reviews", href: "/account/reviews", icon: Star },
