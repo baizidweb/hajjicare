@@ -24,11 +24,12 @@ function statusClass(status) {
 
 function CancelOrderButton({ orderId }) {
   const [state, formAction, pending] = useActionState(cancelCustomerOrderAction, { success: false, message: "" });
+
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex items-center justify-end gap-2">
       <form action={formAction}>
         <input type="hidden" name="orderId" value={orderId} />
-        <button disabled={pending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-store-danger/25 px-2.5 text-[11px] font-semibold text-store-danger hover:bg-store-danger/5 disabled:cursor-not-allowed disabled:opacity-50">
+        <button disabled={pending} className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-store-danger/25 px-2.5 text-[11px] font-semibold text-store-danger hover:bg-store-danger/5 disabled:cursor-not-allowed disabled:opacity-50">
           <XCircle size={13} /> {pending ? "Cancelling..." : "Cancel order"}
         </button>
       </form>
@@ -50,29 +51,47 @@ export function OrderList({ orders, compact = false }) {
   }
 
   return (
-    <div className="space-y-3">
-      {orders.map((order) => (
-        <article key={order._id} className="rounded-lg border border-store-border bg-white p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-store-muted">Order number</p>
-              <Link href={"/account/orders/" + order.orderNumber} className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-store-primary hover:underline">{order.orderNumber}<ArrowRight size={13} /></Link>
-              <p className="mt-1 text-[11px] text-store-muted">{order.createdAt ? new Date(order.createdAt).toLocaleDateString("en-BD", { day: "numeric", month: "short", year: "numeric" }) : "Date unavailable"}</p>
-            </div>
-            <div className="flex flex-col items-end gap-2">
-              <span className={"rounded-full px-2.5 py-1 text-[10px] font-bold capitalize " + statusClass(order.status)}>{order.status}</span>
-              <p className="text-sm font-bold tabular-nums text-store-foreground">{formatPrice(order.total)}</p>
-            </div>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-store-border pt-3">
-            <p className="text-xs text-store-muted">{order.items.length} {order.items.length === 1 ? "product" : "products"} · {order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
-            <div className="flex flex-wrap items-center gap-3">
-              {!compact && ["pending", "confirmed", "processing"].includes(order.status) ? <CancelOrderButton orderId={order._id} /> : null}
-              <Link href={"/account/orders/" + order.orderNumber} className="text-xs font-semibold text-store-primary hover:underline">View details</Link>
-            </div>
-          </div>
-        </article>
-      ))}
+    <div className="w-full overflow-x-auto">
+      <table className="w-full min-w-[700px] border-separate border-spacing-0 text-left">
+        <thead>
+          <tr className="text-[10px] font-semibold uppercase tracking-[0.1em] text-store-muted">
+            <th scope="col" className="px-3 py-2 font-semibold">Order</th>
+            <th scope="col" className="px-3 py-2 font-semibold">Date</th>
+            <th scope="col" className="px-3 py-2 font-semibold">Items</th>
+            <th scope="col" className="px-3 py-2 font-semibold">Status</th>
+            <th scope="col" className="px-3 py-2 text-right font-semibold">Total</th>
+            <th scope="col" className="px-3 py-2 text-right font-semibold">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order) => (
+            <tr key={order._id} className="text-xs">
+              <td className="whitespace-nowrap px-3 py-3.5">
+                <Link href={"/account/orders/" + order.orderNumber} className="inline-flex items-center gap-1 font-bold text-store-primary hover:underline">
+                  {order.orderNumber}<ArrowRight size={12} />
+                </Link>
+              </td>
+              <td className="whitespace-nowrap px-3 py-3.5 text-[11px] text-store-muted">
+                {order.createdAt ? new Date(order.createdAt).toLocaleDateString("en-BD", { day: "numeric", month: "short", year: "numeric" }) : "Date unavailable"}
+              </td>
+              <td className="whitespace-nowrap px-3 py-3.5 text-[11px] text-store-muted">
+                {order.items.length} {order.items.length === 1 ? "product" : "products"} · {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
+              </td>
+              <td className="whitespace-nowrap px-3 py-3.5">
+                <span className={"inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold capitalize " + statusClass(order.status)}>{order.status}</span>
+              </td>
+              <td className="whitespace-nowrap px-3 py-3.5 text-right text-xs font-bold tabular-nums text-store-foreground">{formatPrice(order.total)}</td>
+              <td className="whitespace-nowrap px-3 py-3.5 text-right">
+                {!compact && ["pending", "confirmed", "processing"].includes(order.status) ? (
+                  <CancelOrderButton orderId={order._id} />
+                ) : (
+                  <Link href={"/account/orders/" + order.orderNumber} className="text-[11px] font-semibold text-store-primary hover:underline">View details</Link>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

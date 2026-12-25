@@ -325,7 +325,7 @@ export async function getCustomerReviews(userId) {
   }));
 }
 
-export async function getCustomerWishlist(userId) {
+export async function getCustomerWishlist(userId, requestedPage = 1, requestedSort = "featured") {
   await connectDB();
   const customer = await User.findOne({
     _id: requireUserId(userId),
@@ -334,17 +334,46 @@ export async function getCustomerWishlist(userId) {
   }).select("wishlist").lean();
   if (!customer) throw new Error("Customer account not found.");
 
-  const products = await Product.find({
-    _id: { $in: customer.wishlist || [] },
+  const wishlistIds = customer.wishlist || [];
+  const filter = {
+    _id: { $in: wishlistIds },
     status: "active",
     deletedAt: null,
-  }).select("name slug description price compareAtPrice images stock reservedStock").lean();
+  };
+  const limit = 12;
+  const total = await Product.countDocuments(filter);
+  const totalPages = Math.ceil(total / limit);
+  const pageNumber = Math.max(1, Math.min(Number(requestedPage) || 1, 1000));
+  const page = totalPages ? Math.min(pageNumber, totalPages) : 1;
+  const skip = (page - 1) * limit;
+  const sortOptions = {
+    newest: { createdAt: -1 },
+    "price-asc": { price: 1, createdAt: -1 },
+    "price-desc": { price: -1, createdAt: -1 },
+    name: { name: 1 },
+  };
+  const selectedSort = String(requestedSort || "featured");
+  let products;
 
-  const productMap = new Map(products.map((product) => [String(product._id), product]));
-  return (customer.wishlist || [])
-    .map((id) => productMap.get(String(id)))
-    .filter(Boolean)
-    .map((product) => {
+  if (sortOptions[selectedSort]) {
+    products = await Product.find(filter)
+      .select("name slug description price compareAtPrice images stock reservedStock")
+      .sort(sortOptions[selectedSort])
+      .skip(skip)
+      .limit(limit)
+      .lean();
+  } else {
+    const pageIds = wishlistIds.slice(skip, skip + limit);
+    const pageProducts = await Product.find({
+      ...filter,
+      _id: { $in: pageIds },
+    }).select("name slug description price compareAtPrice images stock reservedStock").lean();
+    const productMap = new Map(pageProducts.map((product) => [String(product._id), product]));
+    products = pageIds.map((id) => productMap.get(String(id))).filter(Boolean);
+  }
+
+  return {
+    products: products.map((product) => {
       const onHand =
         typeof product.stock === "object" && product.stock !== null
           ? Number(product.stock.quantity || 0)
@@ -360,7 +389,9 @@ export async function getCustomerWishlist(userId) {
         })),
         stock: Math.max(0, onHand - Number(product.reservedStock || 0)),
       };
-    });
+    }),
+    pagination: { page, limit, total, totalPages },
+  };
 }
 
 export async function isProductWishlisted(userId, productId) {

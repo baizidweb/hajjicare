@@ -27,14 +27,14 @@
   --store-muted: #68736c;
   --store-text-inverse: #ffffff;
 
-  /* Typography scale */
+  /* Typography scale: 14px is the minimum size across the app. */
   --type-display: clamp(2rem, 1.45rem + 2.2vw, 3rem);
   --type-page-title: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   --type-section-title: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
   --type-subtitle: 1.125rem;
-  --type-body: 0.9375rem;
-  --type-small: 0.8125rem;
-  --type-caption: 0.75rem;
+  --type-body: 0.875rem;
+  --type-small: 0.875rem;
+  --type-caption: 0.875rem;
 
   /* Borders */
   --store-border: #e5e9e5;
@@ -117,6 +117,23 @@ body {
   font-kerning: normal;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+/* Keep legacy compact text utilities readable without changing larger type. */
+:where(
+  .text-xs,
+  [class~="text-[10px]"],
+  [class~="text-[11px]"],
+  [class~="text-[12px]"],
+  [class~="text-[13px]"],
+  [class~="text-[0.625rem]"],
+  [class~="text-[0.6875rem]"],
+  [class~="text-[0.7rem]"],
+  [class~="text-[0.75rem]"],
+  [class~="text-[0.8rem]"],
+  [class~="text-[0.8125rem]"]
+) {
+  font-size: 0.875rem !important;
 }
 
 :lang(bn) {

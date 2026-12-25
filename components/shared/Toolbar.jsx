@@ -34,6 +34,8 @@ export default function Toolbar({
   total = 0,
   page = 1,
   limit = 24,
+  heading = "",
+  showFilters = true,
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -81,15 +83,24 @@ export default function Toolbar({
     <div className="flex flex-col gap-3 rounded-md border border-store-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
         <p className="text-xs text-store-muted">
-          Showing{" "}
-          <span className="font-semibold tabular-nums text-store-foreground">
-            {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
-          </span>{" "}
-          of{" "}
-          <span className="font-semibold tabular-nums text-store-primary">
-            {total.toLocaleString("en-BD")}
-          </span>{" "}
-          products found
+          {heading ? (
+            <>
+              <span className="font-semibold text-store-foreground">{heading}</span>
+              <span className="ml-1 tabular-nums">({total.toLocaleString("en-BD")} items)</span>
+            </>
+          ) : (
+            <>
+              Showing{" "}
+              <span className="font-semibold tabular-nums text-store-foreground">
+                {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold tabular-nums text-store-primary">
+                {total.toLocaleString("en-BD")}
+              </span>{" "}
+              products found
+            </>
+          )}
         </p>
 
         <div
@@ -114,14 +125,14 @@ export default function Toolbar({
       </div>
 
       <div className="flex items-center justify-between gap-2 sm:justify-end">
-        <button
+        {showFilters && <button
           type="button"
           onClick={openFilters}
           className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-text-secondary transition-colors hover:border-store-primary/40 hover:bg-store-background hover:text-store-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/20 lg:hidden"
         >
           <SlidersHorizontal size={14} />
           Filters
-        </button>
+        </button>}
 
         <label className="relative flex min-w-0 items-center">
           <span className="sr-only">Sort products</span>
