@@ -62,10 +62,23 @@ export default function AccountShell({ children, customer }) {
   return (
     <div className="w-full bg-store-background text-store-foreground">
       <div className="store-container py-5 sm:py-6">
-        <CustomerHeader />
+        <section className="relative isolate overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-7 text-white sm:px-8 sm:py-9">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 size-56 rotate-12 rounded-lg border-[22px] border-white/[0.06]" />
+          <div aria-hidden="true" className="pointer-events-none absolute right-40 -bottom-32 size-48 rotate-12 rounded-lg border-[18px] border-white/[0.05]" />
+          <div className="relative max-w-2xl">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D8C18F]">HajjiCare account</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Customer dashboard</h1>
+            <p className="mt-2 max-w-xl text-xs leading-5 text-white/75 sm:text-sm sm:leading-6">Your HajjiCare, all in one place. Keep track of your orders, manage delivery details and revisit the products you love.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href="/account/orders" className="inline-flex h-9 items-center gap-2 rounded-md bg-white px-3.5 text-xs font-semibold text-[#0B5B3B] transition-colors hover:bg-white/90">View orders <ArrowRight size={14} /></Link>
+              <Link href="/shop" className="inline-flex h-9 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">Explore shop <ShoppingBag size={14} /></Link>
+            </div>
+          </div>
+        </section>
 
         <div className="mt-4 grid w-full grid-cols-1 items-start gap-4 pb-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-5">
           <aside className="hidden min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:flex md:flex-col">
+            <CustomerHeader />
             <SidebarLinks />
           </aside>
 

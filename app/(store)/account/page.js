@@ -11,6 +11,7 @@ import {
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { getCustomerOverview } from "@/services/customer/account";
 import { OrderList } from "@/components/store/account/OrderList";
+import ProductCard from "@/components/shared/ProductCard";
 
 export const metadata = { title: "Overview" };
 
@@ -58,7 +59,7 @@ function StatCard({ label, value, icon: Icon, href, hint, tone }) {
 export default async function AccountPage() {
   const user = await getCurrentUser();
   const data = await getCustomerOverview(user._id);
-  const { stats, recentOrders } = data;
+  const { stats, recentOrders, wishlistProducts } = data;
 
   const statCards = [
     {
@@ -153,6 +154,25 @@ export default async function AccountPage() {
             </Link>
           </div>
           <OrderList orders={recentOrders} compact />
+        </section>
+
+        <section className="rounded-lg border border-store-border bg-white p-4 sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div><h2 className="text-sm font-semibold text-store-foreground">My wishlist</h2><p className="mt-1 text-[11px] text-store-muted">Products you have saved for later.</p></div>
+            <Link href="/account/wishlist" className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-store-primary hover:underline">View all <ArrowRight size={13} /></Link>
+          </div>
+          {wishlistProducts.length ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {wishlistProducts.map((product) => <ProductCard key={product._id} product={product} />)}
+            </div>
+          ) : (
+            <div className="rounded-md border border-dashed border-store-border px-4 py-8 text-center">
+              <Heart className="mx-auto text-store-muted" size={22} />
+              <p className="mt-2 text-xs font-semibold text-store-foreground">Your wishlist is empty</p>
+              <p className="mt-1 text-[11px] text-store-muted">Save products you love and they will appear here.</p>
+              <Link href="/shop" className="mt-3 inline-flex text-xs font-semibold text-store-primary hover:underline">Explore products</Link>
+            </div>
+          )}
         </section>
 
         <section className="grid gap-3 sm:grid-cols-2">
