@@ -297,67 +297,69 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   if (orderState.success) {
     return (
-      <main className="store-container flex min-h-[65vh] items-center justify-center py-12 sm:py-16">
-        <section className="w-full max-w-lg text-center">
-          <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-[#E8F2EC] text-[#39835F] shadow-sm shadow-[#39835F]/10">
+      <main className="store-container flex min-h-[68vh] items-center justify-center py-14 sm:py-20">
+        <section className="w-full max-w-xl text-center">
+          <div className="mx-auto flex size-[76px] items-center justify-center rounded-full bg-[#F0F4F0] text-[#64816D]">
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="size-10"
+              className="size-9"
               aria-hidden="true"
             >
               <path
                 d="M4.75 12.5 9.25 17 19.25 7"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 pathLength="100"
                 className="order-success-check"
               />
             </svg>
-          </span>
+          </div>
 
-          <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
+          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-store-muted">
             HajjiCare
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-store-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-store-foreground sm:text-[40px]">
             Order Success
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
             Your order has been placed successfully. We appreciate your trust in HajjiCare.
           </p>
 
-          <div className="mt-7">
-            <p className="text-xs text-store-muted">Order number</p>
-            <p className="mt-1 break-all text-lg font-semibold tracking-wide text-store-foreground">
+          <div className="mx-auto mt-8 max-w-sm border-y border-store-border-muted py-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-store-muted">
+              Order number
+            </p>
+            <p className="mt-2 break-all text-lg font-semibold tracking-wide text-store-foreground">
               {orderState.orderNumber}
             </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-store-primary">
-              <span className="size-1.5 rounded-full bg-store-primary" />
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#F0F4F0] px-3 py-1.5 text-[11px] font-medium text-[#64816D]">
+              <span className="size-1.5 rounded-full bg-[#789681]" />
               Order received
-            </p>
+            </span>
           </div>
 
-          <div className="mx-auto mt-8 grid max-w-sm gap-2 sm:grid-cols-2">
+          <div className="mx-auto mt-7 grid max-w-sm gap-3 sm:grid-cols-2">
             {currentUser ? (
               <Link
                 href={"/account/orders/" + orderState.orderNumber}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-store-primary px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"
               >
                 View Order Details <ArrowRight size={14} />
               </Link>
             ) : (
               <Link
                 href="/track-order"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-store-primary px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"
               >
                 Track Order <ArrowRight size={14} />
               </Link>
             )}
             <Link
               href="/shop"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-store-border px-3 text-xs font-semibold text-store-foreground transition-colors hover:border-store-primary/40 hover:bg-store-background"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-4 text-xs font-semibold text-store-foreground transition-colors hover:border-store-foreground/30 hover:bg-store-background"
             >
               Continue Shopping
             </Link>
