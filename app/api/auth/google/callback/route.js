@@ -95,7 +95,7 @@ function loginError(request, reason = "google") {
 }
 
 function getSafeReturnTo(value) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\\\")) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
     return "/account";
   }
 
