@@ -1,4 +1,4 @@
-import LoginForm from "@/components/auth/LoginForm";
+import LoginForm from "@/components/store/auth/LoginForm";
 
 export const metadata = { title: "Sign in | HajjiCare" };
 

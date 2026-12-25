@@ -7,7 +7,7 @@ import {
   CheckCircle2, ChevronDown, FolderTree, GitBranch, LoaderCircle, Package, Pencil, Plus, Search, Tags, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
-import Pagination from "@/components/store/shared/Pagination";
+import Pagination from "@/components/shared/Pagination";
 import { deleteCategoryAction, toggleCategoryStatusAction } from "@/actions/category-actions";
 
 const initialState = { success: false, message: "" };
