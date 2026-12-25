@@ -175,11 +175,22 @@ export async function createCheckoutOrder({
         const available = Math.max(0, onHand - reserved);
         const quantity = item.quantity;
 
+        const unitPrice = Number(product.price);
+        if (!Number.isFinite(unitPrice) || unitPrice !== item.expectedPrice) {
+          throw new Error(
+            product.name +
+              " price has changed. Refresh your cart to review the updated price.",
+          );
+        }
+
+        // Check price and available stock in the same atomic update to prevent
+        // a concurrent price change from reserving stock at a stale cart price.
         const result = await Product.updateOne(
           {
             _id: product._id,
             status: "active",
             deletedAt: null,
+            price: item.expectedPrice,
             $expr: {
               $gte: [
                 {
@@ -203,21 +214,31 @@ export async function createCheckoutOrder({
           ],
           { session },
         );
-        if (!result.modifiedCount)
+        if (!result.modifiedCount) {
+          const latestProduct = await Product.findById(product._id)
+            .select("price")
+            .session(session)
+            .lean();
+
+          if (!latestProduct || Number(latestProduct.price) !== item.expectedPrice) {
+            throw new Error(
+              product.name +
+                " price has changed. Refresh your cart to review the updated price.",
+            );
+          }
+
           throw new Error(
             product.name +
               " does not have enough available stock. Available: " +
               available +
               ".",
           );
+        }
 
-        const unitPrice = Number(product.price);
-        if (unitPrice !== item.expectedPrice)
-          throw new Error(
-            product.name +
-              " price has changed. Refresh your cart to review the updated price.",
-          );
         subtotal += unitPrice * quantity;
+        if (!Number.isFinite(subtotal) || subtotal > Number.MAX_SAFE_INTEGER) {
+          throw new Error("Your order total is too large. Please contact support.");
+        }
         orderItems.push({
           product: product._id,
           name: product.name,
