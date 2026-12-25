@@ -1,6 +1,10 @@
 import ProductCard from "@/components/shared/ProductCard";
 
-export default function ProductGrid({ products = [], view = "grid" }) {
+export default function ProductGrid({
+  products = [],
+  view = "grid",
+  showWishlistAction = false,
+}) {
   if (!products.length) {
     return (
       <div className="flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-store-border bg-white px-5 py-12 text-center">
@@ -23,7 +27,12 @@ export default function ProductGrid({ products = [], view = "grid" }) {
       }
     >
       {products.map((product) => (
-        <ProductCard key={String(product._id)} product={product} view={view} />
+        <ProductCard
+          key={String(product._id)}
+          product={product}
+          view={view}
+          showWishlistAction={showWishlistAction}
+        />
       ))}
     </div>
   );

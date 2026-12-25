@@ -338,22 +338,27 @@ export async function getCustomerWishlist(userId) {
     _id: { $in: customer.wishlist || [] },
     status: "active",
     deletedAt: null,
-  }).select("name slug price compareAtPrice images stock reservedStock").lean();
+  }).select("name slug description price compareAtPrice images stock reservedStock").lean();
 
   const productMap = new Map(products.map((product) => [String(product._id), product]));
   return (customer.wishlist || [])
     .map((id) => productMap.get(String(id)))
     .filter(Boolean)
     .map((product) => {
-      const stock = Math.max(0, Number(product.stock || 0) - Number(product.reservedStock || 0));
+      const onHand =
+        typeof product.stock === "object" && product.stock !== null
+          ? Number(product.stock.quantity || 0)
+          : Number(product.stock || 0);
       return {
+        ...product,
         _id: String(product._id),
-        name: product.name,
-        slug: product.slug,
         price: Number(product.price) || 0,
         compareAtPrice: Number(product.compareAtPrice) || 0,
-        image: product.images?.[0]?.url || "",
-        stock,
+        images: (product.images || []).map((image) => ({
+          url: image.url || "",
+          alt: image.alt || product.name,
+        })),
+        stock: Math.max(0, onHand - Number(product.reservedStock || 0)),
       };
     });
 }
