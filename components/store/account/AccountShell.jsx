@@ -60,7 +60,7 @@ export default function AccountShell({ children, customer }) {
   }
 
   return (
-    <div className="w-full bg-store-background text-store-foreground">
+    <div className="w-full min-w-0 bg-store-background text-store-foreground">
       <div className="store-container py-5 sm:py-6">
         <section className="relative isolate flex min-h-[180px] items-center justify-end overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-8 sm:min-h-[200px] sm:px-8">
           <div aria-hidden="true" className="pointer-events-none absolute -left-8 -top-16 size-48 rounded-full border border-white/10" />
@@ -72,13 +72,15 @@ export default function AccountShell({ children, customer }) {
           </div>
         </section>
 
-        <div className="mt-4 grid w-full grid-cols-1 items-start gap-4 pb-8 md:-mt-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-5">
-          <aside className="relative z-10 hidden min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:sticky md:top-6 md:flex md:flex-col md:translate-x-10 md:self-start">
-            <CustomerHeader />
-            <SidebarLinks />
-          </aside>
+        <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 pb-8 md:-mt-16 md:grid-cols-[280px_minmax(0,1fr)] md:gap-5">
+          <div className="hidden min-w-0 pl-10 md:block">
+            <aside className="relative z-10 w-full min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:sticky md:top-24 md:flex md:flex-col md:self-start">
+              <CustomerHeader />
+              <SidebarLinks />
+            </aside>
+          </div>
 
-          <main className="min-w-0 md:pt-16">
+          <main className="w-full min-w-0 md:pt-16">
             <div className="mb-3 flex items-center justify-between md:hidden">
               <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-account-sidebar" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-foreground hover:border-store-primary hover:text-store-primary">
                 <Menu size={16} /> Account menu
