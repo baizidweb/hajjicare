@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Check,
   ChevronDown,
   ChevronUp,
   CreditCard,
@@ -294,7 +295,6 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
     setter((current) => ({ ...current, [field]: value }));
   }
 
-
   if (!ready) {
     return (
       <main className="store-container py-12">
@@ -308,15 +308,46 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   if (orderState.success) {
     return (
-      <main className="store-container flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
-        <span className="inline-flex size-16 items-center justify-center rounded-full bg-store-background text-store-primary"><PackageCheck size={28} /></span>
-        <h1 className="mt-5 text-xl font-semibold text-store-foreground">Order placed successfully</h1>
-        <p className="mt-2 text-sm text-store-muted">Your order number is <strong className="text-store-foreground">{orderState.orderNumber}</strong>.</p>
-        <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">We will contact you to confirm delivery details and the shipping charge.</p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {currentUser ? <Link href={"/account/orders/" + orderState.orderNumber} className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">View order details</Link> : <Link href="/track-order" className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">Track your order</Link>}
-          <Link href="/shop" className="inline-flex h-10 items-center rounded-md border border-store-border px-5 text-sm font-semibold text-store-foreground hover:bg-store-background">Continue shopping</Link>
-        </div>
+      <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
+        <section className="w-full max-w-2xl rounded-lg border border-store-border bg-white px-5 py-9 text-center sm:px-10 sm:py-12">
+          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
+            <Check size={34} strokeWidth={2.5} />
+          </span>
+          <h1 className="mt-7 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
+            Your Order Has Been Received
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
+            Thank you for shopping with HajjiCare. Your order has been placed successfully.
+          </p>
+          <div className="mx-auto mt-7 max-w-md rounded-lg border border-store-border bg-store-background/70 px-4 py-4 text-left sm:px-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
+              Your Order Number
+            </p>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <p className="break-all text-lg font-bold tracking-wide text-store-foreground sm:text-xl">
+                {orderState.orderNumber}
+              </p>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-store-primary/10 px-2.5 py-1 text-[10px] font-semibold text-store-primary">
+                <span className="size-1.5 rounded-full bg-store-primary" />
+                Order Received
+              </span>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
+            {currentUser ? (
+              <Link href={"/account/orders/" + orderState.orderNumber} className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
+                View Order Details <ArrowLeft size={15} className="rotate-180" />
+              </Link>
+            ) : (
+              <Link href="/track-order" className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
+                Track Order <ArrowLeft size={15} className="rotate-180" />
+              </Link>
+            )}
+            <Link href="/shop" className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background">
+              Continue Shopping
+            </Link>
+          </div>
+        </section>
       </main>
     );
   }

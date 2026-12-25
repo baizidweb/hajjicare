@@ -10,7 +10,8 @@ export async function placeOrderAction(_previousState, formData) {
   try {
     user = await getCurrentUser();
   } catch (error) {
-    return { success: false, message: error.message || "Unable to verify your account.", orderNumber: "" };
+    console.error("[checkout] Unable to verify customer session:", error);
+    return { success: false, message: "We couldn't verify your account. Please sign in again.", orderNumber: "" };
   }
 
   // Guests may prepare checkout, but order creation requires a customer session.
@@ -52,6 +53,7 @@ export async function placeOrderAction(_previousState, formData) {
     revalidatePath("/shop");
     revalidatePath("/", "layout");
   } catch (error) {
+    console.error("[checkout] Order placement failed:", error);
     return {
       success: false,
       message: error.message || "Unable to place your order. Please try again.",
@@ -59,6 +61,10 @@ export async function placeOrderAction(_previousState, formData) {
     };
   }
 
-  // The order page is a durable confirmation and can be safely refreshed.
-  redirect("/account/orders/" + encodeURIComponent(result.orderNumber) + "?placed=1");
+  // Return the order number to useActionState so checkout can render its success screen.
+  return {
+    success: true,
+    message: "Your order has been placed successfully.",
+    orderNumber: result.orderNumber,
+  };
 }
