@@ -298,33 +298,34 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   if (orderState.success) {
     return (
-      <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
-        <section className="w-full max-w-xl rounded-lg border border-store-border bg-white px-5 py-9 text-center sm:px-10 sm:py-12">
+      <main className="store-container flex min-h-[65vh] items-center justify-center py-12 sm:py-16">
+        <section className="w-full max-w-lg text-center">
           <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-store-primary/10 text-store-primary">
             <Check size={28} strokeWidth={2.5} />
           </span>
 
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-store-foreground sm:text-3xl">
-            Your Order Has Been Received
+          <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-store-primary">
+            Order confirmed
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-store-foreground sm:text-3xl">
+            Thank you for your order!
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-store-muted">
-            Thank you for shopping with HajjiCare. Your order has been placed successfully.
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
+            Your order has been placed successfully. Keep your order number handy to check its status.
           </p>
 
-          <div className="mx-auto mt-7 max-w-sm rounded-md border border-store-border bg-store-background/50 px-4 py-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
-              Your Order Number
-            </p>
-            <p className="mt-2 break-all text-xl font-semibold tracking-wide text-store-foreground sm:text-2xl">
+          <div className="mt-7">
+            <p className="text-xs text-store-muted">Order number</p>
+            <p className="mt-1 break-all text-lg font-semibold tracking-wide text-store-foreground">
               {orderState.orderNumber}
             </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-store-primary">
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-store-primary">
               <span className="size-1.5 rounded-full bg-store-primary" />
-              Order Received
-            </span>
+              Order received
+            </p>
           </div>
 
-          <div className="mx-auto mt-7 grid max-w-sm gap-2 sm:grid-cols-2">
+          <div className="mx-auto mt-8 grid max-w-sm gap-2 sm:grid-cols-2">
             {currentUser ? (
               <Link
                 href={"/account/orders/" + orderState.orderNumber}
@@ -342,7 +343,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             )}
             <Link
               href="/shop"
-              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-4 text-sm font-semibold text-store-foreground transition-colors hover:border-store-primary/40 hover:bg-store-background"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border px-4 text-sm font-semibold text-store-foreground transition-colors hover:border-store-primary/40 hover:bg-store-background"
             >
               Continue Shopping
             </Link>
