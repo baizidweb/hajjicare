@@ -20,7 +20,6 @@ export default async function AccountLayout({ children }) {
     <AccountShell customer={{
       name: user.name || "",
       email: user.email || "",
-      phone: user.phone || "",
     }}>
       {children}
     </AccountShell>
