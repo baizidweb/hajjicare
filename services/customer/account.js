@@ -81,6 +81,25 @@ export async function getCustomerOverview(userId) {
       addressCount: user.addresses?.length || 0,
     },
     recentOrders: recent.map(serializeOrder),
+    wishlistProducts: await Product.find({
+      _id: { $in: (user.wishlist || []).slice(0, 4) },
+      status: "active",
+      deletedAt: null,
+    })
+      .select("name slug price compareAtPrice images stock reservedStock")
+      .lean()
+      .then((products) => {
+        const productMap = new Map(products.map((product) => [String(product._id), product]));
+        return (user.wishlist || [])
+          .slice(0, 4)
+          .map((id) => productMap.get(String(id)))
+          .filter(Boolean)
+          .map((product) => ({
+            ...product,
+            _id: String(product._id),
+            stock: Math.max(0, Number(product.stock || 0) - Number(product.reservedStock || 0)),
+          }));
+      }),
   };
 }
 
