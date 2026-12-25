@@ -17,10 +17,12 @@ export default async function AccountLayout({ children }) {
   }
 
   return (
-    <AccountShell customer={{
-      name: user.name || "",
-      email: user.email || "",
-    }}>
+    <AccountShell
+      customer={{
+        name: user.name || "",
+        email: user.email || "",
+      }}
+    >
       {children}
     </AccountShell>
   );

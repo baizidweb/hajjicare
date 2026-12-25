@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Menu, ShoppingBag, X } from "lucide-react";
 import { logoutAction } from "@/actions/auth/auth-actions";
 import AccountNavigation from "@/components/store/account/AccountNavigation";
 
@@ -15,11 +15,14 @@ export default function AccountShell({ children, customer }) {
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
+
     function handleKeyDown(event) {
       if (event.key === "Escape") setMobileOpen(false);
     }
+
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
