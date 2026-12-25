@@ -281,20 +281,44 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   useEffect(() => {
     if (orderState.success) {
+      clearCart();
+      try {
+        window.sessionStorage.removeItem("hajjicare_checkout_token");
+        window.sessionStorage.removeItem("hajjicare_checkout_fingerprint");
+      } catch {
+        // Storage may be unavailable in private browsing contexts.
+      }
+    }
+  }, [orderState.success, clearCart]);
+
+  function updateAddress(setter, field, value) {
+    setter((current) => ({ ...current, [field]: value }));
+  }
+
+  if (!ready) {
+    return (
+      <main className="store-container py-12">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 w-48 rounded-md bg-store-background" />
+          <div className="h-56 rounded-md bg-store-background" />
+        </div>
+      </main>
+    );
+  }
+
+  if (orderState.success) {
     return (
       <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
         <section className="w-full max-w-2xl rounded-lg border border-store-border bg-white px-5 py-9 text-center sm:px-10 sm:py-12">
           <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
             <Check size={34} strokeWidth={2.5} />
           </span>
-
           <h1 className="mt-7 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
             Your Order Has Been Received
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
             Thank you for shopping with HajjiCare. Your order has been placed successfully.
           </p>
-
           <div className="mx-auto mt-7 max-w-md rounded-lg border border-store-border bg-store-background/70 px-4 py-4 text-left sm:px-5">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
               Your Order Number
@@ -309,27 +333,17 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </span>
             </div>
           </div>
-
           <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
             {currentUser ? (
-              <Link
-                href={"/account/orders/" + orderState.orderNumber}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-              >
+              <Link href={"/account/orders/" + orderState.orderNumber} className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
                 View Order Details <ArrowLeft size={15} className="rotate-180" />
               </Link>
             ) : (
-              <Link
-                href="/track-order"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-              >
+              <Link href="/track-order" className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green">
                 Track Order <ArrowLeft size={15} className="rotate-180" />
               </Link>
             )}
-            <Link
-              href="/shop"
-              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
-            >
+            <Link href="/shop" className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background">
               Continue Shopping
             </Link>
           </div>
