@@ -299,7 +299,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
     return (
       <main className="store-container flex min-h-[65vh] items-center justify-center py-12 sm:py-16">
         <section className="w-full max-w-lg text-center">
-          <span className="relative mx-auto flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 via-store-primary to-teal-800 text-white ring-8 ring-emerald-500/10">
+          <span className="relative mx-auto flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-[#42B883] via-[#239765] to-[#167A55] text-white ring-8 ring-[#42B883]/15">
             <span className="absolute inset-1 rounded-full border border-white/20" />
             <svg
               viewBox="0 0 24 24"
