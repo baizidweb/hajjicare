@@ -23,7 +23,7 @@ function getSafeRedirect(value) {
     !value.startsWith("/") ||
     value.startsWith("//")
   ) {
-    return "/account/profile";
+    return "/account";
   }
   return value;
 }
@@ -90,7 +90,7 @@ export async function registerAction(_previousState, formData) {
     throw error;
   }
 
-  redirect("/account/profile");
+  redirect("/account");
 }
 
 export async function loginAction(_previousState, formData) {

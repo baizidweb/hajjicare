@@ -30,6 +30,8 @@ export async function placeOrderAction(_previousState, formData) {
       checkoutToken: formData.get("checkoutToken"),
     });
 
+    revalidatePath("/account");
+    revalidatePath("/account/orders");
     revalidatePath("/admin/orders");
     revalidatePath("/admin/inventory");
     revalidatePath("/admin");

@@ -243,6 +243,10 @@ export default function ProductTabs({
 }) {
   const [activeTab, setActiveTab] = useState("description");
 
+  useEffect(() => {
+    if (window.location.hash === "#product-panel-reviews") setActiveTab("reviews");
+  }, []);
+
   const reviewCount = Number(reviewSummary.reviewCount) || 0;
   const averageRating = Number(reviewSummary.averageRating) || 0;
   const ratingCounts = reviewSummary.ratingCounts || [];

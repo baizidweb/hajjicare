@@ -229,11 +229,21 @@ const emptyAddress = {
   address: "",
 };
 
-export default function CheckoutForm() {
+export default function CheckoutForm({ savedAddresses = [], currentUser = null }) {
   const { items, subtotal, ready, clearCart } = useCart();
   const [orderState, formAction, pending] = useActionState(placeOrderAction, { success: false, message: "", orderNumber: "" });
+  const defaultAddress = savedAddresses.find((address) => address.isDefault) || savedAddresses[0] || null;
   const [checkoutToken, setCheckoutToken] = useState("");
-  const [shipping, setShipping] = useState(emptyAddress);
+  const [shipping, setShipping] = useState(() => ({
+    ...emptyAddress,
+    name: defaultAddress?.name || currentUser?.name || "",
+    phone: defaultAddress?.phone || currentUser?.phone || "",
+    email: defaultAddress?.email || currentUser?.email || "",
+    division: defaultAddress?.division || "",
+    district: defaultAddress?.district || "",
+    area: defaultAddress?.area || "",
+    address: defaultAddress?.address || "",
+  }));
   const [billing, setBilling] = useState(emptyAddress);
   const [billingOpen, setBillingOpen] = useState(false);
   const [sameAsShipping, setSameAsShipping] = useState(true);
@@ -303,7 +313,10 @@ export default function CheckoutForm() {
         <h1 className="mt-5 text-xl font-semibold text-store-foreground">Order placed successfully</h1>
         <p className="mt-2 text-sm text-store-muted">Your order number is <strong className="text-store-foreground">{orderState.orderNumber}</strong>.</p>
         <p className="mt-1 max-w-sm text-xs leading-5 text-store-muted">We will contact you to confirm delivery details and the shipping charge.</p>
-        <Link href="/shop" className="mt-5 inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">Continue shopping</Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {currentUser ? <Link href={"/account/orders/" + orderState.orderNumber} className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">View order details</Link> : <Link href="/track-order" className="inline-flex h-10 items-center rounded-md bg-store-primary px-5 text-sm font-semibold text-white hover:bg-brand-deep-green">Track your order</Link>}
+          <Link href="/shop" className="inline-flex h-10 items-center rounded-md border border-store-border px-5 text-sm font-semibold text-store-foreground hover:bg-store-background">Continue shopping</Link>
+        </div>
       </main>
     );
   }
@@ -362,7 +375,7 @@ export default function CheckoutForm() {
         action={formAction}
         className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]"
       >
-        <input type="hidden" name="cartItems" value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity })))} />
+        <input type="hidden" name="cartItems" value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity, expectedPrice: item.price })))} />
         <input type="hidden" name="shippingAddress" value={JSON.stringify(shipping)} />
         <input type="hidden" name="billingAddress" value={JSON.stringify(sameAsShipping ? shipping : billing)} />
         <input type="hidden" name="paymentMethod" value={payment} />
@@ -444,6 +457,25 @@ export default function CheckoutForm() {
                 </p>
               </div>
             </div>
+            {savedAddresses.length ? (
+              <label className="mb-4 block">
+                <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">Use a saved address</span>
+                <select
+                  defaultValue={defaultAddress?._id || ""}
+                  onChange={(event) => {
+                    const address = savedAddresses.find((item) => item._id === event.target.value);
+                    if (address) setShipping({ ...emptyAddress, ...address });
+                    else setShipping({ ...emptyAddress, name: currentUser?.name || "", email: currentUser?.email || "", phone: currentUser?.phone || "" });
+                  }}
+                  className={inputClass}
+                >
+                  <option value="">Enter a new address</option>
+                  {savedAddresses.map((address) => (
+                    <option key={address._id} value={address._id}>{address.label} — {address.name}, {address.district}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <AddressFields
               values={shipping}
               onChange={(field, value) =>

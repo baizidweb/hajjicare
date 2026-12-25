@@ -129,7 +129,7 @@ export async function GET(request) {
 
     if (user.status !== "active") return loginError(request, "account_unavailable");
 
-    const response = NextResponse.redirect(new URL("/account/profile", request.url));
+    const response = NextResponse.redirect(new URL("/account", request.url));
     response.cookies.set(SESSION_COOKIE_NAME, createSessionToken(user), sessionCookieOptions());
     for (const name of ["hajjicare_oauth_state", "hajjicare_oauth_nonce", "hajjicare_oauth_verifier"]) {
       response.cookies.set(name, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 0 });

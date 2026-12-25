@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Review from "@/models/Review";
 import Product from "@/models/Product";
+import Order from "@/models/Order";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 
 export async function submitProductReviewAction(_previousState, formData) {
@@ -53,6 +54,19 @@ export async function submitProductReviewAction(_previousState, formData) {
 
   if (!product) {
     return { success: false, message: "This product is no longer available." };
+  }
+
+  const verifiedPurchase = await Order.exists({
+    customer: user._id,
+    status: "delivered",
+    "items.product": product._id,
+  });
+
+  if (!verifiedPurchase) {
+    return {
+      success: false,
+      message: "You can review this product after your order has been delivered.",
+    };
   }
 
   try {
