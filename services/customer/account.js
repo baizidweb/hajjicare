@@ -391,38 +391,3 @@ export async function setCustomerWishlist(userId, productId, shouldSave) {
   await User.updateOne({ _id: customerId, role: "user" }, { $pull: { wishlist: productId } });
   return false;
 }
-
-export async function trackOrderByPhone(orderNumber, phoneInput) {
-  await connectDB();
-  const number = String(orderNumber || "").trim().toUpperCase();
-  const phone = normalizePhone(phoneInput);
-  if (!/^HC-[A-Z0-9]+-[A-F0-9]{6}$/.test(number)) throw new Error("Enter a valid HajjiCare order number.");
-  if (!phonePattern.test(phone)) throw new Error("Enter the mobile number used at checkout.");
-
-  const digits = phone.replace(/\D/g, "");
-  const candidates = new Set([phone, digits]);
-  if (digits.startsWith("880")) candidates.add("0" + digits.slice(3));
-  if (digits.startsWith("0")) candidates.add("88" + digits.slice(1));
-  const order = await Order.findOne({
-    orderNumber: number,
-    $or: [
-      { "customerDetails.phone": { $in: [...candidates] } },
-      { "shippingAddress.phone": { $in: [...candidates] } },
-    ],
-  }).select("orderNumber status items total createdAt updatedAt").lean();
-
-  if (!order) throw new Error("We couldn't find an order matching those details.");
-  return {
-    orderNumber: order.orderNumber,
-    status: order.status,
-    total: Number(order.total) || 0,
-    createdAt: order.createdAt?.toISOString?.() || null,
-    updatedAt: order.updatedAt?.toISOString?.() || null,
-    items: (order.items || []).map((item) => ({
-      name: item.name,
-      quantity: item.quantity,
-      unitPrice: Number(item.unitPrice) || 0,
-      image: item.image || "",
-    })),
-  };
-}
