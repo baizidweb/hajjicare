@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
-import { createCheckoutOrder } from "@/services/order/order-service";
+import { createCheckoutOrder } from "@/services/order/operations";
 
 export async function placeOrderAction(_previousState, formData) {
   try {

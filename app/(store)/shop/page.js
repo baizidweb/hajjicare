@@ -7,7 +7,7 @@ import Pagination from "@/components/shared/Pagination";
 import {
   getProductFilters,
   getProductListing,
-} from "@/services/product/product-listing-service";
+} from "@/services/product/listing";
 
 export const metadata = {
   title: "Shop Hajj, Umrah & Islamic Essentials | HajjiCare",

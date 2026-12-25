@@ -9,7 +9,7 @@ import {
   createPasswordUser,
   findUserByEmail,
   verifyPassword,
-} from "@/services/auth/auth-service";
+} from "@/services/auth/authentication";
 import {
   createSessionToken,
   SESSION_COOKIE_NAME,

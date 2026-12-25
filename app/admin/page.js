@@ -9,7 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
-import { getAdminDashboardStats } from "@/services/admin/dashboard-service";
+import { getAdminDashboardStats } from "@/services/admin/dashboard";
 
 const shortcuts = [
   { label: "Add a product", description: "Create a new item in your catalog.", href: "/admin/products", icon: Package },

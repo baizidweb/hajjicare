@@ -1,5 +1,5 @@
 import OrderActions from "@/components/admin/orders/OrderActions";
-import { getAdminOrders } from "@/services/admin/order-admin-service";
+import { getAdminOrders } from "@/services/admin/order";
 
 export const metadata = { title: "Orders | HajjiCare" };
 

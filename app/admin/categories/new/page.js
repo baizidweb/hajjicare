@@ -1,5 +1,5 @@
 import CategoryForm from "@/components/admin/categories/CategoryForm";
-import { getAdminCategories } from "@/services/category/category-service";
+import { getAdminCategories } from "@/services/category/management";
 
 export const metadata = { title: "Create Category | HajjiCare" };
 

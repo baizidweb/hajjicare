@@ -11,7 +11,7 @@ import {
   getRelatedProducts,
   getProductReviewSummary,
   getApprovedProductReviews,
-} from "@/services/product/product-service";
+} from "@/services/product/queries";
 
 function formatPrice(value) {
   return new Intl.NumberFormat("en-BD", {

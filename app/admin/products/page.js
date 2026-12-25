@@ -1,5 +1,5 @@
 import ProductManager from "@/components/admin/product/ProductManager";
-import { getAdminProducts } from "@/services/product/product-admin-service";
+import { getAdminProducts } from "@/services/product/admin";
 
 export const metadata = { title: "Products | HajjiCare" };
 

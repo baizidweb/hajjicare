@@ -1,5 +1,5 @@
 import ProductForm from "@/components/admin/product/ProductForm";
-import { getAdminProductFormOptions } from "@/services/product/product-admin-service";
+import { getAdminProductFormOptions } from "@/services/product/admin";
 
 export const metadata = { title: "Create Product | HajjiCare" };
 

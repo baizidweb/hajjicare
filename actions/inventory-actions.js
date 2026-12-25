@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { adjustProductStock } from "@/services/order/order-service";
+import { adjustProductStock } from "@/services/order/operations";
 
 export async function adjustInventoryAction(_previousState, formData) {
   try {
