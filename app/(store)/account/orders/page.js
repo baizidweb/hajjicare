@@ -13,12 +13,14 @@ export default async function OrdersPage({ searchParams }) {
   const result = await getCustomerOrders(user._id, page);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div>
         <h2 className="text-lg font-semibold tracking-tight text-store-foreground">My orders</h2>
-        <p className="mt-1 text-xs text-store-muted">Review your order history and follow the progress of each purchase.</p>
+        <p className="mt-1 text-xs text-store-muted">View your order history, payment totals and order status.</p>
       </div>
-      <OrderList orders={result.items} />
+      <section className="min-w-0 rounded-lg border border-store-border bg-white p-3 sm:p-4">
+        <OrderList orders={result.items} />
+      </section>
       {result.pagination.pages > 1 ? (
         <nav aria-label="Order pages" className="flex items-center justify-between rounded-lg border border-store-border bg-white px-4 py-3">
           <Link aria-disabled={page <= 1} href={page <= 1 ? "/account/orders" : "/account/orders?page=" + (page - 1)} className={"inline-flex h-8 items-center gap-1 text-xs font-semibold " + (page <= 1 ? "pointer-events-none text-store-muted/50" : "text-store-primary hover:underline")}><ChevronLeft size={14} /> Previous</Link>

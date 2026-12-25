@@ -51,15 +51,17 @@ export async function getCustomerOverview(userId) {
   const customerId = requireUserId(userId);
   const filter = { customer: customerId };
 
-  const [user, totalOrders, activeOrders, deliveredOrders, reviewCount, recent] =
+  const [user, totalOrders, runningOrders, amountSpent, recent] =
     await Promise.all([
       User.findOne({ _id: customerId, role: "user", status: "active" })
         .select("name email phone addresses wishlist")
         .lean(),
       Order.countDocuments(filter),
       Order.countDocuments({ ...filter, status: { $in: activeOrderStatuses } }),
-      Order.countDocuments({ ...filter, status: "delivered" }),
-      Review.countDocuments({ user: customerId }),
+      Order.aggregate([
+        { $match: { ...filter, status: { $nin: ["cancelled", "refunded"] } } },
+        { $group: { _id: null, total: { $sum: "$total" } } },
+      ]),
       Order.find(filter).select("orderNumber status total items createdAt")
         .sort({ createdAt: -1 }).limit(5).lean(),
     ]);
@@ -74,10 +76,9 @@ export async function getCustomerOverview(userId) {
     },
     stats: {
       totalOrders,
-      activeOrders,
-      deliveredOrders,
+      runningOrders,
+      amountSpent: Number(amountSpent[0]?.total) || 0,
       wishlistCount: user.wishlist?.length || 0,
-      reviewCount,
       addressCount: user.addresses?.length || 0,
     },
     recentOrders: recent.map(serializeOrder),
