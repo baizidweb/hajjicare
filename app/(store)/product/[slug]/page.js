@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/store/shared/Breadcrumb";
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
 import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";

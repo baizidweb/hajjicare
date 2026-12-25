@@ -1,4 +1,4 @@
-import RegisterForm from "@/components/auth/RegisterForm";
+import RegisterForm from "@/components/store/auth/RegisterForm";
 
 export const metadata = { title: "Create account | HajjiCare" };
 

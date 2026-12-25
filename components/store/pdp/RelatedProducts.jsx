@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ProductGrid from "@/components/store/shared/ProductGrid";
+import ProductGrid from "@/components/shared/ProductGrid";
 
 export default function RelatedProducts({ products = [], categorySlug }) {
   if (!products.length) return null;
