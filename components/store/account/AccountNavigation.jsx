@@ -20,11 +20,11 @@ const links = [
   { label: "Profile", href: "/account/profile", icon: UserRound },
 ];
 
-export default function AccountNavigation() {
+export default function AccountNavigation({ collapsed = false, onNavigate }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Customer account" className="flex gap-1 overflow-x-auto rounded-lg border border-store-border bg-white p-2 lg:block">
+    <nav aria-label="Customer account" className="space-y-1">
       {links.map((item) => {
         const Icon = item.icon;
         const active = item.href === "/account"
@@ -35,15 +35,17 @@ export default function AccountNavigation() {
           <Link
             key={item.href}
             href={item.href}
+            onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={"flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-xs font-medium transition-colors sm:text-sm lg:gap-3 " + (
+            title={collapsed ? item.label : undefined}
+            className={"flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-xs font-medium transition-colors " + (collapsed ? "justify-center px-1" : "") + " " + (
               active
-                ? "bg-store-primary/[0.07] text-store-primary"
-                : "text-store-text-secondary hover:bg-store-background hover:text-store-primary"
+                ? "bg-white/[0.13] text-white"
+                : "text-white/70 hover:bg-white/[0.08] hover:text-white"
             )}
           >
             <Icon size={17} strokeWidth={1.8} />
-            {item.label}
+            {!collapsed ? <span>{item.label}</span> : null}
           </Link>
         );
       })}
