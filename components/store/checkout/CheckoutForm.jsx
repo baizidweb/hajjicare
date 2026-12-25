@@ -281,99 +281,57 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
 
   useEffect(() => {
     if (orderState.success) {
-      clearCart();
-      try {
-        window.sessionStorage.removeItem("hajjicare_checkout_token");
-        window.sessionStorage.removeItem("hajjicare_checkout_fingerprint");
-      } catch {
-        // Storage may be unavailable in private browsing contexts.
-      }
-    }
-  }, [orderState.success, clearCart]);
-
-  function updateAddress(setter, field, value) {
-    setter((current) => ({ ...current, [field]: value }));
-  }
-
-
-  if (!ready) {
-    return (
-      <main className="store-container py-12">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 w-48 rounded-md bg-store-background" />
-          <div className="h-56 rounded-md bg-store-background" />
-        </div>
-      </main>
-    );
-  }
-
-  if (orderState.success) {
     return (
       <main className="store-container flex min-h-[65vh] items-center justify-center py-10 sm:py-16">
-        <section className="w-full max-w-2xl overflow-hidden rounded-lg border border-store-border bg-white">
-          <div className="px-5 pb-7 pt-9 text-center sm:px-10 sm:pb-9 sm:pt-12">
-            <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
-              <Check size={34} strokeWidth={2.5} />
-            </span>
-            <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] text-store-primary">
-              Thank you for shopping with HajjiCare
-            </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
-              Your order is confirmed!
-            </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
-              We have received your order. Our team will contact you shortly to
-              confirm your delivery details.
-            </p>
+        <section className="w-full max-w-2xl rounded-lg border border-store-border bg-white px-5 py-9 text-center sm:px-10 sm:py-12">
+          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary ring-8 ring-store-primary/[0.04] sm:size-20">
+            <Check size={34} strokeWidth={2.5} />
+          </span>
 
-            <div className="mx-auto mt-7 max-w-md rounded-lg border border-store-border bg-store-background/70 px-4 py-4 text-left sm:px-5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
-                Your order number
-              </p>
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                <p className="break-all text-lg font-bold tracking-wide text-store-foreground sm:text-xl">
-                  {orderState.orderNumber}
-                </p>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-store-primary/10 px-2.5 py-1 text-[10px] font-semibold text-store-primary">
-                  <span className="size-1.5 rounded-full bg-store-primary" />
-                  Order received
-                </span>
-              </div>
-              <p className="mt-2 text-[11px] leading-5 text-store-muted">
-                Keep this number handy to track your order or contact our team.
-              </p>
-            </div>
+          <h1 className="mt-7 text-2xl font-bold tracking-tight text-store-foreground sm:text-3xl">
+            Your Order Has Been Received
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
+            Thank you for shopping with HajjiCare. Your order has been placed successfully.
+          </p>
 
-            <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
-              {currentUser ? (
-                <Link
-                  href={"/account/orders/" + orderState.orderNumber}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-                >
-                  View order details <ArrowLeft size={15} className="rotate-180" />
-                </Link>
-              ) : (
-                <Link
-                  href="/track-order"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
-                >
-                  Track your order <ArrowLeft size={15} className="rotate-180" />
-                </Link>
-              )}
-              <Link
-                href="/shop"
-                className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
-              >
-                Continue shopping
-              </Link>
-            </div>
-            <p className="mt-5 text-[11px] leading-5 text-store-muted">
-              Need help? Please keep your order number ready when contacting
-              customer support.
+          <div className="mx-auto mt-7 max-w-md rounded-lg border border-store-border bg-store-background/70 px-4 py-4 text-left sm:px-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-store-muted">
+              Your Order Number
             </p>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+              <p className="break-all text-lg font-bold tracking-wide text-store-foreground sm:text-xl">
+                {orderState.orderNumber}
+              </p>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-store-primary/10 px-2.5 py-1 text-[10px] font-semibold text-store-primary">
+                <span className="size-1.5 rounded-full bg-store-primary" />
+                Order Received
+              </span>
+            </div>
           </div>
-          <div className="border-t border-store-border bg-store-background/50 px-5 py-3 text-center text-[10px] text-store-muted sm:px-8">
-            Thank you for choosing HajjiCare for your Hajj and Umrah essentials.
+
+          <div className="mt-8 flex flex-col justify-center gap-2 sm:flex-row">
+            {currentUser ? (
+              <Link
+                href={"/account/orders/" + orderState.orderNumber}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+              >
+                View Order Details <ArrowLeft size={15} className="rotate-180" />
+              </Link>
+            ) : (
+              <Link
+                href="/track-order"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+              >
+                Track Order <ArrowLeft size={15} className="rotate-180" />
+              </Link>
+            )}
+            <Link
+              href="/shop"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-6 text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
+            >
+              Continue Shopping
+            </Link>
           </div>
         </section>
       </main>
