@@ -299,32 +299,23 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
     return (
       <main className="store-container flex min-h-[65vh] items-center justify-center py-12 sm:py-16">
         <section className="w-full max-w-lg text-center">
-          <span className="relative mx-auto flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-[#42B883] via-[#239765] to-[#167A55] text-white ring-8 ring-[#42B883]/15">
-            <span className="absolute inset-1 rounded-full border border-white/20" />
+          <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-[#42B883] text-white">
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="relative size-12 drop-shadow-sm"
+              className="size-10"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient id="order-success-check-gradient" x1="4" y1="7" x2="20" y2="18" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#FFFFFF" />
-                  <stop offset="1" stopColor="#D1FAE5" />
-                </linearGradient>
-              </defs>
               <path
                 d="M4.75 12.5 9.25 17 19.25 7"
-                stroke="url(#order-success-check-gradient)"
-                strokeWidth="2.7"
+                stroke="currentColor"
+                strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 pathLength="100"
                 className="order-success-check"
               />
             </svg>
-            <span className="absolute -right-1 top-2 size-3 rounded-full border-2 border-white bg-store-accent" />
-            <span className="absolute -bottom-0.5 left-2 size-2.5 rounded-full border-2 border-white bg-emerald-300" />
           </span>
 
           <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
