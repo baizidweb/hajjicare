@@ -300,21 +300,33 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
     return (
       <main className="store-container flex min-h-[65vh] items-center justify-center py-12 sm:py-16">
         <section className="w-full max-w-lg text-center">
-          <span className="relative mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary">
-            <span className="absolute inset-0 rounded-full border border-store-primary/30 animate-ping" />
-            <span className="relative inline-flex size-12 items-center justify-center rounded-full bg-store-primary/10">
-              <Check size={30} strokeWidth={2.75} className="animate-[pulse_1.8s_ease-in-out_infinite]" />
-            </span>
+          <span className="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-store-primary/10 text-store-primary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="size-9"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.75 12.5 9.25 17 19.25 7"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pathLength="100"
+                className="order-success-check"
+              />
+            </svg>
           </span>
 
           <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-store-primary">
-            HajjiCare · Order Success
+            HajjiCare
           </p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-store-foreground sm:text-3xl">
-            Thank you for choosing HajjiCare!
+            Order Success
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-store-muted">
-            Your order has been placed successfully. We appreciate your trust in us.
+            Your order has been placed successfully. We appreciate your trust in HajjiCare.
           </p>
 
           <div className="mt-7">
@@ -339,7 +351,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             ) : (
               <Link
                 href="/track-order"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep-green"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-store-primary px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green"
               >
                 Track Order <ArrowRight size={14} />
               </Link>
