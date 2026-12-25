@@ -11,7 +11,7 @@ import {
 
 export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
   return (
-    <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#0B5B3B]/10 bg-white/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-30 flex h-[84px] items-center justify-between border-b border-[#0B5B3B]/10 bg-white/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
@@ -33,14 +33,17 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
             />
           </span>
         </button>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-store-foreground sm:text-base">
+            {pageTitle}
+          </p>
+          <p className="hidden text-xs text-slate-400 sm:block">HajjiCare Admin</p>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <label className="hidden h-10 w-52 items-center gap-2 rounded-md border border-store-border bg-store-background/80 px-3 transition-colors duration-200 focus-within:border-[#C8A96B] focus-within:bg-white lg:flex xl:w-64">
-          <Search
-            className="size-4 shrink-0 text-slate-400"
-            strokeWidth={1.8}
-          />
+          <Search className="size-4 shrink-0 text-slate-400" strokeWidth={1.8} />
           <input
             type="search"
             placeholder="Search anything..."
@@ -71,12 +74,8 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
               AD
             </span>
             <span className="hidden min-w-0 text-left sm:block">
-              <span className="block text-xs font-semibold leading-4 text-store-foreground">
-                Admin
-              </span>
-              <span className="mt-0.5 block text-[10px] leading-3 text-slate-400">
-                Administrator
-              </span>
+              <span className="block text-xs font-semibold leading-4 text-store-foreground">Admin</span>
+              <span className="mt-0.5 block text-[10px] leading-3 text-slate-400">Administrator</span>
             </span>
             <ChevronDown className="hidden size-3.5 text-slate-400 transition-transform duration-200 group-hover:text-[#0B5B3B] sm:block" />
           </button>

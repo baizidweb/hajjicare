@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, PackageCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { getCustomerOrderDetails } from "@/services/customer/account";
+import OrderSuccessCleanup from "@/components/store/cart/OrderSuccessCleanup";
 
 export const metadata = { title: "Order details | HajjiCare" };
 
@@ -10,8 +11,10 @@ function formatPrice(value) {
   return new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(Number(value) || 0);
 }
 
-export default async function CustomerOrderDetailsPage({ params }) {
+export default async function CustomerOrderDetailsPage({ params, searchParams }) {
   const { orderNumber } = await params;
+  const query = await searchParams;
+  const justPlaced = query?.placed === "1";
   const user = await getCurrentUser();
   const order = await getCustomerOrderDetails(user._id, orderNumber);
   if (!order) notFound();
@@ -28,6 +31,15 @@ export default async function CustomerOrderDetailsPage({ params }) {
 
   return (
     <div className="space-y-4">
+      {justPlaced ? (
+        <>
+          <OrderSuccessCleanup />
+          <section role="status" className="rounded-lg border border-store-primary/20 bg-store-primary/[0.04] p-4">
+            <p className="text-sm font-semibold text-store-primary">Your order has been placed successfully.</p>
+            <p className="mt-1 text-xs leading-5 text-store-text-secondary">Order {order.orderNumber} is confirmed in our system. Keep this number for future reference.</p>
+          </section>
+        </>
+      ) : null}
       <Link href="/account/orders" className="inline-flex items-center gap-1.5 text-xs font-semibold text-store-muted hover:text-store-primary"><ArrowLeft size={14} /> Back to orders</Link>
       <section className="rounded-lg border border-store-border bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">

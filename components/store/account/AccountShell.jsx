@@ -31,7 +31,7 @@ export default function AccountShell({ children, customer }) {
 
   function CustomerHeader() {
     return (
-      <div className="flex min-h-[88px] flex-col justify-center rounded-lg bg-[#303030] px-5 py-4 text-white sm:px-6">
+      <div className="flex min-h-[88px] flex-col justify-center rounded-t-lg rounded-b-none bg-[#303030] px-5 py-4 text-white sm:px-6">
         <p className="truncate text-sm font-semibold">{customer.name || "HajjiCare customer"}</p>
         <p className="mt-1 truncate text-[10px] text-white/75">{customer.email}</p>
         {customer.phone ? <p className="mt-0.5 truncate text-[10px] text-white/75">{customer.phone}</p> : null}
@@ -60,9 +60,9 @@ export default function AccountShell({ children, customer }) {
   }
 
   return (
-    <div className="w-full bg-store-background text-store-foreground">
+    <div className="w-full min-w-0 bg-store-background text-store-foreground">
       <div className="store-container py-5 sm:py-6">
-        <section className="relative isolate flex min-h-28 items-center justify-end overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-6 sm:px-8">
+        <section className="relative isolate flex min-h-[180px] items-center justify-end overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-8 sm:min-h-[200px] sm:px-8">
           <div aria-hidden="true" className="pointer-events-none absolute -left-8 -top-16 size-48 rounded-full border border-white/10" />
           <div aria-hidden="true" className="pointer-events-none absolute left-8 -top-8 size-32 rounded-full border border-white/[0.08]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:18px_18px] opacity-30" />
@@ -72,13 +72,15 @@ export default function AccountShell({ children, customer }) {
           </div>
         </section>
 
-        <div className="mt-4 grid w-full grid-cols-1 items-start gap-4 pb-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-5">
-          <aside className="hidden min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:flex md:flex-col">
-            <CustomerHeader />
-            <SidebarLinks />
-          </aside>
+        <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 pb-8 md:-mt-20 md:grid-cols-[260px_minmax(0,1fr)] md:gap-4">
+          <div className="hidden min-w-0 pl-10 md:block">
+            <aside className="relative z-10 w-full min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:sticky md:top-24 md:flex md:flex-col md:self-start">
+              <CustomerHeader />
+              <SidebarLinks />
+            </aside>
+          </div>
 
-          <main className="min-w-0">
+          <main className="w-full min-w-0 md:pt-24">
             <div className="mb-3 flex items-center justify-between md:hidden">
               <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-account-sidebar" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-foreground hover:border-store-primary hover:text-store-primary">
                 <Menu size={16} /> Account menu

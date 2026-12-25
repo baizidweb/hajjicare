@@ -25,11 +25,22 @@ const addressSchema = new mongoose.Schema(
   { _id: false },
 );
 
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: { type: String, enum: ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"], required: true },
+    note: { type: String, default: "", maxlength: 300 },
+    actor: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+    changedAt: { type: Date, default: Date.now },
+  },
+  { _id: false },
+);
+
 const orderSchema = new mongoose.Schema(
   {
     orderNumber: { type: String, required: true, unique: true },
     checkoutToken: { type: String, default: null, maxlength: 80 },
-    customer: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null, index: true },
+    checkoutFingerprint: { type: String, default: null, maxlength: 64 },
+    customer: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
     customerDetails: {
       name: { type: String, default: "", trim: true, maxlength: 80 },
       phone: { type: String, default: "", trim: true, maxlength: 20 },
@@ -40,6 +51,7 @@ const orderSchema = new mongoose.Schema(
     deliveryFee: { type: Number, default: 0, min: 0 },
     discount: { type: Number, default: 0, min: 0 },
     total: { type: Number, required: true, min: 0 },
+    statusHistory: { type: [statusHistorySchema], default: [] },
     status: {
       type: String,
       enum: ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"],
