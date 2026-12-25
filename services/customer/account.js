@@ -325,7 +325,7 @@ export async function getCustomerReviews(userId) {
   }));
 }
 
-export async function getCustomerWishlist(userId, requestedPage = 1) {
+export async function getCustomerWishlist(userId, requestedPage = 1, requestedSort = "featured") {
   await connectDB();
   const customer = await User.findOne({
     _id: requireUserId(userId),
@@ -345,18 +345,35 @@ export async function getCustomerWishlist(userId, requestedPage = 1) {
   const totalPages = Math.ceil(total / limit);
   const pageNumber = Math.max(1, Math.min(Number(requestedPage) || 1, 1000));
   const page = totalPages ? Math.min(pageNumber, totalPages) : 1;
-  const pageIds = wishlistIds.slice((page - 1) * limit, page * limit);
+  const skip = (page - 1) * limit;
+  const sortOptions = {
+    newest: { createdAt: -1 },
+    "price-asc": { price: 1, createdAt: -1 },
+    "price-desc": { price: -1, createdAt: -1 },
+    name: { name: 1 },
+  };
+  const selectedSort = String(requestedSort || "featured");
+  let products;
 
-  const products = await Product.find({
-    ...filter,
-    _id: { $in: pageIds },
-  }).select("name slug description price compareAtPrice images stock reservedStock").lean();
+  if (sortOptions[selectedSort]) {
+    products = await Product.find(filter)
+      .select("name slug description price compareAtPrice images stock reservedStock")
+      .sort(sortOptions[selectedSort])
+      .skip(skip)
+      .limit(limit)
+      .lean();
+  } else {
+    const pageIds = wishlistIds.slice(skip, skip + limit);
+    const pageProducts = await Product.find({
+      ...filter,
+      _id: { $in: pageIds },
+    }).select("name slug description price compareAtPrice images stock reservedStock").lean();
+    const productMap = new Map(pageProducts.map((product) => [String(product._id), product]));
+    products = pageIds.map((id) => productMap.get(String(id))).filter(Boolean);
+  }
 
-  const productMap = new Map(products.map((product) => [String(product._id), product]));
-  const items = pageIds
-    .map((id) => productMap.get(String(id)))
-    .filter(Boolean)
-    .map((product) => {
+  return {
+    products: products.map((product) => {
       const onHand =
         typeof product.stock === "object" && product.stock !== null
           ? Number(product.stock.quantity || 0)
@@ -372,10 +389,7 @@ export async function getCustomerWishlist(userId, requestedPage = 1) {
         })),
         stock: Math.max(0, onHand - Number(product.reservedStock || 0)),
       };
-    });
-
-  return {
-    products: items,
+    }),
     pagination: { page, limit, total, totalPages },
   };
 }
