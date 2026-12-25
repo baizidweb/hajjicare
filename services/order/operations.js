@@ -1,7 +1,8 @@
 import "server-only";
 
 import mongoose from "mongoose";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import bangladeshLocations from "@/data/bangladesh-locations.json";
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Order from "@/models/Order";
@@ -27,13 +28,13 @@ function normalizeAddress(value) {
     throw new Error("Enter a valid Bangladesh mobile number.");
   if (address.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.email))
     throw new Error("Enter a valid email address.");
-  if (
-    !address.division ||
-    !address.district ||
-    !address.area ||
-    address.address.length < 5
-  )
-    throw new Error("Complete your shipping address before placing the order.");
+  const division = bangladeshLocations.divisions.find((item) => item.name === address.division);
+  const district = division?.districts.find((item) => item.name === address.district);
+  const validArea = district?.upazilas.some((item) => item.name === address.area);
+  if (!division || !district || !validArea)
+    throw new Error("Select a valid division, district and area from the delivery address list.");
+  if (address.address.length < 5)
+    throw new Error("Complete your street address before placing the order.");
   if (address.address.length > 500)
     throw new Error("Street address is too long.");
   return address;
@@ -53,7 +54,7 @@ function parseCartItems(input) {
       throw new Error("Your cart contains an invalid product.");
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99)
       throw new Error("Product quantity must be between 1 and 99.");
-    if (!Number.isFinite(expectedPrice) || expectedPrice <= 0)
+    if (!Number.isFinite(expectedPrice) || expectedPrice < 0)
       throw new Error("Refresh your cart to verify current product prices.");
     const current = quantities.get(productId);
     if (current && current.expectedPrice !== expectedPrice)
@@ -102,6 +103,9 @@ export async function createCheckoutOrder({
   checkoutToken,
 }) {
   await connectDB();
+  if (!mongoose.isValidObjectId(customerId)) {
+    throw new Error("Please sign in to place your order.");
+  }
   const token = String(checkoutToken || "").trim();
   if (!/^[a-f0-9-]{30,80}$/i.test(token))
     throw new Error("Refresh checkout and try again.");
@@ -112,6 +116,11 @@ export async function createCheckoutOrder({
   if (safeNotes.length > 500)
     throw new Error("Order note cannot exceed 500 characters.");
 
+  // Bind an idempotency key to the customer and complete checkout payload.
+  const checkoutFingerprint = createHash("sha256")
+    .update(JSON.stringify({ customerId: String(customerId), items, shipping, billing, notes: safeNotes }))
+    .digest("hex");
+
   const session = await mongoose.startSession();
   let createdOrder = null;
   try {
@@ -120,6 +129,12 @@ export async function createCheckoutOrder({
         .session(session)
         .lean();
       if (existing) {
+        if (
+          String(existing.customer) !== String(customerId) ||
+          existing.checkoutFingerprint !== checkoutFingerprint
+        ) {
+          throw new Error("This checkout request has already been used. Refresh checkout and try again.");
+        }
         createdOrder = existing;
         return;
       }
@@ -237,7 +252,8 @@ export async function createCheckoutOrder({
             _id: orderId,
             orderNumber,
             checkoutToken: token,
-            customer: customerId || null,
+            checkoutFingerprint,
+            customer: customerId,
             customerDetails: {
               name: shipping.name,
               phone: shipping.phone,
@@ -249,6 +265,7 @@ export async function createCheckoutOrder({
             discount: 0,
             total: subtotal,
             status: "pending",
+            statusHistory: [{ status: "pending", note: "Order placed by customer.", actor: customerId }],
             paymentMethod: "cod",
             paymentStatus: "unpaid",
             reservationStatus: "reserved",
@@ -270,11 +287,18 @@ export async function createCheckoutOrder({
   } catch (error) {
     if (error?.code === 11000) {
       const existing = await Order.findOne({ checkoutToken: token }).lean();
-      if (existing)
+      if (existing) {
+        if (
+          String(existing.customer) !== String(customerId) ||
+          existing.checkoutFingerprint !== checkoutFingerprint
+        ) {
+          throw new Error("This checkout request has already been used. Refresh checkout and try again.");
+        }
         return {
           orderNumber: existing.orderNumber,
           orderId: String(existing._id),
         };
+      }
     }
     if (
       /Transaction numbers are only allowed|replica set|mongos|does not support transactions/i.test(
@@ -353,6 +377,7 @@ export async function cancelOrder(orderId, actorId) {
         order.reservationStatus = "released";
       }
       order.status = "cancelled";
+      order.statusHistory.push({ status: "cancelled", note: "Order cancelled and reserved stock released.", actor: actorId || null });
       order.cancelledAt = new Date();
       order.cancelledBy = actorId || null;
       await order.save({ session });
@@ -541,6 +566,7 @@ export async function setOrderStatus(orderId, nextStatus, actorId) {
       }
 
       order.status = nextStatus;
+      order.statusHistory.push({ status: nextStatus, note: "Order status updated by staff.", actor: actorId || null });
       await order.save({ session });
     });
   } finally {

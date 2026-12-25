@@ -1,10 +1,24 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { createCheckoutOrder } from "@/services/order/operations";
 
 export async function placeOrderAction(_previousState, formData) {
+  let user;
+  try {
+    user = await getCurrentUser();
+  } catch (error) {
+    return { success: false, message: error.message || "Unable to verify your account.", orderNumber: "" };
+  }
+
+  // Guests may prepare checkout, but order creation requires a customer session.
+  if (!user) redirect("/login?redirect=%2Fcheckout");
+  if (user.role !== "user") {
+    return { success: false, message: "Please sign in with a customer account to place this order.", orderNumber: "" };
+  }
+
   try {
     const parseJson = (name) => {
       try {
@@ -20,9 +34,8 @@ export async function placeOrderAction(_previousState, formData) {
       throw new Error("Only Cash on Delivery is currently available.");
     }
 
-    const user = await getCurrentUser();
     const result = await createCheckoutOrder({
-      customerId: user?._id || null,
+      customerId: user._id,
       cartItems: parseJson("cartItems"),
       shippingAddress: parseJson("shippingAddress"),
       billingAddress: parseJson("billingAddress"),
