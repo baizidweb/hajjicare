@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import CategoryForm from "@/components/admin/categories/CategoryForm";
-import { getAdminCategories } from "@/services/catalog/category-service";
+import { getAdminCategories } from "@/services/category/category-service";
 
 export const metadata = { title: "Edit Category | HajjiCare" };
 
@@ -11,7 +11,9 @@ export default async function EditCategoryPage({ params }) {
 
   if (!category) notFound();
 
-  const roots = categories.filter((item) => !item.parent && item._id !== category._id);
+  const rootCategories = categories.filter(
+    (item) => !item.parent && item._id !== category._id,
+  );
 
-  return <CategoryForm category={category} roots={roots} />;
+  return <CategoryForm category={category} roots={rootCategories} />;
 }
