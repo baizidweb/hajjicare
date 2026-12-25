@@ -54,7 +54,7 @@ export default async function AccountPage() {
         <div className="pointer-events-none absolute right-[18%] top-1/2 -z-10 size-36 -translate-y-1/2 rotate-45 rounded-2xl border border-[#C8A96B]/30 bg-white/[0.035] sm:size-48" />
         <div className="pointer-events-none absolute -bottom-24 right-[38%] -z-10 size-48 -rotate-12 rounded-full border-[18px] border-white/[0.045]" />
         <div className="pointer-events-none absolute bottom-6 right-8 hidden size-3 rotate-45 bg-[#C8A96B]/80 sm:block" />
-        <div className="relative mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="relative mx-auto flex w-full max-w-none flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#E7D4A9]">
               <span className="size-1.5 rounded-full bg-[#D8BD80]" /> Customer dashboard
@@ -69,7 +69,7 @@ export default async function AccountPage() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1600px] space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+      <div className="mx-auto w-full max-w-none space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
         <section aria-label="Account statistics" className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
           {statCards.map((item) => <StatCard key={item.label} {...item} />)}
         </section>
