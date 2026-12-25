@@ -73,7 +73,7 @@ export default function AccountShell({ children, customer }) {
         </section>
 
         <div className="mt-4 grid w-full grid-cols-1 items-start gap-4 pb-8 md:-mt-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-5">
-          <aside className="relative z-10 hidden min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:flex md:flex-col">
+          <aside className="relative z-10 hidden min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:flex md:flex-col md:translate-x-10">
             <CustomerHeader />
             <SidebarLinks />
           </aside>
