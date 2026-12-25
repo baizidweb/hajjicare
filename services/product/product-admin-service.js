@@ -9,11 +9,11 @@ import Order from "@/models/Order";
 import Review from "@/models/Review";
 import InventoryTransaction from "@/models/InventoryTransaction";
 import { createSlug } from "@/utils/slug";
-import { validateObjectId } from "@/lib/validation/common";
+import { validateObjectId } from "@/validation/common";
 import { getPagination } from "@/utils/pagination";
 import { requireAdmin } from "@/lib/auth/require-admin";
 
-const PRODUCT_STATUSES = ["draft", "active", "archived"];
+const productStatuses = ["draft", "active", "archived"];
 
 function normalizeProductInput(input = {}) {
   const name = String(input.name ?? "").trim();
@@ -98,7 +98,7 @@ function normalizeProductInput(input = {}) {
     throw new Error("Choose a valid product category.");
   if (brand && !validateObjectId(brand))
     throw new Error("Choose a valid product brand.");
-  if (!PRODUCT_STATUSES.includes(status))
+  if (!productStatuses.includes(status))
     throw new Error("Choose a valid product status.");
   if (imageItems.length > 8)
     throw new Error("A product can have up to 8 images.");
@@ -294,7 +294,7 @@ export async function getAdminProducts(options = {}) {
   const status =
     options.status === "trash"
       ? "trash"
-      : PRODUCT_STATUSES.includes(options.status)
+      : productStatuses.includes(options.status)
         ? options.status
         : "all";
   const filter =
@@ -451,6 +451,7 @@ export async function createProduct(input, actorId = null) {
   let createdProduct = null;
 
   try {
+    // Stock update o transaction history ekshathe commit hoy, tai data consistent thake.
     await session.withTransaction(async () => {
       const [product] = await Product.create(
         [
@@ -571,7 +572,7 @@ export async function updateProduct(productId, input, actorId = null) {
 export async function setProductStatus(productId, nextStatus, actorId = null) {
   await connectDB();
   if (!validateObjectId(productId)) throw new Error("Invalid product.");
-  if (!PRODUCT_STATUSES.includes(nextStatus))
+  if (!productStatuses.includes(nextStatus))
     throw new Error("Choose a valid product status.");
 
   const product = await Product.findOne({
