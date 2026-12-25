@@ -2,7 +2,7 @@ import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
 import Product from "@/models/Product";
 import { createSlug } from "@/utils/slug";
-import { validateObjectId } from "@/lib/validation/common";
+import { validateObjectId } from "@/validation/common";
 
 function normalizeBrandInput(input = {}) {
   const name = String(input.name || "").trim();
