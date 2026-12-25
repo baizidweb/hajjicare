@@ -59,6 +59,10 @@ export async function placeOrderAction(_previousState, formData) {
     };
   }
 
-  // The order page is a durable confirmation and can be safely refreshed.
-  redirect("/account/orders/" + encodeURIComponent(result.orderNumber) + "?placed=1");
+  // Return the order number to useActionState so checkout can render its success screen.
+  return {
+    success: true,
+    message: "Your order has been placed successfully.",
+    orderNumber: result.orderNumber,
+  };
 }
