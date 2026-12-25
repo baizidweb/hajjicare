@@ -325,7 +325,7 @@ export async function getCustomerReviews(userId) {
   }));
 }
 
-export async function getCustomerWishlist(userId) {
+export async function getCustomerWishlist(userId, requestedPage = 1) {
   await connectDB();
   const customer = await User.findOne({
     _id: requireUserId(userId),
@@ -334,14 +334,26 @@ export async function getCustomerWishlist(userId) {
   }).select("wishlist").lean();
   if (!customer) throw new Error("Customer account not found.");
 
-  const products = await Product.find({
-    _id: { $in: customer.wishlist || [] },
+  const wishlistIds = customer.wishlist || [];
+  const filter = {
+    _id: { $in: wishlistIds },
     status: "active",
     deletedAt: null,
+  };
+  const limit = 12;
+  const total = await Product.countDocuments(filter);
+  const totalPages = Math.ceil(total / limit);
+  const pageNumber = Math.max(1, Math.min(Number(requestedPage) || 1, 1000));
+  const page = totalPages ? Math.min(pageNumber, totalPages) : 1;
+  const pageIds = wishlistIds.slice((page - 1) * limit, page * limit);
+
+  const products = await Product.find({
+    ...filter,
+    _id: { $in: pageIds },
   }).select("name slug description price compareAtPrice images stock reservedStock").lean();
 
   const productMap = new Map(products.map((product) => [String(product._id), product]));
-  return (customer.wishlist || [])
+  const items = pageIds
     .map((id) => productMap.get(String(id)))
     .filter(Boolean)
     .map((product) => {
@@ -361,6 +373,11 @@ export async function getCustomerWishlist(userId) {
         stock: Math.max(0, onHand - Number(product.reservedStock || 0)),
       };
     });
+
+  return {
+    products: items,
+    pagination: { page, limit, total, totalPages },
+  };
 }
 
 export async function isProductWishlisted(userId, productId) {

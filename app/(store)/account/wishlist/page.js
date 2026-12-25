@@ -3,15 +3,17 @@ import { Heart } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { getCustomerWishlist } from "@/services/customer/account";
 import ProductGrid from "@/components/shared/ProductGrid";
+import Pagination from "@/components/shared/Pagination";
 
 export const metadata = { title: "My wishlist | HajjiCare" };
 
 export default async function CustomerWishlistPage({ searchParams }) {
   const user = await getCurrentUser();
-  const [products, params] = await Promise.all([
-    getCustomerWishlist(user._id),
-    searchParams,
-  ]);
+  const params = await searchParams;
+  const { products, pagination } = await getCustomerWishlist(
+    user._id,
+    params?.page,
+  );
 
   const view = params?.view === "list" ? "list" : "grid";
 
@@ -31,6 +33,11 @@ export default async function CustomerWishlistPage({ searchParams }) {
           products={products}
           view={view}
           showWishlistAction
+        />
+        <Pagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          className="pt-4"
         />
       ) : (
         <div className="rounded-lg border border-dashed border-store-border bg-white px-5 py-12 text-center">
