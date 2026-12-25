@@ -72,7 +72,7 @@ export default function AccountShell({ children, customer }) {
           </div>
         </section>
 
-        <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 pb-8 md:-mt-16 md:grid-cols-[280px_minmax(0,1fr)] md:gap-5">
+        <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 pb-8 md:-mt-20 md:grid-cols-[260px_minmax(0,1fr)] md:gap-4">
           <div className="hidden min-w-0 pl-10 md:block">
             <aside className="relative z-10 w-full min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:sticky md:top-24 md:flex md:flex-col md:self-start">
               <CustomerHeader />
@@ -80,7 +80,7 @@ export default function AccountShell({ children, customer }) {
             </aside>
           </div>
 
-          <main className="w-full min-w-0 md:pt-16">
+          <main className="w-full min-w-0 md:pt-24">
             <div className="mb-3 flex items-center justify-between md:hidden">
               <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-account-sidebar" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-foreground hover:border-store-primary hover:text-store-primary">
                 <Menu size={16} /> Account menu
