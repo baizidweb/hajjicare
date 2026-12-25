@@ -303,7 +303,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="size-9"
+              className="size-8"
               aria-hidden="true"
             >
               <path
