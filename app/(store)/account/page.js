@@ -125,43 +125,6 @@ export default async function AccountPage() {
 
   return (
     <div>
-      <section className="relative isolate min-h-[270px] overflow-hidden bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 pb-8 pt-20 text-white sm:min-h-[290px] sm:px-8 sm:pb-10 sm:pt-10 lg:px-10 xl:px-12">
-        <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.22)_1px,transparent_1px)] [background-size:34px_34px]" />
-        <div className="pointer-events-none absolute -right-16 -top-28 -z-10 size-72 rotate-12 rounded-[2rem] border-[28px] border-white/[0.08] sm:size-[26rem]" />
-        <div className="pointer-events-none absolute right-[18%] top-1/2 -z-10 size-36 -translate-y-1/2 rotate-45 rounded-2xl border border-[#C8A96B]/30 bg-white/[0.035] sm:size-48" />
-        <div className="pointer-events-none absolute -bottom-24 right-[38%] -z-10 size-48 -rotate-12 rounded-full border-[18px] border-white/[0.045]" />
-        <div className="pointer-events-none absolute bottom-6 right-8 hidden size-3 rotate-45 bg-[#C8A96B]/80 sm:block" />
-        <div className="relative mx-auto flex w-full max-w-none flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#E7D4A9]">
-              <span className="size-1.5 rounded-full bg-[#D8BD80]" /> Customer
-              dashboard
-            </span>
-            <h1 className="mt-4 text-[25px] font-semibold leading-tight tracking-tight sm:text-3xl lg:text-[34px]">
-              Your HajjiCare, all in one place.
-            </h1>
-            <p className="mt-2 max-w-xl text-xs leading-6 text-white/70 sm:text-sm">
-              Keep track of your orders, manage delivery details and revisit the
-              products you love.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <Link
-              href="/account/orders"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-white px-4 text-xs font-semibold text-[#0B5B3B] transition-colors hover:bg-[#F7F8F5]"
-            >
-              View orders <ArrowRight size={14} />
-            </Link>
-            <Link
-              href="/shop"
-              className="inline-flex h-10 items-center gap-2 rounded-md border border-white/25 bg-white/[0.08] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/[0.15]"
-            >
-              Explore shop <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <div className="mx-auto w-full max-w-none space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
         <section
           aria-label="Account statistics"
