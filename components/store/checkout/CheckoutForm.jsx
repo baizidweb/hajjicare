@@ -625,6 +625,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                 accept payments.
               </p>
             ) : null}
+            </div>
           </section>
 
           <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
