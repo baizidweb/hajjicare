@@ -19,6 +19,7 @@ export async function placeOrderAction(_previousState, formData) {
     return { success: false, message: "Please sign in with a customer account to place this order.", orderNumber: "" };
   }
 
+  let result;
   try {
     const parseJson = (name) => {
       try {
@@ -34,7 +35,7 @@ export async function placeOrderAction(_previousState, formData) {
       throw new Error("Only Cash on Delivery is currently available.");
     }
 
-    const result = await createCheckoutOrder({
+    result = await createCheckoutOrder({
       customerId: user._id,
       cartItems: parseJson("cartItems"),
       shippingAddress: parseJson("shippingAddress"),
@@ -50,11 +51,6 @@ export async function placeOrderAction(_previousState, formData) {
     revalidatePath("/admin");
     revalidatePath("/shop");
     revalidatePath("/", "layout");
-    return {
-      success: true,
-      message: "Your order has been placed successfully.",
-      orderNumber: result.orderNumber,
-    };
   } catch (error) {
     return {
       success: false,
@@ -62,4 +58,7 @@ export async function placeOrderAction(_previousState, formData) {
       orderNumber: "",
     };
   }
+
+  // The order page is a durable confirmation and can be safely refreshed.
+  redirect("/account/orders/" + encodeURIComponent(result.orderNumber) + "?placed=1");
 }
