@@ -39,6 +39,9 @@ const headerActions = [
   { label: "Cart", icon: ShoppingBag },
 ];
 
+const headerActionClassName =
+  "group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:px-1.5 sm:text-xs";
+
 const moreItems = [
   { label: "Wishlists", href: "/wishlist", icon: Heart },
   { label: "FAQs", href: "/page/faq", icon: CircleHelp },
@@ -284,7 +287,7 @@ function ActionLink({ item, itemCount = 0 }) {
   return (
     <Action
       {...actionProps}
-      className={`"hidden sm:inline-flex" group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
+      className={`hidden sm:inline-flex ${headerActionClassName}`}
     >
       <span className="relative inline-flex">
         <Icon
@@ -428,14 +431,14 @@ export default function Header({ categories = [], currentUser = null }) {
                 aria-expanded={moreOpen}
                 aria-controls="header-more-menu"
                 onClick={() => setMoreOpen((open) => !open)}
-                className="group relative inline-flex min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs"
+                className={`relative inline-flex ${headerActionClassName}`}
               >
                 <span className="relative inline-flex">
                   <ListTree
                     aria-hidden="true"
                     size={24}
                     strokeWidth={1.8}
-                    className="size-6 transition-colors group-hover:text-store-primary"
+                    className="size-6 shrink-0 transition-colors group-hover:text-store-primary"
                   />
                 </span>
                 <span>More</span>

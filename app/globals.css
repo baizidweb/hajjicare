@@ -119,22 +119,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Keep legacy compact text utilities readable without changing larger type. */
-:where(
-  .text-xs,
-  [class~="text-[10px]"],
-  [class~="text-[11px]"],
-  [class~="text-[12px]"],
-  [class~="text-[13px]"],
-  [class~="text-[0.625rem]"],
-  [class~="text-[0.6875rem]"],
-  [class~="text-[0.7rem]"],
-  [class~="text-[0.75rem]"],
-  [class~="text-[0.8rem]"],
-  [class~="text-[0.8125rem]"]
-) {
-  font-size: 0.875rem !important;
-}
+
 
 :lang(bn) {
   font-family: var(--font-noto-bengali), var(--font-inter), sans-serif;
@@ -148,19 +133,7 @@ body {
   line-height: 1.8;
 }
 
-/* Consistent heading rhythm without overriding component font sizes. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: inherit;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
+
 
 :lang(bn) :is(h1, h2, h3, h4, h5, h6),
 :lang(ar) :is(h1, h2, h3, h4, h5, h6) {
