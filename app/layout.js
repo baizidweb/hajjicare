@@ -32,7 +32,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${notoSansBengali.variable} ${notoSansArabic.variable} font-sans antialiased`}>
+      <body
+        className={`${inter.variable} ${notoSansBengali.variable} ${notoSansArabic.variable} font-sans antialiased`}
+      >
         {children}
       </body>
     </html>

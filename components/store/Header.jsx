@@ -289,9 +289,9 @@ function ActionLink({ item, itemCount = 0 }) {
       <span className="relative inline-flex">
         <Icon
           aria-hidden="true"
-          size={23}
+          size={24}
           strokeWidth={1.8}
-          className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6"
+          className="size-6 shrink-0 transition-colors group-hover:text-store-primary"
         />
         {item.label === "Cart" && itemCount > 0 ? (
           <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">
@@ -314,9 +314,17 @@ export default function Header({ categories = [], currentUser = null }) {
   const wishlistAction = isCustomer
     ? { label: "Wishlist", href: "/account/wishlist", icon: Heart }
     : headerActions[1];
-  const visibleHeaderActions = [accountAction, wishlistAction, headerActions[2]];
+  const visibleHeaderActions = [
+    accountAction,
+    wishlistAction,
+    headerActions[2],
+  ];
   const accountMoreItems = isCustomer
-    ? moreItems.map((item) => item.label === "Wishlists" ? { ...item, href: "/account/wishlist" } : item)
+    ? moreItems.map((item) =>
+        item.label === "Wishlists"
+          ? { ...item, href: "/account/wishlist" }
+          : item,
+      )
     : moreItems;
   const [activeCategory, setActiveCategory] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -402,7 +410,7 @@ export default function Header({ categories = [], currentUser = null }) {
           <div className="hidden w-full max-w-[430px] lg:block">
             <SearchBox />
           </div>
-
+          {/* ==== nav icons */}
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
             {visibleHeaderActions.map((item) => (
               <ActionLink key={item.label} item={item} itemCount={itemCount} />
@@ -414,6 +422,7 @@ export default function Header({ categories = [], currentUser = null }) {
               onMouseEnter={() => setMoreOpen(true)}
               onMouseLeave={() => setMoreOpen(false)}
             >
+              {/* wisht list */}
               <button
                 type="button"
                 aria-expanded={moreOpen}
@@ -425,13 +434,13 @@ export default function Header({ categories = [], currentUser = null }) {
                   <ListTree
                     aria-hidden="true"
                     size={24}
-                    strokeWidth={1.65}
-                    className="transition-colors group-hover:text-store-primary sm:size-6"
+                    strokeWidth={1.8}
+                    className="size-6 transition-colors group-hover:text-store-primary"
                   />
                 </span>
                 <span>More</span>
               </button>
-
+              {/* more icons */}
               {moreOpen && (
                 <div
                   id="header-more-menu"
@@ -461,7 +470,9 @@ export default function Header({ categories = [], currentUser = null }) {
                   })}
                 </div>
               )}
+              
             </div>
+            
           </div>
         </div>
       </div>
