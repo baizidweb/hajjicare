@@ -21,11 +21,19 @@ function getSafeRedirect(value) {
   if (
     typeof value !== "string" ||
     !value.startsWith("/") ||
-    value.startsWith("//")
+    value.startsWith("//") ||
+    value.includes("\\")
   ) {
     return "/account";
   }
-  return value;
+
+  try {
+    const target = new URL(value, "https://hajjicare.local");
+    if (target.origin !== "https://hajjicare.local") return "/account";
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return "/account";
+  }
 }
 
 async function getRequestIp() {
@@ -44,6 +52,15 @@ async function startSession(user) {
     createSessionToken(user),
     sessionCookieOptions(),
   );
+}
+
+async function checkAuthRateLimit(email) {
+  try {
+    return await consumeAuthAttempt(email, await getRequestIp());
+  } catch (error) {
+    console.error("[Auth] Rate-limit check failed:", error);
+    return null;
+  }
 }
 
 export async function registerAction(_previousState, formData) {
@@ -68,7 +85,15 @@ export async function registerAction(_previousState, formData) {
     return { success: false, errors, values: { name, email } };
   }
 
-  if (!(await consumeAuthAttempt(email, await getRequestIp()))) {
+  const allowed = await checkAuthRateLimit(email);
+  if (allowed === null) {
+    return {
+      success: false,
+      message: "Sign-up is temporarily unavailable. Please try again shortly.",
+      values: { name, email },
+    };
+  }
+  if (!allowed) {
     return {
       success: false,
       message: "Too many attempts. Please try again in 15 minutes.",
@@ -76,9 +101,9 @@ export async function registerAction(_previousState, formData) {
     };
   }
 
+  let user;
   try {
-    const user = await createPasswordUser({ name, email, password });
-    await startSession(user);
+    user = await createPasswordUser({ name, email, password });
   } catch (error) {
     if (error?.code === 11000) {
       return {
@@ -87,7 +112,24 @@ export async function registerAction(_previousState, formData) {
         values: { name, email },
       };
     }
-    throw error;
+
+    console.error("[Auth] Registration failed:", error);
+    return {
+      success: false,
+      message: "We couldn't create your account. Please try again.",
+      values: { name, email },
+    };
+  }
+
+  try {
+    await startSession(user);
+  } catch (error) {
+    console.error("[Auth] Registration session creation failed:", error);
+    return {
+      success: false,
+      message: "Your account was created, but sign-in couldn't be started. Please sign in.",
+      values: { name, email },
+    };
   }
 
   redirect("/account");
@@ -109,7 +151,15 @@ export async function loginAction(_previousState, formData) {
     return { success: false, errors, values: { email } };
   }
 
-  if (!(await consumeAuthAttempt(email, await getRequestIp()))) {
+  const allowed = await checkAuthRateLimit(email);
+  if (allowed === null) {
+    return {
+      success: false,
+      message: "Sign-in is temporarily unavailable. Please try again shortly.",
+      values: { email },
+    };
+  }
+  if (!allowed) {
     return {
       success: false,
       message: "Too many attempts. Please try again in 15 minutes.",
@@ -117,18 +167,29 @@ export async function loginAction(_previousState, formData) {
     };
   }
 
-  const user = await findUserByEmail(email, { includePassword: true });
-  const validPassword = await verifyPassword(password, user?.password);
+  let user;
+  try {
+    user = await findUserByEmail(email, { includePassword: true });
+    const validPassword = await verifyPassword(password, user?.password);
 
-  if (!user || !validPassword || user.status !== "active") {
+    if (!user || !validPassword || user.status !== "active") {
+      return {
+        success: false,
+        message: "Email or password is incorrect.",
+        values: { email },
+      };
+    }
+
+    await startSession(user);
+  } catch (error) {
+    console.error("[Auth] Login failed:", error);
     return {
       success: false,
-      message: "Email or password is incorrect.",
+      message: "We couldn't sign you in right now. Please try again.",
       values: { email },
     };
   }
 
-  await startSession(user);
   redirect(getSafeRedirect(String(formData.get("redirect") || "")));
 }
 
@@ -138,12 +199,26 @@ export async function logoutAction() {
     cookieStore.get(SESSION_COOKIE_NAME)?.value,
   );
 
-  if (payload) {
-    await connectDB();
-    await User.updateOne(
-      { _id: payload.sub, sessionVersion: payload.sv },
-      { $inc: { sessionVersion: 1 } },
-    );
+  try {
+    if (payload) {
+      await connectDB();
+
+      const sessionFilter =
+        payload.sv === 0
+          ? {
+              _id: payload.sub,
+              $or: [
+                { sessionVersion: 0 },
+                { sessionVersion: { $exists: false } },
+              ],
+            }
+          : { _id: payload.sub, sessionVersion: payload.sv };
+
+      await User.updateOne(sessionFilter, { $inc: { sessionVersion: 1 } });
+    }
+  } catch (error) {
+    // Always clear the browser cookie, even when database revocation is unavailable.
+    console.error("[Auth] Session revocation failed during logout:", error);
   }
 
   cookieStore.delete(SESSION_COOKIE_NAME);
