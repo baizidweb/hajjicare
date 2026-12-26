@@ -16,9 +16,9 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
         <button
           type="button"
           onClick={onToggle}
-          aria-label="Toggle sidebar"
-          aria-expanded={mobileOpen}
-          aria-controls="admin-mobile-sidebar"
+          aria-label="Toggle admin navigation"
+          aria-expanded={!collapsed || mobileOpen}
+          aria-controls="admin-desktop-sidebar admin-mobile-sidebar"
           className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#0B5B3B]/15 bg-store-background text-[#0B5B3B] transition-all duration-200 hover:border-[#C8A96B]/70 hover:bg-store-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5B3B] focus-visible:ring-offset-2 active:scale-95"
         >
           <span className="relative flex size-5 items-center justify-center">
@@ -33,6 +33,7 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
             />
           </span>
         </button>
+
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-store-foreground sm:text-base">
             {pageTitle}
