@@ -284,7 +284,7 @@ function ActionLink({ item, itemCount = 0 }) {
   return (
     <Action
       {...actionProps}
-      className={`${item.label === "Sign in" ? "hidden md:inline-flex" : "hidden sm:inline-flex"} group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
+      className={`"hidden sm:inline-flex" group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:gap-1 sm:px-1.5 sm:text-xs`}
     >
       <span className="relative inline-flex">
         <Icon
