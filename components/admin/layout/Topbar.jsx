@@ -11,7 +11,7 @@ import {
 
 export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-30 flex h-[84px] items-center justify-between border-b border-[#0B5B3B]/10 bg-white/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className={`fixed left-0 right-0 top-0 z-30 flex h-[84px] items-center justify-between border-b border-[#0B5B3B]/10 bg-white/95 px-4 backdrop-blur-xl transition-[left] duration-300 ease-in-out sm:px-6 lg:px-8 ${collapsed ? "md:left-[76px]" : "md:left-[264px]"}`}>
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
