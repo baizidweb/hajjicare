@@ -94,7 +94,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-desktop-sidebar"
-        className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-brand-deep-green pt-[84px] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-brand-deep-green text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
         aria-label="Admin navigation"
       >
         <Sidebar
