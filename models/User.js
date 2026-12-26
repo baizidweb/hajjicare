@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     addresses: { type: [addressSchema], default: [] },
     wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
     googleId: { type: String, unique: true, sparse: true, select: false },
-    emailVerified: { type: Boolean, default: true },
+    emailVerified: { type: Boolean, default: false },
     authProviders: {
       type: [String],
       enum: ["password", "google"],

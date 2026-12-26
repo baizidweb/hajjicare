@@ -271,7 +271,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, group.label)}
                 onBlur={() => setTooltip(null)}
-                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-[#4F46E5] text-white" : "bg-transparent text-white hover:bg-white/[0.06]"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-transparent text-white" : "bg-transparent text-white hover:bg-white/[0.06]"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex w-6 shrink-0 items-center justify-center">
@@ -307,7 +307,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${active ? "border-l-white bg-[#4F46E5] text-white" : "border-l-transparent bg-transparent text-white/70 hover:border-l-white hover:text-white"}`}
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${active ? "border-l-white bg-transparent text-white" : "border-l-transparent bg-transparent text-white/70 hover:border-l-white hover:text-white"}`}
                           >
                             <span className="min-w-0">{item.label}</span>
                           </Link>

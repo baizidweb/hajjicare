@@ -16,9 +16,11 @@ export default function LoginForm({
       ? "Google sign-in is not configured yet."
       : authError === "account_unavailable"
         ? "This account is currently unavailable."
-        : authError
-          ? "Google sign-in could not be completed. Please try again."
-          : "";
+        : authError === "google_cancelled"
+          ? "Google sign-in was cancelled."
+          : authError
+            ? "Google sign-in could not be completed. Please try again."
+            : "";
 
   return (
     <form action={action} className="space-y-4">
@@ -44,6 +46,7 @@ export default function LoginForm({
           type="email"
           autoComplete="email"
           required
+          maxLength={254}
           defaultValue={state.values?.email || ""}
           className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
         />
@@ -64,6 +67,7 @@ export default function LoginForm({
           type="password"
           autoComplete="current-password"
           required
+          maxLength={128}
           className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
         />
         {state.errors?.password && (

@@ -63,7 +63,7 @@ export async function createPasswordUser({ name, email, password }) {
     email: email.trim().toLowerCase(),
     password: passwordHash,
     authProviders: ["password"],
-    emailVerified: true,
+    emailVerified: false,
     role: "user",
   });
 }
@@ -77,12 +77,30 @@ export async function consumeAuthAttempt(email, ipAddress) {
     .update(`${String(email).toLowerCase()}: ${ipAddress || "unknown"}`)
     .digest("hex");
 
-  const attempt = await AuthRateLimit.findOneAndUpdate(
-    { key, window },
-    { $inc: { count: 1 }, $setOnInsert: { expiresAt } },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
-  );
+  const filter = { key, window };
+  const update = {
+    $inc: { count: 1 },
+    $setOnInsert: { expiresAt },
+  };
 
+  let attempt;
+  try {
+    attempt = await AuthRateLimit.findOneAndUpdate(filter, update, {
+      upsert: true,
+      new: true,
+      setDefaultsOnInsert: true,
+    });
+  } catch (error) {
+    // Concurrent first attempts can race to create the same unique key.
+    if (error?.code !== 11000) throw error;
+
+    attempt = await AuthRateLimit.findOneAndUpdate(filter, update, {
+      new: true,
+      upsert: false,
+    });
+  }
+
+  if (!attempt) throw new Error("Unable to record authentication attempt.");
   return attempt.count <= 10;
 }
 
