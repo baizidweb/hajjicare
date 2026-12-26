@@ -1,53 +1,92 @@
 @import "tailwindcss";
 
+/*
+ * Global design tokens
+ * Change the palette values below to update the storefront and admin together.
+ */
 :root {
   color-scheme: light;
 
-  /* Core brand palette */
-  --store-primary: #0b5b3b;
-  --store-primary-foreground: #ffffff;
-  --store-accent: #c8a96b;
-  --brand-deep-green: #0a3f2d;
-  --brand-bronze: #6b4a2b;
+  /* Brand palette */
+  --palette-primary: #0b5b3b;
+  --palette-primary-dark: #0a3f2d;
+  --palette-accent: #c8a96b;
+  --palette-bronze: #6b4a2b;
+  --palette-white: #ffffff;
 
-  /* Backgrounds and surfaces */
-  --store-background: #f7f8f5;
-  --store-surface: #ffffff;
-  --store-surface-muted: #f7f8f5;
-  --store-background-secondary: #0a3f2d;
+  /* Neutral palette */
+  --palette-background: #f7f8f5;
+  --palette-foreground: #17211b;
+  --palette-text-secondary: #46534b;
+  --palette-muted: #68736c;
+  --palette-border: #e5e9e5;
+  --palette-border-muted: #ecefea;
 
-  /* Typography colors */
-  --store-foreground: #17211b;
-  --store-text-secondary: #46534b;
-  --store-muted: #68736c;
-  --store-text-inverse: #ffffff;
+  /* Status palette */
+  --palette-success: #16834a;
+  --palette-warning: #b7791f;
+  --palette-danger: #c0392b;
+  --palette-info: #1683b8;
 
-  /* Typography scale: 14px is the minimum size across the app. */
+  /* Semantic colors — shared by storefront and admin */
+  --store-primary: var(--palette-primary);
+  --store-primary-foreground: var(--palette-white);
+  --store-accent: var(--palette-accent);
+  --brand-deep-green: var(--palette-primary-dark);
+  --brand-bronze: var(--palette-bronze);
+
+  --store-background: var(--palette-background);
+  --store-surface: var(--palette-white);
+  --store-surface-muted: var(--palette-background);
+  --store-background-secondary: var(--palette-primary-dark);
+
+  --store-foreground: var(--palette-foreground);
+  --store-text-secondary: var(--palette-text-secondary);
+  --store-muted: var(--palette-muted);
+  --store-text-inverse: var(--palette-white);
+
+  --store-border: var(--palette-border);
+  --store-border-accent: var(--palette-accent);
+  --store-border-muted: var(--palette-border-muted);
+
+  --store-success: var(--palette-success);
+  --store-warning: var(--palette-warning);
+  --store-danger: var(--palette-danger);
+  --store-info: var(--palette-info);
+
+  /* Shared typography scale — same tokens for storefront and admin */
   --type-display: clamp(2rem, 1.45rem + 2.2vw, 3rem);
   --type-page-title: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   --type-section-title: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
   --type-subtitle: 1.125rem;
-  --type-body: 0.875rem;
+  --type-body: 1rem;
   --type-small: 0.875rem;
   --type-caption: 0.875rem;
 
-  /* Borders */
-  --store-border: #e5e9e5;
-  --store-border-accent: #c8a96b;
-  --store-border-muted: #ecefea;
+  /* Shared Tailwind text utility scale */
+  --text-xs: 0.875rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
 
-  /* Semantic states — separate from the brand palette */
-  --store-success: #16834a;
-  --store-warning: #b7791f;
-  --store-danger: #c0392b;
-  --store-info: #1683b8;
+  /* Shared corner radius */
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+  --radius-none: 0;
 }
 
+/* Tailwind v4 theme utilities */
 @theme inline {
-  /* Typography */
+  /* Fonts */
   --font-sans: var(--font-inter), var(--font-noto-bengali), var(--font-noto-arabic), Arial, sans-serif;
   --font-bengali: var(--font-noto-bengali), var(--font-inter), sans-serif;
   --font-arabic: var(--font-noto-arabic), var(--font-inter), sans-serif;
+
+  /* Shared typography */
   --text-display: var(--type-display);
   --text-page-title: var(--type-page-title);
   --text-section-title: var(--type-section-title);
@@ -56,20 +95,20 @@
   --text-small: var(--type-small);
   --text-caption: var(--type-caption);
 
-  /* Brand */
+  /* Brand colors */
   --color-store-primary: var(--store-primary);
   --color-store-primary-foreground: var(--store-primary-foreground);
   --color-store-accent: var(--store-accent);
   --color-brand-deep-green: var(--brand-deep-green);
   --color-brand-bronze: var(--brand-bronze);
 
-  /* Backgrounds and surfaces */
+  /* Surfaces */
   --color-store-background: var(--store-background);
   --color-store-surface: var(--store-surface);
   --color-store-surface-muted: var(--store-surface-muted);
   --color-store-background-secondary: var(--store-background-secondary);
 
-  /* Typography colors */
+  /* Text */
   --color-store-foreground: var(--store-foreground);
   --color-store-text-secondary: var(--store-text-secondary);
   --color-store-muted: var(--store-muted);
@@ -80,44 +119,35 @@
   --color-store-border-accent: var(--store-border-accent);
   --color-store-border-muted: var(--store-border-muted);
 
-  /* Semantic states */
+  /* Status */
   --color-store-success: var(--store-success);
   --color-store-warning: var(--store-warning);
   --color-store-danger: var(--store-danger);
   --color-store-info: var(--store-info);
-
-  /* Finalized radius scale */
-  --radius-md: 0.375rem;
-  --radius-sm: 0.25rem;
-  --radius-none: 0;
 }
 
+/* Shared storefront container */
 @utility store-container {
   width: 100%;
   margin-inline: auto;
   padding-inline: 12px;
 
-  /* Desktop */
   @media (width >= 1200px) {
     max-width: 1240px;
   }
 
-  /* Large desktop */
   @media (width >= 1400px) {
     max-width: 1320px;
   }
 
-  /* Extra large desktop */
   @media (width >= 1600px) {
     max-width: 1480px;
   }
 
-  /* Ultra-wide */
   @media (width >= 1920px) {
     max-width: 1500px;
   }
 
-  /* 2K / 4K displays */
   @media (width >= 2560px) {
     max-width: 2000px;
   }
