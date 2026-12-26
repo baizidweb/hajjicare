@@ -47,6 +47,33 @@ export default function AdminShell({ children }) {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    function handleSidebarShortcut(event) {
+      const target = event.target;
+      const isTyping =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "b" &&
+        !isTyping
+      ) {
+        event.preventDefault();
+
+        if (window.matchMedia("(min-width: 768px)").matches) {
+          setCollapsed((current) => !current);
+        } else {
+          setMobileOpen((current) => !current);
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleSidebarShortcut);
+    return () => window.removeEventListener("keydown", handleSidebarShortcut);
+  }, []);
+
   function handleSidebarToggle() {
     if (window.matchMedia("(min-width: 768px)").matches) {
       setCollapsed((current) => !current);
@@ -66,9 +93,14 @@ export default function AdminShell({ children }) {
       />
 
       <aside
+        id="admin-desktop-sidebar"
         className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-brand-deep-green pt-[84px] text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        aria-label="Admin navigation"
       >
-        <Sidebar collapsed={collapsed} />
+        <Sidebar
+          collapsed={collapsed}
+          onExpand={() => setCollapsed(false)}
+        />
       </aside>
 
       <div
