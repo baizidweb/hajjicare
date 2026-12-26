@@ -289,9 +289,9 @@ function ActionLink({ item, itemCount = 0 }) {
       <span className="relative inline-flex">
         <Icon
           aria-hidden="true"
-          size={23}
+          size={24}
           strokeWidth={1.8}
-          className="shrink-0 transition-colors group-hover:text-store-primary sm:size-6"
+          className="size-6 shrink-0 transition-colors group-hover:text-store-primary"
         />
         {item.label === "Cart" && itemCount > 0 ? (
           <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">
@@ -434,8 +434,8 @@ export default function Header({ categories = [], currentUser = null }) {
                   <ListTree
                     aria-hidden="true"
                     size={24}
-                    strokeWidth={1.65}
-                    className="transition-colors group-hover:text-store-primary sm:size-6"
+                    strokeWidth={1.8}
+                    className="size-6 transition-colors group-hover:text-store-primary"
                   />
                 </span>
                 <span>More</span>
