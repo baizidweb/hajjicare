@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/*
- * HajjiCare design tokens
- * Keep brand colors stable and expose semantic tokens for consistent
- * storefront and admin styling. Component-specific styles stay in JSX.
- */
 :root {
   color-scheme: light;
 
@@ -48,10 +43,6 @@
   --store-info: #1683b8;
 }
 
-/*
- * Tailwind CSS v4 utilities.
- * Existing store-* utility names are preserved for current components.
- */
 @theme inline {
   /* Typography */
   --font-sans: var(--font-inter), var(--font-noto-bengali), var(--font-noto-arabic), Arial, sans-serif;
@@ -101,118 +92,6 @@
   --radius-none: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font-family: var(--font-inter), var(--font-noto-bengali), var(--font-noto-arabic), Arial, sans-serif;
-  font-size: var(--type-body);
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  font-kerning: normal;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-
-
-:lang(bn) {
-  font-family: var(--font-noto-bengali), var(--font-inter), sans-serif;
-  letter-spacing: 0;
-  line-height: 1.7;
-}
-
-:lang(ar) {
-  font-family: var(--font-noto-arabic), var(--font-inter), sans-serif;
-  letter-spacing: 0;
-  line-height: 1.8;
-}
-
-
-
-:lang(bn) :is(h1, h2, h3, h4, h5, h6),
-:lang(ar) :is(h1, h2, h3, h4, h5, h6) {
-  letter-spacing: 0;
-  line-height: 1.45;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-::placeholder {
-  font: inherit;
-  color: var(--store-muted);
-  opacity: 0.8;
-}
-
-/*
- * Admin typography scale
- * Scoped to the admin content area so storefront typography stays unchanged.
- */
-.admin-content .text-xs {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-
-.admin-content .text-sm {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  letter-spacing: 0;
-}
-
-.admin-content .text-base {
-  font-size: 1rem;
-  line-height: 1.7;
-  letter-spacing: 0;
-}
-
-.admin-content .text-lg {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  letter-spacing: 0;
-}
-
-.admin-content .text-xl {
-  font-size: 1.5625rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.admin-content .text-2xl {
-  font-size: 1.9375rem;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.admin-content .text-3xl {
-  font-size: 2.4375rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.admin-content .text-4xl {
-  font-size: 3.0625rem;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-/* Bengali and Arabic need natural script spacing. */
-.admin-content :lang(bn),
-.admin-content :lang(ar) {
-  letter-spacing: 0;
-}
-
-/* Shared storefront container */
 @utility store-container {
   width: 100%;
   margin-inline: auto;
@@ -241,26 +120,5 @@ select {
   /* 2K / 4K displays */
   @media (width >= 2560px) {
     max-width: 2000px;
-  }
-}
-
-
-/* Draw the order confirmation check once, like a hand-drawn tick. */
-.order-success-check {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: order-success-check-draw 650ms cubic-bezier(0.65, 0, 0.35, 1) 180ms forwards;
-}
-
-@keyframes order-success-check-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .order-success-check {
-    animation: none;
-    stroke-dashoffset: 0;
   }
 }
