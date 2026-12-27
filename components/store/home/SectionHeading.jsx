@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+
 export default function SectionHeading({
   eyebrow,
   title,
@@ -16,6 +17,7 @@ export default function SectionHeading({
           {title}
         </h2>
       </div>
+
       {href ? (
         <Link
           href={href}

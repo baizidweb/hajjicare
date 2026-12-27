@@ -1,8 +1,10 @@
 import { Star, Quote } from "lucide-react";
 import Carousel from "@/components/shared/Carousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
+
 export default function Testimonials({ testimonials = [] }) {
   if (!testimonials.length) return null;
+
   return (
     <section className="mt-12 sm:mt-16">
       <SectionHeading
@@ -31,6 +33,7 @@ export default function Testimonials({ testimonials = [] }) {
               </div>
               <Quote size={22} className="text-primary/50" />
             </div>
+
             {review.title ? (
               <h3 className="mt-4 text-body font-semibold text-foreground">
                 {review.title}
@@ -39,6 +42,7 @@ export default function Testimonials({ testimonials = [] }) {
             <p className="mt-2 line-clamp-4 flex-1 text-small leading-6 text-secondary">
               “{review.comment}”
             </p>
+
             <div className="mt-5 border-t border-border-muted pt-4">
               <p className="text-small font-semibold text-foreground">
                 {review.customerName}
