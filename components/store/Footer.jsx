@@ -43,7 +43,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t-2 border-accent bg-deep-green text-inverse">
       <div className="store-container">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-x-8 sm:py-12 md:grid-cols-4 md:gap-x-7 md:gap-y-8 lg:gap-x-10 lg:py-14 xl:grid-cols-6 xl:gap-x-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 py-10 sm:gap-x-8 sm:py-12 md:grid-cols-4 md:gap-x-7 md:gap-y-6 lg:gap-x-10 lg:py-14 xl:grid-cols-6 xl:gap-x-10">
           <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-2">
             <Link
               href="/"
