@@ -25,7 +25,7 @@ export default function Carousel({
   const [isDragging, setIsDragging] = useState(false);
 
   function goTo(index) {
-    const safeIndex = Math.max(0, Math.min(index, items.length - 1));
+    const safeIndex = (index + items.length) % items.length;
     const item = trackRef.current?.children[safeIndex];
     if (!item) return;
 
@@ -33,10 +33,7 @@ export default function Carousel({
     setActiveIndex(safeIndex);
   }
 
-  function handleScroll() {
-    const track = trackRef.current;
-    if (!track) return;
-
+  function getNearestIndex(track) {
     let nearest = 0;
     let distance = Number.POSITIVE_INFINITY;
 
@@ -48,7 +45,13 @@ export default function Carousel({
       }
     });
 
-    setActiveIndex(nearest);
+    return nearest;
+  }
+
+  function handleScroll() {
+    const track = trackRef.current;
+    if (!track || dragRef.current.active) return;
+    setActiveIndex(getNearestIndex(track));
   }
 
   function handlePointerDown(event) {
@@ -63,8 +66,10 @@ export default function Carousel({
       startScroll: track.scrollLeft,
       moved: false,
     };
+
     track.setPointerCapture(event.pointerId);
     track.style.scrollBehavior = "auto";
+    track.style.scrollSnapType = "none";
     track.style.transition = "none";
     setIsDragging(true);
   }
@@ -77,8 +82,8 @@ export default function Carousel({
     const delta = event.clientX - drag.startX;
     if (Math.abs(delta) > 4) drag.moved = true;
 
-    const nextScroll = drag.startScroll - delta;
     const maxScroll = track.scrollWidth - track.clientWidth;
+    const nextScroll = drag.startScroll - delta;
 
     if (nextScroll < 0) {
       track.scrollLeft = 0;
@@ -89,6 +94,7 @@ export default function Carousel({
     } else {
       track.style.transform = "translateX(0)";
       track.scrollLeft = nextScroll;
+      setActiveIndex(getNearestIndex(track));
     }
   }
 
@@ -102,15 +108,24 @@ export default function Carousel({
       track.releasePointerCapture(event.pointerId);
     }
 
+    const nearestIndex = getNearestIndex(track);
+    setActiveIndex(nearestIndex);
+
     track.style.transition = "transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1)";
     track.style.transform = "translateX(0)";
-    track.style.scrollBehavior = "";
+    track.style.scrollBehavior = "smooth";
+    track.style.scrollSnapType = "x mandatory";
 
     if (drag.moved) {
       suppressClickRef.current = true;
       window.setTimeout(() => {
         suppressClickRef.current = false;
       }, 0);
+    }
+
+    const nearestItem = track.children[nearestIndex];
+    if (nearestItem) {
+      track.scrollTo({ left: nearestItem.offsetLeft, behavior: "smooth" });
     }
 
     setIsDragging(false);
@@ -159,7 +174,7 @@ export default function Carousel({
         onClickCapture={handleClickCapture}
         aria-label={ariaLabel}
         className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none ${draggable ? "select-none" : ""} ${trackClassName}`}
-        style={{ touchAction: "pan-y" }}
+        style={{ touchAction: "pan-y", cursor: draggable ? (isDragging ? "grabbing" : "grab") : undefined }}
       >
         {items.map((item, index) => (
           <div key={index} className={`min-w-0 snap-start ${itemClassName}`}>
@@ -200,12 +215,11 @@ export default function Carousel({
           <button
             type="button"
             onClick={() => goTo(activeIndex - 1)}
-            disabled={activeIndex === 0}
             aria-label="Previous items"
             className={
               overlayControls
-                ? "pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-foreground opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-0"
-                : "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                ? "pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-foreground opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 focus-visible:opacity-100"
+                : "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:border-primary hover:text-primary"
             }
           >
             <ArrowLeft size={17} />
@@ -213,12 +227,11 @@ export default function Carousel({
           <button
             type="button"
             onClick={() => goTo(activeIndex + 1)}
-            disabled={activeIndex >= items.length - 1}
             aria-label="Next items"
             className={
               overlayControls
-                ? "pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-foreground opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-0"
-                : "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                ? "pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md bg-white/90 text-foreground opacity-0 transition-opacity hover:bg-white group-hover:opacity-100 focus-visible:opacity-100"
+                : "inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-foreground transition-colors hover:border-primary hover:text-primary"
             }
           >
             <ArrowRight size={17} />
