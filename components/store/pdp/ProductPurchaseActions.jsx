@@ -85,11 +85,11 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
   }
 
   return (
-    <div className="mt-5 rounded-md border border-store-border bg-white p-4 sm:p-5">
+    <div className="mt-5 rounded-md border border-border bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium text-store-muted">Quantity</p>
-          <div className="mt-1.5 inline-flex h-10 items-center rounded-md border border-store-border">
+          <div className="mt-1.5 inline-flex h-10 items-center rounded-md border border-border">
             <button
               type="button"
               onClick={() => setQuantity((current) => Math.max(1, current - 1))}
@@ -135,7 +135,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
           type="button"
           onClick={addSelectedQuantity}
           disabled={outOfStock || remainingStock < 1}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-store-primary bg-white px-4 text-sm font-semibold text-store-primary transition-colors hover:bg-store-primary/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-primary bg-white px-4 text-sm font-semibold text-store-primary transition-colors hover:bg-store-primary/[0.06] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart size={16} />
           {remainingStock < 1 ? "Maximum in cart" : added ? "Add more to cart" : "Add to cart"}
@@ -168,7 +168,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
         Order on WhatsApp
       </button>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 border-t border-store-border pt-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
         <div className="flex items-center gap-2 text-[11px] leading-4 text-store-text-secondary">
           <ShieldCheck size={16} className="shrink-0 text-store-primary" />
           Secure shopping
