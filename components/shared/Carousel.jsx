@@ -19,19 +19,12 @@ export default function Carousel({
   const trackRef = useRef(null);
   const dragRef = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const suppressClickRef = useRef(false);
+  const scrollEndTimerRef = useRef(null);
   const items = Children.toArray(children);
+  const infinite = overlayControls && items.length > 1;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-
-  function goTo(index) {
-    const safeIndex = (index + items.length) % items.length;
-    const item = trackRef.current?.children[safeIndex];
-    if (!item) return;
-
-    trackRef.current.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
-    setActiveIndex(safeIndex);
-  }
 
   function getNearestIndex(track) {
     let nearest = 0;
@@ -48,11 +41,90 @@ export default function Carousel({
     return nearest;
   }
 
+  function getLogicalIndex(rawIndex) {
+    if (!infinite) return rawIndex;
+    if (rawIndex === 0) return items.length - 1;
+    if (rawIndex === items.length + 1) return 0;
+    return rawIndex - 1;
+  }
+
+  function goTo(index) {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const rawIndex = infinite ? index + 1 : Math.max(0, Math.min(index, items.length - 1));
+    const item = track.children[rawIndex];
+    if (!item) return;
+
+    track.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
+    setActiveIndex(getLogicalIndex(rawIndex));
+  }
+
+  function goBy(direction) {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const currentRawIndex = getNearestIndex(track);
+    const nextRawIndex = infinite
+      ? Math.max(0, Math.min(currentRawIndex + direction, items.length + 1))
+      : Math.max(0, Math.min(currentRawIndex + direction, items.length - 1));
+    const item = track.children[nextRawIndex];
+    if (!item) return;
+
+    track.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
+    setActiveIndex(getLogicalIndex(nextRawIndex));
+  }
+
+  function normalizeLoopPosition(track) {
+    if (!infinite || dragRef.current.active) return;
+
+    const rawIndex = getNearestIndex(track);
+    const targetIndex =
+      rawIndex === 0
+        ? items.length
+        : rawIndex === items.length + 1
+          ? 1
+          : rawIndex;
+
+    if (targetIndex !== rawIndex) {
+      const item = track.children[targetIndex];
+      if (item) {
+        track.style.scrollBehavior = "auto";
+        track.scrollLeft = item.offsetLeft;
+        track.style.scrollBehavior = "smooth";
+      }
+    }
+
+    setActiveIndex(getLogicalIndex(targetIndex));
+  }
+
+  function scheduleLoopReset(track) {
+    if (!infinite || dragRef.current.active) return;
+
+    window.clearTimeout(scrollEndTimerRef.current);
+    scrollEndTimerRef.current = window.setTimeout(() => {
+      normalizeLoopPosition(track);
+    }, 160);
+  }
+
   function handleScroll() {
     const track = trackRef.current;
     if (!track || dragRef.current.active) return;
-    setActiveIndex(getNearestIndex(track));
+
+    const rawIndex = getNearestIndex(track);
+    setActiveIndex(getLogicalIndex(rawIndex));
+    scheduleLoopReset(track);
   }
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!infinite || !track) return undefined;
+
+    const firstItem = track.children[1];
+    if (firstItem) track.scrollLeft = firstItem.offsetLeft;
+
+    return () => window.clearTimeout(scrollEndTimerRef.current);
+  }, [infinite, items.length]);
 
   function handlePointerDown(event) {
     if (!draggable || event.pointerType !== "mouse" || event.button !== 0) return;
@@ -60,6 +132,7 @@ export default function Carousel({
     const track = trackRef.current;
     if (!track) return;
 
+    window.clearTimeout(scrollEndTimerRef.current);
     dragRef.current = {
       active: true,
       startX: event.clientX,
@@ -94,7 +167,7 @@ export default function Carousel({
     } else {
       track.style.transform = "translateX(0)";
       track.scrollLeft = nextScroll;
-      setActiveIndex(getNearestIndex(track));
+      setActiveIndex(getLogicalIndex(getNearestIndex(track)));
     }
   }
 
@@ -109,7 +182,7 @@ export default function Carousel({
     }
 
     const nearestIndex = getNearestIndex(track);
-    setActiveIndex(nearestIndex);
+    setActiveIndex(getLogicalIndex(nearestIndex));
 
     track.style.transition = "transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1)";
     track.style.transform = "translateX(0)";
@@ -129,6 +202,7 @@ export default function Carousel({
     }
 
     setIsDragging(false);
+    scheduleLoopReset(track);
   }
 
   function handleClickCapture(event) {
@@ -143,20 +217,28 @@ export default function Carousel({
     }
 
     const timer = window.setInterval(() => {
-      const nextIndex = (activeIndex + 1) % items.length;
-      const item = trackRef.current?.children[nextIndex];
-      if (!item) return;
+      if (infinite) {
+        goBy(1);
+        return;
+      }
 
-      trackRef.current.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
-      setActiveIndex(nextIndex);
+      const nextIndex = (activeIndex + 1) % items.length;
+      goTo(nextIndex);
     }, interval);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex, autoPlay, interval, isDragging, isHovered, items.length, pauseOnHover]);
+  }, [activeIndex, autoPlay, interval, infinite, isDragging, isHovered, items.length, pauseOnHover]);
 
   if (!items.length) return null;
 
   const overlayClass = overlayControls || overlayDots;
+  const slides = infinite
+    ? [
+        { item: items[items.length - 1], key: "loop-clone-last" },
+        ...items.map((item, index) => ({ item, key: index })),
+        { item: items[0], key: "loop-clone-first" },
+      ]
+    : items.map((item, index) => ({ item, key: index }));
 
   return (
     <div
@@ -176,8 +258,8 @@ export default function Carousel({
         className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none ${draggable ? "select-none" : ""} ${trackClassName}`}
         style={{ touchAction: "pan-y", cursor: draggable ? (isDragging ? "grabbing" : "grab") : undefined }}
       >
-        {items.map((item, index) => (
-          <div key={index} className={`min-w-0 snap-start ${itemClassName}`}>
+        {slides.map(({ item, key }) => (
+          <div key={key} className={`min-w-0 snap-start ${itemClassName}`}>
             {item}
           </div>
         ))}
@@ -214,7 +296,7 @@ export default function Carousel({
         >
           <button
             type="button"
-            onClick={() => goTo(activeIndex - 1)}
+            onClick={() => goBy(-1)}
             aria-label="Previous items"
             className={
               overlayControls
@@ -226,7 +308,7 @@ export default function Carousel({
           </button>
           <button
             type="button"
-            onClick={() => goTo(activeIndex + 1)}
+            onClick={() => goBy(1)}
             aria-label="Next items"
             className={
               overlayControls
