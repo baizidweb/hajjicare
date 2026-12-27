@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { CheckCircle2, Package, ShieldCheck, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
@@ -54,21 +53,22 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function ProductFact({ icon: Icon, label, value }) {
-  if (!value) return null;
+function ProductBadge({ children, tone = "neutral" }) {
+  const styles = {
+    neutral: "border border-border bg-surface text-secondary",
+    primary: "border border-primary/15 bg-primary-subtle text-primary",
+    accent: "border border-accent/30 bg-accent/10 text-bronze",
+  };
 
   return (
-    <div className="flex min-w-0 items-start gap-3">
-      <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-store-primary/[0.07] text-store-primary">
-        <Icon size={16} strokeWidth={1.8} />
-      </span>
-      <div className="min-w-0">
-        <p className="text-[11px] text-store-muted">{label}</p>
-        <div className="mt-0.5 break-words text-xs font-semibold text-store-foreground">
-          {value}
-        </div>
-      </div>
-    </div>
+    <span
+      className={
+        "inline-flex items-center rounded-sm px-2.5 py-1 text-small font-semibold " +
+        styles[tone]
+      }
+    >
+      {children}
+    </span>
   );
 }
 
@@ -81,33 +81,38 @@ export default async function ProductPage({ params }) {
   const price = Number(product.price) || 0;
   const compareAtPrice = Number(product.compareAtPrice) || 0;
   const discount = getDiscount(price, compareAtPrice);
-  const outOfStock = Number(product.stock) <= 0;
+  const stock = Number(product.stock) || 0;
+  const outOfStock = stock <= 0;
   const category = product.category;
   const brand = product.brand;
-  const [relatedProducts, reviewSummary, reviews, currentUser] = await Promise.all([
-    getRelatedProducts(product._id, category?._id),
-    getProductReviewSummary(product._id),
-    getApprovedProductReviews(product._id),
-    getCurrentUser(),
-  ]);
-  const isWishlisted = currentUser?.role === "user"
-    ? await isProductWishlisted(currentUser._id, product._id)
-    : false;
+
+  const [relatedProducts, reviewSummary, reviews, currentUser] =
+    await Promise.all([
+      getRelatedProducts(product._id, category?._id),
+      getProductReviewSummary(product._id),
+      getApprovedProductReviews(product._id),
+      getCurrentUser(),
+    ]);
+
+  const isWishlisted =
+    currentUser?.role === "user"
+      ? await isProductWishlisted(currentUser._id, product._id)
+      : false;
 
   const cartProduct = {
     _id: String(product._id),
     name: product.name,
     slug: product.slug,
     price,
-    stock: Number(product.stock) || 0,
+    stock,
     images: product.images || [],
   };
 
   return (
-    <main className="min-h-screen bg-store-background">
-      <div className="store-container py-5 sm:py-7">
+    <main className="min-h-screen bg-surface">
+      <div className="store-container py-5 sm:py-7 lg:py-9">
         <Breadcrumb
-          className="mb-5"
+          className="mb-6 sm:mb-8"
           items={[
             { label: "Shop", href: "/shop" },
             ...(category?.name
@@ -122,101 +127,107 @@ export default async function ProductPage({ params }) {
           ]}
         />
 
-        <section className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-10 xl:gap-14">
-          <ProductGallery
-            images={product.images || []}
-            productName={product.name}
-          />
-
+        <section className="grid items-start gap-7 lg:grid-cols-2 lg:gap-9 xl:gap-12">
           <div className="min-w-0">
-            <div className="border-b border-store-border pb-5">
+            <ProductGallery
+              images={product.images || []}
+              productName={product.name}
+            />
+          </div>
+
+          <div className="min-w-0 lg:sticky lg:top-24">
+            <div className="space-y-0">
               <div className="flex flex-wrap items-center gap-2">
                 {brand?.name ? (
                   <Link
                     href={"/brands/" + brand.slug}
-                    className="text-[11px] font-semibold uppercase tracking-[0.13em] text-store-primary transition-colors hover:text-brand-deep-green"
+                    className="text-small font-semibold text-primary transition-colors hover:text-primary-hover"
                   >
                     {brand.name}
                   </Link>
                 ) : (
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.13em] text-store-primary">
+                  <span className="text-small font-semibold text-primary">
                     HajjiCare essentials
                   </span>
                 )}
                 {product.isFeatured ? (
-                  <span className="rounded-sm bg-store-accent/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-brand-bronze">Featured</span>
+                  <ProductBadge tone="accent">Featured</ProductBadge>
                 ) : null}
                 {product.isBestSeller ? (
-                  <span className="rounded-sm bg-amber-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-amber-700">Best seller</span>
+                  <ProductBadge tone="primary">Best seller</ProductBadge>
                 ) : null}
                 {product.isNewArrival ? (
-                  <span className="rounded-sm bg-sky-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-sky-700">New arrival</span>
+                  <ProductBadge>New arrival</ProductBadge>
                 ) : null}
               </div>
 
-              <div className="mt-3 flex items-start justify-between gap-3">
-                <h1 className="min-w-0 text-2xl font-semibold leading-tight tracking-tight text-store-foreground sm:text-3xl xl:text-[34px]">
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <h1 className="min-w-0 text-section-title font-semibold leading-tight tracking-tight text-foreground sm:text-page-title">
                   {product.name}
                 </h1>
                 {currentUser?.role === "user" ? (
-                  <WishlistButton productId={String(product._id)} isWishlisted={isWishlisted} />
+                  <WishlistButton
+                    productId={String(product._id)}
+                    isWishlisted={isWishlisted}
+                  />
                 ) : null}
               </div>
 
               {product.sku ? (
-                <p className="mt-2 text-[11px] text-store-muted">
-                  SKU:{" "}
-                  <span className="font-medium text-store-text-secondary">
+                <p className="mt-3 text-small text-muted">
+                  SKU{" "}
+                  <span className="font-medium text-secondary">
                     {product.sku}
                   </span>
                 </p>
               ) : null}
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-2xl font-bold tracking-tight text-store-primary sm:text-[28px]">
-                  {formatPrice(price)}
-                </span>
+              <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2">
+                <div className="min-w-0">
+                  <p className="text-small font-medium text-secondary">Price</p>
+                  <p className="mt-1 text-page-title font-bold leading-tight tracking-tight text-primary tabular-nums">
+                    {formatPrice(price)}
+                  </p>
+                </div>
                 {discount > 0 ? (
-                  <>
-                    <span className="text-sm text-store-muted line-through">
+                  <div className="flex flex-wrap items-center gap-2 pb-1">
+                    <span className="text-small text-muted line-through">
                       {formatPrice(compareAtPrice)}
                     </span>
-                    <span className="rounded-sm bg-store-success/10 px-2 py-1 text-[11px] font-bold text-store-success">
-                      Save {discount}%
-                    </span>
-                  </>
+                    <ProductBadge tone="accent">Save {discount}%</ProductBadge>
+                  </div>
+                ) : null}
+                {discount > 0 ? (
+                  <p className="w-full text-small font-medium text-primary">
+                    You save {formatPrice(compareAtPrice - price)} on this
+                    product.
+                  </p>
                 ) : null}
               </div>
-              {discount > 0 ? (
-                <p className="mt-1.5 text-xs text-store-success">
-                  You save {formatPrice(compareAtPrice - price)} on this
-                  product.
-                </p>
-              ) : null}
-            </div>
 
-            <div className="py-5">
-              <div className="flex items-center gap-2">
-                {outOfStock ? (
-                  <>
-                    <span className="size-2 rounded-full bg-store-danger" />
-                    <span className="text-xs font-semibold text-store-danger">
-                      Currently unavailable
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="size-2 rounded-full bg-store-success" />
-                    <span className="text-xs font-semibold text-store-success">
-                      In stock
-                    </span>
-                    {Number(product.stock) <= Number(product.lowStockThreshold ?? 5) ? (
-                      <span className="text-[11px] text-store-muted">
-                        · Only {product.stock} left
-                      </span>
-                    ) : null}
-                  </>
-                )}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span
+                  className={
+                    "inline-flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-small font-semibold " +
+                    (outOfStock
+                      ? "bg-danger/10 text-danger"
+                      : "bg-success/10 text-success")
+                  }
+                >
+                  <span
+                    className={
+                      "size-2 rounded-full " +
+                      (outOfStock ? "bg-danger" : "bg-success")
+                    }
+                  />
+                  {outOfStock ? "Currently unavailable" : "In stock"}
+                </span>
+                {!outOfStock &&
+                stock <= Number(product.lowStockThreshold ?? 5) ? (
+                  <span className="text-small text-muted">
+                    Only {stock} left
+                  </span>
+                ) : null}
               </div>
 
               <ProductPurchaseActions
@@ -224,54 +235,8 @@ export default async function ProductPage({ params }) {
                 outOfStock={outOfStock}
               />
 
-              <div className="mt-3 flex items-center gap-2 text-xs text-store-text-secondary">
-                <Truck size={15} className="shrink-0 text-store-primary" />
-                <Link
-                  href="/track-order"
-                  className="font-medium transition-colors hover:text-store-primary"
-                >
-                  Track your order
-                </Link>
-                <span className="text-store-border">·</span>
-                <span className="text-store-muted">
-                  Need help? Contact us on WhatsApp.
-                </span>
-              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-5 gap-y-4 border-t border-store-border pt-5">
-              <ProductFact
-                icon={Package}
-                label="Product"
-                value="HajjiCare selection"
-              />
-              <ProductFact
-                icon={CheckCircle2}
-                label="Availability"
-                value={outOfStock ? "Out of stock" : "Available to order"}
-              />
-              {category?.name ? (
-                <ProductFact
-                  icon={Package}
-                  label="Category"
-                  value={
-                    <Link
-                      href={"/collections/" + category.slug}
-                      className="transition-colors hover:text-store-primary"
-                    >
-                      {category.name}
-                    </Link>
-                  }
-                />
-              ) : null}
-              {brand?.name ? (
-                <ProductFact
-                  icon={ShieldCheck}
-                  label="Brand"
-                  value={brand.name}
-                />
-              ) : null}
-            </div>
           </div>
         </section>
 

@@ -2,11 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ImageOff,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import Lightbox from "@/components/store/pdp/Lightbox";
 
 const SWIPE_THRESHOLD = 45;
@@ -98,10 +94,10 @@ export default function ProductGallery({ images = [], productName }) {
 
   if (!validImages.length) {
     return (
-      <div className="flex aspect-square items-center justify-center rounded-md border border-border bg-white text-store-muted">
+      <div className="flex aspect-square items-center justify-center rounded-md border border-border bg-surface text-muted">
         <div className="flex flex-col items-center gap-3">
           <ImageOff size={34} strokeWidth={1.3} />
-          <span className="text-xs">Product image coming soon</span>
+          <span className="text-small">Product image coming soon</span>
         </div>
       </div>
     );
@@ -109,8 +105,8 @@ export default function ProductGallery({ images = [], productName }) {
 
   return (
     <>
-      <div className="grid min-w-0 grid-cols-[88px_minmax(0,1fr)] gap-2.5 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-3">
-        <div className="flex flex-col gap-2">
+      <div className="flex min-w-0 flex-col-reverse gap-3 sm:flex-row">
+        <div className="flex shrink-0 gap-2 overflow-x-auto sm:w-20 sm:flex-col sm:overflow-visible">
           {validImages.slice(0, 4).map((image, index) => (
             <button
               key={image.url + index}
@@ -119,7 +115,7 @@ export default function ProductGallery({ images = [], productName }) {
               aria-label={"Show product image " + (index + 1)}
               aria-pressed={activeIndex === index}
               className={
-                "relative aspect-square w-full cursor-pointer overflow-hidden rounded-sm border bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 " +
+                "relative aspect-square w-16 shrink-0 cursor-pointer overflow-hidden rounded-sm border bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-full " +
                 (activeIndex === index
                   ? "border-primary"
                   : "border-border hover:border-primary/50")
@@ -139,7 +135,7 @@ export default function ProductGallery({ images = [], productName }) {
             <button
               type="button"
               onClick={() => setIsLightboxOpen(true)}
-              className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm border border-border bg-store-primary/[0.04] text-xs font-semibold text-store-primary transition-colors hover:bg-store-primary/10"
+              className="flex aspect-square w-16 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border bg-primary-subtle text-small font-semibold text-primary transition-colors hover:bg-primary-subtle sm:w-full"
               aria-label={"View all " + validImages.length + " product images"}
             >
               +{validImages.length - 4}
@@ -148,7 +144,7 @@ export default function ProductGallery({ images = [], productName }) {
         </div>
 
         <div
-          className="group relative aspect-square min-w-0 touch-pan-y overflow-hidden rounded-md border border-border bg-white"
+          className="group relative aspect-square min-w-0 flex-1 touch-pan-y overflow-hidden rounded-md border border-border bg-surface-muted"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -166,7 +162,7 @@ export default function ProductGallery({ images = [], productName }) {
               setIsLightboxOpen(true);
             }}
             aria-label="Open product image viewer"
-            className="absolute inset-0 z-10 flex cursor-zoom-in items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-store-primary"
+            className="absolute inset-0 z-10 flex cursor-zoom-in items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           >
             <span className="sr-only">Open image viewer</span>
           </button>
@@ -199,7 +195,7 @@ export default function ProductGallery({ images = [], productName }) {
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={showPrevious}
                   aria-label="Previous product image"
-                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
+                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface/95 text-foreground transition-colors hover:bg-primary hover:text-inverse"
                 >
                   <ChevronLeft size={20} />
                 </button>
@@ -208,7 +204,7 @@ export default function ProductGallery({ images = [], productName }) {
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={showNext}
                   aria-label="Next product image"
-                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
+                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border bg-surface/95 text-foreground transition-colors hover:bg-primary hover:text-inverse"
                 >
                   <ChevronRight size={20} />
                 </button>
@@ -217,7 +213,7 @@ export default function ProductGallery({ images = [], productName }) {
           </div>
 
           {hasMultipleImages ? (
-            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-border bg-white/90 px-2.5 py-1 text-[10px] font-medium tabular-nums text-store-text-secondary">
+            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-border bg-surface/90 px-2.5 py-1 text-small font-medium tabular-nums text-secondary">
               {activeIndex + 1} / {validImages.length}
             </span>
           ) : null}
