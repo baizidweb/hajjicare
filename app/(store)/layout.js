@@ -19,7 +19,18 @@ export default async function StoreLayout({ children }) {
 
   return (
     <CartProvider>
-      <Header categories={categories} currentUser={currentUser ? { name: currentUser.name, email: currentUser.email, role: currentUser.role } : null} />
+      <Header
+        categories={categories}
+        currentUser={
+          currentUser
+            ? {
+                name: currentUser.name,
+                email: currentUser.email,
+                role: currentUser.role,
+              }
+            : null
+        }
+      />
       <main>{children}</main>
       <Footer />
     </CartProvider>
