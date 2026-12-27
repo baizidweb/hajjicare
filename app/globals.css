@@ -8,7 +8,7 @@
   color-scheme: light;
 
   /* Brand — Default preset (Store + Admin দুটোই override না থাকলে এটাই পায়) */
-  --primaryy: #0b5b3b;
+  --primary: #0b5b3b;
   --primary-hover: #0a3f2d;
   --primary-subtle: #e8f2ed;
   --primary-foreground: #ffffff;
