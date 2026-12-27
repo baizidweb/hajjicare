@@ -86,7 +86,12 @@ function ProductBadge({ children, tone = "neutral" }) {
   };
 
   return (
-    <span className={"inline-flex items-center rounded-sm px-2.5 py-1 text-small font-semibold " + styles[tone]}>
+    <span
+      className={
+        "inline-flex items-center rounded-sm px-2.5 py-1 text-small font-semibold " +
+        styles[tone]
+      }
+    >
       {children}
     </span>
   );
@@ -106,16 +111,18 @@ export default async function ProductPage({ params }) {
   const category = product.category;
   const brand = product.brand;
 
-  const [relatedProducts, reviewSummary, reviews, currentUser] = await Promise.all([
-    getRelatedProducts(product._id, category?._id),
-    getProductReviewSummary(product._id),
-    getApprovedProductReviews(product._id),
-    getCurrentUser(),
-  ]);
+  const [relatedProducts, reviewSummary, reviews, currentUser] =
+    await Promise.all([
+      getRelatedProducts(product._id, category?._id),
+      getProductReviewSummary(product._id),
+      getApprovedProductReviews(product._id),
+      getCurrentUser(),
+    ]);
 
-  const isWishlisted = currentUser?.role === "user"
-    ? await isProductWishlisted(currentUser._id, product._id)
-    : false;
+  const isWishlisted =
+    currentUser?.role === "user"
+      ? await isProductWishlisted(currentUser._id, product._id)
+      : false;
 
   const cartProduct = {
     _id: String(product._id),
@@ -127,14 +134,19 @@ export default async function ProductPage({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-surface">
       <div className="store-container py-5 sm:py-7 lg:py-9">
         <Breadcrumb
           className="mb-6 sm:mb-8"
           items={[
             { label: "Shop", href: "/shop" },
             ...(category?.name
-              ? [{ label: category.name, href: "/collections/" + category.slug }]
+              ? [
+                  {
+                    label: category.name,
+                    href: "/collections/" + category.slug,
+                  },
+                ]
               : []),
             { label: product.name },
           ]}
@@ -175,9 +187,15 @@ export default async function ProductPage({ params }) {
                     HajjiCare essentials
                   </span>
                 )}
-                {product.isFeatured ? <ProductBadge tone="accent">Featured</ProductBadge> : null}
-                {product.isBestSeller ? <ProductBadge tone="primary">Best seller</ProductBadge> : null}
-                {product.isNewArrival ? <ProductBadge>New arrival</ProductBadge> : null}
+                {product.isFeatured ? (
+                  <ProductBadge tone="accent">Featured</ProductBadge>
+                ) : null}
+                {product.isBestSeller ? (
+                  <ProductBadge tone="primary">Best seller</ProductBadge>
+                ) : null}
+                {product.isNewArrival ? (
+                  <ProductBadge>New arrival</ProductBadge>
+                ) : null}
               </div>
 
               <div className="mt-4 flex items-start justify-between gap-3">
@@ -194,7 +212,10 @@ export default async function ProductPage({ params }) {
 
               {product.sku ? (
                 <p className="mt-3 text-small text-muted">
-                  SKU <span className="font-medium text-secondary">{product.sku}</span>
+                  SKU{" "}
+                  <span className="font-medium text-secondary">
+                    {product.sku}
+                  </span>
                 </p>
               ) : null}
 
@@ -215,17 +236,31 @@ export default async function ProductPage({ params }) {
                 ) : null}
                 {discount > 0 ? (
                   <p className="w-full text-small font-medium text-primary">
-                    You save {formatPrice(compareAtPrice - price)} on this product.
+                    You save {formatPrice(compareAtPrice - price)} on this
+                    product.
                   </p>
                 ) : null}
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className={"inline-flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-small font-semibold " + (outOfStock ? "bg-danger/10 text-danger" : "bg-success/10 text-success")}>
-                  <span className={"size-2 rounded-full " + (outOfStock ? "bg-danger" : "bg-success")} />
+                <span
+                  className={
+                    "inline-flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-small font-semibold " +
+                    (outOfStock
+                      ? "bg-danger/10 text-danger"
+                      : "bg-success/10 text-success")
+                  }
+                >
+                  <span
+                    className={
+                      "size-2 rounded-full " +
+                      (outOfStock ? "bg-danger" : "bg-success")
+                    }
+                  />
                   {outOfStock ? "Currently unavailable" : "In stock"}
                 </span>
-                {!outOfStock && stock <= Number(product.lowStockThreshold ?? 5) ? (
+                {!outOfStock &&
+                stock <= Number(product.lowStockThreshold ?? 5) ? (
                   <span className="text-small text-muted">
                     Only {stock} left
                   </span>
@@ -239,7 +274,10 @@ export default async function ProductPage({ params }) {
 
               <div className="mt-5 grid gap-3 border-t border-border pt-5 sm:grid-cols-2">
                 <div className="flex items-start gap-2.5">
-                  <BadgeCheck size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <BadgeCheck
+                    size={18}
+                    className="mt-0.5 shrink-0 text-primary"
+                  />
                   <p className="text-small leading-5 text-secondary">
                     Carefully selected products for your everyday needs.
                   </p>
@@ -279,11 +317,6 @@ export default async function ProductPage({ params }) {
                 icon={Package}
                 label="Product availability"
                 value={outOfStock ? "Out of stock" : "Ready to order"}
-              />
-              <ProductFact
-                icon={ShieldCheck}
-                label="HajjiCare selection"
-                value="Quality-focused"
               />
             </div>
           </div>

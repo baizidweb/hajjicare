@@ -2,11 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ImageOff,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import Lightbox from "@/components/store/pdp/Lightbox";
 
 const SWIPE_THRESHOLD = 45;
@@ -148,7 +144,7 @@ export default function ProductGallery({ images = [], productName }) {
         </div>
 
         <div
-          className="group relative aspect-square min-w-0 flex-1 touch-pan-y overflow-hidden rounded-md border border-border bg-surface"
+          className="group relative aspect-square min-w-0 flex-1 touch-pan-y overflow-hidden rounded-md border border-border bg-surface-muted"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
