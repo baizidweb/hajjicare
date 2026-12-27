@@ -57,7 +57,7 @@ export async function getActiveCategories() {
   await connectDB();
 
   return Category.find({ isActive: true })
-    .select("name slug parent")
+    .select("name slug parent image")
     .sort({ sortOrder: 1, name: 1 })
     .lean();
 }

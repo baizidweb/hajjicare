@@ -132,7 +132,7 @@ export default function ProductCard({
         >
           {imageContent}
           {hasDiscount ? (
-            <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-1 text-xs font-semibold text-foreground">
+            <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-1 text-small font-semibold text-foreground">
               Save {discount}%
             </span>
           ) : null}
