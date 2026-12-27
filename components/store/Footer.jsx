@@ -37,6 +37,36 @@ const footerGroups = [
   },
 ];
 
+function BrandMark() {
+  return (
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-inverse sm:size-11">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 32 32"
+        fill="none"
+        className="size-7"
+      >
+        <path
+          d="M5.5 11.5 16 6l10.5 5.5v14H5.5v-14Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M5.5 11.5H26.5M5.5 15h21M12 15v10.5m8-10.5v10.5"
+          stroke="var(--accent)"
+          strokeWidth="1.6"
+        />
+        <path d="M14 25.5v-6h4v6" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="m16 3.5 1.1 1.7L19 6l-1.9.8L16 8.5l-1.1-1.7L13 6l1.9-.8L16 3.5Z"
+          fill="var(--accent)"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -47,10 +77,11 @@ export default function Footer() {
           <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-section-title font-bold tracking-tight text-inverse transition-colors hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              aria-label={`${APP_CONFIG.name} home`}
+              className="group inline-flex items-center gap-2.5 text-section-title font-bold tracking-tight text-inverse transition-colors hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
+              <BrandMark />
               <span>{APP_CONFIG.name}</span>
-              <span aria-hidden="true" className="mt-1 size-2 rounded-md bg-accent" />
             </Link>
 
             <p className="mt-3 max-w-sm text-body leading-6 text-inverse/70">
