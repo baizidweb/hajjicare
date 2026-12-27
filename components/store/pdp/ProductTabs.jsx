@@ -41,7 +41,7 @@ function RatingBar({ rating, count, total }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="w-3 text-smallall font-medium tabular-nums text-secondary">
+      <span className="w-3 text-small font-medium tabular-nums text-secondary">
         {rating}
       </span>
       <Star size={12} className="shrink-0 fill-accent text-accent" />
@@ -58,7 +58,7 @@ function RatingBar({ rating, count, total }) {
           style={{ width: percentage + "%" }}
         />
       </div>
-      <span className="w-10 text-right text-smallall tabular-nums text-muted">
+      <span className="w-10 text-right text-small tabular-nums text-muted">
         {Math.round(percentage)}%
       </span>
     </div>
@@ -91,13 +91,13 @@ function ReviewForm({ productId, slug }) {
         <h3 className="text-body font-semibold text-foreground">
           Submit Your Review
         </h3>
-        <p className="text-smallall leading-5 text-muted">
+        <p className="text-small leading-5 text-muted">
           Your email address will not be published. Required fields are marked *
         </p>
       </div>
 
       <fieldset className="mt-3">
-        <legend className="text-smallall font-semibold text-foreground">
+        <legend className="text-small font-semibold text-foreground">
           Your rating <span className="text-danger">*</span>
         </legend>
         <div className="mt-2 flex items-center gap-1" onMouseLeave={() => setHoveredRating(0)}>
@@ -120,14 +120,14 @@ function ReviewForm({ productId, slug }) {
               />
             </button>
           ))}
-          <span className="ml-2 text-smallall font-medium text-secondary">
+          <span className="ml-2 text-small font-medium text-secondary">
             {["", "Poor", "Fair", "Good", "Very good", "Excellent"][activeRating] || "Select a rating"}
           </span>
         </div>
       </fieldset>
 
       <div className="mt-3">
-        <label htmlFor="review-comment" className="text-smallall font-semibold text-foreground">
+        <label htmlFor="review-comment" className="text-small font-semibold text-foreground">
           Write your opinion about the product <span className="text-danger">*</span>
         </label>
         <textarea
@@ -140,7 +140,7 @@ function ReviewForm({ productId, slug }) {
           placeholder="Share your experience with this product..."
           className="mt-2 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small leading-6 text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
         />
-        <p className="mt-1.5 text-smallall text-muted">
+        <p className="mt-1.5 text-small text-muted">
           Please write at least 10 characters. Maximum 2,000 characters.
         </p>
       </div>
@@ -149,7 +149,7 @@ function ReviewForm({ productId, slug }) {
         <div
           role="status"
           className={
-            "mt-4 flex items-start gap-2 border px-3 py-3 text-smallall leading-5 " +
+            "mt-4 flex items-start gap-2 border px-3 py-3 text-small leading-5 " +
             (state.success
               ? "border-success/20 bg-success/5 text-success"
               : "border-danger/20 bg-danger/5 text-danger")
@@ -163,7 +163,7 @@ function ReviewForm({ productId, slug }) {
       ) : null}
 
       {state.code === "UNAUTHENTICATED" ? (
-        <p className="mt-3 text-smallall text-secondary">
+        <p className="mt-3 text-small text-secondary">
           Already have an account?{" "}
           <Link
             href="/login"
@@ -175,13 +175,13 @@ function ReviewForm({ productId, slug }) {
       ) : null}
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-smallall leading-5 text-muted">
+        <p className="max-w-sm text-small leading-5 text-muted">
           Reviews are checked by our team before appearing publicly.
         </p>
         <button
           type="submit"
           disabled={isPending || rating === 0}
-          className="inline-flex h-11 w-full shrink-0 sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 text-smallall font-semibold text-inverse transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-11 w-full shrink-0 sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 text-small font-semibold text-inverse transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Submitting..." : "Submit review"}
           <Send size={14} />
@@ -219,7 +219,7 @@ function CustomerReview({ review }) {
             </div>
           </div>
         </div>
-        <span className="shrink-0 pt-0.5 text-smallall text-muted">{date}</span>
+        <span className="shrink-0 pt-0.5 text-small text-muted">{date}</span>
       </div>
       {review.title ? (
         <h4 className="mt-3 text-small font-semibold text-foreground">
@@ -285,7 +285,7 @@ export default function ProductTabs({
               >
                 {tab.label}
                 {tab.id === "reviews" ? (
-                  <span className="rounded-sm bg-primary-subtle px-2 py-0.5 text-smallall font-semibold tabular-nums text-primary">
+                  <span className="rounded-sm bg-primary-subtle px-2 py-0.5 text-small font-semibold tabular-nums text-primary">
                     {tab.count}
                   </span>
                 ) : null}
@@ -314,7 +314,7 @@ export default function ProductTabs({
                 <BookOpenText size={19} strokeWidth={1.7} />
               </span>
               <div className="min-w-0">
-                <p className="text-smallall font-bold uppercase tracking-[0.16em] text-primary">
+                <p className="text-small font-bold uppercase tracking-[0.16em] text-primary">
                   Product details
                 </p>
                 <h2 className="mt-1 text-subtitle font-semibold tracking-tight text-foreground sm:text-section-title">
@@ -330,7 +330,7 @@ export default function ProductTabs({
                 <h3 className="text-small font-semibold text-foreground">Product specifications</h3>
                 <dl className="mt-3 divide-y divide-border border-y border-border">
                   {specifications.map((item, index) => (
-                    <div key={item._id || item.name + index} className="grid grid-cols-2 gap-4 py-3 text-smallall">
+                    <div key={item._id || item.name + index} className="grid grid-cols-2 gap-4 py-3 text-small">
                       <dt className="font-medium text-muted">{item.name}</dt>
                       <dd className="break-words font-medium text-secondary">{item.value}</dd>
                     </div>
@@ -349,17 +349,17 @@ export default function ProductTabs({
         >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-smallall font-bold uppercase tracking-[0.16em] text-primary">
+              <p className="text-small font-bold uppercase tracking-[0.16em] text-primary">
                 Customer experience
               </p>
               <h2 className="mt-1 text-section-title font-semibold tracking-tight text-foreground sm:text-section-title">
                 Customer Reviews
               </h2>
-              <p className="mt-1 text-smallall leading-5 text-muted">
+              <p className="mt-1 text-small leading-5 text-muted">
                 Honest feedback from customers who have shared their experience.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-smallall font-semibold text-secondary">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-small font-semibold text-secondary">
               <MessageSquareText size={14} className="text-primary" />
               {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
             </span>
@@ -368,7 +368,7 @@ export default function ProductTabs({
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
               <div>
-                <p className="text-smallall font-bold uppercase tracking-[0.12em] text-muted">
+                <p className="text-small font-bold uppercase tracking-[0.12em] text-muted">
                   Average rating
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -377,7 +377,7 @@ export default function ProductTabs({
                   </span>
                   <div className="space-y-1">
                     <RatingStars rating={averageRating} size={15} />
-                    <p className="text-smallall text-muted">
+                    <p className="text-small text-muted">
                       Based on {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
                     </p>
                   </div>
@@ -388,10 +388,10 @@ export default function ProductTabs({
 
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-smallall font-semibold text-foreground">
+                  <h3 className="text-small font-semibold text-foreground">
                     Recommended
                   </h3>
-                  <p className="mt-0.5 text-smallall text-muted">
+                  <p className="mt-0.5 text-small text-muted">
                     {recommendationTotal
                       ? recommendedCount + " of " + recommendationTotal + " customers"
                       : "No recommendation data yet"}
@@ -422,10 +422,10 @@ export default function ProductTabs({
               <div className="my-4 border-t border-border" />
 
               <div className="mb-3">
-                <h3 className="text-smallall font-semibold text-foreground">
+                <h3 className="text-small font-semibold text-foreground">
                   Rating breakdown
                 </h3>
-                <p className="mt-0.5 text-smallall text-muted">
+                <p className="mt-0.5 text-small text-muted">
                   Ratings by star
                 </p>
               </div>
@@ -456,7 +456,7 @@ export default function ProductTabs({
                 <h3 className="text-small font-semibold text-foreground">
                   Customer feedback
                 </h3>
-                <p className="mt-0.5 text-smallall text-muted">
+                <p className="mt-0.5 text-small text-muted">
                   Recent experiences shared by our customers
                 </p>
               </div>
@@ -476,7 +476,7 @@ export default function ProductTabs({
                 <p className="mt-3 text-small font-semibold text-foreground">
                   Be the first to review this product
                 </p>
-                <p className="mt-1 max-w-sm text-smallall leading-5 text-muted">
+                <p className="mt-1 max-w-sm text-small leading-5 text-muted">
                   There are no approved customer reviews yet. Share your experience above.
                 </p>
               </div>
@@ -484,7 +484,7 @@ export default function ProductTabs({
           </section>
 
           {reviewCount > 0 ? (
-            <div className="mt-4 flex items-center gap-2 text-smallall text-secondary">
+            <div className="mt-4 flex items-center gap-2 text-small text-secondary">
               <ThumbsUp size={15} className="shrink-0 text-primary" />
               <span>Rating summary is calculated from approved customer reviews.</span>
             </div>

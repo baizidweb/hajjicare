@@ -101,7 +101,7 @@ export default function ProductGallery({ images = [], productName }) {
       <div className="flex aspect-square items-center justify-center rounded-md border border-border bg-surface text-muted">
         <div className="flex flex-col items-center gap-3">
           <ImageOff size={34} strokeWidth={1.3} />
-          <span className="text-smallall">Product image coming soon</span>
+          <span className="text-small">Product image coming soon</span>
         </div>
       </div>
     );
@@ -139,7 +139,7 @@ export default function ProductGallery({ images = [], productName }) {
             <button
               type="button"
               onClick={() => setIsLightboxOpen(true)}
-              className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm border border-border bg-primary-subtle text-smallall font-semibold text-primary transition-colors hover:bg-primary-subtle"
+              className="flex aspect-square w-16 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border bg-primary-subtle text-small font-semibold text-primary transition-colors hover:bg-primary-subtle sm:w-full"
               aria-label={"View all " + validImages.length + " product images"}
             >
               +{validImages.length - 4}
@@ -217,7 +217,7 @@ export default function ProductGallery({ images = [], productName }) {
           </div>
 
           {hasMultipleImages ? (
-            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-border bg-surface/90 px-2.5 py-1 text-smallall font-medium tabular-nums text-secondary">
+            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-border bg-surface/90 px-2.5 py-1 text-small font-medium tabular-nums text-secondary">
               {activeIndex + 1} / {validImages.length}
             </span>
           ) : null}

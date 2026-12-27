@@ -9,7 +9,7 @@ export default function RelatedProducts({ products = [], categorySlug }) {
     <section className="mt-12 border-t border-border pt-8 sm:mt-16 sm:pt-10">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
-          <p className="text-smallall font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="text-small font-bold uppercase tracking-[0.16em] text-primary">
             Keep exploring
           </p>
           <h2 className="mt-1.5 text-section-title font-semibold tracking-tight text-foreground sm:text-section-title">
@@ -19,7 +19,7 @@ export default function RelatedProducts({ products = [], categorySlug }) {
         {categorySlug ? (
           <Link
             href={"/collections/" + categorySlug}
-            className="inline-flex shrink-0 items-center gap-1 text-smallall font-semibold text-primary transition-colors hover:text-primary-hover"
+            className="inline-flex shrink-0 items-center gap-1 text-small font-semibold text-primary transition-colors hover:text-primary-hover"
           >
             View collection <ArrowUpRight size={14} />
           </Link>

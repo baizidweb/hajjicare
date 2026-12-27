@@ -43,7 +43,7 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex min-h-screen items-center justify-center bg-foreground/95 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex h-screen items-center justify-center bg-foreground/95 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={productName + " image viewer"}
@@ -60,7 +60,7 @@ export default function Lightbox({
         <X size={21} />
       </button>
 
-      <div className="relative h-full max-h-screen w-full max-w-6xl">
+      <div className="relative h-4/5 w-full max-w-6xl">
         <Image
           key={image.url}
           src={image.url}
@@ -90,7 +90,7 @@ export default function Lightbox({
           >
             <ChevronRight size={24} />
           </button>
-          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-sm border border-inverse/20 bg-foreground/70 px-3 py-1.5 text-smallall tabular-nums text-inverse">
+          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-sm border border-inverse/20 bg-foreground/70 px-3 py-1.5 text-small tabular-nums text-inverse">
             {activeIndex + 1} / {images.length}
           </span>
         </>

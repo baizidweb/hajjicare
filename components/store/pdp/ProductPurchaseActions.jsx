@@ -88,7 +88,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
     <div className="mt-5 rounded-md border border-border bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-smallall font-medium text-muted">Quantity</p>
+          <p className="text-small font-medium text-muted">Quantity</p>
           <div className="mt-1.5 inline-flex h-10 items-center rounded-md border border-border">
             <button
               type="button"
@@ -116,7 +116,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
           </div>
         </div>
         <div className="text-right">
-          <p className="text-smallall text-muted">Selected total</p>
+          <p className="text-small text-muted">Selected total</p>
           <p className="mt-1 text-subtitle font-bold tabular-nums text-primary">
             {formatPrice(Number(product.price) * quantity)}
           </p>
@@ -124,7 +124,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
       </div>
 
       {cartQuantity > 0 ? (
-        <p className="mt-2 text-smallall text-muted">
+        <p className="mt-2 text-small text-muted">
           {cartQuantity} already in your cart
           {remainingStock > 0 ? " · " + remainingStock + " more available" : ""}
         </p>
@@ -153,7 +153,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
       </div>
 
       {added ? (
-        <p role="status" className="mt-2 text-smallall font-medium text-success">
+        <p role="status" className="mt-2 text-small font-medium text-success">
           Added to your cart.
         </p>
       ) : null}
@@ -169,11 +169,11 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
       </button>
 
       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
-        <div className="flex items-center gap-2 text-smallall leading-4 text-secondary">
+        <div className="flex items-center gap-2 text-small leading-4 text-secondary">
           <ShieldCheck size={16} className="shrink-0 text-primary" />
           Secure shopping
         </div>
-        <div className="flex items-center gap-2 text-smallall leading-4 text-secondary">
+        <div className="flex items-center gap-2 text-small leading-4 text-secondary">
           <Truck size={16} className="shrink-0 text-primary" />
           Delivery support
         </div>
