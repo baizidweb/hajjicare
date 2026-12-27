@@ -31,10 +31,10 @@ export default function AccountShell({ children, customer }) {
 
   function CustomerHeader() {
     return (
-      <div className="flex min-h-[88px] flex-col justify-center rounded-t-lg rounded-b-none bg-[#303030] px-5 py-4 text-white sm:px-6">
-        <p className="truncate text-sm font-semibold">{customer.name || "HajjiCare customer"}</p>
-        <p className="mt-1 truncate text-[10px] text-white/75">{customer.email}</p>
-        {customer.phone ? <p className="mt-0.5 truncate text-[10px] text-white/75">{customer.phone}</p> : null}
+      <div className="flex min-h-24 flex-col justify-center bg-deep-green px-5 py-4 text-inverse sm:px-6">
+        <p className="truncate text-body font-semibold">{customer.name || "HajjiCare customer"}</p>
+        <p className="mt-1 truncate text-small text-inverse/80">{customer.email}</p>
+        {customer.phone ? <p className="mt-1 truncate text-small text-inverse/80">{customer.phone}</p> : null}
       </div>
     );
   }
@@ -42,16 +42,20 @@ export default function AccountShell({ children, customer }) {
   function SidebarLinks() {
     return (
       <>
-        <div className="min-h-0 flex-1 bg-white px-2.5 py-2.5">
+        <div className="min-h-0 flex-1 bg-surface px-3 py-3">
           <AccountNavigation onNavigate={() => setMobileOpen(false)} />
         </div>
-        <div className="bg-white px-2.5 pb-3">
-          <Link href="/shop" onClick={() => setMobileOpen(false)} className="mb-1 flex min-h-9 items-center gap-2.5 rounded-md px-3 text-[11px] font-medium text-store-muted transition-colors hover:bg-store-background hover:text-store-primary">
-            <ShoppingBag size={15} /> Continue shopping
+        <div className="bg-surface px-3 pb-4">
+          <Link
+            href="/shop"
+            onClick={() => setMobileOpen(false)}
+            className="mb-2 flex min-h-10 items-center gap-3 rounded-md px-3 text-small font-medium text-muted transition-colors hover:bg-background hover:text-primary"
+          >
+            <ShoppingBag size={17} /> Continue shopping
           </Link>
           <form action={logoutAction}>
-            <button className="flex min-h-9 w-full cursor-pointer items-center justify-center gap-2.5 rounded-md bg-[#303030] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#1F1F1F]">
-              <X size={14} /> Sign out
+            <button className="flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-deep-green px-3 text-small font-semibold text-inverse transition-colors hover:bg-primary">
+              <X size={16} /> Sign out
             </button>
           </form>
         </div>
@@ -60,43 +64,72 @@ export default function AccountShell({ children, customer }) {
   }
 
   return (
-    <div className="w-full min-w-0 bg-store-background text-store-foreground">
-      <div className="store-container py-5 sm:py-6">
-        <section className="relative isolate flex min-h-[180px] items-center justify-end overflow-hidden rounded-lg bg-gradient-to-br from-[#082F23] via-[#0B5B3B] to-[#16734D] px-5 py-8 sm:min-h-[200px] sm:px-8">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-8 -top-16 size-48 rounded-full border border-white/10" />
-          <div aria-hidden="true" className="pointer-events-none absolute left-8 -top-8 size-32 rounded-full border border-white/[0.08]" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:18px_18px] opacity-30" />
-          <div className="relative flex flex-wrap justify-end gap-2">
-            <Link href="/account/orders" className="inline-flex h-9 items-center gap-2 rounded-md bg-white px-3.5 text-xs font-semibold text-[#0B5B3B] transition-colors hover:bg-white/90">View orders <ArrowRight size={14} /></Link>
-            <Link href="/shop" className="inline-flex h-9 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-white/20">Explore shop <ShoppingBag size={14} /></Link>
+    <div className="w-full min-w-0 bg-background text-foreground">
+      <div className="store-container py-5 sm:py-7">
+        <section className="relative flex min-h-40 items-center justify-end overflow-hidden rounded-md bg-deep-green px-5 py-7 sm:min-h-48 sm:px-8">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-16 size-48 rounded-full border border-inverse/15" />
+          <div aria-hidden="true" className="pointer-events-none absolute left-10 -top-8 size-32 rounded-full border border-inverse/10" />
+          <div className="relative flex flex-wrap justify-end gap-3">
+            <Link
+              href="/account/orders"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-small font-semibold text-primary transition-colors hover:bg-background"
+            >
+              View orders <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/shop"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-inverse/30 bg-inverse/10 px-4 text-small font-semibold text-inverse transition-colors hover:bg-inverse/20"
+            >
+              Explore shop <ShoppingBag size={16} />
+            </Link>
           </div>
         </section>
 
-        <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 pb-8 md:-mt-20 md:grid-cols-[260px_minmax(0,1fr)] md:gap-4">
-          <div className="hidden min-w-0 pl-10 md:block">
-            <aside className="relative z-10 w-full min-w-0 overflow-hidden rounded-lg border border-store-border bg-white md:sticky md:top-24 md:flex md:flex-col md:self-start">
-              <CustomerHeader />
-              <SidebarLinks />
-            </aside>
-          </div>
+        <div className="mt-4 grid min-w-0 grid-cols-1 items-start gap-4 pb-8 md:grid-cols-3 md:gap-5">
+          <aside className="hidden min-w-0 overflow-hidden rounded-md border border-border bg-surface md:sticky md:top-24 md:col-span-1 md:flex md:flex-col">
+            <CustomerHeader />
+            <SidebarLinks />
+          </aside>
 
-          <main className="w-full min-w-0 md:pt-24">
-            <div className="mb-3 flex items-center justify-between md:hidden">
-              <button type="button" onClick={() => setMobileOpen(true)} aria-expanded={mobileOpen} aria-controls="mobile-account-sidebar" className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-foreground hover:border-store-primary hover:text-store-primary">
-                <Menu size={16} /> Account menu
+          <main className="w-full min-w-0 md:col-span-2">
+            <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-account-sidebar"
+                className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-semibold text-foreground hover:border-primary hover:text-primary"
+              >
+                <Menu size={17} /> Account menu
               </button>
-              <Link href="/shop" className="text-xs font-semibold text-store-primary hover:underline">Continue shopping</Link>
+              <Link href="/shop" className="text-small font-semibold text-primary hover:underline">Continue shopping</Link>
             </div>
             {children}
           </main>
         </div>
       </div>
 
-      <div className={"fixed inset-0 z-[90] bg-black/40 transition-opacity duration-200 md:hidden " + (mobileOpen ? "visible opacity-100" : "invisible opacity-0")} onClick={() => setMobileOpen(false)} aria-hidden="true" />
-      <aside id="mobile-account-sidebar" aria-label="Customer account menu" aria-hidden={!mobileOpen} className={"fixed inset-y-0 left-0 z-[95] flex w-[min(84vw,300px)] flex-col overflow-y-auto border-r border-store-border bg-white transition-transform duration-300 md:hidden " + (mobileOpen ? "translate-x-0" : "-translate-x-full")}>
-        <div className="flex min-h-11 items-center justify-between border-b border-store-border px-3">
-          <span className="text-xs font-semibold text-store-foreground">My account</span>
-          <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close account menu" className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted hover:bg-store-background"><X size={17} /></button>
+      <div
+        className={["fixed inset-0 z-50 bg-foreground/40 transition-opacity duration-200 md:hidden", mobileOpen ? "visible opacity-100" : "invisible opacity-0"].join(" ")}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        id="mobile-account-sidebar"
+        aria-label="Customer account menu"
+        aria-hidden={!mobileOpen}
+        className={["fixed inset-y-0 left-0 z-50 flex w-11/12 max-w-xs flex-col overflow-y-auto border-r border-border bg-surface transition-transform duration-300 md:hidden", mobileOpen ? "translate-x-0" : "-translate-x-full"].join(" ")}
+      >
+        <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
+          <span className="text-small font-semibold text-foreground">My account</span>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close account menu"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-md text-muted hover:bg-background"
+          >
+            <X size={18} />
+          </button>
         </div>
         <CustomerHeader />
         <SidebarLinks />
