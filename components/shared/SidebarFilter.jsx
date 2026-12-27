@@ -119,7 +119,9 @@ export default function SidebarFilter({
   function closeMobileFilters() {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("filters");
-    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), { scroll: false });
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), {
+      scroll: false,
+    });
   }
 
   const [minPrice, setMinPrice] = useState(

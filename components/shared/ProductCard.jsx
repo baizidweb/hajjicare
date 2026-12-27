@@ -18,7 +18,8 @@ export default function ProductCard({
   showWishlistAction = false,
 }) {
   const image = product.images?.[0];
-  const imageUrl = typeof image?.url === "string" && image.url.trim() ? image.url : null;
+  const imageUrl =
+    typeof image?.url === "string" && image.url.trim() ? image.url : null;
   const price = Number(product.price) || 0;
   const compareAtPrice = Number(product.compareAtPrice) || 0;
   const hasDiscount = compareAtPrice > price;
@@ -63,7 +64,7 @@ export default function ProductCard({
 
   if (view === "list") {
     return (
-      <article className="group flex min-w-0 gap-3 rounded-md border border-border bg-surface p-3 transition-colors duration-200 hover:border-primary/40 sm:items-center sm:gap-5 sm:p-4">
+      <article className="group flex min-w-0 gap-3 rounded-md border border-border bg-surface p-3 transition-colors duration-200 hover:border-primary/40 sm:items-center sm:gap-5 sm:p-2.5">
         <div className="relative w-28 shrink-0 sm:w-36">
           <Link
             href={"/product/" + product.slug}
@@ -72,7 +73,7 @@ export default function ProductCard({
           >
             {imageContent}
             {hasDiscount ? (
-              <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-1 text-small font-semibold text-foreground">
+              <span className="absolute left-2 top-2 rounded-sm bg-primary px-2 py-1 text-xs font-semibold text-white">
                 Save {discount}%
               </span>
             ) : null}
@@ -105,7 +106,7 @@ export default function ProductCard({
           ) : null}
 
           <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-subtitle font-bold text-primary">
+            <span className="text-base font-bold text-primary">
               {formatPrice(price)}
             </span>
             {hasDiscount ? (
@@ -119,6 +120,7 @@ export default function ProductCard({
             <AddToCartButton product={cartProduct} view="list" />
           </div>
         </div>
+        
       </article>
     );
   }
