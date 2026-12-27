@@ -43,7 +43,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t-2 border-accent bg-deep-green text-inverse">
       <div className="store-container">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-8 sm:py-14 md:grid-cols-4 md:gap-x-7 md:gap-y-10 lg:gap-x-10 lg:py-16 xl:grid-cols-6 xl:gap-x-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-x-8 sm:py-12 md:grid-cols-4 md:gap-x-7 md:gap-y-8 lg:gap-x-10 lg:py-14 xl:grid-cols-6 xl:gap-x-10">
           <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-2">
             <Link
               href="/"
@@ -53,13 +53,13 @@ export default function Footer() {
               <span aria-hidden="true" className="mt-1 size-2 rounded-md bg-accent" />
             </Link>
 
-            <p className="mt-4 max-w-sm text-body leading-7 text-inverse/70">
+            <p className="mt-3 max-w-sm text-body leading-6 text-inverse/70">
               Thoughtfully selected essentials for your Hajj and Umrah journey.
               Wherever your journey takes you, let us help you prepare with
               confidence and care.
             </p>
 
-            <div className="mt-6 border-l-2 border-accent pl-4">
+            <div className="mt-5 border-l-2 border-accent pl-4">
               <p className="text-small font-semibold text-accent">
                 Your journey matters
               </p>
@@ -78,7 +78,7 @@ export default function Footer() {
               <h2 className="text-body font-semibold text-accent">
                 {group.title}
               </h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-4 space-y-2">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -94,7 +94,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/15 py-5 text-small text-inverse/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/15 py-4 text-small text-inverse/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {APP_CONFIG.name}. All rights reserved.
           </p>
