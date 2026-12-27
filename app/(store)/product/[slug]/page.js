@@ -1,11 +1,4 @@
 import Link from "next/link";
-import {
-  BadgeCheck,
-  CheckCircle2,
-  Package,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
@@ -58,24 +51,6 @@ export async function generateMetadata({ params }) {
       type: "website",
     },
   };
-}
-
-function ProductFact({ icon: Icon, label, value }) {
-  if (!value) return null;
-
-  return (
-    <div className="flex min-w-0 items-start gap-3 py-1">
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">
-        <Icon size={18} strokeWidth={1.8} />
-      </span>
-      <div className="min-w-0">
-        <p className="text-small text-muted">{label}</p>
-        <div className="mt-0.5 break-words text-small font-semibold text-foreground">
-          {value}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 function ProductBadge({ children, tone = "neutral" }) {
@@ -158,18 +133,6 @@ export default async function ProductPage({ params }) {
               images={product.images || []}
               productName={product.name}
             />
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
-              <ProductFact
-                icon={ShieldCheck}
-                label="Carefully selected"
-                value="Quality-focused products"
-              />
-              <ProductFact
-                icon={Truck}
-                label="Delivery"
-                value="Available across Bangladesh"
-              />
-            </div>
           </div>
 
           <div className="min-w-0 lg:sticky lg:top-24">
@@ -272,53 +235,8 @@ export default async function ProductPage({ params }) {
                 outOfStock={outOfStock}
               />
 
-              <div className="mt-5 grid gap-3 border-t border-border pt-5 sm:grid-cols-2">
-                <div className="flex items-start gap-2.5">
-                  <BadgeCheck
-                    size={18}
-                    className="mt-0.5 shrink-0 text-primary"
-                  />
-                  <p className="text-small leading-5 text-secondary">
-                    Carefully selected products for your everyday needs.
-                  </p>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Truck size={18} className="mt-0.5 shrink-0 text-primary" />
-                  <p className="text-small leading-5 text-secondary">
-                    Delivery details and charges are confirmed at checkout.
-                  </p>
-                </div>
-              </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4 rounded-md border border-border bg-surface p-4 sm:p-5">
-              {category?.name ? (
-                <ProductFact
-                  icon={Package}
-                  label="Category"
-                  value={
-                    <Link
-                      href={"/collections/" + category.slug}
-                      className="transition-colors hover:text-primary"
-                    >
-                      {category.name}
-                    </Link>
-                  }
-                />
-              ) : null}
-              {brand?.name ? (
-                <ProductFact
-                  icon={CheckCircle2}
-                  label="Brand"
-                  value={brand.name}
-                />
-              ) : null}
-              <ProductFact
-                icon={Package}
-                label="Product availability"
-                value={outOfStock ? "Out of stock" : "Ready to order"}
-              />
-            </div>
           </div>
         </section>
 
