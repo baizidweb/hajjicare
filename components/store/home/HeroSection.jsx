@@ -33,7 +33,11 @@ export default function HeroSection({ heroBanners = [], offerBanner }) {
           <Carousel
             ariaLabel="Featured banners"
             autoPlay
+            pauseOnHover
+            draggable
             showDots
+            overlayDots
+            overlayControls
             itemClassName="w-full shrink-0"
             trackClassName="gap-0"
           >
