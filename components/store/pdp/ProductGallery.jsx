@@ -98,7 +98,7 @@ export default function ProductGallery({ images = [], productName }) {
 
   if (!validImages.length) {
     return (
-      <div className="flex aspect-square items-center justify-center rounded-md border border-store-border bg-white text-store-muted">
+      <div className="flex aspect-square items-center justify-center rounded-md border border-border bg-white text-store-muted">
         <div className="flex flex-col items-center gap-3">
           <ImageOff size={34} strokeWidth={1.3} />
           <span className="text-xs">Product image coming soon</span>
@@ -121,8 +121,8 @@ export default function ProductGallery({ images = [], productName }) {
               className={
                 "relative aspect-square w-full cursor-pointer overflow-hidden rounded-sm border bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary focus-visible:ring-offset-2 " +
                 (activeIndex === index
-                  ? "border-store-primary"
-                  : "border-store-border hover:border-store-primary/50")
+                  ? "border-primary"
+                  : "border-border hover:border-primary/50")
               }
             >
               <Image
@@ -139,7 +139,7 @@ export default function ProductGallery({ images = [], productName }) {
             <button
               type="button"
               onClick={() => setIsLightboxOpen(true)}
-              className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm border border-store-border bg-store-primary/[0.04] text-xs font-semibold text-store-primary transition-colors hover:bg-store-primary/10"
+              className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm border border-border bg-store-primary/[0.04] text-xs font-semibold text-store-primary transition-colors hover:bg-store-primary/10"
               aria-label={"View all " + validImages.length + " product images"}
             >
               +{validImages.length - 4}
@@ -148,7 +148,7 @@ export default function ProductGallery({ images = [], productName }) {
         </div>
 
         <div
-          className="group relative aspect-square min-w-0 touch-pan-y overflow-hidden rounded-md border border-store-border bg-white"
+          className="group relative aspect-square min-w-0 touch-pan-y overflow-hidden rounded-md border border-border bg-white"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -199,7 +199,7 @@ export default function ProductGallery({ images = [], productName }) {
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={showPrevious}
                   aria-label="Previous product image"
-                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-store-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
+                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
                 >
                   <ChevronLeft size={20} />
                 </button>
@@ -208,7 +208,7 @@ export default function ProductGallery({ images = [], productName }) {
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={showNext}
                   aria-label="Next product image"
-                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-store-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
+                  className="pointer-events-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-white/95 text-store-foreground transition-colors hover:bg-store-primary hover:text-white"
                 >
                   <ChevronRight size={20} />
                 </button>
@@ -217,7 +217,7 @@ export default function ProductGallery({ images = [], productName }) {
           </div>
 
           {hasMultipleImages ? (
-            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-store-border bg-white/90 px-2.5 py-1 text-[10px] font-medium tabular-nums text-store-text-secondary">
+            <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-sm border border-border bg-white/90 px-2.5 py-1 text-[10px] font-medium tabular-nums text-store-text-secondary">
               {activeIndex + 1} / {validImages.length}
             </span>
           ) : null}

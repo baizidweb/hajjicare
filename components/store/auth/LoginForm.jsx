@@ -48,7 +48,7 @@ export default function LoginForm({
           required
           maxLength={254}
           defaultValue={state.values?.email || ""}
-          className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+          className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-store-primary/15"
         />
         {state.errors?.email && (
           <p className="mt-1 text-xs text-red-600">{state.errors.email}</p>
@@ -68,7 +68,7 @@ export default function LoginForm({
           autoComplete="current-password"
           required
           maxLength={128}
-          className="h-11 w-full rounded-lg border border-store-border bg-white px-3 text-sm outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+          className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-store-primary/15"
         />
         {state.errors?.password && (
           <p className="mt-1 text-xs text-red-600">{state.errors.password}</p>
@@ -82,11 +82,11 @@ export default function LoginForm({
       </button>
       <div className="relative py-1 text-center text-xs text-store-muted">
         <span className="bg-white px-3">OR CONTINUE WITH</span>
-        <span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-store-border" />
+        <span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-border" />
       </div>
       <a
         href={"/api/auth/google?returnTo=" + encodeURIComponent(redirectTo)}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-store-border bg-white text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-white text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
       >
         <GoogleIcon /> Continue with Google
       </a>

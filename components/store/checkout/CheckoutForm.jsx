@@ -29,7 +29,7 @@ function formatPrice(value) {
 }
 
 const inputClass =
-  "h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10";
+  "h-11 w-full rounded-md border border-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10";
 
 function SearchableLocationField({
   label,
@@ -89,7 +89,7 @@ function SearchableLocationField({
         aria-autocomplete="list"
       />
       {open && !disabled ? (
-        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-md border border-store-border bg-white py-1">
+        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-56 overflow-y-auto rounded-md border border-border bg-white py-1">
           {filteredOptions.length ? filteredOptions.map((option) => (
             <button
               key={option.name}
@@ -207,7 +207,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
           Street address <span className="text-store-danger">*</span>
         </span>
         <textarea
-          className="min-h-[88px] w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+          className="min-h-[88px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
           name={prefix + "address"}
           value={values.address || ""}
           onChange={(event) => onChange("address", event.target.value)}
@@ -359,7 +359,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             )}
             <Link
               href="/shop"
-              className="inline-flex h-11 items-center justify-center rounded-md border border-store-border bg-white px-4 text-xs font-semibold text-store-foreground transition-colors hover:border-store-foreground/30 hover:bg-store-background"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-border bg-white px-4 text-xs font-semibold text-store-foreground transition-colors hover:border-foreground/30 hover:bg-store-background"
             >
               Continue Shopping
             </Link>
@@ -430,8 +430,8 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
         <input type="hidden" name="notes" value={notes} />
         <input type="hidden" name="checkoutToken" value={checkoutToken} />
         <div className="min-w-0 space-y-5">
-          <section className="rounded-md border border-store-border bg-white">
-            <div className="flex items-center justify-between border-b border-store-border-muted px-4 py-4 sm:px-5">
+          <section className="rounded-md border border-border bg-white">
+            <div className="flex items-center justify-between border-b border-border-muted px-4 py-4 sm:px-5">
               <div className="flex items-center gap-3">
                 <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary">
                   <PackageCheck size={18} />
@@ -491,7 +491,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             </div>
           </section>
 
-          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+          <section className="rounded-md border border-border bg-white p-4 sm:p-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary">
                 <MapPin size={18} />
@@ -541,7 +541,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             </label>
           </section>
 
-          <section className="overflow-hidden rounded-md border border-store-border bg-white">
+          <section className="overflow-hidden rounded-md border border-border bg-white">
             <button
               type="button"
               onClick={() => setBillingOpen((open) => !open)}
@@ -558,7 +558,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                     : "Use a different billing address"}
                 </span>
               </span>
-              <span className="inline-flex size-8 items-center justify-center rounded-md border border-store-border text-store-muted">
+              <span className="inline-flex size-8 items-center justify-center rounded-md border border-border text-store-muted">
                 {billingOpen ? (
                   <ChevronUp size={16} />
                 ) : (
@@ -567,7 +567,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </span>
             </button>
             {billingOpen ? (
-              <div className="border-t border-store-border-muted p-4 sm:p-5">
+              <div className="border-t border-border-muted p-4 sm:p-5">
                 <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-xs text-store-text-secondary">
                   <input
                     type="checkbox"
@@ -593,7 +593,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             ) : null}
           </section>
 
-          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+          <section className="rounded-md border border-border bg-white p-4 sm:p-5">
             <h2 className="text-sm font-semibold text-store-foreground">
               Order note{" "}
               <span className="font-normal text-store-muted">(optional)</span>
@@ -604,13 +604,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               maxLength={500}
               rows={3}
               placeholder="Any delivery instructions? (e.g. landmark, preferred time)"
-              className="mt-3 min-h-[82px] w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+              className="mt-3 min-h-[82px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
             />
           </section>
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-24">
-          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+          <section className="rounded-md border border-border bg-white p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <span className="inline-flex size-9 items-center justify-center rounded-md bg-store-background text-store-primary">
                 <Wallet size={18} />
@@ -626,7 +626,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             </div>
             <div className="mt-4 space-y-2">
               <label
-                className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "cod" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}
+                className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "cod" ? "border-primary bg-store-primary/[0.04]" : "border-border hover:border-primary/40"}`}
               >
                 <input
                   type="radio"
@@ -647,7 +647,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                 <Truck size={17} className="shrink-0 text-store-primary" />
               </label>
             
-              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-store-primary bg-store-primary/[0.04]" : "border-store-border hover:border-store-primary/40"}`}>
+              <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-primary bg-store-primary/[0.04]" : "border-border hover:border-primary/40"}`}>
                 <input
                   type="radio"
                   name="payment"
@@ -676,7 +676,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             </div>
           </section>
 
-          <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+          <section className="rounded-md border border-border bg-white p-4 sm:p-5">
             <h2 className="text-sm font-semibold text-store-foreground">
               Order summary
             </h2>
@@ -693,7 +693,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                   Confirmed after address
                 </span>
               </div>
-              <div className="border-t border-dashed border-store-border pt-3">
+              <div className="border-t border-dashed border-border pt-3">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-semibold text-store-foreground">
                     Estimated total
@@ -721,7 +721,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </p>
             ) : null}
             {orderState.message ? (
-              <p role="alert" className="mt-3 rounded-md border border-store-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary">
+              <p role="alert" className="mt-3 rounded-md border border-border bg-store-background p-3 text-[11px] leading-5 text-store-text-secondary">
                 {orderState.message}
               </p>
             ) : null}
