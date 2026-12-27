@@ -328,7 +328,7 @@ export default function ProductTabs({
             {specifications.length > 0 ? (
               <div className="mt-7">
                 <h3 className="text-sm font-semibold text-store-foreground">Product specifications</h3>
-                <dl className="mt-3 divide-y divide-store-border border-y border-border">
+                <dl className="mt-3 divide-y divide-border border-y border-border">
                   {specifications.map((item, index) => (
                     <div key={item._id || item.name + index} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 py-3 text-xs">
                       <dt className="font-medium text-store-muted">{item.name}</dt>

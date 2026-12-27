@@ -454,7 +454,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                 Edit cart
               </Link>
             </div>
-            <div className="divide-y divide-store-border-muted px-4 sm:px-5">
+            <div className="divide-y divide-border-muted px-4 sm:px-5">
               {items.map((item) => (
                 <article
                   key={item.productId}

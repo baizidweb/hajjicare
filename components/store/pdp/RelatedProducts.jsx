@@ -6,7 +6,7 @@ export default function RelatedProducts({ products = [], categorySlug }) {
   if (!products.length) return null;
 
   return (
-    <section className="mt-12 border-t border-store-border pt-8 sm:mt-16 sm:pt-10">
+    <section className="mt-12 border-t border-border pt-8 sm:mt-16 sm:pt-10">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-store-primary">

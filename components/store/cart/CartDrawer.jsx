@@ -98,7 +98,7 @@ export default function CartDrawer() {
         ) : (
           <>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div className="divide-y divide-store-border-muted px-5">
+              <div className="divide-y divide-border-muted px-5">
                 {items.map((item) => (
                   <article key={item.productId} className="flex gap-3 py-4">
                     <Link
