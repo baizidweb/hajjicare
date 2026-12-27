@@ -25,7 +25,13 @@ export default function Carousel({children,ariaLabel="Carousel",itemClassName="w
  }
  useEffect(()=>{
   if(!autoPlay||items.length<2)return undefined;
-  const timer=window.setInterval(()=>goTo((activeIndex+1)%items.length),interval);
+  const timer=window.setInterval(()=>{
+   const nextIndex=(activeIndex+1)%items.length;
+   const item=trackRef.current?.children[nextIndex];
+   if(!item)return;
+   trackRef.current.scrollTo({left:item.offsetLeft,behavior:"smooth"});
+   setActiveIndex(nextIndex);
+  },interval);
   return ()=>window.clearInterval(timer);
  },[activeIndex,autoPlay,interval,items.length]);
  if(!items.length)return null;
