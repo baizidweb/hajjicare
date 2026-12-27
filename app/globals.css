@@ -173,3 +173,12 @@
     max-width: 2000px;
   }
 }
+
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
