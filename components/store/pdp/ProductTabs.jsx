@@ -82,7 +82,7 @@ function ReviewForm({ productId, slug }) {
   const activeRating = hoveredRating || rating;
 
   return (
-    <form action={formAction} className="rounded-md border border-store-border bg-white p-4 sm:p-5 lg:p-6">
+    <form action={formAction} className="rounded-md border border-border bg-white p-4 sm:p-5 lg:p-6">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
@@ -138,7 +138,7 @@ function ReviewForm({ productId, slug }) {
           maxLength={2000}
           rows={5}
           placeholder="Share your experience with this product..."
-          className="mt-2 w-full resize-y rounded-md border border-store-border bg-white px-3 py-3 text-sm leading-6 text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-store-primary focus:ring-2 focus:ring-store-primary/10"
+          className="mt-2 w-full resize-y rounded-md border border-border bg-white px-3 py-3 text-sm leading-6 text-store-foreground outline-none transition-colors placeholder:text-store-muted focus:border-primary focus:ring-2 focus:ring-store-primary/10"
         />
         <p className="mt-1.5 text-[11px] text-store-muted">
           Please write at least 10 characters. Maximum 2,000 characters.
@@ -151,8 +151,8 @@ function ReviewForm({ productId, slug }) {
           className={
             "mt-4 flex items-start gap-2 border px-3 py-3 text-xs leading-5 " +
             (state.success
-              ? "border-store-success/20 bg-store-success/5 text-store-success"
-              : "border-store-danger/20 bg-store-danger/5 text-store-danger")
+              ? "border-success/20 bg-store-success/5 text-store-success"
+              : "border-danger/20 bg-store-danger/5 text-store-danger")
           }
         >
           {state.success ? (
@@ -204,7 +204,7 @@ function CustomerReview({ review }) {
   const initial = customerName.trim().charAt(0).toUpperCase() || "C";
 
   return (
-    <article className="border-b border-store-border py-5 last:border-b-0">
+    <article className="border-b border-border py-5 last:border-b-0">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-store-primary/[0.08] text-sm font-semibold text-store-primary">
@@ -262,7 +262,7 @@ export default function ProductTabs({
 
   return (
     <section className="mt-10 sm:mt-14">
-      <div className="sticky top-20 z-30 border-y border-store-border bg-store-background/95 backdrop-blur-sm">
+      <div className="sticky top-20 z-30 border-y border-border bg-store-background/95 backdrop-blur-sm">
         <div className="flex gap-7 sm:gap-10" role="tablist" aria-label="Product information">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -308,7 +308,7 @@ export default function ProductTabs({
           aria-labelledby="product-tab-description"
           className="py-7 sm:py-9"
         >
-          <div className="max-w-4xl rounded-md border border-store-border bg-white p-5 sm:p-7">
+          <div className="max-w-4xl rounded-md border border-border bg-white p-5 sm:p-7">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
                 <BookOpenText size={19} strokeWidth={1.7} />
@@ -322,13 +322,13 @@ export default function ProductTabs({
                 </h2>
               </div>
             </div>
-            <div className="mt-5 border-t border-store-border pt-5 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
+            <div className="mt-5 border-t border-border pt-5 whitespace-pre-line text-sm leading-7 text-store-text-secondary">
               {description || "More product information will be available soon."}
             </div>
             {specifications.length > 0 ? (
               <div className="mt-7">
                 <h3 className="text-sm font-semibold text-store-foreground">Product specifications</h3>
-                <dl className="mt-3 divide-y divide-store-border border-y border-store-border">
+                <dl className="mt-3 divide-y divide-border border-y border-border">
                   {specifications.map((item, index) => (
                     <div key={item._id || item.name + index} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 py-3 text-xs">
                       <dt className="font-medium text-store-muted">{item.name}</dt>
@@ -359,14 +359,14 @@ export default function ProductTabs({
                 Honest feedback from customers who have shared their experience.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-store-border bg-white px-3 py-2 text-xs font-semibold text-store-text-secondary">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-store-text-secondary">
               <MessageSquareText size={14} className="text-store-primary" />
               {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
             </span>
           </div>
 
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,calc(33.333%_+_50px))_minmax(0,1fr)]">
-            <section className="rounded-md border border-store-border bg-white p-4 sm:p-5">
+            <section className="rounded-md border border-border bg-white p-4 sm:p-5">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-store-muted">
                   Average rating
@@ -384,7 +384,7 @@ export default function ProductTabs({
                 </div>
               </div>
 
-              <div className="my-4 border-t border-store-border" />
+              <div className="my-4 border-t border-border" />
 
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -419,7 +419,7 @@ export default function ProductTabs({
                 </div>
               ) : null}
 
-              <div className="my-4 border-t border-store-border" />
+              <div className="my-4 border-t border-border" />
 
               <div className="mb-3">
                 <h3 className="text-xs font-semibold text-store-foreground">
@@ -447,8 +447,8 @@ export default function ProductTabs({
             <ReviewForm productId={productId} slug={productSlug} />
           </div>
 
-          <section className="mt-5 rounded-md border border-store-border bg-white px-5 sm:px-6">
-            <div className="flex items-center gap-2 border-b border-store-border py-4">
+          <section className="mt-5 rounded-md border border-border bg-white px-5 sm:px-6">
+            <div className="flex items-center gap-2 border-b border-border py-4">
               <span className="flex size-8 items-center justify-center rounded-md bg-store-primary/[0.08] text-store-primary">
                 <MessageSquareText size={16} />
               </span>

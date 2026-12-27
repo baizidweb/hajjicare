@@ -7,11 +7,11 @@ export default function ProductGrid({
 }) {
   if (!products.length) {
     return (
-      <div className="flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-store-border bg-white px-5 py-12 text-center">
-        <p className="text-sm font-semibold text-store-foreground">
+      <div className="flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-border bg-surface px-5 py-12 text-center">
+        <p className="text-body font-semibold text-foreground">
           No products found
         </p>
-        <p className="mt-1 text-xs text-store-muted">
+        <p className="mt-1 text-small text-muted">
           Try changing or clearing your filters.
         </p>
       </div>

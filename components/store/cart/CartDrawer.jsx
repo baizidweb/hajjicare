@@ -59,9 +59,9 @@ export default function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Shopping cart"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-store-border bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-border bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="flex min-h-[68px] items-center justify-between border-b border-store-border px-5">
+        <div className="flex min-h-[68px] items-center justify-between border-b border-border px-5">
           <div>
             <h2 className="text-base font-semibold text-store-foreground">Your cart</h2>
             <p className="mt-0.5 text-[11px] text-store-muted">
@@ -98,7 +98,7 @@ export default function CartDrawer() {
         ) : (
           <>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div className="divide-y divide-store-border-muted px-5">
+              <div className="divide-y divide-border-muted px-5">
                 {items.map((item) => (
                   <article key={item.productId} className="flex gap-3 py-4">
                     <Link
@@ -130,7 +130,7 @@ export default function CartDrawer() {
                         {formatPrice(item.price)}
                       </p>
                       <div className="mt-2.5 flex items-center justify-between gap-3">
-                        <div className="inline-flex h-8 items-center rounded-md border border-store-border">
+                        <div className="inline-flex h-8 items-center rounded-md border border-border">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
@@ -167,7 +167,7 @@ export default function CartDrawer() {
               </div>
             </div>
 
-            <div className="border-t border-store-border bg-white px-5 pb-5 pt-4">
+            <div className="border-t border-border bg-white px-5 pb-5 pt-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-store-muted">Subtotal</span>
                 <span className="text-base font-bold tabular-nums text-store-foreground">
