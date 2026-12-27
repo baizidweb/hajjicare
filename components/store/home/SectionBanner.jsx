@@ -5,7 +5,7 @@ export default function SectionBanner({ banner }) {
   if (!banner?.image) return null;
 
   const content = (
-    <div className="relative min-h-48 overflow-hidden rounded-md bg-surface-muted sm:min-h-64 lg:min-h-80">
+    <div className="home-section-banner relative overflow-hidden rounded-md bg-surface-muted">
       <picture className="absolute inset-0">
         {banner.mobileImage ? (
           <source media="(max-width: 767px)" srcSet={banner.mobileImage} />

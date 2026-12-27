@@ -13,7 +13,7 @@ export default function OurBrands({ brands = [] }) {
 
       <Carousel
         ariaLabel="Our brands"
-        itemClassName="w-36 pr-3 sm:w-44 sm:pr-4"
+        itemClassName="home-brand-carousel-item"
       >
         {brands.map((brand) => (
           <Link

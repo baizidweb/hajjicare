@@ -192,15 +192,20 @@
   gap: 1rem;
 
   @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 36cqi);
-    grid-template-rows: clamp(20rem, calc(36cqi - 5rem), 24rem);
+    --hero-height: clamp(20rem, calc(36cqi - 5rem), 24rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--hero-height) + 5rem));
+    grid-template-rows: var(--hero-height);
     align-items: stretch;
   }
 }
 
 @utility home-hero-slider {
   min-width: 0;
-  min-height: 20rem;
+  min-height: clamp(13rem, 48vw, 20rem);
+
+  @media (min-width: 40rem) {
+    min-height: 22rem;
+  }
 
   @media (min-width: 64rem) {
     height: 100%;
@@ -211,7 +216,7 @@
 @utility home-hero-slide {
   position: relative;
   height: 100%;
-  min-height: 20rem;
+  min-height: inherit;
   overflow: hidden;
 
   @media (min-width: 64rem) {
@@ -229,5 +234,65 @@
   @media (min-width: 64rem) {
     height: 100%;
     min-height: 0;
+  }
+}
+
+@utility home-category-carousel-item {
+  width: clamp(8.5rem, 28vw, 11rem);
+  padding-right: 0.75rem;
+
+  @media (min-width: 40rem) {
+    width: 11rem;
+    padding-right: 1rem;
+  }
+}
+
+@utility home-product-carousel-item {
+  width: clamp(9.5rem, 43vw, 13rem);
+  padding-right: 0.75rem;
+
+  @media (min-width: 40rem) {
+    width: 15rem;
+    padding-right: 1rem;
+  }
+}
+
+@utility home-brand-carousel-item {
+  width: clamp(8.5rem, 28vw, 11rem);
+  padding-right: 0.75rem;
+
+  @media (min-width: 40rem) {
+    width: 11rem;
+    padding-right: 1rem;
+  }
+}
+
+@utility home-testimonial-carousel-item {
+  width: min(84vw, 24rem);
+  padding-right: 0.75rem;
+
+  @media (min-width: 40rem) {
+    width: 24rem;
+    padding-right: 1rem;
+  }
+}
+
+@utility home-section-spacing {
+  margin-top: 2.5rem;
+
+  @media (min-width: 40rem) {
+    margin-top: 4rem;
+  }
+}
+
+@utility home-section-banner {
+  min-height: 11rem;
+
+  @media (min-width: 40rem) {
+    min-height: 16rem;
+  }
+
+  @media (min-width: 64rem) {
+    min-height: 20rem;
   }
 }
