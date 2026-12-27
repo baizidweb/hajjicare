@@ -21,6 +21,17 @@ function normalizeBrandInput(input = {}) {
   return { name, slug, description, logo };
 }
 
+export async function getActiveBrands(limit = 12) {
+  await connectDB();
+
+  const safeLimit = Math.min(Math.max(Number(limit) || 12, 1), 24);
+  return Brand.find({ isActive: true })
+    .select("name slug logo")
+    .sort({ name: 1 })
+    .limit(safeLimit)
+    .lean();
+}
+
 export async function getAdminBrands() {
   await connectDB();
   const [brands, counts] = await Promise.all([

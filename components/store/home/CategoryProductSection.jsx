@@ -4,19 +4,22 @@ import ProductCard from "@/components/shared/ProductCard";
 import Carousel from "@/components/shared/Carousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
-export default function CategoryProductSection({ category, products = [] }) {
+export default function CategoryProductSection({ section }) {
+  const category = section?.category;
+  const products = section?.products || [];
+
   if (!category || !products.length) return null;
 
   return (
     <section className="mt-12 sm:mt-16">
       <SectionHeading
         eyebrow="Explore more"
-        title={category.name}
+        title={section.title || category.name}
         href={"/collections/" + category.slug}
       />
       <Carousel
-        ariaLabel={category.name + " products"}
-        itemClassName="w-52 pr-3 sm:w-60 sm:pr-4"
+        ariaLabel={section.title || category.name + " products"}
+        itemClassName="home-product-carousel-item"
       >
         {products.map((product) => (
           <ProductCard
@@ -30,7 +33,7 @@ export default function CategoryProductSection({ category, products = [] }) {
           href={"/collections/" + category.slug}
           className="inline-flex items-center gap-2 text-small font-semibold text-primary transition-colors hover:text-primary-hover"
         >
-          Shop {category.name}
+          Shop {section.title || category.name}
           <ArrowRight size={16} />
         </Link>
       </div>

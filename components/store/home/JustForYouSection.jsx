@@ -14,9 +14,11 @@ export default function JustForYouSection({
       <SectionHeading
         eyebrow="Picked for you"
         title="Just for you"
+        linkLabel="View All products"
         href="/shop"
+        
       />
-      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-5 min-[480px]:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 2xl:grid-cols-5">
         {products.map((product) => (
           <ProductCard
             key={String(product._id)}

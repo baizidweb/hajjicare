@@ -1,9 +1,9 @@
-import { Inter, Noto_Sans_Arabic, Noto_Sans_Bengali } from "next/font/google";
+import { Open_Sans, Noto_Sans_Arabic, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-open-sans",
   display: "swap",
   preload: true,
 });
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${notoSansBengali.variable} ${notoSansArabic.variable} font-sans antialiased`}
+        className={`${openSans.variable} ${notoSansBengali.variable} ${notoSansArabic.variable} font-sans antialiased`}
       >
         {children}
       </body>

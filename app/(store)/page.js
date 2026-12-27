@@ -1,8 +1,10 @@
 import HeroSection from "@/components/store/home/HeroSection";
 import FeaturedCategories from "@/components/store/home/FeaturedCategories";
 import CategoryProductSection from "@/components/store/home/CategoryProductSection";
+import SectionBanner from "@/components/store/home/SectionBanner";
 import JustForYouSection from "@/components/store/home/JustForYouSection";
 import Testimonials from "@/components/store/home/Testimonials";
+import OurBrands from "@/components/store/home/OurBrands";
 import { getHomePageData } from "@/services/home/page";
 
 export const metadata = {
@@ -19,11 +21,12 @@ export default async function Home({ searchParams }) {
   );
   const visibleCount = (more + 1) * 10;
   const {
-    heroProducts,
+    heroBanners,
+    offerBanner,
+    sectionBanner,
     rootCategories,
-    offerCategory,
-    categoryListings,
-    productCategories,
+    homepageSections,
+    brands,
     homeProducts,
     testimonials,
   } = await getHomePageData(visibleCount);
@@ -31,16 +34,23 @@ export default async function Home({ searchParams }) {
   return (
     <main className="bg-background">
       <div className="store-container pb-12 pt-5 sm:pb-16 sm:pt-8">
-        <HeroSection products={heroProducts} offerCategory={offerCategory} />
+        <HeroSection
+          heroBanners={heroBanners}
+          offerBanner={offerBanner}
+        />
         <FeaturedCategories categories={rootCategories} />
 
-        {productCategories.map((category, index) => (
-          <CategoryProductSection
-            key={category.slug}
-            category={category}
-            products={categoryListings[index]?.products || []}
-          />
+        {homepageSections.slice(0, 3).map((section) => (
+          <CategoryProductSection key={String(section.category._id)} section={section} />
         ))}
+
+        <SectionBanner banner={sectionBanner} />
+
+        {homepageSections.slice(3).map((section) => (
+          <CategoryProductSection key={String(section.category._id)} section={section} />
+        ))}
+
+        <OurBrands brands={brands} />
 
         <JustForYouSection
           products={homeProducts.products}

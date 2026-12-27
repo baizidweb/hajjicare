@@ -13,7 +13,7 @@ export default function Testimonials({ testimonials = [] }) {
       />
       <Carousel
         ariaLabel="Customer testimonials"
-        itemClassName="w-72 pr-3 sm:w-96 sm:pr-4"
+        itemClassName="home-testimonial-carousel-item"
       >
         {testimonials.map((review) => (
           <article
