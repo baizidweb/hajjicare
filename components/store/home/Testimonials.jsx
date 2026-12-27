@@ -1,5 +1,5 @@
 import { Star, Quote } from "lucide-react";
-import Carousel from "@/components/store/shared/Carousel";
+import Carousel from "@/components/shared/Carousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 export default function Testimonials({testimonials=[]}){
  if(!testimonials.length)return null;

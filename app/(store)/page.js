@@ -22,7 +22,7 @@ export default async function Home({ searchParams }) {
   const productCategories = rootCategories.slice(0, 4);
 
   const [heroProducts, categoryListings, homeProducts, testimonials] = await Promise.all([
-    getFeaturedProducts(3),
+    getFeaturedProducts(4),
     Promise.all(productCategories.map((category) =>
       getProductListing({ category: category.slug, limit: 8, sort: "featured" }),
     )),

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PackageSearch } from "lucide-react";
-import Carousel from "@/components/store/shared/Carousel";
+import Carousel from "@/components/shared/Carousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 export default function FeaturedCategories({categories=[]}){
  if(!categories.length)return null;

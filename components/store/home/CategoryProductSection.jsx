@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/shared/ProductCard";
-import Carousel from "@/components/store/shared/Carousel";
+import Carousel from "@/components/shared/Carousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 export default function CategoryProductSection({category,products=[]}){
  if(!category||!products.length)return null;
