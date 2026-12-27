@@ -128,6 +128,19 @@
   --color-danger: var(--status-danger);
   --color-info: var(--status-info);
 
+  /* Tailwind spacing scale — 4px base, shared and immutable */
+  --spacing: 4px;
+
+  /* Tailwind default text utilities — px-based, 14px minimum */
+  --text-xs: 14px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
   /* Shared typography */
   --text-display: var(--font-size-display);
   --text-page-title: var(--font-size-page-title);
