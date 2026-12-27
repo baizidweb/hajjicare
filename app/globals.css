@@ -203,6 +203,26 @@
   min-width: 0;
   min-height: clamp(13rem, 48vw, 20rem);
 
+  /* Carousel-এর প্রতিটি layer-এ hero height propagate করে */
+  & > div {
+    min-height: inherit;
+  }
+
+  & > div > div {
+    height: 100%;
+  }
+
+  & > div > div > div {
+    height: 100%;
+    min-height: inherit;
+  }
+
+  & > div > div > div > * {
+    display: block;
+    height: 100%;
+    min-height: inherit;
+  }
+
   @media (min-width: 40rem) {
     min-height: 22rem;
   }
