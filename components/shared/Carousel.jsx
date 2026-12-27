@@ -132,6 +132,8 @@ export default function Carousel({
     const track = trackRef.current;
     if (!track) return;
 
+    // Native image/link dragging can steal the mouse gesture from the carousel.
+    event.preventDefault();
     window.clearTimeout(scrollEndTimerRef.current);
     dragRef.current = {
       active: true,
@@ -151,6 +153,8 @@ export default function Carousel({
     const drag = dragRef.current;
     const track = trackRef.current;
     if (!drag.active || !track) return;
+
+    event.preventDefault();
 
     const delta = event.clientX - drag.startX;
     if (Math.abs(delta) > 4) drag.moved = true;
@@ -253,6 +257,7 @@ export default function Carousel({
         onPointerMove={handlePointerMove}
         onPointerUp={finishPointerDrag}
         onPointerCancel={finishPointerDrag}
+        onDragStart={(event) => event.preventDefault()}
         onClickCapture={handleClickCapture}
         aria-label={ariaLabel}
         className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none ${draggable ? "select-none" : ""} ${trackClassName}`}
