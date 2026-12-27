@@ -43,8 +43,8 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t-2 border-accent bg-deep-green text-inverse">
       <div className="store-container">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-8 sm:py-14 md:grid-cols-4 md:gap-x-7 md:gap-y-10 lg:gap-x-10 lg:py-16 xl:grid-cols-5 xl:gap-x-10">
-          <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-8 sm:py-14 md:grid-cols-4 md:gap-x-7 md:gap-y-10 lg:gap-x-10 lg:py-16 xl:grid-cols-6 xl:gap-x-10">
+          <div className="col-span-2 min-w-0 md:col-span-4 xl:col-span-2">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-section-title font-bold tracking-tight text-inverse transition-colors hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -75,7 +75,7 @@ export default function Footer() {
               aria-label={group.title}
               className="min-w-0"
             >
-              <h2 className="text-small font-bold text-accent">
+              <h2 className="text-subtitle font-semibold text-accent">
                 {group.title}
               </h2>
               <ul className="mt-5 space-y-3">
@@ -83,7 +83,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-flex max-w-full text-body leading-6 text-inverse/70 transition-colors duration-200 hover:text-inverse focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex max-w-full text-small font-normal leading-5 text-inverse/70 transition-colors duration-200 hover:text-inverse focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       {link.label}
                     </Link>
