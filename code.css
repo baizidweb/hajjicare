@@ -1,108 +1,228 @@
 @import "tailwindcss";
 
-/* =========================================
-   Shared design tokens
-========================================= */
+/* ========================================
+   1. DESIGN TOKENS
+======================================== */
 
 :root {
-  /* Brand colors */
-  --brand-primary: #0b5b3b;
-  --brand-primary-hover: #08472e;
-  --brand-primary-subtle: #e8f2ed;
+  color-scheme: light;
 
-  /* Neutral colors */
-  --ui-background: #f7f8f5;
-  --ui-surface: #ffffff;
-  --ui-foreground: #17211b;
-  --ui-secondary: #46534b;
-  --ui-muted: #68736c;
-  --ui-border: #e5e9e5;
-
-  /* Status colors */
-  --status-success: #16834a;
-  --status-warning: #b7791f;
-  --status-danger: #c0392b;
-  --status-info: #1683b8;
-
-  /* Typography */
-  --font-size-display: 48px;
-  --font-size-page-title: 32px;
-  --font-size-section-title: 24px;
-  --font-size-subtitle: 18px;
-  --font-size-body: 16px;
-  --font-size-caption: 14px;
-
-  /* Radius */
-  --ui-radius-sm: 2px;
-  --ui-radius-md: 6px;
-  --ui-radius-lg: 8px;
-}
-
-/* =========================================
-   Store presets
-========================================= */
-
-[data-store-theme="royal"] {
-  --brand-primary: #243b64;
-  --brand-primary-hover: #192c4d;
-  --brand-primary-subtle: #e9edf5;
-}
-
-/* =========================================
-   Admin presets
-========================================= */
-
-[data-admin-theme="modern"] {
-  --brand-primary: #4f46e5;
-  --brand-primary-hover: #4338ca;
-  --brand-primary-subtle: #eef2ff;
-}
-
-/* =========================================
-   Tailwind theme utilities
-========================================= */
-
-@theme inline {
   /* Brand */
-  --color-primary: var(--brand-primary);
-  --color-primary-hover: var(--brand-primary-hover);
-  --color-primary-subtle: var(--brand-primary-subtle);
+  --primary: #0b5b3b;
+  --primary-hover: #0a3f2d;
+  --primary-subtle: #e8f2ed;
 
-  /* Neutral */
-  --color-background: var(--ui-background);
-  --color-surface: var(--ui-surface);
-  --color-foreground: var(--ui-foreground);
-  --color-secondary: var(--ui-secondary);
-  --color-muted: var(--ui-muted);
-  --color-border: var(--ui-border);
+  --primary-foreground: #ffffff;
+  --accent: #c8a96b;
+  --bronze: #6b4a2b;
+  --deep-green: #0a3f2d;
+
+  /* Background */
+  --background: #f7f8f5;
+  --background-secondary: #ecefea;
+  --surface: #ffffff;
+  --surface-muted: #f7f8f5;
+
+  /* Text */
+  --foreground: #17211b;
+  --secondary: #46534b;
+  --muted: #68736c;
+  --inverse: #ffffff;
+
+  /* Border */
+  --border: #e5e9e5;
+  --border-muted: #ecefea;
+  --border-accent: #c8a96b;
 
   /* Status */
-  --color-success: var(--status-success);
-  --color-warning: var(--status-warning);
-  --color-danger: var(--status-danger);
-  --color-info: var(--status-info);
-
-  /* Typography */
-  --text-display: var(--font-size-display);
-  --text-page-title: var(--font-size-page-title);
-  --text-section-title: var(--font-size-section-title);
-  --text-subtitle: var(--font-size-subtitle);
-  --text-body: var(--font-size-body);
-  --text-caption: var(--font-size-caption);
-
-  /* Radius */
-  --radius-sm: var(--ui-radius-sm);
-  --radius-md: var(--ui-radius-md);
-  --radius-lg: var(--ui-radius-lg);
+  --success: #16834a;
+  --warning: #b7791f;
+  --danger: #c0392b;
+  --info: #1683b8;
 }
 
-/* =========================================
-   Store container
-========================================= */
+/* ========================================
+   2. STORE THEME PRESETS
+======================================== */
+
+[data-store-theme="gold"] {
+  --primary: #b7791f;
+  --primary-hover: #8a5a17;
+  --primary-subtle: #fdf6e8;
+}
+
+[data-store-theme="rose"] {
+  --primary: #a3324a;
+  --primary-hover: #7d2638;
+  --primary-subtle: #faeef1;
+}
+
+/* ========================================
+   3. ADMIN THEME PRESETS
+======================================== */
+
+[data-admin-theme="teal"] {
+  --primary: #0d9488;
+  --primary-hover: #0f766e;
+  --primary-subtle: #ecfeff;
+}
+
+[data-admin-theme="violet"] {
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-subtle: #f5f3ff;
+}
+
+/* ========================================
+   4. TAILWIND THEME
+======================================== */
+
+@theme inline {
+  /* Fonts */
+  --font-sans:
+    var(--font-inter), var(--font-noto-bengali), var(--font-noto-arabic), Arial,
+    sans-serif;
+
+  --font-bengali: var(--font-noto-bengali), var(--font-inter), sans-serif;
+
+  --font-arabic: var(--font-noto-arabic), var(--font-inter), sans-serif;
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-accent: var(--accent);
+  --color-bronze: var(--bronze);
+  --color-deep-green: var(--deep-green);
+
+  /* Background */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  /* Text */
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-inverse: var(--inverse);
+
+  /* Border */
+  --color-border: var(--border);
+  --color-border-muted: var(--border-muted);
+  --color-border-accent: var(--border-accent);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* Typography — Semantic */
+
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+
+  --text-subtitle: 18px;
+  --text-subtitle--line-height: 26px;
+
+  --text-section-title: 24px;
+  --text-section-title--line-height: 32px;
+  --text-section-title--font-weight: 600;
+
+  --text-page-title: 36px;
+  --text-page-title--line-height: 44px;
+  --text-page-title--font-weight: 700;
+  --text-page-title--letter-spacing: -0.02em;
+
+  --text-display: 48px;
+  --text-display--line-height: 56px;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.03em;
+
+  /* Typography — Tailwind Scale */
+
+  --text-xs: 14px;
+  --text-xs--line-height: 20px;
+
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+
+  --text-lg: 18px;
+  --text-lg--line-height: 26px;
+
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+
+  --text-3xl: 30px;
+  --text-3xl--line-height: 38px;
+
+  --text-4xl: 36px;
+  --text-4xl--line-height: 44px;
+
+  --text-5xl: 48px;
+  --text-5xl--line-height: 56px;
+
+  /* Maximum font-size: 48px */
+  --text-6xl: 48px;
+  --text-7xl: 48px;
+  --text-8xl: 48px;
+  --text-9xl: 48px;
+
+  /* Radius */
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Maximum radius: 8px */
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
+}
+
+/* ========================================
+   5. STORE CONTAINER
+======================================== */
 
 @utility store-container {
   width: 100%;
-  max-width: 2560px;
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 12px;
+
+  @media (min-width: 1200px) {
+    max-width: 1240px;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1320px;
+  }
+
+  @media (min-width: 1600px) {
+    max-width: 1480px;
+  }
+
+  @media (min-width: 1920px) {
+    max-width: 1500px;
+  }
+
+  @media (min-width: 2560px) {
+    max-width: 2000px;
+  }
 }

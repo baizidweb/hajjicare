@@ -8,7 +8,7 @@
   color-scheme: light;
 
   /* Brand — Default preset (Store + Admin দুটোই override না থাকলে এটাই পায়) */
-  --primary: #0b5b3b;
+  --primaryy: #0b5b3b;
   --primary-hover: #0a3f2d;
   --primary-subtle: #e8f2ed;
   --primary-foreground: #ffffff;
@@ -146,10 +146,7 @@
   --text-display--letter-spacing: -0.03em;
 
   /* ---------- Radius ---------- */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  
 }
 
 /* ============================================================
