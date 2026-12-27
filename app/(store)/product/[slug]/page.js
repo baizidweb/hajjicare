@@ -136,7 +136,7 @@ export default async function ProductPage({ params }) {
           </div>
 
           <div className="min-w-0 lg:sticky lg:top-24">
-            <div className="rounded-md border border-border bg-surface p-4 sm:p-6 xl:p-7">
+            <div className="space-y-0">
               <div className="flex flex-wrap items-center gap-2">
                 {brand?.name ? (
                   <Link
@@ -182,7 +182,7 @@ export default async function ProductPage({ params }) {
                 </p>
               ) : null}
 
-              <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2 rounded-md bg-primary-subtle p-4 sm:p-5">
+              <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2">
                 <div className="min-w-0">
                   <p className="text-small font-medium text-secondary">Price</p>
                   <p className="mt-1 text-page-title font-bold leading-tight tracking-tight text-primary tabular-nums">

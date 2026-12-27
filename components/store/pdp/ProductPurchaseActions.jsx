@@ -9,8 +9,6 @@ import {
   ShoppingBag,
   ShoppingCart,
   MessageCircle,
-  ShieldCheck,
-  Truck,
 } from "lucide-react";
 import { useCart } from "@/components/store/cart/CartProvider";
 
@@ -85,7 +83,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
   }
 
   return (
-    <div className="mt-5 rounded-md border border-border bg-surface-muted p-4 sm:p-5">
+    <div className="mt-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-small font-medium text-muted">Quantity</p>
@@ -168,16 +166,6 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
         Order on WhatsApp
       </button>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
-        <div className="flex items-center gap-2 text-small leading-4 text-secondary">
-          <ShieldCheck size={16} className="shrink-0 text-primary" />
-          Secure shopping
-        </div>
-        <div className="flex items-center gap-2 text-small leading-4 text-secondary">
-          <Truck size={16} className="shrink-0 text-primary" />
-          Delivery support
-        </div>
-      </div>
     </div>
   );
 }
