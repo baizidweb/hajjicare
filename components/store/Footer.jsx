@@ -75,7 +75,7 @@ export default function Footer() {
               aria-label={group.title}
               className="min-w-0"
             >
-              <h2 className="text-subtitle font-semibold text-accent">
+              <h2 className="text-body font-semibold text-accent">
                 {group.title}
               </h2>
               <ul className="mt-5 space-y-3">
