@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* =========================================
+   Shared design tokens
+========================================= */
+
+:root {
+  /* Brand colors */
+  --brand-primary: #0b5b3b;
+  --brand-primary-hover: #08472e;
+  --brand-primary-subtle: #e8f2ed;
+
+  /* Neutral colors */
+  --ui-background: #f7f8f5;
+  --ui-surface: #ffffff;
+  --ui-foreground: #17211b;
+  --ui-secondary: #46534b;
+  --ui-muted: #68736c;
+  --ui-border: #e5e9e5;
+
+  /* Status colors */
+  --status-success: #16834a;
+  --status-warning: #b7791f;
+  --status-danger: #c0392b;
+  --status-info: #1683b8;
+
+  /* Typography */
+  --font-size-display: 48px;
+  --font-size-page-title: 32px;
+  --font-size-section-title: 24px;
+  --font-size-subtitle: 18px;
+  --font-size-body: 16px;
+  --font-size-caption: 14px;
+
+  /* Radius */
+  --ui-radius-sm: 2px;
+  --ui-radius-md: 6px;
+  --ui-radius-lg: 8px;
+}
+
+/* =========================================
+   Store presets
+========================================= */
+
+[data-store-theme="royal"] {
+  --brand-primary: #243b64;
+  --brand-primary-hover: #192c4d;
+  --brand-primary-subtle: #e9edf5;
+}
+
+/* =========================================
+   Admin presets
+========================================= */
+
+[data-admin-theme="modern"] {
+  --brand-primary: #4f46e5;
+  --brand-primary-hover: #4338ca;
+  --brand-primary-subtle: #eef2ff;
+}
+
+/* =========================================
+   Tailwind theme utilities
+========================================= */
+
+@theme inline {
+  /* Brand */
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-subtle: var(--brand-primary-subtle);
+
+  /* Neutral */
+  --color-background: var(--ui-background);
+  --color-surface: var(--ui-surface);
+  --color-foreground: var(--ui-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-muted: var(--ui-muted);
+  --color-border: var(--ui-border);
+
+  /* Status */
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-info: var(--status-info);
+
+  /* Typography */
+  --text-display: var(--font-size-display);
+  --text-page-title: var(--font-size-page-title);
+  --text-section-title: var(--font-size-section-title);
+  --text-subtitle: var(--font-size-subtitle);
+  --text-body: var(--font-size-body);
+  --text-caption: var(--font-size-caption);
+
+  /* Radius */
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+}
+
+/* =========================================
+   Store container
+========================================= */
+
+@utility store-container {
+  width: 100%;
+  max-width: 2560px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
