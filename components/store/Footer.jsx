@@ -47,21 +47,21 @@ function BrandMark() {
         className="size-7"
       >
         <path
-          d="M5 10.5 16 5l11 5.5v16H5v-16Z"
+          d="M4.5 10.5 16 4.8l11.5 5.7L16 16.2 4.5 10.5Z"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinejoin="round"
         />
         <path
-          d="M5.5 12.5 16 17.5l10.5-5"
+          d="M4.5 10.5v13.2L16 29.2V16.2M27.5 10.5v13.2L16 29.2"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinejoin="round"
         />
         <path
-          d="M13 26.5v-7.2h6v7.2"
+          d="m4.9 14.2 11.1 5.5 11.1-5.5"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinejoin="round"
         />
       </svg>
