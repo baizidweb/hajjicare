@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import ProductCard from "@/components/shared/ProductCard";
+import Carousel from "@/components/shared/Carousel";
+import SectionHeading from "@/components/store/home/SectionHeading";
+
+export default function CategoryProductSection({ category, products = [] }) {
+  if (!category || !products.length) return null;
+
+  return (
+    <section className="mt-12 sm:mt-16">
+      <SectionHeading
+        eyebrow="Explore more"
+        title={category.name}
+        href={"/collections/" + category.slug}
+      />
+      <Carousel
+        ariaLabel={category.name + " products"}
+        itemClassName="w-52 pr-3 sm:w-60 sm:pr-4"
+      >
+        {products.map((product) => (
+          <ProductCard
+            key={String(product._id)}
+            product={{ ...product, _id: String(product._id) }}
+          />
+        ))}
+      </Carousel>
+      <div className="mt-4 flex justify-end">
+        <Link
+          href={"/collections/" + category.slug}
+          className="inline-flex items-center gap-2 text-small font-semibold text-primary transition-colors hover:text-primary-hover"
+        >
+          Shop {category.name}
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+    </section>
+  );
+}

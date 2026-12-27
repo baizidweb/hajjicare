@@ -18,6 +18,7 @@ export default function ProductCard({
   showWishlistAction = false,
 }) {
   const image = product.images?.[0];
+  const imageUrl = typeof image?.url === "string" && image.url.trim() ? image.url : null;
   const price = Number(product.price) || 0;
   const compareAtPrice = Number(product.compareAtPrice) || 0;
   const hasDiscount = compareAtPrice > price;
@@ -37,12 +38,12 @@ export default function ProductCard({
     slug: product.slug,
     price,
     stock: availableStock,
-    images: image?.url ? [{ url: image.url }] : [],
+    images: imageUrl ? [{ url: imageUrl }] : [],
   };
 
-  const imageContent = image?.url ? (
+  const imageContent = imageUrl ? (
     <Image
-      src={image.url}
+      src={imageUrl}
       alt={image.alt || product.name}
       fill
       unoptimized
@@ -132,7 +133,7 @@ export default function ProductCard({
         >
           {imageContent}
           {hasDiscount ? (
-            <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-1 text-xs font-semibold text-foreground">
+            <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-1 text-small font-semibold text-foreground">
               Save {discount}%
             </span>
           ) : null}
@@ -153,13 +154,13 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col pt-3">
         <Link
           href={"/product/" + product.slug}
-          className="line-clamp-2 min-h-12 cursor-pointer text-body font-medium leading-6 text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:underline"
+          className="line-clamp-2 cursor-pointer text-body font-medium leading-6 text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:underline"
         >
           {product.name}
         </Link>
 
-        <div className="mt-2 flex min-h-7 flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-subtitle font-bold text-primary">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="text-sm font-bold text-primary">
             {formatPrice(price)}
           </span>
           {hasDiscount ? (
