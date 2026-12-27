@@ -80,7 +80,7 @@ function WhatsAppIcon({ className = "size-5" }) {
 
 function BrandMark() {
   return (
-    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-inverse  sm:size-11">
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-inverse transition-all duration-200 ease-out group-hover:scale-105 group-hover:bg-primary-hover sm:size-11">
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
