@@ -27,9 +27,9 @@ export default function HeroSection({ heroBanners = [], offerBanner }) {
   if (!heroBanners.length && !offerBanner) return null;
 
   return (
-    <section className="space-y-4">
+    <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       {heroBanners.length ? (
-        <div className="min-w-0 overflow-hidden rounded-md bg-surface-muted">
+        <div className="min-w-0 overflow-hidden rounded-md bg-surface-muted lg:col-span-2">
           <Carousel
             ariaLabel="Featured banners"
             autoPlay
@@ -43,7 +43,7 @@ export default function HeroSection({ heroBanners = [], offerBanner }) {
                   <BannerImage
                     banner={banner}
                     priority={index === 0}
-                    sizes="100vw"
+                    sizes="(max-width: 1023px) 100vw, 66vw"
                   />
                 </div>
               );
@@ -69,9 +69,12 @@ export default function HeroSection({ heroBanners = [], offerBanner }) {
         <Link
           href={offerBanner.href || "/shop"}
           aria-label={offerBanner.title || offerBanner.alt || "Explore offers"}
-          className="relative block min-h-40 overflow-hidden rounded-md bg-primary-subtle sm:min-h-48"
+          className="relative block min-h-64 overflow-hidden rounded-md bg-primary-subtle lg:aspect-square"
         >
-          <BannerImage banner={offerBanner} sizes="100vw" />
+          <BannerImage
+            banner={offerBanner}
+            sizes="(max-width: 1023px) 100vw, 33vw"
+          />
         </Link>
       ) : null}
     </section>

@@ -19,7 +19,7 @@ const storeBannerSchema = new mongoose.Schema(
   { timestamps: true, versionKey: false },
 );
 
-storeBannerSchema.index({ placement: 1, isActive: 1, sortOrder: 1 });
+storeBannerSchema.index({ placement:  1, isActive: 1, sortOrder: 1 });
 
 export default mongoose.models.StoreBanner ||
   mongoose.model("StoreBanner", storeBannerSchema);
