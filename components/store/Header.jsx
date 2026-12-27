@@ -40,7 +40,7 @@ const headerActions = [
 ];
 
 const headerActionClassName =
-  "group min-w-[48px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold leading-none text-store-foreground transition-colors duration-200 hover:text-store-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-store-primary sm:min-w-[58px] sm:px-1.5 sm:text-xs";
+  "group min-w-12 cursor-pointer flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-small font-semibold leading-none text-foreground transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-w-14 sm:px-1.5 sm:text-small";
 
 const moreItems = [
   { label: "Wishlists", href: "/wishlist", icon: Heart },
@@ -61,7 +61,7 @@ const moreItems = [
   },
 ];
 
-function WhatsAppIcon({ className = "size-[18px]" }) {
+function WhatsAppIcon({ className = "size-5" }) {
   return (
     <svg
       aria-hidden="true"
@@ -69,7 +69,7 @@ function WhatsAppIcon({ className = "size-[18px]" }) {
       fill="none"
       className={`size-5 ${className}`}
     >
-      <circle cx="12" cy="12" r="10" fill="#25D366" />
+      <circle cx="12" cy="12" r="10" className="text-success" fill="currentColor" />
       <path
         d="M8.1 6.9c-.3-.1-.7-.1-1 .1-.5.3-1.2 1.1-1.2 2.5 0 1.5 1.1 3.1 1.3 3.3.2.2 2.2 3.5 5.5 4.5 2.7.8 3.3.5 3.9.4.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.7-.4l-2.1-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.4-.5-.6-.5H8.1Z"
         fill="white"
@@ -80,7 +80,7 @@ function WhatsAppIcon({ className = "size-[18px]" }) {
 
 function BrandMark() {
   return (
-    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-store-primary text-white  sm:size-11">
+    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-inverse  sm:size-11">
       <svg
         aria-hidden="true"
         viewBox="0 0 32 32"
@@ -95,13 +95,13 @@ function BrandMark() {
         />
         <path
           d="M5.5 11.5H26.5M5.5 15h21M12 15v10.5m8-10.5v10.5"
-          stroke="#D9BD83"
+          stroke="var(--accent)"
           strokeWidth="1.6"
         />
         <path d="M14 25.5v-6h4v6" stroke="currentColor" strokeWidth="1.5" />
         <path
           d="m16 3.5 1.1 1.7L19 6l-1.9.8L16 8.5l-1.1-1.7L13 6l1.9-.8L16 3.5Z"
-          fill="#D9BD83"
+          fill="var(--accent)"
         />
       </svg>
     </span>
@@ -185,19 +185,19 @@ function SearchBox({ mobile = false, onNavigate }) {
   return (
     <div
       ref={searchRef}
-      className={`relative w-full ${mobile ? "" : "mx-auto max-w-[430px]"}`}
+      className={`relative w-full ${mobile ? "" : "mx-auto max-w-md"}`}
     >
       <form
         action="/shop"
         method="GET"
         role="search"
         onSubmit={submitSearch}
-        className="group flex h-11 w-full items-center gap-3 rounded-lg border border-store-border bg-white px-3.5 transition-all duration-200 focus-within:border-store-primary focus-within:ring-2 focus-within:ring-store-primary/15 focus-within:"
+        className="group flex h-11 w-full items-center gap-3 rounded-md border border-border bg-surface px-3.5 transition-all duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
       >
         <Search
           aria-hidden="true"
           size={19}
-          className="shrink-0 text-store-muted transition-colors group-focus-within:text-store-primary"
+          className="shrink-0 text-muted transition-colors group-focus-within:text-primary"
         />
         <label
           htmlFor={mobile ? "mobile-store-search" : "store-search"}
@@ -217,18 +217,18 @@ function SearchBox({ mobile = false, onNavigate }) {
           onFocus={() => query.trim().length >= 2 && setSearchOpen(true)}
           placeholder="Search Hajj, Umrah & Islamic essentials..."
           autoComplete="off"
-          className="h-full min-w-0 w-full border-0 bg-transparent p-0 text-sm text-store-foreground outline-none placeholder:text-store-muted focus:ring-0"
+          className="h-full min-w-0 w-full border-0 bg-transparent p-0 text-small text-foreground outline-none placeholder:text-muted focus:ring-0"
         />
         {loading && (
           <span
             aria-label="Searching"
-            className="size-4 animate-spin rounded-full border-2 border-store-primary/20 border-t-store-primary"
+            className="size-4 animate-spin rounded-md border-2 border-primary/20 border-t-primary"
           />
         )}
       </form>
 
       {searchOpen && query.trim().length >= 2 && (
-        <div className="absolute inset-x-0 top-full z-[60] mt-2 overflow-hidden rounded-lg border border-store-border bg-white  ">
+        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-md border border-border bg-surface  ">
           {suggestions.length > 0 ? (
             <ul className="max-h-80 overflow-y-auto py-1">
               {suggestions.map((item) => (
@@ -239,15 +239,15 @@ function SearchBox({ mobile = false, onNavigate }) {
                       setSearchOpen(false);
                       onNavigate?.();
                     }}
-                    className="flex items-center gap-3 px-4 py-3 text-sm text-store-foreground transition-colors hover:bg-store-background hover:text-store-primary"
+                    className="flex items-center gap-3 px-4 py-3 text-small text-foreground transition-colors hover:bg-background hover:text-primary"
                   >
                     <Search
                       aria-hidden="true"
                       size={15}
-                      className="shrink-0 text-store-muted"
+                      className="shrink-0 text-muted"
                     />
                     <span className="min-w-0 flex-1 truncate">{item.name}</span>
-                    <span className="shrink-0 text-xs text-store-muted">
+                    <span className="shrink-0 text-small text-muted">
                       View product
                     </span>
                   </Link>
@@ -255,7 +255,7 @@ function SearchBox({ mobile = false, onNavigate }) {
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-4 text-sm text-store-muted">
+            <p className="px-4 py-4 text-small text-muted">
               {loading
                 ? "Searching products..."
                 : "No matching products found."}
@@ -264,7 +264,7 @@ function SearchBox({ mobile = false, onNavigate }) {
           <button
             type="button"
             onClick={submitSearch}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 border-t border-store-border bg-store-background/70 px-4 py-3 text-sm font-semibold text-store-primary transition-colors hover:bg-store-background"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 border-t border-border bg-background/70 px-4 py-3 text-small font-semibold text-primary transition-colors hover:bg-background"
           >
             View all results for “{query.trim()}”
             <Search size={15} aria-hidden="true" />
@@ -294,10 +294,10 @@ function ActionLink({ item, itemCount = 0 }) {
           aria-hidden="true"
           size={24}
           strokeWidth={1.8}
-          className="size-6 shrink-0 transition-colors group-hover:text-store-primary"
+          className="size-6 shrink-0 transition-colors group-hover:text-primary"
         />
         {item.label === "Cart" && itemCount > 0 ? (
-          <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-store-accent px-1 text-[9px] font-bold leading-4 text-brand-deep-green">
+          <span className="absolute -right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-md bg-accent px-1 text-small font-bold leading-4 text-deep-green">
             {itemCount > 99 ? "99+" : itemCount}
           </span>
         ) : null}
@@ -382,9 +382,9 @@ export default function Header({ categories = [], currentUser = null }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-store-border">
-        <div className="store-container flex min-h-[76px] items-center justify-between gap-3">
+    <header className="sticky top-0 z-50 bg-surface">
+      <div className="border-b border-border">
+        <div className="store-container flex min-h-18 items-center justify-between gap-3">
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
@@ -395,7 +395,7 @@ export default function Header({ categories = [], currentUser = null }) {
               }
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-store-primary transition-colors hover:bg-store-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-store-primary lg:hidden"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
             >
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -403,14 +403,14 @@ export default function Header({ categories = [], currentUser = null }) {
             <Link
               href="/"
               aria-label={`${APP_CONFIG.name} home`}
-              className="group inline-flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight text-store-primary transition-colors hover:text-store-accent sm:text-[25px]"
+              className="group inline-flex items-center gap-2.5 text-subtitle font-extrabold tracking-tight text-primary transition-colors hover:text-accent sm:text-section-title"
             >
               <BrandMark />
               <span>{APP_CONFIG.name}</span>
             </Link>
           </div>
 
-          <div className="hidden w-full max-w-[430px] lg:block">
+          <div className="hidden w-full max-w-md lg:block">
             <SearchBox />
           </div>
           {/* ==== nav icons */}
@@ -438,7 +438,7 @@ export default function Header({ categories = [], currentUser = null }) {
                     aria-hidden="true"
                     size={24}
                     strokeWidth={1.8}
-                    className="size-6 shrink-0 transition-colors group-hover:text-store-primary"
+                    className="size-6 shrink-0 transition-colors group-hover:text-primary"
                   />
                 </span>
                 <span>More</span>
@@ -447,7 +447,7 @@ export default function Header({ categories = [], currentUser = null }) {
               {moreOpen && (
                 <div
                   id="header-more-menu"
-                  className="absolute right-0 top-full z-[70] mt-2 w-60 overflow-hidden rounded-lg border border-store-border bg-white p-1"
+                  className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-md border border-border bg-surface p-1"
                 >
                   {accountMoreItems.map((item) => {
                     const Icon = item.icon;
@@ -459,13 +459,13 @@ export default function Header({ categories = [], currentUser = null }) {
                         target={item.external ? "_blank" : undefined}
                         rel={item.external ? "noopener noreferrer" : undefined}
                         onClick={() => setMoreOpen(false)}
-                        className="group flex items-center gap-3 rounded-md px-3.5 py-3 text-[13px] font-normal text-store-muted transition-colors duration-200 hover:bg-store-background hover:text-store-primary focus-visible:bg-store-background focus-visible:text-store-primary focus-visible:outline-none"
+                        className="group flex items-center gap-3 rounded-md px-3.5 py-3 text-small font-normal text-muted transition-colors duration-200 hover:bg-background hover:text-primary focus-visible:bg-background focus-visible:text-primary focus-visible:outline-none"
                       >
                         <Icon
                           aria-hidden="true"
                           size={17}
                           strokeWidth={1.7}
-                          className={`shrink-0 transition-colors ${item.label === "WhatsApp" ? "" : "text-store-muted group-hover:text-store-primary"}`}
+                          className={`shrink-0 transition-colors ${item.label === "WhatsApp" ? "" : "text-muted group-hover:text-primary"}`}
                         />
                         {item.label}
                       </Link>
@@ -482,7 +482,7 @@ export default function Header({ categories = [], currentUser = null }) {
 
       <nav
         aria-label="Main navigation"
-        className="hidden bg-store-primary lg:block"
+        className="hidden bg-primary lg:block"
       >
         <div className="store-container overflow-x-auto">
           <ul className="flex min-h-12 min-w-max items-center gap-8 xl:gap-10">
@@ -498,7 +498,7 @@ export default function Header({ categories = [], currentUser = null }) {
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex min-h-12 items-center gap-1.5 text-[13px] font-semibold transition-colors ${active ? "text-[#E2C991]" : "text-white/90 hover:text-[#E2C991]"}`}
+                    className={`inline-flex min-h-12 items-center gap-1.5 text-small font-semibold transition-colors ${active ? "text-accent" : "text-inverse/90 hover:text-accent"}`}
                   >
                     {item.label}
                     {item.children?.length > 0 && (
@@ -509,12 +509,12 @@ export default function Header({ categories = [], currentUser = null }) {
                     )}
                   </Link>
                   {item.children?.length > 0 && (
-                    <div className="invisible absolute left-0 top-full z-[65] min-w-52 translate-y-2 rounded-lg border border-store-border bg-white p-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className="invisible absolute left-0 top-full z-50 min-w-52 translate-y-2 rounded-md border border-border bg-surface p-1 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                       {item.children.map((child) => (
                         <Link
                           key={child._id}
                           href={categoryHref(child)}
-                          className={`block rounded-md px-3.5 py-2.5 text-[13px] hover:bg-store-background hover:text-store-primary ${activeCategory === child.slug ? "font-semibold text-store-primary" : "text-store-foreground"}`}
+                          className={`block rounded-md px-3.5 py-2.5 text-small hover:bg-background hover:text-primary ${activeCategory === child.slug ? "font-semibold text-primary" : "text-foreground"}`}
                         >
                           {child.name}
                         </Link>
@@ -529,7 +529,7 @@ export default function Header({ categories = [], currentUser = null }) {
       </nav>
 
       <div
-        className={`fixed inset-0 z-[80] lg:hidden ${mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`fixed inset-0 z-50 lg:hidden ${mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!mobileMenuOpen}
       >
         <button
@@ -537,33 +537,33 @@ export default function Header({ categories = [], currentUser = null }) {
           aria-label="Close navigation menu"
           tabIndex={mobileMenuOpen ? 0 : -1}
           onClick={() => setMobileMenuOpen(false)}
-          className={`absolute inset-0 size-full bg-black/35 transition-opacity duration-300 ${mobileMenuOpen ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 size-full bg-foreground/30 transition-opacity duration-300 ${mobileMenuOpen ? "opacity-100" : "opacity-0"}`}
         />
         <aside
           id="mobile-store-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation drawer"
-          className={`absolute inset-y-0 left-0 w-[min(82vw,340px)] overflow-y-auto overscroll-contain bg-white px-3 pb-5 pt-[76px]   transition-transform duration-300 ease-out motion-reduce:transition-none ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+          className={`absolute inset-y-0 left-0 w-4/5 max-w-80 overflow-y-auto overscroll-contain bg-surface px-3 pb-5 pt-[76px]   transition-transform duration-300 ease-out motion-reduce:transition-none ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="mb-3">
             <SearchBox mobile onNavigate={() => setMobileMenuOpen(false)} />
           </div>
           <nav aria-label="Mobile navigation">
-            <p className="mb-1.5 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-store-muted">
+            <p className="mb-1.5 px-2 text-small font-bold uppercase tracking-wide text-muted">
               Shop by category
             </p>
-            <ul className="overflow-hidden rounded-lg border border-store-border bg-white">
+            <ul className="overflow-hidden rounded-md border border-border bg-surface">
               {navigationItems.map((item) => (
                 <li
                   key={item._id || item.label}
-                  className="border-b border-store-border last:border-b-0"
+                  className="border-b border-border last:border-b-0"
                 >
                   <div className="flex min-h-10 items-center">
                     <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex min-h-10 min-w-0 flex-1 items-center px-3 text-[13px] font-semibold hover:bg-store-background hover:text-store-primary ${item.slug && (activeCategory === item.slug || item.children.some((child) => child.slug === activeCategory)) ? "text-store-primary" : "text-store-foreground"}`}
+                      className={`flex min-h-10 min-w-0 flex-1 items-center px-3 text-small font-semibold hover:bg-background hover:text-primary ${item.slug && (activeCategory === item.slug || item.children.some((child) => child.slug === activeCategory)) ? "text-primary" : "text-foreground"}`}
                     >
                       {item.label}
                     </Link>
@@ -578,7 +578,7 @@ export default function Header({ categories = [], currentUser = null }) {
                             [item._id]: !current[item._id],
                           }))
                         }
-                        className="inline-flex size-10 cursor-pointer items-center justify-center text-store-muted hover:text-store-primary"
+                        className="inline-flex size-10 cursor-pointer items-center justify-center text-muted hover:text-primary"
                       >
                         <ChevronDown
                           size={16}
@@ -588,13 +588,13 @@ export default function Header({ categories = [], currentUser = null }) {
                     )}
                   </div>
                   {item.children?.length > 0 && mobileExpanded[item._id] && (
-                    <ul className="border-t border-store-border bg-store-background/60 py-1">
+                    <ul className="border-t border-border bg-background/60 py-1">
                       {item.children.map((child) => (
                         <li key={child._id}>
                           <Link
                             href={categoryHref(child)}
                             onClick={() => setMobileMenuOpen(false)}
-                            className={`block px-6 py-2 text-xs hover:text-store-primary ${activeCategory === child.slug ? "font-semibold text-store-primary" : "text-store-muted"}`}
+                            className={`block px-6 py-2 text-small hover:text-primary ${activeCategory === child.slug ? "font-semibold text-primary" : "text-muted"}`}
                           >
                             {child.name}
                           </Link>
@@ -606,9 +606,9 @@ export default function Header({ categories = [], currentUser = null }) {
               ))}
             </ul>
           </nav>
-          <div className="mt-4 overflow-hidden rounded-lg border border-store-primary/20 bg-white">
-            <p className="flex items-center gap-2 border-b border-store-primary/10 bg-store-primary/[0.07] px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-store-primary">
-              <span className="size-1.5 rounded-md bg-store-accent" />
+          <div className="mt-4 overflow-hidden rounded-md border border-primary/20 bg-surface">
+            <p className="flex items-center gap-2 border-b border-primary/10 bg-primary/[0.07] px-3 py-2.5 text-small font-bold uppercase tracking-wide text-primary">
+              <span className="size-1.5 rounded-md bg-accent" />
               Quick links
             </p>
             {[...visibleHeaderActions, ...moreItems].map((item) => {
@@ -621,18 +621,18 @@ export default function Header({ categories = [], currentUser = null }) {
                     setMobileMenuOpen(false);
                     openCart();
                   }}
-                  className="group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 border-b border-store-border px-3 text-left text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
+                  className="group flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 border-b border-border px-3 text-left text-small font-medium text-foreground last:border-b-0 hover:bg-background hover:text-primary"
                 >
                   <span className="flex items-center gap-2.5">
                     <Icon
                       size={16}
-                      className="text-store-muted group-hover:text-store-primary"
+                      className="text-muted group-hover:text-primary"
                     />
                     {item.label}
                   </span>
                   <ChevronRight
                     size={14}
-                    className="text-store-muted group-hover:text-store-primary"
+                    className="text-muted group-hover:text-primary"
                   />
                 </button>
               ) : (
@@ -642,18 +642,18 @@ export default function Header({ categories = [], currentUser = null }) {
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group flex min-h-10 items-center justify-between gap-2 border-b border-store-border px-3 text-[13px] font-medium text-store-foreground last:border-b-0 hover:bg-store-background hover:text-store-primary"
+                  className="group flex min-h-10 items-center justify-between gap-2 border-b border-border px-3 text-small font-medium text-foreground last:border-b-0 hover:bg-background hover:text-primary"
                 >
                   <span className="flex items-center gap-2.5">
                     <Icon
                       size={16}
-                      className="text-store-muted group-hover:text-store-primary"
+                      className="text-muted group-hover:text-primary"
                     />
                     {item.label}
                   </span>
                   <ChevronRight
                     size={14}
-                    className="text-store-muted group-hover:text-store-primary"
+                    className="text-muted group-hover:text-primary"
                   />
                 </Link>
               );
@@ -664,7 +664,7 @@ export default function Header({ categories = [], currentUser = null }) {
           type="button"
           aria-label="Close navigation menu"
           onClick={() => setMobileMenuOpen(false)}
-          className={`absolute right-3 top-3 z-[85] inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-store-primary  transition-all duration-300 ${mobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
+          className={`absolute right-3 top-3 z-50 inline-flex size-10 cursor-pointer items-center justify-center rounded-md bg-surface text-primary  transition-all duration-300 ${mobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
         >
           <X size={21} />
         </button>
