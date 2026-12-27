@@ -199,7 +199,7 @@
 
 @utility home-hero-slider {
   min-width: 0;
-  aspect-ratio: 12 / 5;
+  aspect-ratio: 8 / 3;
   overflow: hidden;
 
   /* Carousel root, track, item এবং link-এ ratio container-এর height পৌঁছে দিই */
@@ -226,7 +226,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 6 / 5;
   overflow: hidden;
 }
 
