@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Award } from "lucide-react";
-import Carousel from "@/components/shared/Carousel";
+import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
 export default function OurBrands({ brands = [] }) {
@@ -11,7 +11,7 @@ export default function OurBrands({ brands = [] }) {
     <section className="mt-12 sm:mt-16">
       <SectionHeading title="Our Brands" href="/brands" />
 
-      <Carousel
+      <SectionCarousel
         ariaLabel="Our brands"
         itemClassName="home-brand-carousel-item"
       >
@@ -43,7 +43,7 @@ export default function OurBrands({ brands = [] }) {
             )}
           </Link>
         ))}
-      </Carousel>
+      </SectionCarousel>
     </section>
   );
 }
