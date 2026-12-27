@@ -246,7 +246,7 @@ export default function Carousel({
 
   return (
     <div
-      className={`group relative min-w-0 ${overlayClass ? "overflow-hidden" : ""}`}
+      className={`group relative min-w-0 ${overlayClass ? "h-full overflow-hidden" : ""}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
