@@ -6,22 +6,24 @@ function BannerImage({ banner, priority = false, sizes }) {
   if (!banner?.image) return null;
 
   return (
-    <Image
-      src={banner.image}
-      alt={banner.alt || banner.title || "HajjiCare banner"}
-      fill
-      unoptimized
-      priority={priority}
-      sizes={sizes}
-      className="object-cover"
-    />
+    <picture className="absolute inset-0">
+      {banner.mobileImage ? (
+        <source media="(max-width: 767px)" srcSet={banner.mobileImage} />
+      ) : null}
+      <Image
+        src={banner.image}
+        alt={banner.alt || banner.title || "HajjiCare banner"}
+        fill
+        unoptimized
+        priority={priority}
+        sizes={sizes}
+        className="object-cover"
+      />
+    </picture>
   );
 }
 
-export default function HeroSection({
-  heroBanners = [],
-  offerBanner,
-}) {
+export default function HeroSection({ heroBanners = [], offerBanner }) {
   if (!heroBanners.length && !offerBanner) return null;
 
   return (

@@ -1,3 +1,5 @@
+import HomepageSection from "@/models/HomepageSection";
+import StoreBanner from "@/models/StoreBanner";
 import { getActiveCategories } from "@/services/category/management";
 import { getProductListing } from "@/services/product/listing";
 import { getHomeProductGrid, getLatestTestimonials } from "@/services/home/queries";
@@ -15,7 +17,6 @@ function normalizeName(value = "") {
 }
 
 async function getHomepageSections(categories) {
-  const HomepageSection = (await import("@/models/HomepageSection")).default;
   const configured = await HomepageSection.find({ isActive: true })
     .populate({
       path: "category",
@@ -32,25 +33,24 @@ async function getHomepageSections(categories) {
         title: item.title || item.category.name,
         category: item.category,
         productLimit: item.productLimit || 8,
-        sortOrder: item.sortOrder || 0,
       }));
   }
 
-  // Default sections are resolved from existing database categories.
-  return DEFAULT_SECTION_NAMES.map((name, index) => {
+  // Resolve the initial homepage sections from active database categories.
+  return DEFAULT_SECTION_NAMES.map((name) => {
     const category = categories.find(
-      (item) => normalizeName(item.name) === normalizeName(name) ||
+      (item) =>
+        normalizeName(item.name) === normalizeName(name) ||
         normalizeName(item.slug) === normalizeName(name),
     );
 
     return category
-      ? { title: name, category, productLimit: 8, sortOrder: index }
+      ? { title: name, category, productLimit: 8 }
       : null;
   }).filter(Boolean);
 }
 
 async function getHomepageBanners() {
-  const StoreBanner = (await import("@/models/StoreBanner")).default;
   const banners = await StoreBanner.find({ isActive: true })
     .select("title placement image mobileImage alt href sortOrder")
     .sort({ sortOrder: 1, _id: 1 })

@@ -6,14 +6,19 @@ export default function SectionBanner({ banner }) {
 
   const content = (
     <div className="relative min-h-48 overflow-hidden rounded-md bg-surface-muted sm:min-h-64 lg:min-h-80">
-      <Image
-        src={banner.image}
-        alt={banner.alt || banner.title || "HajjiCare collection banner"}
-        fill
-        unoptimized
-        sizes="100vw"
-        className="object-cover"
-      />
+      <picture className="absolute inset-0">
+        {banner.mobileImage ? (
+          <source media="(max-width: 767px)" srcSet={banner.mobileImage} />
+        ) : null}
+        <Image
+          src={banner.image}
+          alt={banner.alt || banner.title || "HajjiCare collection banner"}
+          fill
+          unoptimized
+          sizes="100vw"
+          className="object-cover"
+        />
+      </picture>
     </div>
   );
 
