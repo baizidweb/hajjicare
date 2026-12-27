@@ -106,7 +106,7 @@ export default function CartDrawer() {
                       onClick={closeCart}
                       className="relative size-[76px] shrink-0 overflow-hidden rounded-md bg-store-background"
                     >
-                      {item.image ? (
+                      {typeof item.image === "string" && item.image.trim() ? (
                         <Image
                           src={item.image}
                           alt={item.name}

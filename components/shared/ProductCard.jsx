@@ -18,6 +18,7 @@ export default function ProductCard({
   showWishlistAction = false,
 }) {
   const image = product.images?.[0];
+  const imageUrl = typeof image?.url === "string" && image.url.trim() ? image.url : null;
   const price = Number(product.price) || 0;
   const compareAtPrice = Number(product.compareAtPrice) || 0;
   const hasDiscount = compareAtPrice > price;
@@ -37,12 +38,12 @@ export default function ProductCard({
     slug: product.slug,
     price,
     stock: availableStock,
-    images: image?.url ? [{ url: image.url }] : [],
+    images: imageUrl ? [{ url: imageUrl }] : [],
   };
 
-  const imageContent = image?.url ? (
+  const imageContent = imageUrl ? (
     <Image
-      src={image.url}
+      src={imageUrl}
       alt={image.alt || product.name}
       fill
       unoptimized
