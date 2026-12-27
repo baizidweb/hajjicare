@@ -2,6 +2,7 @@ import HomepageSection from "@/models/HomepageSection";
 import StoreBanner from "@/models/StoreBanner";
 import { getActiveCategories } from "@/services/category/management";
 import { getProductListing } from "@/services/product/listing";
+import { getActiveBrands } from "@/services/brand/management";
 import { getHomeProductGrid, getLatestTestimonials } from "@/services/home/queries";
 
 const DEFAULT_SECTION_NAMES = [
@@ -67,10 +68,11 @@ export async function getHomePageData(visibleCount = 10) {
   const categories = await getActiveCategories();
   const rootCategories = categories.filter((item) => !item.parent).slice(0, 8);
 
-  const [homepageSections, banners, homeProducts, testimonials] =
+  const [homepageSections, banners, brands, homeProducts, testimonials] =
     await Promise.all([
       getHomepageSections(categories),
       getHomepageBanners(),
+      getActiveBrands(12),
       getHomeProductGrid(visibleCount),
       getLatestTestimonials(8),
     ]);
@@ -92,6 +94,7 @@ export async function getHomePageData(visibleCount = 10) {
       products: categoryListings[index]?.products || [],
     })),
     ...banners,
+    brands,
     homeProducts,
     testimonials,
   };

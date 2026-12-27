@@ -4,6 +4,7 @@ import CategoryProductSection from "@/components/store/home/CategoryProductSecti
 import SectionBanner from "@/components/store/home/SectionBanner";
 import JustForYouSection from "@/components/store/home/JustForYouSection";
 import Testimonials from "@/components/store/home/Testimonials";
+import OurBrands from "@/components/store/home/OurBrands";
 import { getHomePageData } from "@/services/home/page";
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default async function Home({ searchParams }) {
     sectionBanner,
     rootCategories,
     homepageSections,
+    brands,
     homeProducts,
     testimonials,
   } = await getHomePageData(visibleCount);
@@ -47,6 +49,8 @@ export default async function Home({ searchParams }) {
         {homepageSections.slice(3).map((section) => (
           <CategoryProductSection key={String(section.category._id)} section={section} />
         ))}
+
+        <OurBrands brands={brands} />
 
         <JustForYouSection
           products={homeProducts.products}
