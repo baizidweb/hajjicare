@@ -2,10 +2,7 @@ import Link from "next/link";
 import Carousel from "@/components/shared/Carousel";
 import BannerImage from "@/components/store/home/BannerImage";
 
-export default function HeroSlider({
-  banners = [],
-  className = "",
-}) {
+export default function HeroSlider({ banners = [], className = "" }) {
   if (!banners.length) return null;
 
   return (
