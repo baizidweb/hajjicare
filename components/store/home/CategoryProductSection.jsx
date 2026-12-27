@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/shared/ProductCard";
-import Carousel from "@/components/shared/Carousel";
+import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
 export default function CategoryProductSection({ section }) {
@@ -17,7 +17,7 @@ export default function CategoryProductSection({ section }) {
         title={section.title || category.name}
         href={"/collections/" + category.slug}
       />
-      <Carousel
+      <SectionCarousel
         ariaLabel={section.title || category.name + " products"}
         itemClassName="home-product-carousel-item"
       >
@@ -27,7 +27,7 @@ export default function CategoryProductSection({ section }) {
             product={{ ...product, _id: String(product._id) }}
           />
         ))}
-      </Carousel>
+      </SectionCarousel>
       <div className="mt-4 flex justify-end">
         <Link
           href={"/collections/" + category.slug}

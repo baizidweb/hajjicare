@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, PackageSearch } from "lucide-react";
-import Carousel from "@/components/shared/Carousel";
+import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
 export default function FeaturedCategories({ categories = [] }) {
@@ -15,7 +15,7 @@ export default function FeaturedCategories({ categories = [] }) {
         href="/shop"
       />
 
-      <Carousel
+      <SectionCarousel
         ariaLabel="Featured categories"
         itemClassName="home-category-carousel-item"
       >
@@ -60,7 +60,7 @@ export default function FeaturedCategories({ categories = [] }) {
             </Link>
           );
         })}
-      </Carousel>
+      </SectionCarousel>
     </section>
   );
 }

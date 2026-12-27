@@ -1,5 +1,5 @@
 import { Star, Quote } from "lucide-react";
-import Carousel from "@/components/shared/Carousel";
+import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
 export default function Testimonials({ testimonials = [] }) {
@@ -11,7 +11,7 @@ export default function Testimonials({ testimonials = [] }) {
         eyebrow="Customer stories"
         title="What our customers say"
       />
-      <Carousel
+      <SectionCarousel
         ariaLabel="Customer testimonials"
         itemClassName="home-testimonial-carousel-item"
       >
@@ -55,7 +55,7 @@ export default function Testimonials({ testimonials = [] }) {
             </div>
           </article>
         ))}
-      </Carousel>
+      </SectionCarousel>
     </section>
   );
 }
