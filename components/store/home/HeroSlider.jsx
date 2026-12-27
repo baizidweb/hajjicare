@@ -4,13 +4,13 @@ import BannerImage from "@/components/store/home/BannerImage";
 
 export default function HeroSlider({
   banners = [],
-  className = "lg:col-span-2",
+  className = "",
 }) {
   if (!banners.length) return null;
 
   return (
     <div
-      className={`min-w-0 overflow-hidden rounded-md bg-surface-muted ${className}`}
+      className={`home-hero-slider overflow-hidden rounded-md bg-surface-muted ${className}`}
     >
       <Carousel
         ariaLabel="Featured banners"
@@ -21,11 +21,11 @@ export default function HeroSlider({
         overlayDots
         overlayControls
         itemClassName="w-full shrink-0"
-        trackClassName="gap-0"
+        trackClassName="h-full gap-0"
       >
         {banners.map((banner, index) => {
           const slide = (
-            <div className="relative min-h-80 overflow-hidden bg-surface-muted sm:min-h-96">
+            <div className="home-hero-slide bg-surface-muted">
               <BannerImage
                 banner={banner}
                 priority={index === 0}

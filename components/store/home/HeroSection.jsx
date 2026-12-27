@@ -5,7 +5,7 @@ export default function HeroSection({ heroBanners = [], offerBanner }) {
   if (!heroBanners.length && !offerBanner?.image) return null;
 
   return (
-    <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <section className="home-hero-layout">
       <HeroSlider banners={heroBanners} />
       <OfferBanner banner={offerBanner} />
     </section>

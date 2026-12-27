@@ -1,14 +1,14 @@
 import Link from "next/link";
 import BannerImage from "@/components/store/home/BannerImage";
 
-export default function OfferBanner({ banner, className = "lg:aspect-square" }) {
+export default function OfferBanner({ banner, className = "" }) {
   if (!banner?.image) return null;
 
   return (
     <Link
       href={banner.href || "/shop"}
       aria-label={banner.title || banner.alt || "Explore offers"}
-      className={`relative block min-h-64 overflow-hidden rounded-md bg-primary-subtle ${className}`}
+      className={`home-offer-banner rounded-md bg-primary-subtle ${className}`}
     >
       <BannerImage
         banner={banner}
