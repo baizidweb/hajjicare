@@ -2,11 +2,16 @@ import Link from "next/link";
 import Carousel from "@/components/shared/Carousel";
 import BannerImage from "@/components/store/home/BannerImage";
 
-export default function HeroSlider({ banners = [], className = "lg:col-span-2" }) {
+export default function HeroSlider({
+  banners = [],
+  className = "lg:col-span-2",
+}) {
   if (!banners.length) return null;
 
   return (
-    <div className={`min-w-0 overflow-hidden rounded-md bg-surface-muted ${className}`}>
+    <div
+      className={`min-w-0 overflow-hidden rounded-md bg-surface-muted ${className}`}
+    >
       <Carousel
         ariaLabel="Featured banners"
         autoPlay
