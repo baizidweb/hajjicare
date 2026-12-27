@@ -43,7 +43,7 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex min-h-screen items-center justify-center bg-foreground/95 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={productName + " image viewer"}
@@ -55,12 +55,12 @@ export default function Lightbox({
         type="button"
         onClick={onClose}
         aria-label="Close image viewer"
-        className="absolute right-3 top-3 z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+        className="absolute right-3 top-3 z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-md border border-inverse/20 bg-surface/10 text-inverse transition-colors hover:bg-surface/20 sm:right-6 sm:top-6"
       >
         <X size={21} />
       </button>
 
-      <div className="relative h-[78vh] w-full max-w-6xl">
+      <div className="relative h-full max-h-screen w-full max-w-6xl">
         <Image
           key={image.url}
           src={image.url}
@@ -78,7 +78,7 @@ export default function Lightbox({
             type="button"
             onClick={showPrevious}
             aria-label="Previous image"
-            className="absolute left-2 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6 sm:size-12"
+            className="absolute left-2 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border border-inverse/20 bg-surface/10 text-inverse transition-colors hover:bg-surface/20 sm:left-6 sm:size-12"
           >
             <ChevronLeft size={24} />
           </button>
@@ -86,11 +86,11 @@ export default function Lightbox({
             type="button"
             onClick={showNext}
             aria-label="Next image"
-            className="absolute right-2 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:size-12"
+            className="absolute right-2 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border border-inverse/20 bg-surface/10 text-inverse transition-colors hover:bg-surface/20 sm:right-6 sm:size-12"
           >
             <ChevronRight size={24} />
           </button>
-          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-sm border border-white/20 bg-black/50 px-3 py-1.5 text-xs tabular-nums text-white">
+          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-sm border border-inverse/20 bg-foreground/70 px-3 py-1.5 text-smallall tabular-nums text-inverse">
             {activeIndex + 1} / {images.length}
           </span>
         </>
