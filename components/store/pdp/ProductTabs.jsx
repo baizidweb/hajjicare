@@ -28,7 +28,7 @@ function RatingStars({ rating, size = 15 }) {
           className={
             star <= Math.round(rating)
               ? "fill-accent text-accent"
-              : "text-border"
+              : "text-border-muted"
           }
         />
       ))}
@@ -82,7 +82,7 @@ function ReviewForm({ productId, slug }) {
   const activeRating = hoveredRating || rating;
 
   return (
-    <form action={formAction} className="rounded-md border border-border bg-surface p-4 sm:p-5 lg:p-6">
+    <form action={formAction} className="rounded-md border border-border bg-surface-muted p-4 sm:p-5 lg:p-6">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="rating" value={rating} />
@@ -262,7 +262,7 @@ export default function ProductTabs({
 
   return (
     <section className="mt-10 sm:mt-14">
-      <div className="sticky top-20 z-30 border-y border-border bg-background/95 backdrop-blur-sm">
+      <div className="sticky top-20 z-30 border-y border-border bg-surface/95 backdrop-blur-sm">
         <div className="flex gap-7 sm:gap-10" role="tablist" aria-label="Product information">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -366,7 +366,7 @@ export default function ProductTabs({
           </div>
 
           <div className="grid items-start gap-4 lg:grid-cols-2">
-            <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
+            <section className="rounded-md border border-border bg-surface-muted p-4 sm:p-5">
               <div>
                 <p className="text-small font-bold uppercase tracking-[0.12em] text-muted">
                   Average rating
@@ -405,7 +405,7 @@ export default function ProductTabs({
               </div>
               {recommendationTotal ? (
                 <div
-                  className="mt-2 h-1.5 overflow-hidden rounded-md bg-border/70"
+                  className="mt-2 h-1.5 overflow-hidden rounded-md bg-border-muted"
                   role="progressbar"
                   aria-label="Customers who recommend this product"
                   aria-valuemin={0}

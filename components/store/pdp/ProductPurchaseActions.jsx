@@ -85,7 +85,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
   }
 
   return (
-    <div className="mt-5 rounded-md border border-border bg-surface p-4 sm:p-5">
+    <div className="mt-5 rounded-md border border-border bg-surface-muted p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-small font-medium text-muted">Quantity</p>
@@ -135,7 +135,7 @@ export default function ProductPurchaseActions({ product, outOfStock }) {
           type="button"
           onClick={addSelectedQuantity}
           disabled={outOfStock || remainingStock < 1}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-primary bg-surface px-4 text-small font-semibold text-primary transition-colors hover:bg-primary-subtle disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-primary/30 bg-primary-subtle px-4 text-small font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart size={16} />
           {remainingStock < 1 ? "Maximum in cart" : added ? "Add more to cart" : "Add to cart"}
