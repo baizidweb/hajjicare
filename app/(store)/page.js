@@ -1,7 +1,7 @@
 import HeroSection from "@/components/store/home/HeroSection";
 import FeaturedCategories from "@/components/store/home/FeaturedCategories";
 import CategoryProductSection from "@/components/store/home/CategoryProductSection";
-import HomeProductGrid from "@/components/store/home/HomeProductGrid";
+import JustForYouSection from "@/components/store/home/JustForYouSection";
 import Testimonials from "@/components/store/home/Testimonials";
 import { getActiveCategories } from "@/services/category/management";
 import { getProductListing } from "@/services/product/listing";
@@ -42,7 +42,7 @@ export default async function Home({ searchParams }) {
             products={categoryListings[index]?.products || []}
           />
         ))}
-        <HomeProductGrid products={homeProducts.products} total={homeProducts.total} visibleCount={visibleCount} />
+        <JustForYouSection products={homeProducts.products} total={homeProducts.total} visibleCount={visibleCount} />
         <Testimonials testimonials={testimonials} />
       </div>
     </main>
