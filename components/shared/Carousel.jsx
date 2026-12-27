@@ -274,7 +274,7 @@ export default function Carousel({
         <div
           className={
             overlayDots
-              ? "absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2"
+              ? "absolute bottom-4 left-4 z-10 flex items-center gap-2"
               : "mt-4 flex items-center gap-2"
           }
         >
