@@ -4,11 +4,11 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  CheckCircle2, ChevronDown, FolderTree, GitBranch, LoaderCircle, Package, Pencil, Plus, Search, Tags, Trash2, X,
+  CheckCircle2, ChevronDown, FolderTree, GitBranch, LoaderCircle, Package, Pencil, Plus, RotateCcw, Search, Tags, Trash2, X,
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/shared/Pagination";
-import { deleteCategoryAction, toggleCategoryStatusAction } from "@/actions/category-actions";
+import { deleteCategoryAction, permanentlyDeleteCategoryAction, restoreCategoryAction, toggleCategoryStatusAction } from "@/actions/category-actions";
 
 const initialState = { success: false, message: "" };
 
@@ -43,37 +43,48 @@ function StatusBadge({ active }) {
 
 function CategoryActions({ category }) {
   const [deleteState, deleteAction, deleting] = useActionState(deleteCategoryAction, initialState);
+  const [restoreState, restoreAction, restoring] = useActionState(restoreCategoryAction, initialState);
+  const [permanentState, permanentAction, permanentlyDeleting] = useActionState(permanentlyDeleteCategoryAction, initialState);
   const [statusState, statusAction, changing] = useActionState(toggleCategoryStatusAction, initialState);
   const [message, setMessage] = useState("");
   const router = useRouter();
 
   useEffect(() => {
-    if (deleteState.success || statusState.success) router.refresh();
-    if (deleteState.message) setMessage(deleteState.message);
-    if (statusState.message) setMessage(statusState.message);
-  }, [deleteState, statusState, router]);
+    if (deleteState.success || restoreState.success || permanentState.success || statusState.success) router.refresh();
+    const nextMessage = deleteState.message || restoreState.message || permanentState.message || statusState.message;
+    if (nextMessage) setMessage(nextMessage);
+  }, [deleteState, restoreState, permanentState, statusState, router]);
 
   return (
     <div className="flex items-center justify-end gap-1.5">
       {message && <span role="status" className="max-w-[220px] text-right text-[10px] leading-4 text-rose-600">{message}</span>}
-      <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary">
-        <Pencil size={14} />
-      </Link>
-      <form action={statusAction}>
-        <input type="hidden" name="categoryId" value={category._id} />
-        <input type="hidden" name="isActive" value={String(!category.isActive)} />
-        <button type="submit" disabled={changing} aria-label={category.isActive ? "Deactivate category" : "Activate category"} className="h-8 cursor-pointer rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-text-secondary transition-colors hover:border-store-primary/30 hover:bg-store-primary/10 hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-50">
-          {changing ? <LoaderCircle size={13} className="animate-spin" /> : category.isActive ? "Deactivate" : "Activate"}
-        </button>
-      </form>
-      <form action={deleteAction} onSubmit={(event) => {
-        if (!window.confirm(`Delete "${category.name}"? Categories with products or child categories cannot be deleted.`)) event.preventDefault();
-      }}>
-        <input type="hidden" name="categoryId" value={category._id} />
-        <button type="submit" disabled={deleting} aria-label={`Delete ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50">
-          {deleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}
-        </button>
-      </form>
+      {!category.isDeleted ? (
+        <>
+          <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary"><Pencil size={14} /></Link>
+          <form action={statusAction}>
+            <input type="hidden" name="categoryId" value={category._id} />
+            <input type="hidden" name="isActive" value={String(!category.isActive)} />
+            <button type="submit" disabled={changing} aria-label={category.isActive ? "Deactivate category" : "Activate category"} className="h-8 cursor-pointer rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-text-secondary hover:bg-store-primary/10 disabled:cursor-not-allowed disabled:opacity-50">
+              {changing ? <LoaderCircle size={13} className="animate-spin" /> : category.isActive ? "Deactivate" : "Activate"}
+            </button>
+          </form>
+          <form action={deleteAction} onSubmit={(event) => { if (!window.confirm(`Move "${category.name}" to trash?`)) event.preventDefault(); }}>
+            <input type="hidden" name="categoryId" value={category._id} />
+            <button type="submit" disabled={deleting} aria-label={`Move ${category.name} to trash`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50">{deleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <form action={restoreAction}>
+            <input type="hidden" name="categoryId" value={category._id} />
+            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-primary disabled:opacity-50">{restoring ? <LoaderCircle size={13} className="animate-spin" /> : <RotateCcw size={13} />} Restore</button>
+          </form>
+          <form action={permanentAction} onSubmit={(event) => { if (!window.confirm(`Permanently delete "${category.name}"? This cannot be undone.`)) event.preventDefault(); }}>
+            <input type="hidden" name="categoryId" value={category._id} />
+            <button type="submit" disabled={permanentlyDeleting} aria-label={`Permanently delete ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-rose-600 hover:bg-rose-50 disabled:opacity-50">{permanentlyDeleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}</button>
+          </form>
+        </>
+      )}
     </div>
   );
 }
@@ -137,26 +148,27 @@ export default function CategoryManager({ categories }) {
     if (searchParams.has("page")) router.replace("/admin/categories", { scroll: false });
   }
 
-  const roots = useMemo(() => categories.filter((item) => !item.parent), [categories]);
+  const activeCategories = useMemo(() => categories.filter((item) => !item.isDeleted), [categories]);
+  const roots = useMemo(() => activeCategories.filter((item) => !item.parent), [activeCategories]);
   const parentNames = useMemo(() => new Map(categories.map((item) => [item._id, item.name])), [categories]);
 
   const visibleCategories = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return categories.filter((item) => {
       const matchesQuery = !normalized || item.name.toLowerCase().includes(normalized) || item.slug.toLowerCase().includes(normalized);
-      const matchesStatus = filter === "all" || (filter === "active" ? item.isActive : !item.isActive);
+      const matchesStatus = filter === "trash" ? item.isDeleted : !item.isDeleted && (filter === "all" || (filter === "active" ? item.isActive : !item.isActive));
       const matchesLevel = levelFilter === "all" || (levelFilter === "parent" ? !item.parent : Boolean(item.parent));
       return matchesQuery && matchesStatus && matchesLevel;
     });
   }, [categories, query, filter, levelFilter]);
 
   const stats = useMemo(() => {
-    const total = categories.length;
-    const active = categories.filter((item) => item.isActive).length;
-    const products = categories.reduce((sum, item) => sum + (item.productCount || 0), 0);
+    const total = activeCategories.length;
+    const active = activeCategories.filter((item) => item.isActive).length;
+    const products = activeCategories.reduce((sum, item) => sum + (item.productCount || 0), 0);
     const topLevel = roots.length;
     return { total, active, inactive: total - active, products, topLevel, subcategories: total - topLevel };
-  }, [categories, roots]);
+  }, [activeCategories, roots]);
   const pageCount = Math.ceil(visibleCategories.length / pageSize);
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
   const pageCategories = visibleCategories.slice((activePage - 1) * pageSize, activePage * pageSize);
@@ -185,7 +197,7 @@ export default function CategoryManager({ categories }) {
             </label>
             <div className="relative">
               <select value={filter} onChange={(event) => { setFilter(event.target.value); resetPagination(); }} aria-label="Filter categories" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-store-border bg-white pl-3 pr-8 text-xs font-medium text-store-text-secondary outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15 sm:w-36">
-                <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option>
+                <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="trash">Trash</option>
               </select>
               <ChevronDown size={13} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-store-muted" />
             </div>
@@ -221,7 +233,7 @@ export default function CategoryManager({ categories }) {
                     <td className="px-3 py-3 align-middle text-[11px] text-store-muted">{category.parent ? parentNames.get(category.parent) || "—" : "Top level"}</td>
                     <td className="px-3 py-3 align-middle text-right text-xs font-medium tabular-nums text-store-text-secondary">{(category.productCount || 0).toLocaleString()}</td>
                     <td className="px-3 py-3 align-middle text-center text-xs tabular-nums text-store-muted">{category.sortOrder}</td>
-                    <td className="px-3 py-3 align-middle"><StatusBadge active={category.isActive} /></td>
+                    <td className="px-3 py-3 align-middle">{category.isDeleted ? <span className="rounded-md bg-rose-50 px-2 py-1 text-[10px] font-semibold text-rose-600">Trash</span> : <StatusBadge active={category.isActive} />}</td>
                     <td className="px-4 py-3 align-middle"><CategoryActions category={category} /></td>
                   </tr>
                 ))}
@@ -239,7 +251,7 @@ export default function CategoryManager({ categories }) {
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-3" />
       </section>
 
-      <p className="mt-2 text-[10px] leading-4 text-store-muted">Deactivate a category to hide it without deleting its history. Categories with products or child categories cannot be deleted.</p>
+      <p className="mt-2 text-[10px] leading-4 text-store-muted">Deactivate a category to hide it without deleting its history. Categories with products or child categories cannot be moved to trash.</p>
 
     </div>
   );

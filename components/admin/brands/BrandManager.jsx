@@ -2,11 +2,11 @@
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Eye, LoaderCircle, Package, Pencil, Plus, Search, ShieldAlert, Tag, Trash2, X } from "lucide-react";
+import { CheckCircle2, Eye, LoaderCircle, Package, Pencil, Plus, RotateCcw, Search, ShieldAlert, Tag, Trash2, X } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/shared/Pagination";
 import BrandForm from "@/components/admin/brands/BrandForm";
-import { deleteBrandAction, toggleBrandStatusAction } from "@/actions/brand-actions";
+import { deleteBrandAction, permanentlyDeleteBrandAction, restoreBrandAction, toggleBrandStatusAction } from "@/actions/brand-actions";
 
 const initialState = { success: false, message: "" };
 
@@ -21,33 +21,46 @@ function StatusBadge({ active }) {
 
 function BrandActions({ brand, onEdit }) {
   const [deleteState, deleteAction, deleting] = useActionState(deleteBrandAction, initialState);
+  const [restoreState, restoreAction, restoring] = useActionState(restoreBrandAction, initialState);
+  const [permanentState, permanentAction, permanentlyDeleting] = useActionState(permanentlyDeleteBrandAction, initialState);
   const [statusState, statusAction, changing] = useActionState(toggleBrandStatusAction, initialState);
   const [message, setMessage] = useState("");
   const router = useRouter();
 
   useEffect(() => {
-    if (deleteState.success || statusState.success) router.refresh();
-    if (deleteState.message) setMessage(deleteState.message);
-    if (statusState.message) setMessage(statusState.message);
-  }, [deleteState, statusState, router]);
+    if (deleteState.success || restoreState.success || permanentState.success || statusState.success) router.refresh();
+    const nextMessage = deleteState.message || restoreState.message || permanentState.message || statusState.message;
+    if (nextMessage) setMessage(nextMessage);
+  }, [deleteState, restoreState, permanentState, statusState, router]);
 
   return (
     <div className="relative flex items-center justify-end gap-1.5">
       {message && <span role="status" className="absolute bottom-full right-0 z-10 mb-1 max-w-[220px] rounded-md bg-white px-2 py-1 text-right text-[10px] leading-4 text-rose-600">{message}</span>}
-      <button type="button" onClick={() => onEdit(brand)} aria-label={`Edit ${brand.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-store-primary/10 hover:text-store-primary"><Pencil size={14} /></button>
-      <form action={statusAction}>
-        <input type="hidden" name="brandId" value={brand._id} />
-        <input type="hidden" name="isActive" value={String(!brand.isActive)} />
-        <button type="submit" disabled={changing} className="h-8 cursor-pointer rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-text-secondary transition-colors hover:border-store-primary/30 hover:bg-store-primary/10 hover:text-store-primary disabled:cursor-not-allowed disabled:opacity-50">
-          {changing ? <LoaderCircle size={13} className="animate-spin" /> : brand.isActive ? "Deactivate" : "Activate"}
-        </button>
-      </form>
-      <form action={deleteAction} onSubmit={(event) => { if (!window.confirm(`Delete "${brand.name}"? Brands assigned to products cannot be deleted.`)) event.preventDefault(); }}>
-        <input type="hidden" name="brandId" value={brand._id} />
-        <button type="submit" disabled={deleting} aria-label={`Delete ${brand.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50">
-          {deleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}
-        </button>
-      </form>
+      {!brand.isDeleted ? (
+        <>
+          <button type="button" onClick={() => onEdit(brand)} aria-label={`Edit ${brand.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted hover:bg-store-primary/10 hover:text-store-primary"><Pencil size={14} /></button>
+          <form action={statusAction}>
+            <input type="hidden" name="brandId" value={brand._id} />
+            <input type="hidden" name="isActive" value={String(!brand.isActive)} />
+            <button type="submit" disabled={changing} className="h-8 cursor-pointer rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-text-secondary hover:bg-store-primary/10 disabled:opacity-50">{changing ? <LoaderCircle size={13} className="animate-spin" /> : brand.isActive ? "Deactivate" : "Activate"}</button>
+          </form>
+          <form action={deleteAction} onSubmit={(event) => { if (!window.confirm(`Move "${brand.name}" to trash?`)) event.preventDefault(); }}>
+            <input type="hidden" name="brandId" value={brand._id} />
+            <button type="submit" disabled={deleting} aria-label={`Move ${brand.name} to trash`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-store-muted hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50">{deleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}</button>
+          </form>
+        </>
+      ) : (
+        <>
+          <form action={restoreAction}>
+            <input type="hidden" name="brandId" value={brand._id} />
+            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-store-border px-2 text-[10px] font-semibold text-store-primary disabled:opacity-50">{restoring ? <LoaderCircle size={13} className="animate-spin" /> : <RotateCcw size={13} />} Restore</button>
+          </form>
+          <form action={permanentAction} onSubmit={(event) => { if (!window.confirm(`Permanently delete "${brand.name}"? This cannot be undone.`)) event.preventDefault(); }}>
+            <input type="hidden" name="brandId" value={brand._id} />
+            <button type="submit" disabled={permanentlyDeleting} aria-label={`Permanently delete ${brand.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-rose-600 hover:bg-rose-50 disabled:opacity-50">{permanentlyDeleting ? <LoaderCircle size={14} className="animate-spin" /> : <Trash2 size={14} />}</button>
+          </form>
+        </>
+      )}
     </div>
   );
 }
@@ -119,14 +132,15 @@ export default function BrandManager({ brands }) {
     const normalized = query.trim().toLowerCase();
     return brands.filter((brand) => {
       const matchesQuery = !normalized || brand.name.toLowerCase().includes(normalized) || brand.slug.toLowerCase().includes(normalized);
-      const matchesStatus = filter === "all" || (filter === "active" ? brand.isActive : !brand.isActive);
+      const matchesStatus = filter === "trash" ? brand.isDeleted : !brand.isDeleted && (filter === "all" || (filter === "active" ? brand.isActive : !brand.isActive));
       return matchesQuery && matchesStatus;
     });
   }, [brands, query, filter]);
 
-  const activeCount = brands.filter((brand) => brand.isActive).length;
-  const inactiveCount = brands.length - activeCount;
-  const productCount = brands.reduce((sum, brand) => sum + (brand.productCount || 0), 0);
+  const activeBrands = brands.filter((brand) => !brand.isDeleted);
+  const activeCount = activeBrands.filter((brand) => brand.isActive).length;
+  const inactiveCount = activeBrands.length - activeCount;
+  const productCount = activeBrands.reduce((sum, brand) => sum + (brand.productCount || 0), 0);
   const pageCount = Math.ceil(visibleBrands.length / pageSize);
   const activePage = Math.min(currentPage, Math.max(1, pageCount));
   const pageBrands = visibleBrands.slice((activePage - 1) * pageSize, activePage * pageSize);
@@ -156,7 +170,7 @@ export default function BrandManager({ brands }) {
       />
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Brand statistics">
-        <StatCard label="Total Brands" value={brands.length} note="Brands in your product catalog" icon={Tag} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
+        <StatCard label="Total Brands" value={activeBrands.length} note="Brands in your product catalog" icon={Tag} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
         <StatCard label="Active Brands" value={activeCount} note="Visible in storefront browsing" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
         <StatCard label="Inactive Brands" value={inactiveCount} note="Hidden from storefront browsing" icon={ShieldAlert} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
         <StatCard label="Assigned Products" value={productCount} note="Products linked to brands" icon={Package} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />
@@ -175,7 +189,7 @@ export default function BrandManager({ brands }) {
               {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="cursor-pointer text-store-muted hover:text-store-text-secondary"><X size={13} /></button>}
             </label>
             <select value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter brands" className="h-9 cursor-pointer rounded-md border border-store-border bg-white px-3 text-xs font-medium text-store-text-secondary outline-none focus:border-store-primary focus:ring-2 focus:ring-store-primary/15">
-              <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option>
+              <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="trash">Trash</option>
             </select>
           </div>
         </div>
@@ -201,7 +215,7 @@ export default function BrandManager({ brands }) {
                       </div>
                     </td>
                     <td className="px-3 py-3 align-middle text-right text-xs font-medium tabular-nums text-store-text-secondary">{(brand.productCount || 0).toLocaleString()}</td>
-                    <td className="px-3 py-3 align-middle"><StatusBadge active={brand.isActive} /></td>
+                    <td className="px-3 py-3 align-middle">{brand.isDeleted ? <span className="rounded-md bg-rose-50 px-2 py-1 text-[10px] font-semibold text-rose-600">Trash</span> : <StatusBadge active={brand.isActive} />}</td>
                     <td className="px-4 py-3 align-middle"><BrandActions brand={brand} onEdit={openEdit} /></td>
                   </tr>
                 ))}
@@ -219,7 +233,7 @@ export default function BrandManager({ brands }) {
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-3" />
       </section>
 
-      <p className="mt-2 text-[10px] leading-4 text-store-muted">Deactivate a brand to hide it from storefront browsing. Brands assigned to products cannot be deleted.</p>
+      <p className="mt-2 text-[10px] leading-4 text-store-muted">Deactivate a brand to hide it from storefront browsing. Brands assigned to products cannot be moved to trash.</p>
 
       {formOpen && <BrandForm brand={editingBrand} onClose={closeForm} />}
     </div>

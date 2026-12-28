@@ -424,8 +424,8 @@ export async function getAdminProductFormOptions() {
   await requireAdmin();
   await connectDB();
   const [categories, brands] = await Promise.all([
-    Category.find({}).select("name isActive").sort({ name: 1 }).lean(),
-    Brand.find({}).select("name isActive").sort({ name: 1 }).lean(),
+    Category.find({ deletedAt: null }).select("name isActive").sort({ name: 1 }).lean(),
+    Brand.find({ deletedAt: null }).select("name isActive").sort({ name: 1 }).lean(),
   ]);
   return {
     categories: categories.map((item) => ({
