@@ -115,6 +115,10 @@ export async function setCategoryStatus(categoryId, isActive, actorId = null) {
   if (!isActive && await Category.countDocuments({ parent: categoryId, isActive: true, deletedAt: null })) {
     throw new Error("Deactivate the child categories first.");
   }
+  if (isActive && category.parent) {
+    const parent = await Category.findOne({ _id: category.parent, isActive: true, deletedAt: null }).select("_id").lean();
+    if (!parent) throw new Error("Activate the parent category before activating this category.");
+  }
   await Category.updateOne({ _id: categoryId, deletedAt: null }, { $set: { isActive: Boolean(isActive), updatedBy: actorId || null } });
 }
 
