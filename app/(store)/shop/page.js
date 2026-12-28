@@ -24,7 +24,7 @@ export default async function ShopPage({ searchParams }) {
   ]);
 
   return (
-    <main className="min-h-screen bg-store-background">
+    <main className="min-h-screen bg-background">
       <div className="store-container py-5 sm:py-7">
         <Breadcrumb className="mb-5" items={[{ label: "Shop" }]} />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
