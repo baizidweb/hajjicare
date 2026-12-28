@@ -28,7 +28,7 @@ export default function LoginForm({
       {(state.message || googleMessage) && (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="rounded-md border border-danger/20 bg-danger/10 px-3 py-2 text-sm text-danger"
         >
           {state.message || googleMessage}
         </p>
@@ -36,7 +36,7 @@ export default function LoginForm({
       <div>
         <label
           htmlFor="login-email"
-          className="mb-1.5 block text-sm font-medium text-store-foreground"
+          className="mb-1.5 block text-sm font-medium text-foreground"
         >
           Email address
         </label>
@@ -48,16 +48,16 @@ export default function LoginForm({
           required
           maxLength={254}
           defaultValue={state.values?.email || ""}
-          className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-store-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
         />
         {state.errors?.email && (
-          <p className="mt-1 text-xs text-red-600">{state.errors.email}</p>
+          <p className="mt-1 text-sm text-danger">{state.errors.email}</p>
         )}
       </div>
       <div>
         <label
           htmlFor="login-password"
-          className="mb-1.5 block text-sm font-medium text-store-foreground"
+          className="mb-1.5 block text-sm font-medium text-foreground"
         >
           Password
         </label>
@@ -68,33 +68,33 @@ export default function LoginForm({
           autoComplete="current-password"
           required
           maxLength={128}
-          className="h-11 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-store-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
         />
         {state.errors?.password && (
-          <p className="mt-1 text-xs text-red-600">{state.errors.password}</p>
+          <p className="mt-1 text-sm text-danger">{state.errors.password}</p>
         )}
       </div>
       <button
         disabled={pending}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-store-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-store-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>
-      <div className="relative py-1 text-center text-xs text-store-muted">
-        <span className="bg-white px-3">OR CONTINUE WITH</span>
+      <div className="relative py-1 text-center text-sm text-muted">
+        <span className="bg-surface px-3">OR CONTINUE WITH</span>
         <span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-border" />
       </div>
       <a
         href={"/api/auth/google?returnTo=" + encodeURIComponent(redirectTo)}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-white text-sm font-semibold text-store-foreground transition-colors hover:bg-store-background"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-surface text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted"
       >
         <GoogleIcon /> Continue with Google
       </a>
-      <div className="text-center text-sm text-store-muted">
+      <div className="text-center text-sm text-muted">
         New to HajjiCare?{" "}
         <Link
           href="/register"
-          className="font-semibold text-store-primary hover:underline"
+          className="font-semibold text-primary hover:underline"
         >
           Create an account
         </Link>
