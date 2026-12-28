@@ -80,7 +80,7 @@ export default function LoginForm({
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>
-      <div className="relative py-1 text-center text-xs text-muted">
+      <div className="relative py-1 text-center text-sm text-muted">
         <span className="bg-surface px-3">OR CONTINUE WITH</span>
         <span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-border" />
       </div>
