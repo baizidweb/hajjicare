@@ -48,7 +48,9 @@ export default function Toolbar({
     const params = new URLSearchParams(searchParams.toString());
     if (nextView === "grid") params.delete("view");
     else params.set("view", nextView);
-    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), { scroll: false });
+    router.replace(pathname + (params.size ? `?${params.toString()}` : ""), {
+      scroll: false,
+    });
   }
 
   function openFilters() {
@@ -86,19 +88,15 @@ export default function Toolbar({
           {heading ? (
             <>
               <span className="font-semibold text-foreground">{heading}</span>
-              <span className="ml-1 tabular-nums">({total.toLocaleString("en-BD")} items)</span>
+              <span className="ml-1 tabular-nums">
+                ({total.toLocaleString("en-BD")} items)
+              </span>
             </>
           ) : (
             <>
-              Showing{" "}
-              <span className="font-semibold tabular-nums text-foreground">
-                {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
-              </span>{" "}
-              of{" "}
-              <span className="font-semibold tabular-nums text-primary">
-                {total.toLocaleString("en-BD")}
-              </span>{" "}
-              products found
+              <span className="font-semibold text-sm tabular-nums text-primary">
+                {total.toLocaleString("en-BD")} products
+              </span> 
             </>
           )}
         </p>
@@ -125,14 +123,16 @@ export default function Toolbar({
       </div>
 
       <div className="flex items-center justify-between gap-2 sm:justify-end">
-        {showFilters && <button
-          type="button"
-          onClick={openFilters}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-semibold text-secondary transition-colors hover:border-primary/40 hover:bg-background hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 lg:hidden"
-        >
-          <SlidersHorizontal size={14} />
-          Filters
-        </button>}
+        {showFilters && (
+          <button
+            type="button"
+            onClick={openFilters}
+            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-semibold text-secondary transition-colors hover:border-primary/40 hover:bg-background hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 lg:hidden"
+          >
+            <SlidersHorizontal size={14} />
+            Filters
+          </button>
+        )}
 
         <label className="relative flex min-w-0 items-center">
           <span className="sr-only">Sort products</span>
