@@ -22,6 +22,56 @@ const categories = [
   ["Medina Dates", "medina-dates", "Premium dates and wholesome gifts from the blessed region."],
 ];
 
+
+const subcategories = [
+  ["Ihram Clothing", "men", "men-ihram-clothing", "Ihram cloth sets and pilgrimage clothing."],
+  ["Ihram Belts & Pouches", "men", "men-ihram-belts-pouches", "Belts and pouches designed for men during Ihram."],
+  ["Jubbah & Modest Wear", "men", "men-jubbah-modest-wear", "Jubbah and modest everyday clothing for men."],
+  ["Footwear", "men", "men-footwear", "Comfortable footwear for walking and pilgrimage."],
+
+  ["Abaya & Prayer Wear", "women", "women-abaya-prayer-wear", "Modest abayas and prayer outfits for women."],
+  ["Khimar & Hijab", "women", "women-khimar-hijab", "Khimars and hijabs for modest everyday coverage."],
+  ["Niqab & Face Cover", "women", "women-niqab-face-cover", "Niqab and face-covering essentials."],
+  ["Socks & Accessories", "women", "women-socks-accessories", "Modest socks and useful clothing accessories."],
+
+  ["Kids Ihram", "kids", "kids-ihram", "Comfortable Ihram clothing for young pilgrims."],
+  ["Kids Prayer Essentials", "kids", "kids-prayer-essentials", "Prayer mats and salah essentials sized for children."],
+  ["Kids Safety & Travel", "kids", "kids-safety-travel", "Helpful safety and travel accessories for children."],
+  ["Islamic Gifts & Learning", "kids", "kids-islamic-gifts-learning", "Islamic learning activities and gifts for children."],
+
+  ["Men Umrah Packages", "ihram-package", "men-umrah-packages", "Complete Umrah bundles prepared for men."],
+  ["Women Umrah Packages", "ihram-package", "women-umrah-packages", "Curated Umrah essentials for women."],
+  ["Family Hajj Packages", "ihram-package", "family-hajj-packages", "Hajj essentials selected for families."],
+  ["Kids Umrah Packages", "ihram-package", "kids-umrah-packages", "Compact pilgrimage bundles for children."],
+  ["Travel Care Kits", "ihram-package", "travel-care-kits", "Fragrance-free and practical personal-care kits for travel."],
+
+  ["Bags & Organizers", "travel-accessories", "travel-bags-organizers", "Backpacks, shoe bags and travel pouches."],
+  ["Travel Comfort", "travel-accessories", "travel-comfort", "Comfort accessories for long journeys."],
+  ["Travel Gadgets", "travel-accessories", "travel-gadgets", "Useful electronic and luggage gadgets for travel."],
+  ["Travel Bottles & Essentials", "travel-accessories", "travel-bottles-essentials", "Reusable bottles and practical travel essentials."],
+
+  ["Tasbih & Dhikr", "sunnah-essentials", "tasbih-dhikr", "Traditional and digital tools for daily dhikr."],
+  ["Miswak & Oral Care", "sunnah-essentials", "miswak-oral-care", "Traditional miswak and everyday oral-care essentials."],
+  ["Dua Books", "sunnah-essentials", "dua-books", "Pocket dua and pilgrimage reference books."],
+  ["Ihram Personal Care", "sunnah-essentials", "ihram-personal-care", "Fragrance-free personal care for Ihram."],
+  ["Purification Essentials", "sunnah-essentials", "purification-essentials", "Portable purification and tayammum essentials."],
+
+  ["Musk Attar", "attar", "musk-attar", "Clean and soft musk fragrance oils."],
+  ["Oud Attar", "attar", "oud-attar", "Deep woody oud-inspired fragrance oils."],
+  ["Amber & Woody Attar", "attar", "amber-woody-attar", "Warm amber and woody fragrance profiles."],
+  ["Oriental Attar", "attar", "oriental-attar", "Traditional oriental and mukhallat fragrance oils."],
+
+  ["Travel Prayer Mats", "prayer-mat", "travel-prayer-mats", "Compact foldable prayer mats for travel."],
+  ["Daily Prayer Mats", "prayer-mat", "daily-prayer-mats", "Comfortable mats for everyday salah."],
+  ["Premium Prayer Mats", "prayer-mat", "premium-prayer-mats", "Premium-finish prayer mats for home and gifting."],
+  ["Kids Prayer Mats", "prayer-mat", "kids-prayer-mats", "Prayer mats sized for children."],
+
+  ["Ajwa Dates", "medina-dates", "ajwa-dates", "Premium Ajwa dates in practical pack sizes."],
+  ["Safawi Dates", "medina-dates", "safawi-dates", "Soft and rich Safawi dates."],
+  ["Medjool Dates", "medina-dates", "medjool-dates", "Large and naturally sweet Medjool dates."],
+  ["Date Gift Packs", "medina-dates", "date-gift-packs", "Curated date packs for gifting and family sharing."],
+];
+
 const brands = [
   ["Al Safa", "al-safa", "Ihram garments and pilgrimage essentials."],
   ["Rihala", "rihala", "Travel-ready Hajj and Umrah essentials."],
@@ -96,6 +146,72 @@ const productRows = [
   ["Medjool Dates – 500g", "medina-dates", "madina", 950, 1150, 18, "Large soft Medjool dates selected for their naturally rich taste and texture.", ["medjool", "dates"], [["Weight", "500 g"], ["Type", "Medjool"], ["Origin", "Selected import"]], false, false],
 ];
 
+function getSubcategorySlug(categorySlug, name) {
+  const value = name.toLowerCase();
+
+  const rules = {
+    men: [
+      [/belt|pouch/, "men-ihram-belts-pouches"],
+      [/jubbah/, "men-jubbah-modest-wear"],
+      [/sandal|footwear/, "men-footwear"],
+      [/.*/, "men-ihram-clothing"],
+    ],
+    women: [
+      [/sock/, "women-socks-accessories"],
+      [/khimar|hijab/, "women-khimar-hijab"],
+      [/niqab/, "women-niqab-face-cover"],
+      [/.*/, "women-abaya-prayer-wear"],
+    ],
+    kids: [
+      [/ihram/, "kids-ihram"],
+      [/prayer mat/, "kids-prayer-essentials"],
+      [/wrist|safety/, "kids-safety-travel"],
+      [/.*/, "kids-islamic-gifts-learning"],
+    ],
+    "ihram-package": [
+      [/women/, "women-umrah-packages"],
+      [/family/, "family-hajj-packages"],
+      [/kids/, "kids-umrah-packages"],
+      [/toiletry|care kit/, "travel-care-kits"],
+      [/.*/, "men-umrah-packages"],
+    ],
+    "travel-accessories": [
+      [/backpack|shoe bag|pouch/, "travel-bags-organizers"],
+      [/adapter|scale/, "travel-gadgets"],
+      [/neck pillow/, "travel-comfort"],
+      [/.*/, "travel-bottles-essentials"],
+    ],
+    "sunnah-essentials": [
+      [/miswak/, "miswak-oral-care"],
+      [/tasbih|counter/, "tasbih-dhikr"],
+      [/dua/, "dua-books"],
+      [/personal care/, "ihram-personal-care"],
+      [/.*/, "purification-essentials"],
+    ],
+    attar: [
+      [/musk/, "musk-attar"],
+      [/oud/, "oud-attar"],
+      [/amber/, "amber-woody-attar"],
+      [/.*/, "oriental-attar"],
+    ],
+    "prayer-mat": [
+      [/kids/, "kids-prayer-mats"],
+      [/travel|pocket/, "travel-prayer-mats"],
+      [/velvet|premium/, "premium-prayer-mats"],
+      [/.*/, "daily-prayer-mats"],
+    ],
+    "medina-dates": [
+      [/ajwa/, "ajwa-dates"],
+      [/safawi/, "safawi-dates"],
+      [/medjool/, "medjool-dates"],
+      [/.*/, "date-gift-packs"],
+    ],
+  };
+
+  const match = rules[categorySlug]?.find(([pattern]) => pattern.test(value));
+  return match?.[1];
+}
+
 function imageSet(name, slug) {
   const label = encodeURIComponent(name);
   return ["Front", "Detail", "Packaging"].map((view) => ({
@@ -126,6 +242,26 @@ async function seed() {
     categoryMap.set(slug, category._id);
   }
 
+  const subcategoryMap = new Map();
+  for (const [name, parentSlug, slug, description] of subcategories) {
+    const parentId = categoryMap.get(parentSlug);
+    const category = await Category.findOneAndUpdate(
+      { slug },
+      {
+        $setOnInsert: {
+          name,
+          slug,
+          description,
+          isActive: true,
+          sortOrder: subcategories.findIndex((item) => item[2] === slug) + 1,
+          parent: parentId,
+        },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
+    subcategoryMap.set(slug, category._id);
+  }
+
   const brandMap = new Map();
   for (const [name, slug, description] of brands) {
     const brand = await Brand.findOneAndUpdate(
@@ -152,9 +288,16 @@ async function seed() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
-    const existing = await Product.findOne({ slug }).select("_id").lean();
+    const existing = await Product.findOne({ slug }).select("_id sku").lean();
+    const subcategorySlug = getSubcategorySlug(categorySlug, name);
+    const subcategoryId = subcategoryMap.get(subcategorySlug);
+
+    if (!subcategoryId) throw new Error("Missing subcategory mapping for " + name);
 
     if (existing) {
+      if (existing.sku?.startsWith("HC-SEED-")) {
+        await Product.updateOne({ _id: existing._id }, { $set: { category: subcategoryId } });
+      }
       skipped += 1;
       continue;
     }
@@ -169,7 +312,7 @@ async function seed() {
       stock,
       reservedStock: 0,
       lowStockThreshold: 5,
-      category: categoryMap.get(categorySlug),
+      category: subcategoryId,
       brand: brandMap.get(brandSlug),
       images: imageSet(name, slug),
       tags,
@@ -202,7 +345,8 @@ async function seed() {
   }
 
   console.log("HajjiCare seed completed.");
-  console.log(`Categories ready: ${categories.length}`);
+  console.log(`Main categories ready: ${categories.length}`);
+  console.log(`Subcategories ready: ${subcategories.length}`);
   console.log(`Brands ready: ${brands.length}`);
   console.log(`Products inserted: ${inserted}`);
   console.log(`Products already present (skipped): ${skipped}`);
