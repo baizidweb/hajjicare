@@ -1,3 +1,4 @@
+import Link from "next/link";
 import RegisterForm from "@/components/store/auth/RegisterForm";
 
 export const metadata = { title: "Create account | HajjiCare" };
@@ -80,9 +81,6 @@ export default function RegisterPage() {
               </p>
             </div>
             <RegisterForm />
-            <p className="mt-7 text-center text-xs leading-5 text-muted">
-              By creating an account, you agree to our terms and privacy policy.
-            </p>
           </div>
         </div>
       </section>
