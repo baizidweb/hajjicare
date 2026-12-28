@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "migrate:inventory": "node scripts/migrate-inventory.mjs"
+    "migrate:inventory": "node scripts/migrate-inventory.mjs",
+    "seed:products": "node --env-file=.env.local scripts/seed-store-products.mjs"
   },
   "dependencies": {
     "lucide-react": "latest",
