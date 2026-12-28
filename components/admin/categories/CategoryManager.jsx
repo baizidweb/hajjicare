@@ -163,9 +163,9 @@ export default function CategoryManager({ categories }) {
   }, [categories, query, filter, levelFilter]);
 
   const stats = useMemo(() => {
-    const total = categories.length;
-    const active = categories.filter((item) => item.isActive).length;
-    const products = categories.reduce((sum, item) => sum + (item.productCount || 0), 0);
+    const total = activeCategories.length;
+    const active = activeCategories.filter((item) => item.isActive).length;
+    const products = activeCategories.reduce((sum, item) => sum + (item.productCount || 0), 0);
     const topLevel = roots.length;
     return { total, active, inactive: total - active, products, topLevel, subcategories: total - topLevel };
   }, [activeCategories, roots]);
