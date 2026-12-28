@@ -19,10 +19,10 @@ function ViewButton({ active, label, onClick, children }) {
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/30 focus-visible:ring-offset-1 ${
+      className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-1 ${
         active
-          ? "bg-store-primary/10 text-store-primary"
-          : "text-store-muted hover:bg-store-surface-muted hover:text-store-primary"
+          ? "bg-primary-subtle text-primary"
+          : "text-muted hover:bg-surface-muted hover:text-primary"
       }`}
     >
       {children}
@@ -80,22 +80,22 @@ export default function Toolbar({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-store-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+    <div className="flex flex-col gap-3 rounded-md border border-border bg-surface p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <p className="text-xs text-store-muted">
+        <p className="text-small text-muted">
           {heading ? (
             <>
-              <span className="font-semibold text-store-foreground">{heading}</span>
+              <span className="font-semibold text-foreground">{heading}</span>
               <span className="ml-1 tabular-nums">({total.toLocaleString("en-BD")} items)</span>
             </>
           ) : (
             <>
               Showing{" "}
-              <span className="font-semibold tabular-nums text-store-foreground">
+              <span className="font-semibold tabular-nums text-foreground">
                 {firstProduct.toLocaleString("en-BD")}–{lastProduct.toLocaleString("en-BD")}
               </span>{" "}
               of{" "}
-              <span className="font-semibold tabular-nums text-store-primary">
+              <span className="font-semibold tabular-nums text-primary">
                 {total.toLocaleString("en-BD")}
               </span>{" "}
               products found
@@ -104,7 +104,7 @@ export default function Toolbar({
         </p>
 
         <div
-          className="flex shrink-0 items-center gap-0.5 rounded-md border border-store-border bg-store-background p-0.5 sm:hidden"
+          className="flex shrink-0 items-center gap-0.5 rounded-md border border-border bg-background p-0.5 sm:hidden"
           aria-label="Product view"
         >
           <ViewButton
@@ -128,7 +128,7 @@ export default function Toolbar({
         {showFilters && <button
           type="button"
           onClick={openFilters}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-store-border bg-white px-3 text-xs font-semibold text-store-text-secondary transition-colors hover:border-store-primary/40 hover:bg-store-background hover:text-store-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-store-primary/20 lg:hidden"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-border bg-surface px-3 text-small font-semibold text-secondary transition-colors hover:border-primary/40 hover:bg-background hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 lg:hidden"
         >
           <SlidersHorizontal size={14} />
           Filters
@@ -139,13 +139,13 @@ export default function Toolbar({
           <ArrowUpDown
             size={14}
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 text-store-primary"
+            className="pointer-events-none absolute left-3 text-primary"
           />
           <select
             value={selectedSort}
             onChange={handleSortChange}
             aria-label="Sort products"
-            className="h-9 min-w-0 cursor-pointer appearance-none rounded-md border border-store-border bg-white py-0 pl-9 pr-3 text-xs font-semibold text-store-text-secondary outline-none transition-colors hover:border-store-primary/40 hover:bg-store-background focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+            className="h-9 min-w-0 cursor-pointer appearance-none rounded-md border border-border bg-surface py-0 pl-9 pr-3 text-small font-semibold text-secondary outline-none transition-colors hover:border-primary/40 hover:bg-background focus:border-primary focus:ring-2 focus:ring-primary/15"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -156,7 +156,7 @@ export default function Toolbar({
         </label>
 
         <div
-          className="hidden shrink-0 items-center gap-0.5 rounded-md border border-store-border bg-store-background p-0.5 sm:flex"
+          className="hidden shrink-0 items-center gap-0.5 rounded-md border border-border bg-background p-0.5 sm:flex"
           aria-label="Product view"
         >
           <ViewButton
