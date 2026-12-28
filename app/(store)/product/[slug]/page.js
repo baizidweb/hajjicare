@@ -109,7 +109,7 @@ export default async function ProductPage({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-surface">
+    <main className="min-h-screen bg-background">
       <div className="store-container py-5 sm:py-7 lg:py-9">
         <Breadcrumb
           className="mb-6 sm:mb-8"
@@ -234,9 +234,7 @@ export default async function ProductPage({ params }) {
                 product={{ ...cartProduct, sku: product.sku }}
                 outOfStock={outOfStock}
               />
-
             </div>
-
           </div>
         </section>
 

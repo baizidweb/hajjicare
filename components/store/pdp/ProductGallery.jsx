@@ -127,7 +127,7 @@ export default function ProductGallery({ images = [], productName }) {
                 fill
                 unoptimized
                 sizes="76px"
-                className="object-cover"
+                className="object-contain"
               />
             </button>
           ))}
@@ -183,7 +183,7 @@ export default function ProductGallery({ images = [], productName }) {
               unoptimized
               draggable={false}
               sizes="(max-width: 1023px) 85vw, 48vw"
-              className="pointer-events-none select-none object-cover"
+              className="pointer-events-none select-none object-contain"
             />
           </div>
 

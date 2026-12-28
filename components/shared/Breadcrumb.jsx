@@ -13,7 +13,7 @@ export default function Breadcrumb({
 
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px]">
+      <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-small">
         {crumbs.map((item, index) => {
           const current = index === crumbs.length - 1;
           return (
@@ -23,18 +23,18 @@ export default function Breadcrumb({
             >
               {index > 0 ? (
                 <ChevronRight
-                  size={13}
-                  className="shrink-0 text-store-muted/70"
+                  size={14}
+                  className="shrink-0 text-muted/70"
                   aria-hidden="true"
                 />
               ) : null}
               {item.href && !current ? (
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 text-store-muted transition-colors hover:text-store-primary"
+                  className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-primary"
                 >
                   {showHome && index === 0 ? (
-                    <Home size={13} aria-hidden="true" />
+                    <Home size={14} aria-hidden="true" />
                   ) : null}
                   <span>{item.label}</span>
                 </Link>
@@ -44,8 +44,8 @@ export default function Breadcrumb({
                   className={
                     "truncate " +
                     (current
-                      ? "font-semibold text-store-foreground"
-                      : "text-store-muted")
+                      ? "font-semibold text-foreground"
+                      : "text-muted")
                   }
                 >
                   {item.label}
