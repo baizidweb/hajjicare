@@ -148,7 +148,8 @@ export default function CategoryManager({ categories }) {
     if (searchParams.has("page")) router.replace("/admin/categories", { scroll: false });
   }
 
-  const activeCategories = useMemo(() => categories.filter((item) => !item.isDeleted), [categories]);\n  const roots = useMemo(() => activeCategories.filter((item) => !item.parent), [activeCategories]);
+  const activeCategories = useMemo(() => categories.filter((item) => !item.isDeleted), [categories]);
+  const roots = useMemo(() => activeCategories.filter((item) => !item.parent), [activeCategories]);
   const parentNames = useMemo(() => new Map(categories.map((item) => [item._id, item.name])), [categories]);
 
   const visibleCategories = useMemo(() => {
