@@ -10,118 +10,149 @@ export default function RegisterForm() {
   const [state, action, pending] = useActionState(registerAction, initialState);
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="space-y-5">
       {state.message && (
         <p
           role="alert"
-          className="rounded-md border border-danger/20 bg-danger/10 px-3 py-2 text-sm text-danger"
+          className="rounded-md border border-danger/20 bg-danger/10 px-3 py-2.5 text-sm text-danger"
         >
           {state.message}
         </p>
       )}
-      <div>
-        <label
-          htmlFor="register-name"
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          Full name
-        </label>
-        <input
-          id="register-name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          required
-          minLength={2}
-          maxLength={80}
-          defaultValue={state.values?.name || ""}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-        />
-        {state.errors?.name && (
-          <p className="mt-1 text-sm text-danger">{state.errors.name}</p>
-        )}
+
+      <a
+        href="/api/auth/google"
+        className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-md border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
+      >
+        <GoogleIcon />
+        Continue with Google
+      </a>
+
+      <div className="flex items-center gap-4 py-1">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-sm text-muted">Or register with email</span>
+        <span className="h-px flex-1 bg-border" />
       </div>
-      <div>
-        <label
-          htmlFor="register-email"
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          Email address
-        </label>
-        <input
-          id="register-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          defaultValue={state.values?.email || ""}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-        />
-        {state.errors?.email && (
-          <p className="mt-1 text-sm text-danger">{state.errors.email}</p>
-        )}
+
+      <div className="space-y-4">
+        <div>
+          <label
+            htmlFor="register-name"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Full name
+          </label>
+          <input
+            id="register-name"
+            name="name"
+            type="text"
+            placeholder="Enter your full name"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={80}
+            defaultValue={state.values?.name || ""}
+            aria-invalid={Boolean(state.errors?.name)}
+            aria-describedby={state.errors?.name ? "register-name-error" : undefined}
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+          />
+          {state.errors?.name && (
+            <p id="register-name-error" className="mt-1.5 text-sm text-danger">
+              {state.errors.name}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-email"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Email address
+          </label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            required
+            defaultValue={state.values?.email || ""}
+            aria-invalid={Boolean(state.errors?.email)}
+            aria-describedby={state.errors?.email ? "register-email-error" : undefined}
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+          />
+          {state.errors?.email && (
+            <p id="register-email-error" className="mt-1.5 text-sm text-danger">
+              {state.errors.email}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-password"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Password
+          </label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            placeholder="Create a strong password"
+            autoComplete="new-password"
+            required
+            minLength={10}
+            maxLength={128}
+            aria-invalid={Boolean(state.errors?.password)}
+            aria-describedby={state.errors?.password ? "register-password-error" : undefined}
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+          />
+          {state.errors?.password && (
+            <p id="register-password-error" className="mt-1.5 text-sm text-danger">
+              {state.errors.password}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="register-confirm-password"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Confirm password
+          </label>
+          <input
+            id="register-confirm-password"
+            name="confirmPassword"
+            type="password"
+            placeholder="Enter your password again"
+            autoComplete="new-password"
+            required
+            minLength={10}
+            maxLength={128}
+            aria-invalid={Boolean(state.errors?.confirmPassword)}
+            aria-describedby={state.errors?.confirmPassword ? "register-confirm-password-error" : undefined}
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+          />
+          {state.errors?.confirmPassword && (
+            <p id="register-confirm-password-error" className="mt-1.5 text-sm text-danger">
+              {state.errors.confirmPassword}
+            </p>
+          )}
+        </div>
       </div>
-      <div>
-        <label
-          htmlFor="register-password"
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          Password
-        </label>
-        <input
-          id="register-password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={10}
-          maxLength={128}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-        />
-        {state.errors?.password && (
-          <p className="mt-1 text-sm text-danger">{state.errors.password}</p>
-        )}
-      </div>
-      <div>
-        <label
-          htmlFor="register-confirm-password"
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          Confirm password
-        </label>
-        <input
-          id="register-confirm-password"
-          name="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={10}
-          maxLength={128}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-        />
-        {state.errors?.confirmPassword && (
-          <p className="mt-1 text-sm text-danger">
-            {state.errors.confirmPassword}
-          </p>
-        )}
-      </div>
+
       <button
+        type="submit"
         disabled={pending}
-        className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Creating account..." : "Create account"}
       </button>
-      <div className="relative py-1 text-center text-sm text-muted">
-        <span className="bg-surface px-3">OR CONTINUE WITH</span>
-        <span className="absolute left-0 right-0 top-1/2 -z-10 border-t border-border" />
-      </div>
-      <a
-        href="/api/auth/google"
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-surface text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted"
-      >
-        <GoogleIcon /> Continue with Google
-      </a>
-      <div className="text-center text-sm text-muted">
+
+      <p className="pt-1 text-center text-sm text-muted">
         Already have an account?{" "}
         <Link
           href="/login"
@@ -129,7 +160,7 @@ export default function RegisterForm() {
         >
           Sign in
         </Link>
-      </div>
+      </p>
     </form>
   );
 }
