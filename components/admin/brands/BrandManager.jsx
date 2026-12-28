@@ -156,7 +156,7 @@ export default function BrandManager({ brands }) {
       />
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Brand statistics">
-        <StatCard label="Total Brands" value={brands.length} note="Brands in your product catalog" icon={Tag} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
+        <StatCard label="Total Brands" value={activeBrands.length} note="Brands in your product catalog" icon={Tag} iconTone="bg-indigo-100 text-indigo-600" color="#6366F1" fill="rgba(99,102,241,0.10)" path="M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" />
         <StatCard label="Active Brands" value={activeCount} note="Visible in storefront browsing" icon={CheckCircle2} iconTone="bg-emerald-100 text-emerald-600" color="#10B981" fill="rgba(16,185,129,0.10)" path="M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" />
         <StatCard label="Inactive Brands" value={inactiveCount} note="Hidden from storefront browsing" icon={ShieldAlert} iconTone="bg-violet-100 text-violet-600" color="#8B5CF6" fill="rgba(139,92,246,0.10)" path="M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" />
         <StatCard label="Assigned Products" value={productCount} note="Products linked to brands" icon={Package} iconTone="bg-amber-100 text-amber-600" color="#F59E0B" fill="rgba(245,158,11,0.11)" path="M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" />

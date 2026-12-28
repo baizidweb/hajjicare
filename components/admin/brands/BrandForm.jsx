@@ -14,6 +14,7 @@ export default function BrandForm({ brand = null, onClose }) {
   const [name, setName] = useState(brand?.name || "");
   const [slug, setSlug] = useState(brand?.slug || "");
   const [logo, setLogo] = useState(brand?.logo || "");
+  const [banner, setBanner] = useState(brand?.banner || "");
   const [logoFailed, setLogoFailed] = useState(false);
   const router = useRouter();
 
@@ -30,9 +31,9 @@ export default function BrandForm({ brand = null, onClose }) {
 
   return (
     <AdminFormModal
-      eyebrow="Catalog management"
+      eyebrow="Store management"
       title={brand ? "Edit brand" : "Create brand"}
-      description={brand ? "Update the brand identity and catalog details." : "Create a brand identity for your product catalog."}
+      description={brand ? "Update the brand identity and catalog details." : "Create a brand identity for your product listings."}
       onClose={onClose}
       maxWidth="max-w-[680px]"
     >
@@ -111,6 +112,11 @@ export default function BrandForm({ brand = null, onClose }) {
           </aside>
 
           <div className="sm:col-span-2">
+            <label htmlFor="brand-banner" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">Brand banner URL <span className="font-normal text-store-muted">(optional)</span></label>
+            <input id="brand-banner" name="banner" type="url" value={banner} onChange={(event) => setBanner(event.target.value)} placeholder="https://example.com/brand-banner.webp" className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+          </div>
+
+          <div className="sm:col-span-2">
             <label htmlFor="brand-description" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">
               Description <span className="font-normal text-store-muted">(optional)</span>
             </label>
@@ -123,6 +129,16 @@ export default function BrandForm({ brand = null, onClose }) {
               placeholder="Write a short introduction about this brand..."
               className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-xs leading-5 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
             />
+          </div>
+          <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="brand-seo-title" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO title <span className="font-normal text-store-muted">(optional)</span></label>
+              <input id="brand-seo-title" name="seoTitle" maxLength={70} defaultValue={brand?.seoTitle || ""} placeholder="Brand name | HajjiCare" className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+            </div>
+            <div>
+              <label htmlFor="brand-seo-description" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO description <span className="font-normal text-store-muted">(optional)</span></label>
+              <textarea id="brand-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={brand?.seoDescription || ""} placeholder="Short brand page summary..." className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+            </div>
           </div>
         </div>
 
