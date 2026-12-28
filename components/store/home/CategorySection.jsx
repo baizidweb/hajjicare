@@ -4,7 +4,7 @@ import ProductCard from "@/components/shared/ProductCard";
 import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 
-export default function CategoryProductSection({ section }) {
+export default function CategorySection({ section }) {
   const category = section?.category;
   const products = section?.products || [];
 

@@ -1,6 +1,6 @@
 import HeroSection from "@/components/store/home/HeroSection";
 import FeaturedCategories from "@/components/store/home/FeaturedCategories";
-import CategoryProductSection from "@/components/store/home/CategoryProductSection";
+import CategorySection from "@/components/store/home/CategorySection";
 import SectionBanner from "@/components/store/home/SectionBanner";
 import JustForYouSection from "@/components/store/home/JustForYouSection";
 import Testimonials from "@/components/store/home/Testimonials";
@@ -41,13 +41,13 @@ export default async function Home({ searchParams }) {
         <FeaturedCategories categories={rootCategories} />
 
         {homepageSections.slice(0, 3).map((section) => (
-          <CategoryProductSection key={String(section.category._id)} section={section} />
+          <CategorySection key={String(section.category._id)} section={section} />
         ))}
 
         <SectionBanner banner={sectionBanner} />
 
         {homepageSections.slice(3).map((section) => (
-          <CategoryProductSection key={String(section.category._id)} section={section} />
+          <CategorySection key={String(section.category._id)} section={section} />
         ))}
 
         <OurBrands brands={brands} />

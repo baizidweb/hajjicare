@@ -17,7 +17,12 @@ export default function Carousel({
   draggable = false,
 }) {
   const trackRef = useRef(null);
-  const dragRef = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+  const dragRef = useRef({
+    active: false,
+    startX: 0,
+    startScroll: 0,
+    moved: false,
+  });
   const suppressClickRef = useRef(false);
   const scrollEndTimerRef = useRef(null);
   const items = Children.toArray(children);
@@ -52,7 +57,9 @@ export default function Carousel({
     const track = trackRef.current;
     if (!track) return;
 
-    const rawIndex = infinite ? index + 1 : Math.max(0, Math.min(index, items.length - 1));
+    const rawIndex = infinite
+      ? index + 1
+      : Math.max(0, Math.min(index, items.length - 1));
     const item = track.children[rawIndex];
     if (!item) return;
 
@@ -127,7 +134,8 @@ export default function Carousel({
   }, [infinite, items.length]);
 
   function handlePointerDown(event) {
-    if (!draggable || event.pointerType !== "mouse" || event.button !== 0) return;
+    if (!draggable || event.pointerType !== "mouse" || event.button !== 0)
+      return;
 
     const track = trackRef.current;
     if (!track) return;
@@ -216,7 +224,12 @@ export default function Carousel({
   }
 
   useEffect(() => {
-    if (!autoPlay || items.length < 2 || (pauseOnHover && isHovered) || isDragging) {
+    if (
+      !autoPlay ||
+      items.length < 2 ||
+      (pauseOnHover && isHovered) ||
+      isDragging
+    ) {
       return undefined;
     }
 
@@ -231,7 +244,16 @@ export default function Carousel({
     }, interval);
 
     return () => window.clearInterval(timer);
-  }, [activeIndex, autoPlay, interval, infinite, isDragging, isHovered, items.length, pauseOnHover]);
+  }, [
+    activeIndex,
+    autoPlay,
+    interval,
+    infinite,
+    isDragging,
+    isHovered,
+    items.length,
+    pauseOnHover,
+  ]);
 
   if (!items.length) return null;
 
@@ -261,7 +283,10 @@ export default function Carousel({
         onClickCapture={handleClickCapture}
         aria-label={ariaLabel}
         className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none ${draggable ? "select-none" : ""} ${trackClassName}`}
-        style={{ touchAction: "pan-y", cursor: draggable ? (isDragging ? "grabbing" : "grab") : undefined }}
+        style={{
+          touchAction: "pan-y",
+          cursor: draggable ? (isDragging ? "grabbing" : "grab") : undefined,
+        }}
       >
         {slides.map(({ item, key }) => (
           <div key={key} className={`min-w-0 snap-start ${itemClassName}`}>
