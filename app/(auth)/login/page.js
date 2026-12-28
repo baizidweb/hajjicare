@@ -9,10 +9,10 @@ export default async function LoginPage({ searchParams }) {
 
   return (
     <main className="store-container flex min-h-[65vh] items-center justify-center py-12">
-      <section className="w-full max-w-md rounded-lg border border-store-border bg-white p-6 sm:p-8">
+      <section className="w-full max-w-md rounded-md border border-border bg-surface p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-store-foreground">Welcome back</h1>
-          <p className="mt-2 text-sm text-store-muted">Sign in to your HajjiCare account.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Welcome back</h1>
+          <p className="mt-2 text-sm text-muted">Sign in to your HajjiCare account.</p>
         </div>
         <LoginForm redirectTo={redirectTo} authError={authError} />
       </section>
