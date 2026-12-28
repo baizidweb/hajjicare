@@ -138,7 +138,7 @@ function ReviewForm({ productId, slug }) {
           maxLength={2000}
           rows={5}
           placeholder="Share your experience with this product..."
-          className="mt-2 w-full resize-y rounded-md border border-border bg-surface-muted px-3 py-3 text-small text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
+          className="mt-2 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
         />
         <p className="mt-1.5 text-small text-muted">
           Please write at least 10 characters. Maximum 2,000 characters.
