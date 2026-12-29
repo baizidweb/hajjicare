@@ -31,9 +31,6 @@ function formatPrice(value) {
   }).format(Number(value) || 0);
 }
 
-const inputClass =
-  "h-11 w-full rounded-md border border-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10";
-
 function SearchableLocationField({
   label,
   value,
@@ -66,7 +63,6 @@ function SearchableLocationField({
         {label}<span className="text-store-danger"> *</span>
       </span>
       <Input
-        className={inputClass}
         value={open ? query : value || query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -121,7 +117,6 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
         {required ? <span className="text-store-danger"> *</span> : null}
       </span>
       <Input
-        className={inputClass}
         type={type}
         name={prefix + name}
         value={values[name] || ""}
@@ -154,8 +149,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
           Division<span className="text-store-danger"> *</span>
         </span>
         <Select
-          className={inputClass}
-          value={values.division}
+            value={values.division}
           onChange={(event) => {
             onChange("division", event.target.value);
             onChange("district", "");
@@ -176,8 +170,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
           District<span className="text-store-danger"> *</span>
         </span>
         <Select
-          className={inputClass}
-          name={prefix + "district"}
+            name={prefix + "district"}
           value={values.district}
           onChange={(event) => {
             onChange("district", event.target.value);
@@ -518,8 +511,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                     if (address) setShipping({ ...emptyAddress, ...address });
                     else setShipping({ ...emptyAddress, name: currentUser?.name || "", email: currentUser?.email || "", phone: currentUser?.phone || "" });
                   }}
-                  className={inputClass}
-                >
+                          >
                   <option value="">Enter a new address</option>
                   {savedAddresses.map((address) => (
                     <option key={address._id} value={address._id}>{address.label} — {address.name}, {address.district}</option>
@@ -538,7 +530,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                 type="checkbox"
                 checked={sameAsShipping}
                 onChange={(event) => { setSameAsShipping(event.target.checked); if (!event.target.checked) setBillingOpen(true); }}
-                className="mt-0.5 size-4 cursor-pointer accent-primary"
+                className="mt-0.5"
               />
               Billing address is the same as shipping address
             </label>
@@ -579,7 +571,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                       setSameAsShipping(event.target.checked);
                       if (!event.target.checked) setBillingOpen(true);
                     }}
-                    className="size-4 cursor-pointer accent-primary"
+                    
                   />
                   Same as shipping address
                 </label>
