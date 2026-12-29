@@ -69,16 +69,16 @@ function StatCard({
           <Icon size={17} strokeWidth={2.1} />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-secondary">
+          <p className="truncate text-small font-medium text-secondary">
             {label}
           </p>
-          <p className="mt-1 text-[21px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
+          <p className="mt-1 text-section-title font-semibold leading-none tracking-tight tabular-nums text-foreground">
             {Number(value || 0).toLocaleString()}
           </p>
         </div>
       </div>
       <div className="mt-1.5 flex items-end justify-between gap-2">
-        <p className="max-w-[65%] truncate text-[10px] text-muted">
+        <p className="max-w-[65%] truncate text-small text-muted">
           {note}
         </p>
         <StatSparkline color={color} fill={fill} path={path} />
@@ -121,7 +121,7 @@ function StatusBadge({ status }) {
   return (
     <span
       className={
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold " +
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-small font-semibold " +
         (styles[status] || styles.draft)
       }
     >
@@ -182,7 +182,7 @@ function ProductActions({ product }) {
       {message && (
         <span
           role="status"
-          className="absolute bottom-full right-0 z-10 mb-1 max-w-[240px] rounded-md bg-surface px-2 py-1 text-right text-[10px] leading-4 text-danger"
+          className="absolute bottom-full right-0 z-10 mb-1 max-w-[240px] rounded-md bg-surface px-2 py-1 text-right text-small leading-4 text-danger"
         >
           {message}
         </span>
@@ -201,7 +201,7 @@ function ProductActions({ product }) {
           type="submit"
           disabled={changing}
           aria-label={statusLabel + " " + product.name}
-          className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold text-secondary transition-colors hover:border-primary/30 hover:bg-primary/10 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-small font-semibold text-secondary transition-colors hover:border-primary/30 hover:bg-primary/10 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           {changing ? (
             <LoaderCircle size={12} className="animate-spin" />
@@ -217,7 +217,7 @@ function ProductActions({ product }) {
         <>
           <form action={restoreAction}>
             <input type="hidden" name="productId" value={product._id} />
-            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold text-secondary hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-small font-semibold text-secondary hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50">
               {restoring ? <LoaderCircle size={12} className="animate-spin" /> : <CheckCircle2 size={12} />} Restore
             </button>
           </form>
@@ -283,12 +283,12 @@ export default function ProductManager({
           <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Products
           </h1>
-          <p className="mt-1 text-xs leading-5 text-muted">
+          <p className="mt-1 text-small leading-5 text-muted">
             Manage product details, pricing, inventory and storefront
             visibility.
           </p>
         </div>
-        <Link href="/admin/products/new" className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-primary-hover">
+        <Link href="/admin/products/new" className="inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-small font-semibold text-inverse transition-colors hover:bg-primary-hover">
           <Plus size={15} /> Add product
         </Link>
       </header>
@@ -310,7 +310,7 @@ export default function ProductManager({
             <h2 className="text-sm font-semibold text-foreground">
               {status === "trash" ? "Trash" : "All products"}
             </h2>
-            <p className="mt-0.5 text-[10px] text-muted">
+            <p className="mt-0.5 text-small text-muted">
               Showing {items.length} of {pagination?.total || 0} products
             </p>
           </div>
@@ -323,14 +323,14 @@ export default function ProductManager({
                 defaultValue={query}
                 placeholder="Search name or SKU..."
                 aria-label="Search products by name or SKU"
-                className="min-w-0 flex-1 bg-transparent text-xs text-secondary outline-none placeholder:text-muted"
+                className="min-w-0 flex-1 bg-transparent text-small text-secondary outline-none placeholder:text-muted"
               />
             </label>
             <select
               name="status"
               defaultValue={status}
               aria-label="Filter products by status"
-              className="h-9 cursor-pointer rounded-md border border-border bg-surface px-3 text-xs font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="h-9 cursor-pointer rounded-md border border-border bg-surface px-3 text-small font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             >
               <option value="all">All status</option>
               <option value="active">Active</option>
@@ -340,14 +340,14 @@ export default function ProductManager({
             </select>
             <button
               type="submit"
-              className="h-9 cursor-pointer rounded-md border border-border px-3 text-xs font-semibold text-secondary transition-colors hover:bg-surface-muted"
+              className="h-9 cursor-pointer rounded-md border border-border px-3 text-small font-semibold text-secondary transition-colors hover:bg-surface-muted"
             >
               Apply
             </button>
             {(query || status !== "all") && (
               <Link
                 href="/admin/products"
-                className="inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-xs font-semibold text-muted hover:text-primary"
+                className="inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-small font-semibold text-muted hover:text-primary"
               >
                 Clear
               </Link>
@@ -359,7 +359,7 @@ export default function ProductManager({
           <div className="overflow-x-auto">
             <table aria-label="Product list" className="w-full min-w-[980px] table-auto border-separate border-spacing-0 text-left">
               <thead className="bg-surface-muted">
-                <tr className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <tr className="text-small font-semibold uppercase tracking-[0.08em] text-muted">
                   <th scope="col" className="px-4 py-3 align-middle whitespace-nowrap">Product</th>
                   <th scope="col" className="px-3 py-3 align-middle whitespace-nowrap">Category / Brand</th>
                   <th scope="col" className="px-3 py-3 text-right align-middle whitespace-nowrap">Price</th>
@@ -379,41 +379,41 @@ export default function ProductManager({
                         <ProductImage product={product} />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <p className="max-w-[260px] truncate text-xs font-semibold text-foreground">
+                            <p className="max-w-[260px] truncate text-small font-semibold text-foreground">
                               {product.name}
                             </p>
                             {product.isFeatured && (
                               <Star
                                 size={12}
-                                className="shrink-0 fill-amber-400 text-amber-500"
+                                className="shrink-0 fill-warning text-warning"
                                 aria-label="Featured"
                               />
                             )}
                           </div>
-                          <p className="mt-0.5 text-[10px] text-muted">{product.sku || "No SKU"} · /{product.slug}</p>
+                          <p className="mt-0.5 text-small text-muted">{product.sku || "No SKU"} · /{product.slug}</p>
                           {(product.isBestSeller || product.isNewArrival) && (
                             <div className="mt-1 flex flex-wrap gap-1">
-                              {product.isBestSeller && <span className="rounded-sm bg-warning/10 px-1.5 py-0.5 text-[9px] font-semibold text-warning">Best seller</span>}
-                              {product.isNewArrival && <span className="rounded-sm bg-info/10 px-1.5 py-0.5 text-[9px] font-semibold text-info">New arrival</span>}
+                              {product.isBestSeller && <span className="rounded-sm bg-warning/10 px-1.5 py-0.5 text-small font-semibold text-warning">Best seller</span>}
+                              {product.isNewArrival && <span className="rounded-sm bg-info/10 px-1.5 py-0.5 text-small font-semibold text-info">New arrival</span>}
                             </div>
                           )}
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-3 align-middle">
-                      <p className="text-xs text-secondary">
+                      <p className="text-small text-secondary">
                         {product.categoryName || "Uncategorized"}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-muted">
+                      <p className="mt-0.5 text-small text-muted">
                         {product.brandName || "No brand"}
                       </p>
                     </td>
                     <td className="px-3 py-3 text-right align-middle">
-                      <p className="text-xs font-semibold tabular-nums text-foreground">
+                      <p className="text-small font-semibold tabular-nums text-foreground">
                         {formatPrice(product.price)}
                       </p>
                       {product.compareAtPrice != null && (
-                        <p className="mt-0.5 text-[10px] text-muted line-through">
+                        <p className="mt-0.5 text-small text-muted line-through">
                           {formatPrice(product.compareAtPrice)}
                         </p>
                       )}
@@ -421,7 +421,7 @@ export default function ProductManager({
                     <td className="px-3 py-3 text-center align-middle">
                       <span
                         className={
-                          "text-xs font-semibold tabular-nums " +
+                          "text-small font-semibold tabular-nums " +
                           (product.availableStock === 0
                             ? "text-danger"
                             : product.availableStock <= (product.lowStockThreshold ?? 5)
@@ -431,10 +431,10 @@ export default function ProductManager({
                       >
                         {Number(product.availableStock ?? product.stock ?? 0).toLocaleString()}
                       </span>
-                      <p className="mt-0.5 text-[10px] text-muted">
+                      <p className="mt-0.5 text-small text-muted">
                         {product.stock} on hand · {product.reservedStock || 0} reserved
                       </p>
-                      <p className="mt-0.5 text-[10px] text-muted">
+                      <p className="mt-0.5 text-small text-muted">
                         {product.availableStock === 0
                           ? "Out of stock"
                           : product.availableStock <= (product.lowStockThreshold ?? 5)
@@ -463,7 +463,7 @@ export default function ProductManager({
                 ? "No matching products"
                 : "Your products are ready to grow"}
             </h3>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-muted">
+            <p className="mt-1 max-w-sm text-small leading-5 text-muted">
               {query || status !== "all"
                 ? "Try another search term or clear the current filters."
                 : "Add your first product to start building your storefront."}
@@ -471,14 +471,14 @@ export default function ProductManager({
             {query || status !== "all" ? (
               <Link
                 href="/admin/products"
-                className="mt-3 text-xs font-semibold text-primary hover:underline"
+                className="mt-3 text-small font-semibold text-primary hover:underline"
               >
                 Clear filters
               </Link>
             ) : (
               <Link
                 href="/admin/products/new"
-                className="mt-3 inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-white hover:bg-primary-hover"
+                className="mt-3 inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3.5 text-small font-semibold text-inverse hover:bg-primary-hover"
               >
                 <Plus size={14} /> Add product
               </Link>
@@ -488,7 +488,7 @@ export default function ProductManager({
 
         {pageCount > 1 && (
           <div className="flex flex-col gap-2 border-t border-border-muted px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[10px] text-muted">
+            <p className="text-small text-muted">
               Page {currentPage} of {pageCount}
             </p>
             <Pagination page={currentPage} totalPages={pageCount} />
