@@ -7,12 +7,62 @@ import Sidebar, {
   navigation,
 } from "@/components/admin/layout/Sidebar";
 import Topbar from "@/components/admin/layout/Topbar";
-import Breadcrumb from "@/components/admin/Breadcrumb";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+
+function formatSegment(segment) {
+  return decodeURIComponent(segment)
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
 
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+
+  const breadcrumbItems = useMemo(() => {
+    const navItems = navigation.flatMap((group) =>
+      group.items.map((item) => ({
+        ...item,
+        groupLabel: group.label,
+        path: getPath(item.href),
+      })),
+    );
+    const matchingItem = navItems
+      .filter(
+        (item) =>
+          pathname === item.path ||
+          (item.path !== "/admin" && pathname.startsWith(item.path + "/")),
+      )
+      .sort((a, b) => b.path.length - a.path.length)[0];
+
+    const items = pathname === "/admin" ? [{ label: "Dashboard" }] : [];
+    if (pathname !== "/admin") {
+      items.push({ label: "Dashboard", href: "/admin" });
+
+      if (pathname === "/admin/products/new") {
+        items.push({ label: "Products" });
+        items.push({ label: "All Products", href: "/admin/products" });
+        items.push({ label: "New" });
+      } else {
+        if (matchingItem) {
+          if (matchingItem.groupLabel !== "Dashboard") {
+            items.push({ label: matchingItem.groupLabel });
+          }
+          items.push({ label: matchingItem.label, href: matchingItem.path });
+        }
+
+        const basePath = matchingItem?.path || "/admin";
+        pathname
+          .slice(basePath.length)
+          .split("/")
+          .filter(Boolean)
+          .forEach((segment) => items.push({ label: formatSegment(segment) }));
+      }
+    }
+
+    return items;
+  }, [pathname]);
 
   const pageTitle = useMemo(() => {
     for (const group of navigation) {
@@ -124,7 +174,7 @@ export default function AdminShell({ children }) {
         className={`min-h-screen min-w-0 pt-[84px] transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}
       >
         <main className="admin-content min-h-[calc(100vh-84px)] bg-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-          <Breadcrumb navigation={navigation} />
+          <Breadcrumb showHome={false} items={breadcrumbItems} className="mb-2 min-w-0" />
           {children}
         </main>
       </div>

@@ -1,15 +1,15 @@
 "use client";
 
-import Input from "@/components/shared/form/Input";
-import Select from "@/components/shared/form/Select";
-import Textarea from "@/components/shared/form/Textarea";
+import Input from "@/components/ui/form/Input";
+import Select from "@/components/ui/form/Select";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
-  ArrowLeft,
+  
   Check,
   ChevronDown,
   Image as ImageIcon,
@@ -18,7 +18,7 @@ import {
   Star,
 } from "lucide-react";
 import { saveProductAction } from "@/actions/product-actions";
-import SlugField from "@/components/shared/SlugField";
+import SlugField from "@/components/ui/SlugField";
 
 const initialState = { success: false, message: "" };
 
@@ -233,7 +233,8 @@ export default function ProductForm({
                   maxLength={64}
                   defaultValue={product?.sku || ""}
                   placeholder="e.g. HC-IHR-001"
-                  size="md" className="uppercase"
+                  size="md"
+                  className="uppercase"
                 />
               </div>
               <div>
@@ -251,7 +252,8 @@ export default function ProductForm({
                   required
                   readOnly={Boolean(product)}
                   defaultValue={product?.stock ?? 0}
-                  size="md" className="read-only:bg-surface-muted"
+                  size="md"
+                  className="read-only:bg-surface-muted"
                 />
                 {product && (
                   <p className="mt-1 text-small text-muted">
@@ -301,7 +303,8 @@ export default function ProductForm({
                     name="category"
                     required
                     defaultValue={product?.category || ""}
-                    size="md" className="appearance-none pr-9 text-secondary"
+                    size="md"
+                    className="appearance-none pr-9 text-secondary"
                   >
                     <option value="" disabled>
                       Select a category
@@ -331,7 +334,8 @@ export default function ProductForm({
                     id="product-brand"
                     name="brand"
                     defaultValue={product?.brand || ""}
-                    size="md" className="appearance-none pr-9 text-secondary"
+                    size="md"
+                    className="appearance-none pr-9 text-secondary"
                   >
                     <option value="">No brand</option>
                     {brands.map((brand) => (
@@ -455,7 +459,8 @@ export default function ProductForm({
                   id="product-status"
                   name="status"
                   defaultValue={product?.status || "draft"}
-                  size="md" className="text-secondary"
+                  size="md"
+                  className="text-secondary"
                 >
                   <option value="draft">Draft · Hidden from storefront</option>
                   <option value="active">Active · Visible in storefront</option>

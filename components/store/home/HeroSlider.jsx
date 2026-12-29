@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Carousel from "@/components/shared/Carousel";
+import Carousel from "@/components/ui/Carousel";
 import BannerImage from "@/components/store/home/BannerImage";
 
 export default function HeroSlider({ banners = [], className = "" }) {

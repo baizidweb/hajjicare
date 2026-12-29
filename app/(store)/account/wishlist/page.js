@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { getCustomerWishlist } from "@/services/customer/account";
-import ProductGrid from "@/components/shared/ProductGrid";
-import Pagination from "@/components/shared/Pagination";
-import Toolbar from "@/components/shared/Toolbar";
+import ProductGrid from "@/components/ui/ProductGrid";
+import Pagination from "@/components/ui/Pagination";
+import Toolbar from "@/components/ui/Toolbar";
 
 export const metadata = { title: "My wishlist | HajjiCare" };
 

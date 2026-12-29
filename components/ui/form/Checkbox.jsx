@@ -1,19 +1,13 @@
 "use client";
 
-import { forwardRef } from "react";
 import Input from "./Input";
 
-export default forwardRef(function Checkbox(
-  { className = "", ...props },
-  ref,
-) {
+export default function Checkbox({ className = "", ...props }) {
   return (
     <Input
-      ref={ref}
       type="checkbox"
       className={`rounded border-border ${className}`}
       {...props}
     />
   );
-});
-
+}

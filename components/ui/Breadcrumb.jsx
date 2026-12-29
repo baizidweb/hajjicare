@@ -43,9 +43,7 @@ export default function Breadcrumb({
                   aria-current={current ? "page" : undefined}
                   className={
                     "truncate " +
-                    (current
-                      ? "font-semibold text-foreground"
-                      : "text-muted")
+                    (current ? "font-semibold text-foreground" : "text-muted")
                   }
                 >
                   {item.label}

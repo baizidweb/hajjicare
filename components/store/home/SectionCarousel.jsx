@@ -1,4 +1,4 @@
-import Carousel from "@/components/shared/Carousel";
+import Carousel from "@/components/ui/Carousel";
 
 export default function SectionCarousel({
   children,

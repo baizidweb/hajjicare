@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
 import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
@@ -28,6 +28,25 @@ function getDiscount(price, compareAtPrice) {
   return Math.round(((compareAtPrice - price) / compareAtPrice) * 100);
 }
 
+function ProductBadge({ children, tone = "neutral" }) {
+  const styles = {
+    neutral: "border border-border bg-surface text-secondary",
+    primary: "border border-primary/15 bg-primary-subtle text-primary",
+    accent: "border border-accent/30 bg-accent/10 text-bronze",
+  };
+
+  return (
+    <span
+      className={
+        "inline-flex items-center rounded-sm px-2.5 py-1 text-small font-semibold " +
+        styles[tone]
+      }
+    >
+      {children}
+    </span>
+  );
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
@@ -51,25 +70,6 @@ export async function generateMetadata({ params }) {
       type: "website",
     },
   };
-}
-
-function ProductBadge({ children, tone = "neutral" }) {
-  const styles = {
-    neutral: "border border-border bg-surface text-secondary",
-    primary: "border border-primary/15 bg-primary-subtle text-primary",
-    accent: "border border-accent/30 bg-accent/10 text-bronze",
-  };
-
-  return (
-    <span
-      className={
-        "inline-flex items-center rounded-sm px-2.5 py-1 text-small font-semibold " +
-        styles[tone]
-      }
-    >
-      {children}
-    </span>
-  );
 }
 
 export default async function ProductPage({ params }) {
@@ -113,18 +113,7 @@ export default async function ProductPage({ params }) {
       <div className="store-container py-5 sm:py-7 lg:py-9">
         <Breadcrumb
           className="mb-6 sm:mb-8"
-          items={[
-            { label: "Shop", href: "/shop" },
-            ...(category?.name
-              ? [
-                  {
-                    label: category.name,
-                    href: "/collections/" + category.slug,
-                  },
-                ]
-              : []),
-            { label: product.name },
-          ]}
+          items={[{ label: "Product" }]}
         />
 
         <section className="grid items-start gap-7 lg:grid-cols-2 lg:gap-9 xl:gap-12">
