@@ -7,13 +7,13 @@ import Sidebar, {
   navigation,
 } from "@/components/admin/layout/Sidebar";
 import Topbar from "@/components/admin/layout/Topbar";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 
 function formatSegment(segment) {
   return decodeURIComponent(segment)
     .replace(/[-_]/g, " ")
     .replace(/\\b\\w/g, (character) => character.toUpperCase());
 }
-import Breadcrumb from "@/components/ui/Breadcrumb";
 
 export default function AdminShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
