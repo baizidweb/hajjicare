@@ -122,10 +122,10 @@ function CategoryStatCard({ label, value, note, icon: Icon, iconClass, color, fi
 
 function CategoryInsights({ stats }) {
   const cards = [
-    { label: "Total Categories", value: stats.total, note: "Across your product catalog", icon: Tags, iconClass: "bg-primary-subtle text-primary", color: "#6366F1", fill: "rgba(99,102,241,0.10)", path: "M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" },
-    { label: "Active Categories", value: stats.active, note: "Visible in the storefront", icon: CheckCircle2, iconClass: "bg-success/10 text-success", color: "#10B981", fill: "rgba(16,185,129,0.10)", path: "M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" },
-    { label: "Subcategories", value: stats.subcategories, note: `${stats.topLevel.toLocaleString()} parent categories`, icon: GitBranch, iconClass: "bg-info/10 text-info", color: "#8B5CF6", fill: "rgba(139,92,246,0.10)", path: "M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" },
-    { label: "Assigned Products", value: stats.products, note: "Products linked to categories", icon: Package, iconClass: "bg-warning/10 text-warning", color: "#F59E0B", fill: "rgba(245,158,11,0.11)", path: "M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" },
+    { label: "Total Categories", value: stats.total, note: "Across your product catalog", icon: Tags, iconClass: "bg-primary-subtle text-primary", color: "var(--primary)", fill: "color-mix(in srgb, var(--primary) 10%, transparent)", path: "M0 27 C10 25 12 29 21 25 S34 23 42 26 S53 13 62 18 S75 24 83 16 S98 18 106 8 S114 10 120 3" },
+    { label: "Active Categories", value: stats.active, note: "Visible in the storefront", icon: CheckCircle2, iconClass: "bg-success/10 text-success", color: "var(--success)", fill: "color-mix(in srgb, var(--success) 10%, transparent)", path: "M0 28 C9 26 14 30 22 24 S35 27 43 21 S54 22 62 16 S76 22 84 13 S97 15 105 8 S114 10 120 3" },
+    { label: "Subcategories", value: stats.subcategories, note: `${stats.topLevel.toLocaleString()} parent categories`, icon: GitBranch, iconClass: "bg-info/10 text-info", color: "var(--info)", fill: "color-mix(in srgb, var(--info) 10%, transparent)", path: "M0 29 C10 22 14 26 23 21 S34 25 43 18 S55 22 63 14 S75 19 84 12 S97 15 105 7 S114 9 120 2" },
+    { label: "Assigned Products", value: stats.products, note: "Products linked to categories", icon: Package, iconClass: "bg-warning/10 text-warning", color: "var(--warning)", fill: "color-mix(in srgb, var(--warning) 10%, transparent)", path: "M0 28 C8 25 15 29 23 23 S35 26 43 19 S55 23 63 17 S76 20 84 12 S97 17 105 9 S114 10 120 3" },
   ];
 
   return (
