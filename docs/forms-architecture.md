@@ -1,22 +1,38 @@
 # Form Architecture
 
-HajjiCare keeps form code in three simple parts:
+Forms are split by responsibility, not by how many files can be created.
 
-1. **Shared controls** — reusable input UI only.
-2. **Feature forms** — labels, fields, local UI state and submit feedback.
-3. **Server Actions / validation / models** — trusted validation and data changes.
+## Folder responsibilities
 
-## Shared controls
+```text
+components/
+  shared/
+    form/                 # Native form controls and shared visual defaults
+  admin/
+    product/ProductForm   # Product fields, local UI state and submit feedback
+    categories/CategoryForm
+    brands/BrandForm
+  store/
+    auth/
+      LoginForm
+      RegisterForm
+actions/                  # Server Actions: auth, authorization, validation, mutation
+models/                   # Mongoose document and database constraints
+```
+
+## 1. Shared controls
 
 Location: `components/shared/form/`
 
-- `Input` — text, email, number, password, checkbox and radio inputs.
-- `Select` — native select.
-- `Textarea` — multi-line text.
-- `Checkbox` — checkbox shortcut built on `Input`.
+- `Input` — native input types; supports `sm`, `md`, and `lg`.
+- `Select` — native select; supports the same sizes.
+- `Textarea` — native multi-line input.
+- `Checkbox` — small checkbox convenience component built on `Input`.
 - `RadioGroup` — options rendered with the shared `Input`.
 
-Example:
+Shared controls own only reusable markup, accessibility defaults, and common styling. They must not know about products, categories, authentication, APIs, Server Actions, or MongoDB.
+
+Prefer the defaults:
 
 ```jsx
 import { Input, Select, Textarea } from "@/components/shared/form";
@@ -30,38 +46,39 @@ import { Input, Select, Textarea } from "@/components/shared/form";
 <Textarea name="description" rows={4} />
 ```
 
-Use the default styles first. Add `className` only for a real layout or one-off visual difference. Use `size="sm" | "md" | "lg"` for input and select height.
+Use `className` only for a genuine one-off difference, such as uppercase text or a custom select chevron. Do not repeat the shared border, background, radius, padding, typography, or focus styles.
 
-These controls must not contain feature rules, API calls, Server Actions or database code.
+## 2. Feature forms
 
-## Validation flow
+A feature form owns:
+- Field names, labels, help text, and feature-specific layout.
+- Small interactive UI state, such as a live slug or image preview.
+- The Server Action binding and pending/success/error presentation.
 
-### 1. Client — user experience
+Keep feature forms in their feature folders. Do not move feature-specific fields into the shared controls folder. Extract a field-layout component only when the same label/help/error structure is genuinely reused.
 
-Use native attributes such as `required`, `type`, `minLength`, `maxLength`, `min`, `max`, `step` and `pattern`. Display field-level errors returned by the server.
+Use `useState` for a small interactive value and `useActionState` for a multi-field submission.
 
-Browser validation is not a security boundary; requests can bypass it.
+## 3. Server trust boundary
 
-### 2. Server — trust boundary
+The browser improves usability; it does not establish trust.
 
-Server Actions and Route Handlers must normalize and validate all submitted values. Check authentication, role permissions, identifiers, allowed values and cross-field rules before changing data.
+1. **Client UX:** native attributes such as `required`, `minLength`, `maxLength`, `min`, `max`, and `step`.
+2. **Server Action / Route Handler:** normalize and validate every submitted value; verify authentication, role permissions, ownership, identifiers, allowed values, and cross-field rules.
+3. **Mongoose / MongoDB:** enforce document constraints and indexes. Use atomic updates for race-sensitive operations such as inventory.
 
-Keep validation rules in plain JavaScript modules under `validation/` where they can be reused by different server entry points.
-
-### 3. Database — data integrity
-
-Mongoose schemas validate document shape and values. Use unique indexes for race-safe uniqueness and atomic updates for inventory and order operations. Enable update validators when relying on schema validation during updates.
+Do not rely on client validation or disabled controls for security.
 
 ## Submission flow
 
 ```text
-Form UI
+Feature Form
   -> Server Action
-  -> Authentication and authorization
+  -> Authentication + authorization
   -> Server-side validation
-  -> Business logic
+  -> Feature business logic
   -> Mongoose / MongoDB
-  -> Return safe form state
+  -> Safe form state returned to UI
 ```
 
-Keep feature-specific state in the feature form. Use `useState` for a small interactive value and `useActionState` for multi-field submissions.
+Keep database operations out of client components and keep feature business rules out of shared UI controls.
