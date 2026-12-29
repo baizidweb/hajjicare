@@ -23,6 +23,7 @@ const Input = forwardRef(function Input(
   ref,
 ) {
   const isHidden = type === "hidden";
+  const isChoice = type === "checkbox" || type === "radio";
 
   return (
     <input
@@ -32,7 +33,9 @@ const Input = forwardRef(function Input(
       className={
         isHidden
           ? className
-          : `${baseClassName} ${sizeClassNames[size] || sizeClassNames.md} focus:border-primary focus:ring-2 focus:ring-primary-subtle ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`
+          : isChoice
+            ? `size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed ${className}`
+            : `${baseClassName} ${sizeClassNames[size] || sizeClassNames.md} focus:border-primary focus:ring-2 focus:ring-primary-subtle ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`
       }
       {...props}
     />
