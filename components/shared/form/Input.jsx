@@ -14,7 +14,7 @@ const inputClassName =
 const choiceClassName =
   "size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed";
 
-const Input = forwardRef(function Input(
+export default forwardRef(function Input(
   {
     className = "",
     size = "md",
@@ -45,4 +45,3 @@ const Input = forwardRef(function Input(
   );
 });
 
-export default Input;

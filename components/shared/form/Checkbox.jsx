@@ -3,7 +3,7 @@
 import { forwardRef } from "react";
 import Input from "./Input";
 
-const Checkbox = forwardRef(function Checkbox(
+export default forwardRef(function Checkbox(
   { className = "", ...props },
   ref,
 ) {
@@ -17,4 +17,3 @@ const Checkbox = forwardRef(function Checkbox(
   );
 });
 
-export default Checkbox;

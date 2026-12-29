@@ -8,7 +8,7 @@ const sizes = {
   lg: "h-12",
 };
 
-const Select = forwardRef(function Select(
+export default forwardRef(function Select(
   {
     className = "",
     size = "md",
@@ -31,4 +31,3 @@ const Select = forwardRef(function Select(
   );
 });
 
-export default Select;
