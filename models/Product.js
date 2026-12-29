@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const productSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 160 },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 160 },
     slug: {
       type: String,
       required: true,
@@ -20,14 +20,15 @@ const productSchema = new mongoose.Schema(
       unique: true,
       maxlength: 64,
     },
-    price: { type: Number, required: true, min: 0 },
+    price: { type: Number, required: true, min: 0.01 },
     compareAtPrice: { type: Number, min: 0, default: null },
-    stock: { type: Number, min: 0, default: 0 },
-    reservedStock: { type: Number, min: 0, default: 0 },
-    lowStockThreshold: { type: Number, min: 0, default: 5 },
+    stock: { type: Number, min: 0, default: 0, validate: Number.isInteger },
+    reservedStock: { type: Number, min: 0, default: 0, validate: Number.isInteger },
+    lowStockThreshold: { type: Number, min: 0, default: 5, validate: Number.isInteger },
     category: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",
+      required: true,
       index: true,
     },
     brand: {
@@ -38,7 +39,7 @@ const productSchema = new mongoose.Schema(
     },
     images: [
       {
-        url: { type: String, required: true, maxlength: 2048 },
+        url: { type: String, required: true, maxlength: 2048, validate: { validator: (value) => { try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, message: "Product image must be an HTTP(S) URL." } },
         alt: { type: String, default: "", maxlength: 160 },
       },
     ],
@@ -97,6 +98,11 @@ const productSchema = new mongoose.Schema(
   },
   { timestamps: true, versionKey: false },
 );
+
+productSchema.pre("validate", function validateProductIntegrity() {
+  if (this.reservedStock > this.stock) this.invalidate("reservedStock", "Reserved stock cannot exceed on-hand stock.");
+  if (this.compareAtPrice != null && this.compareAtPrice < this.price) this.invalidate("compareAtPrice", "Compare-at price must be greater than or equal to selling price.");
+});
 
 productSchema.index({ status: 1, createdAt: -1, deletedAt: 1 });
 productSchema.index({ status: 1, category: 1, createdAt: -1, deletedAt: 1 });
