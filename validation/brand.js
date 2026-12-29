@@ -1,4 +1,5 @@
 import { createSlug } from "@/utils/slug";
+import { validateHttpUrl } from "@/validation/common";
 
 export function normalizeBrandInput(input = {}) {
   const name = String(input.name ?? "").trim();
@@ -14,9 +15,8 @@ export function normalizeBrandInput(input = {}) {
   if (description.length > 500) throw new Error("Description cannot exceed 500 characters.");
   if (seoTitle.length > 70) throw new Error("SEO title cannot exceed 70 characters.");
   if (seoDescription.length > 160) throw new Error("SEO description cannot exceed 160 characters.");
-  for (const [label, value] of [["Logo", logo], ["Banner", banner]]) {
-    if (value && !/^https?:\/\//i.test(value)) throw new Error(`${label} URL must start with http:// or https://.`);
-  }
+  if (!validateHttpUrl(logo)) throw new Error("Brand logo must be a valid HTTP or HTTPS URL.");
+  if (!validateHttpUrl(banner)) throw new Error("Brand banner must be a valid HTTP or HTTPS URL.");
 
   return { name, slug, description, logo, banner, seoTitle, seoDescription };
 }
