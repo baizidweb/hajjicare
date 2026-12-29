@@ -1,7 +1,5 @@
 "use client";
 
-import { forwardRef } from "react";
-
 const sizes = {
   sm: "h-10",
   md: "h-11",
@@ -14,17 +12,14 @@ const inputClassName =
 const choiceClassName =
   "size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed";
 
-export default forwardRef(function Input(
-  {
-    className = "",
-    size = "md",
-    type = "text",
-    error = false,
-    "aria-invalid": ariaInvalid,
-    ...props
-  },
-  ref,
-) {
+export default function Input({
+  className = "",
+  size = "md",
+  type = "text",
+  error = false,
+  "aria-invalid": ariaInvalid,
+  ...props
+}) {
   const isHidden = type === "hidden";
   const isChoice = type === "checkbox" || type === "radio";
 
@@ -36,11 +31,10 @@ export default forwardRef(function Input(
 
   return (
     <input
-      ref={ref}
       type={type}
       aria-invalid={ariaInvalid ?? (error ? true : undefined)}
       className={classes}
       {...props}
     />
   );
-});
+}
