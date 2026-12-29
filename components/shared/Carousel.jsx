@@ -282,7 +282,7 @@ export default function Carousel({
         onDragStart={(event) => event.preventDefault()}
         onClickCapture={handleClickCapture}
         aria-label={ariaLabel}
-        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none ${draggable ? "select-none" : ""} ${trackClassName}`}
+        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${draggable ? "select-none" : ""} ${trackClassName}`}
         style={{
           touchAction: "pan-y",
           cursor: draggable ? (isDragging ? "grabbing" : "grab") : undefined,
