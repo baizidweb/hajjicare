@@ -17,7 +17,7 @@ export default function FeaturedCategories({ categories = [] }) {
 
       <SectionCarousel
         ariaLabel="Featured categories"
-        itemClassName="home-category-carousel-item"
+        itemClassName="w-[clamp(8.5rem,28vw,11rem)] pr-3 sm:w-44 sm:pr-4"
       >
         {categories.map((category) => {
           const imageUrl =
