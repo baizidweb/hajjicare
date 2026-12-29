@@ -2,11 +2,11 @@ import mongoose from "mongoose";
 
 const brandSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 100 },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100 },
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true, minlength: 1, maxlength: 120 },
     description: { type: String, default: "", maxlength: 500 },
-    logo: { type: String, default: "" },
-    banner: { type: String, default: "" },
+    logo: { type: String, default: "", maxlength: 2048, validate: { validator: (value) => { if (!value) return true; try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, message: "Brand logo must be an HTTP(S) URL." } },
+    banner: { type: String, default: "", maxlength: 2048, validate: { validator: (value) => { if (!value) return true; try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, message: "Brand banner must be an HTTP(S) URL." } },
     seoTitle: { type: String, default: "", trim: true, maxlength: 70 },
     seoDescription: { type: String, default: "", trim: true, maxlength: 160 },
     isActive: { type: Boolean, default: true, index: true },

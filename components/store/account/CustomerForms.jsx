@@ -13,7 +13,7 @@ import {
 } from "@/actions/customer-actions";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 
-function Field({ label, name, defaultValue = "", required = false, type = "text", maxLength }) {
+function Field({ label, name, defaultValue = "", required = false, type = "text", minLength, maxLength }) {
   return (
     <label className="block">
       <span className="mb-2 block text-small font-medium text-secondary">
@@ -24,7 +24,9 @@ function Field({ label, name, defaultValue = "", required = false, type = "text"
         type={type}
         defaultValue={defaultValue}
         required={required}
+        minLength={minLength}
         maxLength={maxLength}
+        pattern={type === "tel" ? "^(\\+?88)?01[3-9]\\d{8}$" : undefined}
         autoComplete={type === "password" ? (name === "currentPassword" ? "current-password" : "new-password") : undefined}
       />
     </label>
@@ -49,8 +51,8 @@ export function PasswordForm() {
       <p className="mt-2 text-small leading-5 text-muted">Use a unique password with at least 10 characters.</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field label="Current password" name="currentPassword" type="password" required maxLength={128} />
-        <Field label="New password" name="newPassword" type="password" required maxLength={128} />
-        <Field label="Confirm new password" name="confirmPassword" type="password" required maxLength={128} />
+        <Field label="New password" name="newPassword" type="password" required minLength={10} maxLength={128} />
+        <Field label="Confirm new password" name="confirmPassword" type="password" required minLength={10} maxLength={128} />
       </div>
       <FormMessage state={state} />
       <div className="mt-5 flex justify-end">
@@ -75,7 +77,7 @@ export function ProfileForm({ profile }) {
         <p className="mt-2 text-small leading-5 text-muted">Keep your contact details up to date for a smoother delivery experience.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name" name="name" defaultValue={profile.name} required maxLength={80} />
+        <Field label="Full name" name="name" defaultValue={profile.name} required minLength={2} maxLength={80} />
         <Field label="Mobile number" name="phone" defaultValue={profile.phone} type="tel" maxLength={20} />
         <label className="block sm:col-span-2">
           <span className="mb-2 block text-small font-medium text-secondary">Email address</span>

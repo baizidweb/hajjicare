@@ -81,7 +81,7 @@ export async function updateCategory(categoryId, input, actorId = null) {
 
   const duplicate = await Category.findOne({ slug: data.slug, _id: { $ne: categoryId } }).select("_id").lean();
   if (duplicate) throw new Error("That category slug is already in use.");
-  await Category.updateOne({ _id: categoryId, deletedAt: null }, { $set: { ...data, updatedBy: actorId || null } });
+  await Category.updateOne({ _id: categoryId, deletedAt: null }, { $set: { ...data, updatedBy: actorId || null } }, { runValidators: true });
 }
 
 export async function setCategoryStatus(categoryId, isActive, actorId = null) {
@@ -98,7 +98,7 @@ export async function setCategoryStatus(categoryId, isActive, actorId = null) {
     const parent = await Category.findOne({ _id: category.parent, isActive: true, deletedAt: null }).select("_id").lean();
     if (!parent) throw new Error("Activate the parent category before activating this category.");
   }
-  await Category.updateOne({ _id: categoryId, deletedAt: null }, { $set: { isActive: Boolean(isActive), updatedBy: actorId || null } });
+  await Category.updateOne({ _id: categoryId, deletedAt: null }, { $set: { isActive: Boolean(isActive), updatedBy: actorId || null } }, { runValidators: true });
 }
 
 export async function moveCategoryToTrash(categoryId, actorId = null) {

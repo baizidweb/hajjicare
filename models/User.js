@@ -3,13 +3,13 @@ import mongoose from "mongoose";
 const addressSchema = new mongoose.Schema(
   {
     label: { type: String, trim: true, maxlength: 30, default: "Home" },
-    name: { type: String, required: true, trim: true, maxlength: 80 },
-    phone: { type: String, required: true, trim: true, maxlength: 20 },
-    email: { type: String, trim: true, lowercase: true, maxlength: 254, default: "" },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 80 },
+    phone: { type: String, required: true, trim: true, maxlength: 20, match: /^(?:\+?88)?01[3-9]\d{8}$/ },
+    email: { type: String, trim: true, lowercase: true, maxlength: 254, default: "", validate: { validator: (value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), message: "Enter a valid email address." } },
     division: { type: String, required: true, trim: true, maxlength: 80 },
     district: { type: String, required: true, trim: true, maxlength: 80 },
     area: { type: String, required: true, trim: true, maxlength: 100 },
-    address: { type: String, required: true, trim: true, maxlength: 500 },
+    address: { type: String, required: true, trim: true, minlength: 5, maxlength: 500 },
     isDefault: { type: Boolean, default: false },
   },
   { timestamps: true },
@@ -18,9 +18,9 @@ const addressSchema = new mongoose.Schema(
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, trim: true, maxlength: 80 },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
     password: { type: String, select: false },
-    phone: { type: String, trim: true, default: null },
+    phone: { type: String, trim: true, default: null, match: /^(?:\+?88)?01[3-9]\d{8}$/ },
     addresses: { type: [addressSchema], default: [] },
     wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
     googleId: { type: String, unique: true, sparse: true, select: false },
