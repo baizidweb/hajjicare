@@ -35,7 +35,7 @@ export default function BrandForm({ brand = null, onClose }) {
     <AdminFormModal
       eyebrow="Store management"
       title={brand ? "Edit brand" : "Create brand"}
-      description={brand ? "Update the brand identity and catalog details." : "Create a brand identity for your product listings."}
+      description={brand ? "Update the brand identity and product details." : "Create a brand identity for your product listings."}
       onClose={onClose}
       maxWidth="max-w-[680px]"
     >
@@ -128,9 +128,7 @@ export default function BrandForm({ brand = null, onClose }) {
               rows={3}
               maxLength={500}
               defaultValue={brand?.description || ""}
-              placeholder="Write a short introduction about this brand..."
-              
-            />
+              placeholder="Write a short introduction about this brand..."\n            />
           </div>
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
             <div>
