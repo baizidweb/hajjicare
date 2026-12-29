@@ -10,7 +10,7 @@ import SlugField from "@/components/shared/SlugField";
 const initialActionState = { success: false, message: "" };
 
 function FieldLabel({ htmlFor, children }) {
-  return <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-semibold text-secondary">{children}</label>;
+  return <label htmlFor={htmlFor} className="mb-1.5 block text-small font-semibold text-secondary">{children}</label>;
 }
 
 export default function CategoryForm({ category = null, roots = [] }) {
@@ -28,17 +28,17 @@ export default function CategoryForm({ category = null, roots = [] }) {
 
   return (
     <div className="mx-auto w-full max-w-[1200px]">
-      <Link href="/admin/categories" className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-muted transition-colors hover:text-primary">
+      <Link href="/admin/categories" className="mb-4 inline-flex items-center gap-2 text-small font-semibold text-muted transition-colors hover:text-primary">
         <ArrowLeft size={14} /> Back to categories
       </Link>
 
       <header className="mb-5 flex flex-col gap-2 border-b border-border-muted pb-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Category settings</p>
+          <p className="text-small font-bold uppercase tracking-[0.16em] text-primary">Category settings</p>
           <h1 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{category ? "Edit category" : "Create category"}</h1>
-          <p className="mt-1 text-xs leading-5 text-muted">{category ? "Update category details, navigation and search appearance." : "Set up a category to organize products and storefront navigation."}</p>
+          <p className="mt-1 text-small leading-5 text-muted">{category ? "Update category details, navigation and search appearance." : "Set up a category to organize products and storefront navigation."}</p>
         </div>
-        {category && <span className="inline-flex w-fit items-center rounded-md bg-surface-muted px-2.5 py-1 text-[10px] font-semibold text-muted">Editing existing category</span>}
+        {category && <span className="inline-flex w-fit items-center rounded-md bg-surface-muted px-2.5 py-1 text-small font-semibold text-muted">Editing existing category</span>}
       </header>
 
       <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_290px]">
@@ -48,7 +48,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
           <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-foreground">Basic information</h2>
-              <p className="mt-1 text-[11px] text-muted">The name and URL identify this category across the storefront.</p>
+              <p className="mt-1 text-small text-muted">The name and URL identify this category across the storefront.</p>
             </div>
 
             <div className="space-y-4">
@@ -62,7 +62,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
               <div>
                 <FieldLabel htmlFor="category-description">Description <span className="font-normal text-muted">(optional)</span></FieldLabel>
                 <textarea id="category-description" name="description" rows={4} maxLength={500} defaultValue={category?.description || ""} placeholder="Write a short introduction to help customers understand this category." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
-                <p className="mt-1 text-[10px] text-muted">Up to 500 characters.</p>
+                <p className="mt-1 text-small text-muted">Up to 500 characters.</p>
               </div>
 
               <div>
@@ -75,7 +75,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
           <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-foreground">Organization</h2>
-              <p className="mt-1 text-[11px] text-muted">Choose where this category appears in the category structure.</p>
+              <p className="mt-1 text-small text-muted">Choose where this category appears in the category structure.</p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -88,12 +88,12 @@ export default function CategoryForm({ category = null, roots = [] }) {
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
                 </div>
-                <p className="mt-1 text-[10px] text-muted">Only top-level categories can be selected as parents.</p>
+                <p className="mt-1 text-small text-muted">Only top-level categories can be selected as parents.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="category-sort">Display order</FieldLabel>
                 <input id="category-sort" name="sortOrder" type="number" min="0" max="9999" step="1" defaultValue={category?.sortOrder ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
-                <p className="mt-1 text-[10px] text-muted">Lower numbers appear first.</p>
+                <p className="mt-1 text-small text-muted">Lower numbers appear first.</p>
               </div>
             </div>
           </section>
@@ -101,7 +101,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
           <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
             <div className="mb-4">
               <h2 className="text-sm font-semibold text-foreground">Search engine settings</h2>
-              <p className="mt-1 text-[11px] text-muted">Optional metadata used by search engines on the category page.</p>
+              <p className="mt-1 text-small text-muted">Optional metadata used by search engines on the category page.</p>
             </div>
             <div className="space-y-4">
               <div>
@@ -116,14 +116,14 @@ export default function CategoryForm({ category = null, roots = [] }) {
           </section>
 
           {state.message && !state.success && (
-            <p role="alert" className="flex items-start gap-2 rounded-md border border-danger/20 bg-danger/10 px-3 py-2.5 text-xs leading-5 text-danger">
+            <p role="alert" className="flex items-start gap-2 rounded-md border border-danger/20 bg-danger/10 px-3 py-2.5 text-small leading-5 text-danger">
               <AlertCircle size={15} className="mt-0.5 shrink-0" /> {state.message}
             </p>
           )}
 
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <Link href="/admin/categories" className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md border border-border px-4 text-xs font-semibold text-secondary transition-colors hover:bg-surface-muted">Cancel</Link>
-            <button type="submit" disabled={pending} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 text-xs font-semibold text-inverse transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
+            <Link href="/admin/categories" className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md border border-border px-4 text-small font-semibold text-secondary transition-colors hover:bg-surface-muted">Cancel</Link>
+            <button type="submit" disabled={pending} className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 text-small font-semibold text-inverse transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
               {pending ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
               {pending ? "Saving..." : category ? "Save category" : "Create category"}
             </button>
@@ -132,16 +132,16 @@ export default function CategoryForm({ category = null, roots = [] }) {
 
         <aside className="space-y-4 xl:sticky xl:top-5">
           <section className="rounded-md border border-border bg-surface p-4">
-            <h2 className="text-xs font-semibold text-foreground">URL preview</h2>
-            <p className="mt-2 break-all rounded-md bg-surface-muted px-3 py-2.5 text-[11px] leading-5 text-muted">
+            <h2 className="text-small font-semibold text-foreground">URL preview</h2>
+            <p className="mt-2 break-all rounded-md bg-surface-muted px-3 py-2.5 text-small leading-5 text-muted">
               /collections/<span className="font-semibold text-primary">{slug || "your-category-slug"}</span>
             </p>
-            <p className="mt-2 text-[10px] leading-4 text-muted">Keep URLs short, descriptive and easy to read. Changing a published slug may affect existing links.</p>
+            <p className="mt-2 text-small leading-4 text-muted">Keep URLs short, descriptive and easy to read. Changing a published slug may affect existing links.</p>
           </section>
 
           <section className="rounded-md border border-border bg-surface p-4">
-            <h2 className="text-xs font-semibold text-foreground">Category setup tips</h2>
-            <ul className="mt-2 space-y-2 text-[11px] leading-5 text-muted">
+            <h2 className="text-small font-semibold text-foreground">Category setup tips</h2>
+            <ul className="mt-2 space-y-2 text-small leading-5 text-muted">
               <li>• Use a clear name customers can understand.</li>
               <li>• Keep the category hierarchy simple.</li>
               <li>• Add a useful description for category visitors.</li>
