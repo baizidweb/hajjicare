@@ -2,15 +2,15 @@ import mongoose from "mongoose";
 
 const categorySchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 100 },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100 },
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true, minlength: 1, maxlength: 120 },
     description: { type: String, default: "", maxlength: 500 },
-    image: { type: String, default: "" },
+    image: { type: String, default: "", maxlength: 2048, validate: { validator: (value) => { if (!value) return true; try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, message: "Category image must be an HTTP(S) URL." } },
     seoTitle: { type: String, default: "", trim: true, maxlength: 70 },
     seoDescription: { type: String, default: "", trim: true, maxlength: 160 },
     parent: { type: mongoose.Schema.Types.ObjectId, ref: "Category", default: null, index: true },
     isActive: { type: Boolean, default: true, index: true },
-    sortOrder: { type: Number, default: 0 },
+    sortOrder: { type: Number, default: 0, min: 0, max: 9999, validate: Number.isInteger },
     deletedAt: { type: Date, default: null, index: true },
     deletedFromActive: { type: Boolean, default: null },
     restoredAt: { type: Date, default: null },
