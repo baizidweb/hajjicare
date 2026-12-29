@@ -128,7 +128,8 @@ export default function BrandForm({ brand = null, onClose }) {
               rows={3}
               maxLength={500}
               defaultValue={brand?.description || ""}
-              placeholder="Write a short introduction about this brand..."\n            />
+              placeholder="Write a short introduction about this brand..."
+            />
           </div>
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
             <div>
