@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import Input from "@/components/shared/form/Input";
 import { loginAction } from "@/actions/auth/auth-actions";
 
 const initialState = { success: false, errors: {}, values: {} };
@@ -24,7 +25,7 @@ export default function LoginForm({
 
   return (
     <form action={action} className="space-y-4">
-      <input type="hidden" name="redirect" value={redirectTo} />
+      <Input type="hidden" name="redirect" value={redirectTo} />
       {(state.message || googleMessage) && (
         <p
           role="alert"
@@ -40,7 +41,7 @@ export default function LoginForm({
         >
           Email address
         </label>
-        <input
+        <Input
           id="login-email"
           name="email"
           type="email"
@@ -61,7 +62,7 @@ export default function LoginForm({
         >
           Password
         </label>
-        <input
+        <Input
           id="login-password"
           name="password"
           type="password"
