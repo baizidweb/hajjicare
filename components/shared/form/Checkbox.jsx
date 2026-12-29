@@ -1,16 +1,17 @@
 "use client";
 
 import { forwardRef } from "react";
+import Input from "./Input";
 
 const Checkbox = forwardRef(function Checkbox(
   { className = "", ...props },
   ref,
 ) {
   return (
-    <input
+    <Input
       ref={ref}
       type="checkbox"
-      className={`size-4 shrink-0 cursor-pointer rounded border-border accent-primary disabled:cursor-not-allowed ${className}`}
+      className={`rounded border-border ${className}`}
       {...props}
     />
   );

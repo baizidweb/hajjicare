@@ -3,7 +3,12 @@
 import { forwardRef } from "react";
 
 const Textarea = forwardRef(function Textarea(
-  { className = "", error = false, "aria-invalid": ariaInvalid, ...props },
+  {
+    className = "",
+    error = false,
+    "aria-invalid": ariaInvalid,
+    ...props
+  },
   ref,
 ) {
   return (

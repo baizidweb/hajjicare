@@ -1,5 +1,7 @@
 "use client";
 
+import Input from "./Input";
+
 export default function RadioGroup({
   name,
   value,
@@ -24,13 +26,12 @@ export default function RadioGroup({
             key={option.value}
             className="inline-flex cursor-pointer items-center gap-2 text-small text-foreground has-[:disabled]:cursor-not-allowed"
           >
-            <input
+            <Input
               type="radio"
               name={name}
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange?.(option.value)}
-              className="size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed"
             />
             <span>{option.label}</span>
           </label>

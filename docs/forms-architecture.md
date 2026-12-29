@@ -1,59 +1,67 @@
-# Form Validation Architecture
+# Form Architecture
 
-HajjiCare uses three validation layers. Each layer protects a different boundary.
+HajjiCare keeps form code in three simple parts:
 
-## Layer 1 — Client-side validation
+1. **Shared controls** — reusable input UI only.
+2. **Feature forms** — labels, fields, local UI state and submit feedback.
+3. **Server Actions / validation / models** — trusted validation and data changes.
 
-**Location:** Feature forms under `components/admin/` and `components/store/`.
+## Shared controls
 
-Purpose: provide immediate feedback before submission. Use native constraints such as `required`, `type="email"`, `minLength`, `maxLength`, `min`, `max`, `step`, and `pattern`. Show clear inline messages for invalid fields and server-returned errors.
+Location: `components/shared/form/`
 
-Client validation is for UX only. Browser checks can be bypassed and must never be treated as a security boundary. Keep feature-specific rules in the relevant form; shared controls are UI primitives.
+- `Input` — text, email, number, password, checkbox and radio inputs.
+- `Select` — native select.
+- `Textarea` — multi-line text.
+- `Checkbox` — checkbox shortcut built on `Input`.
+- `RadioGroup` — options rendered with the shared `Input`.
 
-## Layer 2 — Server-side validation
+Example:
 
-**Location:** Plain JavaScript modules under `validation/`, called by Server Actions or Route Handlers before mutation.
+```jsx
+import { Input, Select, Textarea } from "@/components/shared/form";
 
-Responsibilities:
-- Normalize untrusted FormData / JSON values.
-- Validate required fields, types, lengths, formats, allowed values and cross-field rules.
-- Validate identifiers before database access.
-- Return safe, actionable errors.
-
-Database-dependent checks (existing relations, permissions, duplicate values) must remain server-side and be protected by database constraints where concurrency matters.
-
-## Layer 3 — Database validation and integrity
-
-**Location:** Mongoose schemas, MongoDB indexes and atomic database operations.
-
-Responsibilities:
-- Schema types, required fields, enums, min/max, custom validators and nested document validation.
-- Unique indexes for race-safe uniqueness (for example email, slug, SKU and order number).
-- References and data integrity.
-- Atomic conditional updates and transactions for concurrent inventory/order operations.
-
-Enable Mongoose update validators when update operations rely on schema validation. A `findOne()` pre-check does not replace a unique index because concurrent requests can pass the check together.
-
-## Request flow
-
-```text
-User Input
-    ↓
-Layer 1 — Client validation (UX)
-    ↓
-Server Action / Route Handler
-    ↓
-Layer 2 — Server validation (trust boundary)
-    ↓
-Domain service — authorization + business rules
-    ↓
-Layer 3 — Mongoose / MongoDB integrity
-    ↓
-Database
+<Input name="name" required placeholder="Product name" />
+<Input name="price" type="number" min="0" size="lg" />
+<Select name="status" defaultValue="draft">
+  <option value="draft">Draft</option>
+  <option value="active">Active</option>
+</Select>
+<Textarea name="description" rows={4} />
 ```
 
-## Shared form controls
+Use the default styles first. Add `className` only for a real layout or one-off visual difference. Use `size="sm" | "md" | "lg"` for input and select height.
 
-**Location:** `components/shared/form/`
+These controls must not contain feature rules, API calls, Server Actions or database code.
 
-`Input`, `Select`, `Textarea`, `Checkbox`, and `RadioGroup` are reusable UI/accessibility primitives. They are not a validation layer and must not contain feature business rules, API calls or database access.
+## Validation flow
+
+### 1. Client — user experience
+
+Use native attributes such as `required`, `type`, `minLength`, `maxLength`, `min`, `max`, `step` and `pattern`. Display field-level errors returned by the server.
+
+Browser validation is not a security boundary; requests can bypass it.
+
+### 2. Server — trust boundary
+
+Server Actions and Route Handlers must normalize and validate all submitted values. Check authentication, role permissions, identifiers, allowed values and cross-field rules before changing data.
+
+Keep validation rules in plain JavaScript modules under `validation/` where they can be reused by different server entry points.
+
+### 3. Database — data integrity
+
+Mongoose schemas validate document shape and values. Use unique indexes for race-safe uniqueness and atomic updates for inventory and order operations. Enable update validators when relying on schema validation during updates.
+
+## Submission flow
+
+```text
+Form UI
+  -> Server Action
+  -> Authentication and authorization
+  -> Server-side validation
+  -> Business logic
+  -> Mongoose / MongoDB
+  -> Return safe form state
+```
+
+Keep feature-specific state in the feature form. Use `useState` for a small interactive value and `useActionState` for multi-field submissions.
