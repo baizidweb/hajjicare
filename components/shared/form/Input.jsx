@@ -44,4 +44,3 @@ export default forwardRef(function Input(
     />
   );
 });
-
