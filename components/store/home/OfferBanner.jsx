@@ -8,7 +8,7 @@ export default function OfferBanner({ banner, className = "" }) {
     <Link
       href={banner.href || "/shop"}
       aria-label={banner.title || banner.alt || "Explore offers"}
-      className={`home-offer-banner hidden rounded-md bg-primary-subtle lg:block ${className}`}
+      className={`relative hidden aspect-[9/8] w-full overflow-hidden rounded-md bg-primary-subtle lg:block ${className}`}
     >
       <BannerImage
         banner={banner}
