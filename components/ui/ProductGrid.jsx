@@ -1,4 +1,4 @@
-import ProductCard from "@/components/shared/ProductCard";
+import ProductCard from "@/components/ui/ProductCard";
 
 export default function ProductGrid({
   products = [],

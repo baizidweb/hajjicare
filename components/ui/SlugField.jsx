@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createSlug } from "@/utils/slug";
-import Input from "@/components/shared/form/Input";
+import Input from "@/components/ui/form/Input";
 
 export default function SlugField({
   id,
