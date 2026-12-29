@@ -7,6 +7,7 @@ import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Order from "@/models/Order";
 import InventoryTransaction from "@/models/InventoryTransaction";
+import { isValidOrderStatus } from "@/validation/order";
 
 const PHONE_PATTERN = /^(?:\+?88)?01[3-9]\d{8}$/;
 
@@ -489,6 +490,7 @@ export async function adjustProductStock(
 export async function setOrderStatus(orderId, nextStatus, actorId) {
   await connectDB();
   if (!mongoose.isValidObjectId(orderId)) throw new Error("Invalid order.");
+  if (!isValidOrderStatus(nextStatus)) throw new Error("Choose a valid order status.");
 
   const transitions = {
     pending: ["confirmed"],
