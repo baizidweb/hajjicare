@@ -13,7 +13,7 @@ const initialState = { success: false, message: "" };
 function StatusBadge({ active }) {
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted"}`}>
-      <span className={`size-1.5 rounded-full ${active ? "bg-primary" : "bg-store-muted"}`} />
+      <span className={`size-1.5 rounded-full ${active ? "bg-primary" : "bg-muted"}`} />
       {active ? "Active" : "Inactive"}
     </span>
   );
@@ -202,7 +202,7 @@ export default function BrandManager({ brands }) {
                   <th className="px-4 py-3 whitespace-nowrap">Brand</th><th className="px-3 py-3 text-right whitespace-nowrap">Products</th><th className="px-3 py-3 whitespace-nowrap">Status</th><th className="w-[150px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-store-border-muted">
+              <tbody className="divide-y divide-border-muted">
                 {pageBrands.map((brand) => (
                   <tr key={brand._id} className="transition-colors hover:bg-surface-muted/70 [&>td]:border-b [&>td]:border-border-muted last:[&>td]:border-b-0">
                     <td className="px-4 py-3 align-middle">
