@@ -29,6 +29,7 @@ const reviewSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      minlength: 10,
       maxlength: 2000,
     },
     status: {
