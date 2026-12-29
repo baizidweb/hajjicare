@@ -32,7 +32,7 @@ const Input = forwardRef(function Input(
       className={
         isHidden
           ? className
-          : `${baseClassName} ${sizeClassNames[size] || sizeClassNames.md} focus:border-primary focus:ring-2 focus:ring-primary/15 ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`
+          : `${baseClassName} ${sizeClassNames[size] || sizeClassNames.md} focus:border-primary focus:ring-2 focus:ring-primary-subtle ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`
       }
       {...props}
     />
