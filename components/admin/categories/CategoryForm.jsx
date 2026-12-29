@@ -1,14 +1,13 @@
 "use client";
 
+import { Input, Select, Textarea } from "@/components/shared/form";
+
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { saveCategoryAction } from "@/actions/category-actions";
 import SlugField from "@/components/shared/SlugField";
-import Input from "@/components/shared/form/Input";
-import Select from "@/components/shared/form/Select";
-import Textarea from "@/components/shared/form/Textarea";
 
 const initialActionState = { success: false, message: "" };
 
