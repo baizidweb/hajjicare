@@ -24,10 +24,7 @@ export default function Input({
   const isChoice = type === "checkbox" || type === "radio";
 
   const classes = isHidden
-    ? className
-    : isChoice
-      ? `${choiceClassName} ${className}`
-      : `${inputClassName} ${sizes[size] || sizes.md} ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`;
+    ? className : isChoice  ? `${choiceClassName} ${className}` : `${inputClassName} ${sizes[size] || sizes.md} ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`;
 
   return (
     <input
