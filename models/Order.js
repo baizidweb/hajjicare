@@ -6,7 +6,7 @@ const orderItemSchema = new mongoose.Schema(
     name: { type: String, required: true, maxlength: 160 },
     sku: { type: String, default: "", maxlength: 64 },
     image: { type: String, default: "", maxlength: 2048 },
-    quantity: { type: Number, required: true, min: 1, max: 99 },
+    quantity: { type: Number, required: true, min: 1, max: 99, validate: Number.isInteger },
     unitPrice: { type: Number, required: true, min: 0 },
   },
   { _id: false },
@@ -14,13 +14,13 @@ const orderItemSchema = new mongoose.Schema(
 
 const addressSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 80 },
-    phone: { type: String, required: true, trim: true, maxlength: 20 },
-    email: { type: String, default: "", trim: true, lowercase: true, maxlength: 254 },
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 80 },
+    phone: { type: String, required: true, trim: true, maxlength: 20, match: /^(?:\+?88)?01[3-9]\d{8}$/ },
+    email: { type: String, default: "", trim: true, lowercase: true, maxlength: 254, validate: { validator: (value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), message: "Enter a valid email address." } },
     division: { type: String, required: true, trim: true, maxlength: 80 },
     district: { type: String, required: true, trim: true, maxlength: 80 },
     area: { type: String, required: true, trim: true, maxlength: 100 },
-    address: { type: String, required: true, trim: true, maxlength: 500 },
+    address: { type: String, required: true, trim: true, minlength: 5, maxlength: 500 },
   },
   { _id: false },
 );
@@ -61,8 +61,8 @@ const orderSchema = new mongoose.Schema(
     paymentMethod: { type: String, enum: ["cod"], default: "cod" },
     paymentStatus: { type: String, enum: ["unpaid", "paid", "failed", "refunded"], default: "unpaid" },
     reservationStatus: { type: String, enum: ["none", "reserved", "released", "consumed"], default: "none", index: true },
-    shippingAddress: { type: mongoose.Schema.Types.Mixed, required: true },
-    billingAddress: { type: mongoose.Schema.Types.Mixed, default: null },
+    shippingAddress: { type: addressSchema, required: true },
+    billingAddress: { type: addressSchema, default: null },
     notes: { type: String, default: "", maxlength: 500 },
     cancelledAt: { type: Date, default: null },
     cancelledBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
