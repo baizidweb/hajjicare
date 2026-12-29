@@ -7,7 +7,7 @@ export default function HeroSlider({ banners = [], className = "" }) {
 
   return (
     <div
-      className={`home-hero-slider overflow-hidden rounded-md bg-surface-muted ${className}`}
+      className={`relative min-w-0 aspect-[14/5] overflow-hidden rounded-md bg-surface-muted lg:aspect-[27/10] [&>div]:h-full [&>div>div]:h-full [&>div>div>div]:h-full [&>div>div>div>*]:h-full ${className}`}
     >
       <Carousel
         ariaLabel="Featured banners"
@@ -17,12 +17,12 @@ export default function HeroSlider({ banners = [], className = "" }) {
         showDots
         overlayDots
         overlayControls
-        itemClassName="w-full shrink-0"
+        itemClassName="h-full w-full shrink-0"
         trackClassName="h-full gap-0"
       >
         {banners.map((banner, index) => {
           const slide = (
-            <div className="home-hero-slide bg-surface-muted">
+            <div className="relative h-full min-h-0 overflow-hidden bg-surface-muted">
               <BannerImage
                 banner={banner}
                 priority={index === 0}
@@ -36,12 +36,14 @@ export default function HeroSlider({ banners = [], className = "" }) {
               key={String(banner._id)}
               href={banner.href}
               aria-label={banner.title || banner.alt || "Explore HajjiCare"}
-              className="block"
+              className="block h-full"
             >
               {slide}
             </Link>
           ) : (
-            <div key={String(banner._id)}>{slide}</div>
+            <div key={String(banner._id)} className="h-full">
+              {slide}
+            </div>
           );
         })}
       </Carousel>
