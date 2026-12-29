@@ -1,6 +1,7 @@
 "use client";
 
 import Input from "@/components/shared/form/Input";
+import Checkbox from "@/components/shared/form/Checkbox";
 import Select from "@/components/shared/form/Select";
 import Textarea from "@/components/shared/form/Textarea";
 
@@ -228,7 +229,7 @@ export function AddressManager({ addresses }) {
           </label>
         </div>
         <label className="mt-5 flex cursor-pointer items-center gap-3 text-small text-secondary">
-          <Input type="checkbox" name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} className="size-4 cursor-pointer accent-primary" />
+          <Checkbox name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} className="size-4 cursor-pointer accent-primary" />
           Set as my default delivery address
         </label>
         <FormMessage state={state} />
