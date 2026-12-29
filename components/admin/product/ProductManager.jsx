@@ -368,7 +368,7 @@ export default function ProductManager({
                   <th scope="col" className="w-[180px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-store-border-muted">
+              <tbody className="divide-y divide-border-muted">
                 {items.map((product) => (
                   <tr
                     key={product._id}
