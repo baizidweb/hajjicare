@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Breadcrumb from "@/components/shared/Breadcrumb";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGallery from "@/components/store/pdp/ProductGallery";
 import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";

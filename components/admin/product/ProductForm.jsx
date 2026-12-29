@@ -1,8 +1,8 @@
 "use client";
 
-import Input from "@/components/shared/form/Input";
-import Select from "@/components/shared/form/Select";
-import Textarea from "@/components/shared/form/Textarea";
+import Input from "@/components/ui/form/Input";
+import Select from "@/components/ui/form/Select";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
@@ -18,7 +18,7 @@ import {
   Star,
 } from "lucide-react";
 import { saveProductAction } from "@/actions/product-actions";
-import SlugField from "@/components/shared/SlugField";
+import SlugField from "@/components/ui/SlugField";
 
 const initialState = { success: false, message: "" };
 

@@ -1,8 +1,8 @@
 "use client";
 
-import Input from "@/components/shared/form/Input";
-import Checkbox from "@/components/shared/form/Checkbox";
-import Textarea from "@/components/shared/form/Textarea";
+import Input from "@/components/ui/form/Input";
+import Checkbox from "@/components/ui/form/Checkbox";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useState } from "react";
 import {

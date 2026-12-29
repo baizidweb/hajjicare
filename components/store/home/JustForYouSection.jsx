@@ -1,4 +1,4 @@
-import ProductCard from "@/components/shared/ProductCard";
+import ProductCard from "@/components/ui/ProductCard";
 import SectionHeading from "@/components/store/home/SectionHeading";
 import LoadMoreButton from "@/components/store/home/LoadMoreButton";
 

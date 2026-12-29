@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth/get-current-user";
 import { getCustomerOverview } from "@/services/customer/account";
 import AccountStats from "@/components/store/account/AccountStats";
 import { OrderList } from "@/components/store/account/OrderList";
-import ProductCard from "@/components/shared/ProductCard";
+import ProductCard from "@/components/ui/ProductCard";
 
 export const metadata = { title: "Dashboard" };
 

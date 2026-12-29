@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ProductCard from "@/components/shared/ProductCard";
+import ProductCard from "@/components/ui/ProductCard";
 import SectionCarousel from "@/components/store/home/SectionCarousel";
 import SectionHeading from "@/components/store/home/SectionHeading";
 

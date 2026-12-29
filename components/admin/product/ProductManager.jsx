@@ -22,7 +22,7 @@ import {
   restoreProductAction,
   setProductStatusAction,
 } from "@/actions/product-actions";
-import Pagination from "@/components/shared/Pagination";
+import Pagination from "@/components/ui/Pagination";
 
 const initialState = { success: false, message: "" };
 

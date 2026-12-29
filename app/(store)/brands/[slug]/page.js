@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import Breadcrumb from "@/components/shared/Breadcrumb";
-import SidebarFilter from "@/components/shared/SidebarFilter";
-import Toolbar from "@/components/shared/Toolbar";
-import ProductGrid from "@/components/shared/ProductGrid";
-import Pagination from "@/components/shared/Pagination";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+import SidebarFilter from "@/components/ui/SidebarFilter";
+import Toolbar from "@/components/ui/Toolbar";
+import ProductGrid from "@/components/ui/ProductGrid";
+import Pagination from "@/components/ui/Pagination";
 import { getBrandBySlug } from "@/services/brand/management";
 import { getProductFilters, getProductListing } from "@/services/product/listing";
 

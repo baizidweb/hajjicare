@@ -1,9 +1,9 @@
 "use client";
 
-import Input from "@/components/shared/form/Input";
-import Checkbox from "@/components/shared/form/Checkbox";
-import Select from "@/components/shared/form/Select";
-import Textarea from "@/components/shared/form/Textarea";
+import Input from "@/components/ui/form/Input";
+import Checkbox from "@/components/ui/form/Checkbox";
+import Select from "@/components/ui/form/Select";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import { placeOrderAction } from "@/actions/checkout-actions";

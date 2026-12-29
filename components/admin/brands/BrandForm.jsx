@@ -1,14 +1,14 @@
 "use client";
 
-import Input from "@/components/shared/form/Input";
-import Textarea from "@/components/shared/form/Textarea";
+import Input from "@/components/ui/form/Input";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import { AlertCircle, Check, Image as ImageIcon, LoaderCircle, Tag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { saveBrandAction } from "@/actions/brand-actions";
-import AdminFormModal from "@/components/shared/AdminFormModal";
-import SlugField from "@/components/shared/SlugField";
+import AdminFormModal from "@/components/ui/AdminFormModal";
+import SlugField from "@/components/ui/SlugField";
 
 const initialState = { success: false, message: "" };
 

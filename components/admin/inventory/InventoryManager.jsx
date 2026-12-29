@@ -1,6 +1,8 @@
 "use client";
 
-import { Input, Select, Textarea } from "@/components/shared/form";
+import Input from "@/components/ui/form/Input";
+import Select from "@/components/ui/form/Select";
+import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState } from "react";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Boxes, Package, RefreshCw } from "lucide-react";
