@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { saveBrandAction } from "@/actions/brand-actions";
 import AdminFormModal from "@/components/shared/AdminFormModal";
 import SlugField from "@/components/shared/SlugField";
+import Input from "@/components/shared/form/Input";
+import Textarea from "@/components/shared/form/Textarea";
 
 const initialState = { success: false, message: "" };
 
@@ -38,7 +40,7 @@ export default function BrandForm({ brand = null, onClose }) {
       maxWidth="max-w-[680px]"
     >
       <form action={formAction} className="px-5 pb-5 sm:px-7 sm:pb-6">
-        <input type="hidden" name="brandId" value={brand?._id || ""} />
+        <Input type="hidden" name="brandId" value={brand?._id || ""} />
 
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_176px]">
           <div className="min-w-0 space-y-3.5">
@@ -46,7 +48,7 @@ export default function BrandForm({ brand = null, onClose }) {
               <label htmlFor="brand-name" className="mb-1.5 block text-small font-semibold text-secondary">
                 Brand name <span className="text-rose-500">*</span>
               </label>
-              <input
+              <Input
                 id="brand-name"
                 name="name"
                 value={name}
@@ -73,7 +75,7 @@ export default function BrandForm({ brand = null, onClose }) {
               <label htmlFor="brand-logo" className="mb-1.5 block text-small font-semibold text-secondary">
                 Logo image URL <span className="font-normal text-muted">(optional)</span>
               </label>
-              <input
+              <Input
                 id="brand-logo"
                 name="logo"
                 type="url"
@@ -113,14 +115,14 @@ export default function BrandForm({ brand = null, onClose }) {
 
           <div className="sm:col-span-2">
             <label htmlFor="brand-banner" className="mb-1.5 block text-small font-semibold text-secondary">Brand banner URL <span className="font-normal text-muted">(optional)</span></label>
-            <input id="brand-banner" name="banner" type="url" value={banner} onChange={(event) => setBanner(event.target.value)} placeholder="https://example.com/brand-banner.webp" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            <Input id="brand-banner" name="banner" type="url" value={banner} onChange={(event) => setBanner(event.target.value)} placeholder="https://example.com/brand-banner.webp" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
           </div>
 
           <div className="sm:col-span-2">
             <label htmlFor="brand-description" className="mb-1.5 block text-small font-semibold text-secondary">
               Description <span className="font-normal text-muted">(optional)</span>
             </label>
-            <textarea
+            <Textarea
               id="brand-description"
               name="description"
               rows={3}
@@ -133,11 +135,11 @@ export default function BrandForm({ brand = null, onClose }) {
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="brand-seo-title" className="mb-1.5 block text-small font-semibold text-secondary">SEO title <span className="font-normal text-muted">(optional)</span></label>
-              <input id="brand-seo-title" name="seoTitle" maxLength={70} defaultValue={brand?.seoTitle || ""} placeholder="Brand name | HajjiCare" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+              <Input id="brand-seo-title" name="seoTitle" maxLength={70} defaultValue={brand?.seoTitle || ""} placeholder="Brand name | HajjiCare" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
             </div>
             <div>
               <label htmlFor="brand-seo-description" className="mb-1.5 block text-small font-semibold text-secondary">SEO description <span className="font-normal text-muted">(optional)</span></label>
-              <textarea id="brand-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={brand?.seoDescription || ""} placeholder="Short brand page summary..." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+              <Textarea id="brand-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={brand?.seoDescription || ""} placeholder="Short brand page summary..." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-small text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
             </div>
           </div>
         </div>
