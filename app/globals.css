@@ -150,6 +150,24 @@
 }
 
 /* ============================================================
+   FORM CONTROL FOCUS — active Store/Admin theme tokens
+   ============================================================ */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select):focus {
+  border-color: var(--primary);
+  outline: 3px solid var(--primary-subtle);
+  outline-offset: 1px;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--primary);
+}
+
+:where(input[type="checkbox"], input[type="radio"]):focus {
+  outline: 3px solid var(--primary-subtle);
+  outline-offset: 2px;
+}
+
+/* ============================================================
    Store Container
    ============================================================ */
 @utility store-container {
