@@ -56,7 +56,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="category-name">Category name <span className="text-rose-500">*</span></FieldLabel>
-                <Input id="category-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={100} placeholder="e.g. Ihram & Hajj Essentials" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
+                <Input id="category-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={100} placeholder="e.g. Ihram & Hajj Essentials" size="md" />
               </div>
 
               <SlugField id="category-slug" value={slug} onChange={setSlug} sourceValue={name} helperText="Used in the category URL. Edit the generated slug or regenerate it from the category name." placeholder="ihram-hajj-essentials" />
@@ -69,7 +69,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
 
               <div>
                 <FieldLabel htmlFor="category-image">Category image URL <span className="font-normal text-muted">(optional)</span></FieldLabel>
-                <Input id="category-image" name="image" type="url" defaultValue={category?.image || ""} placeholder="https://" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
+                <Input id="category-image" name="image" type="url" defaultValue={category?.image || ""} placeholder="https://" size="md" />
               </div>
             </div>
           </section>
@@ -84,7 +84,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
               <div>
                 <FieldLabel htmlFor="category-parent">Parent category</FieldLabel>
                 <div className="relative">
-                  <Select id="category-parent" name="parent" defaultValue={category?.parent || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle">
+                  <Select id="category-parent" name="parent" defaultValue={category?.parent || ""} size="md" className="appearance-none pr-9 text-secondary">
                     <option value="">Top-level category</option>
                     {roots.filter((item) => item._id !== category?._id).map((item) => <option key={item._id} value={item._id}>{item.name}</option>)}
                   </Select>
@@ -94,7 +94,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
               </div>
               <div>
                 <FieldLabel htmlFor="category-sort">Display order</FieldLabel>
-                <Input id="category-sort" name="sortOrder" type="number" min="0" max="9999" step="1" defaultValue={category?.sortOrder ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
+                <Input id="category-sort" name="sortOrder" type="number" min="0" max="9999" step="1" defaultValue={category?.sortOrder ?? 0} size="md" />
                 <p className="mt-1 text-small text-muted">Lower numbers appear first.</p>
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="category-seo-title">SEO title <span className="font-normal text-muted">(max 70 characters)</span></FieldLabel>
-                <Input id="category-seo-title" name="seoTitle" maxLength={70} defaultValue={category?.seoTitle || ""} placeholder="Category name | HajjiCare" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
+                <Input id="category-seo-title" name="seoTitle" maxLength={70} defaultValue={category?.seoTitle || ""} placeholder="Category name | HajjiCare" size="md" />
               </div>
               <div>
                 <FieldLabel htmlFor="category-seo-description">SEO description <span className="font-normal text-muted">(max 160 characters)</span></FieldLabel>

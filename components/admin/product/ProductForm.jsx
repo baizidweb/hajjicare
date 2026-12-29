@@ -146,7 +146,7 @@ export default function ProductForm({
                   minLength={2}
                   maxLength={160}
                   placeholder="e.g. Premium Ihram Towel Set"
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
               </div>
               <SlugField
@@ -200,7 +200,7 @@ export default function ProductForm({
                   required
                   defaultValue={product?.price ?? ""}
                   placeholder="0.00"
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
               </div>
               <div>
@@ -215,7 +215,7 @@ export default function ProductForm({
                   step="0.01"
                   defaultValue={product?.compareAtPrice ?? ""}
                   placeholder="Optional original price"
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
                 <p className="mt-1 text-small text-muted">
                   Must be equal to or higher than selling price.
@@ -231,7 +231,7 @@ export default function ProductForm({
                   maxLength={64}
                   defaultValue={product?.sku || ""}
                   placeholder="e.g. HC-IHR-001"
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm uppercase text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md" className="uppercase"
                 />
               </div>
               <div>
@@ -249,7 +249,7 @@ export default function ProductForm({
                   required
                   readOnly={Boolean(product)}
                   defaultValue={product?.stock ?? 0}
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none read-only:bg-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md" className="read-only:bg-surface-muted"
                 />
                 {product && (
                   <p className="mt-1 text-small text-muted">
@@ -270,7 +270,7 @@ export default function ProductForm({
                   max="10000000"
                   step="1"
                   defaultValue={product?.lowStockThreshold ?? 5}
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
                 <p className="mt-1 text-small text-muted">
                   Show a warning when available stock reaches this quantity.
@@ -299,7 +299,7 @@ export default function ProductForm({
                     name="category"
                     required
                     defaultValue={product?.category || ""}
-                    className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                    size="md" className="appearance-none pr-9 text-secondary"
                   >
                     <option value="" disabled>
                       Select a category
@@ -329,7 +329,7 @@ export default function ProductForm({
                     id="product-brand"
                     name="brand"
                     defaultValue={product?.brand || ""}
-                    className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                    size="md" className="appearance-none pr-9 text-secondary"
                   >
                     <option value="">No brand</option>
                     {brands.map((brand) => (
@@ -363,7 +363,7 @@ export default function ProductForm({
                   defaultValue={(product?.tags || []).join(", ")}
                   maxLength={1000}
                   placeholder="ihram, cotton, hajj essentials"
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
                 <p className="mt-1 text-small text-muted">
                   Separate tags with commas. Add up to 20 tags.
@@ -411,7 +411,7 @@ export default function ProductForm({
                   maxLength={70}
                   defaultValue={product?.seoTitle || ""}
                   placeholder={name || "Product name for search results"}
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md"
                 />
                 <p className="mt-1 text-small text-muted">
                   Recommended: up to 60–70 characters.
@@ -453,7 +453,7 @@ export default function ProductForm({
                   id="product-status"
                   name="status"
                   defaultValue={product?.status || "draft"}
-                  className="h-11 w-full cursor-pointer rounded-md border border-border bg-surface px-3 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+                  size="md" className="text-secondary"
                 >
                   <option value="draft">Draft · Hidden from storefront</option>
                   <option value="active">Active · Visible in storefront</option>

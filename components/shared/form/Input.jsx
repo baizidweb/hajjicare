@@ -2,14 +2,17 @@
 
 import { forwardRef } from "react";
 
-const baseClassName =
-  "w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition placeholder:text-muted disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70";
-
-const sizeClassNames = {
+const sizes = {
   sm: "h-10",
   md: "h-11",
   lg: "h-12",
 };
+
+const inputClassName =
+  "w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70";
+
+const choiceClassName =
+  "size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed";
 
 const Input = forwardRef(function Input(
   {
@@ -25,18 +28,18 @@ const Input = forwardRef(function Input(
   const isHidden = type === "hidden";
   const isChoice = type === "checkbox" || type === "radio";
 
+  const classes = isHidden
+    ? className
+    : isChoice
+      ? `${choiceClassName} ${className}`
+      : `${inputClassName} ${sizes[size] || sizes.md} ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`;
+
   return (
     <input
       ref={ref}
       type={type}
       aria-invalid={ariaInvalid ?? (error ? true : undefined)}
-      className={
-        isHidden
-          ? className
-          : isChoice
-            ? `size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed ${className}`
-            : `${baseClassName} ${sizeClassNames[size] || sizeClassNames.md} focus:border-primary focus:ring-2 focus:ring-primary-subtle ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`
-      }
+      className={classes}
       {...props}
     />
   );

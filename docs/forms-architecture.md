@@ -1,59 +1,84 @@
-# Form Validation Architecture
+# Form Architecture
 
-HajjiCare uses three validation layers. Each layer protects a different boundary.
+Forms are split by responsibility, not by how many files can be created.
 
-## Layer 1 — Client-side validation
-
-**Location:** Feature forms under `components/admin/` and `components/store/`.
-
-Purpose: provide immediate feedback before submission. Use native constraints such as `required`, `type="email"`, `minLength`, `maxLength`, `min`, `max`, `step`, and `pattern`. Show clear inline messages for invalid fields and server-returned errors.
-
-Client validation is for UX only. Browser checks can be bypassed and must never be treated as a security boundary. Keep feature-specific rules in the relevant form; shared controls are UI primitives.
-
-## Layer 2 — Server-side validation
-
-**Location:** Plain JavaScript modules under `validation/`, called by Server Actions or Route Handlers before mutation.
-
-Responsibilities:
-- Normalize untrusted FormData / JSON values.
-- Validate required fields, types, lengths, formats, allowed values and cross-field rules.
-- Validate identifiers before database access.
-- Return safe, actionable errors.
-
-Database-dependent checks (existing relations, permissions, duplicate values) must remain server-side and be protected by database constraints where concurrency matters.
-
-## Layer 3 — Database validation and integrity
-
-**Location:** Mongoose schemas, MongoDB indexes and atomic database operations.
-
-Responsibilities:
-- Schema types, required fields, enums, min/max, custom validators and nested document validation.
-- Unique indexes for race-safe uniqueness (for example email, slug, SKU and order number).
-- References and data integrity.
-- Atomic conditional updates and transactions for concurrent inventory/order operations.
-
-Enable Mongoose update validators when update operations rely on schema validation. A `findOne()` pre-check does not replace a unique index because concurrent requests can pass the check together.
-
-## Request flow
+## Folder responsibilities
 
 ```text
-User Input
-    ↓
-Layer 1 — Client validation (UX)
-    ↓
-Server Action / Route Handler
-    ↓
-Layer 2 — Server validation (trust boundary)
-    ↓
-Domain service — authorization + business rules
-    ↓
-Layer 3 — Mongoose / MongoDB integrity
-    ↓
-Database
+components/
+  shared/
+    form/                 # Native form controls and shared visual defaults
+  admin/
+    product/ProductForm   # Product fields, local UI state and submit feedback
+    categories/CategoryForm
+    brands/BrandForm
+  store/
+    auth/
+      LoginForm
+      RegisterForm
+actions/                  # Server Actions: auth, authorization, validation, mutation
+models/                   # Mongoose document and database constraints
 ```
 
-## Shared form controls
+## 1. Shared controls
 
-**Location:** `components/shared/form/`
+Location: `components/shared/form/`
 
-`Input`, `Select`, `Textarea`, `Checkbox`, and `RadioGroup` are reusable UI/accessibility primitives. They are not a validation layer and must not contain feature business rules, API calls or database access.
+- `Input` — native input types; supports `sm`, `md`, and `lg`.
+- `Select` — native select; supports the same sizes.
+- `Textarea` — native multi-line input.
+- `Checkbox` — small checkbox convenience component built on `Input`.
+- `RadioGroup` — options rendered with the shared `Input`.
+
+Shared controls own only reusable markup, accessibility defaults, and common styling. They must not know about products, categories, authentication, APIs, Server Actions, or MongoDB.
+
+Prefer the defaults:
+
+```jsx
+import { Input, Select, Textarea } from "@/components/shared/form";
+
+<Input name="name" required placeholder="Product name" />
+<Input name="price" type="number" min="0" size="lg" />
+<Select name="status" defaultValue="draft">
+  <option value="draft">Draft</option>
+  <option value="active">Active</option>
+</Select>
+<Textarea name="description" rows={4} />
+```
+
+Use `className` only for a genuine one-off difference, such as uppercase text or a custom select chevron. Do not repeat the shared border, background, radius, padding, typography, or focus styles.
+
+## 2. Feature forms
+
+A feature form owns:
+- Field names, labels, help text, and feature-specific layout.
+- Small interactive UI state, such as a live slug or image preview.
+- The Server Action binding and pending/success/error presentation.
+
+Keep feature forms in their feature folders. Do not move feature-specific fields into the shared controls folder. Extract a field-layout component only when the same label/help/error structure is genuinely reused.
+
+Use `useState` for a small interactive value and `useActionState` for a multi-field submission.
+
+## 3. Server trust boundary
+
+The browser improves usability; it does not establish trust.
+
+1. **Client UX:** native attributes such as `required`, `minLength`, `maxLength`, `min`, `max`, and `step`.
+2. **Server Action / Route Handler:** normalize and validate every submitted value; verify authentication, role permissions, ownership, identifiers, allowed values, and cross-field rules.
+3. **Mongoose / MongoDB:** enforce document constraints and indexes. Use atomic updates for race-sensitive operations such as inventory.
+
+Do not rely on client validation or disabled controls for security.
+
+## Submission flow
+
+```text
+Feature Form
+  -> Server Action
+  -> Authentication + authorization
+  -> Server-side validation
+  -> Feature business logic
+  -> Mongoose / MongoDB
+  -> Safe form state returned to UI
+```
+
+Keep database operations out of client components and keep feature business rules out of shared UI controls.
