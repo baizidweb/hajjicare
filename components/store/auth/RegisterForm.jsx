@@ -1,8 +1,9 @@
 "use client";
 
+import { Input } from "@/components/shared/form";
+
 import { useActionState } from "react";
 import Link from "next/link";
-import Input from "@/components/shared/form/Input";
 import { registerAction } from "@/actions/auth/auth-actions";
 
 const initialState = { success: false, errors: {}, values: {} };
