@@ -1,5 +1,8 @@
 "use client";
 
+import { Input, Checkbox, Select, Textarea } from "@/components/shared/form";
+
+
 import { useActionState, useEffect, useState } from "react";
 import { placeOrderAction } from "@/actions/checkout-actions";
 import bangladeshLocations from "@/data/bangladesh-locations.json";
@@ -27,9 +30,6 @@ function formatPrice(value) {
     maximumFractionDigits: 0,
   }).format(Number(value) || 0);
 }
-
-const inputClass =
-  "h-11 w-full rounded-md border border-border bg-white px-3 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10";
 
 function SearchableLocationField({
   label,
@@ -62,8 +62,7 @@ function SearchableLocationField({
       <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
         {label}<span className="text-store-danger"> *</span>
       </span>
-      <input
-        className={inputClass}
+      <Input
         value={open ? query : value || query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -117,8 +116,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
         {label}
         {required ? <span className="text-store-danger"> *</span> : null}
       </span>
-      <input
-        className={inputClass}
+      <Input
         type={type}
         name={prefix + name}
         value={values[name] || ""}
@@ -150,9 +148,8 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
         <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
           Division<span className="text-store-danger"> *</span>
         </span>
-        <select
-          className={inputClass}
-          value={values.division}
+        <Select
+            value={values.division}
           onChange={(event) => {
             onChange("division", event.target.value);
             onChange("district", "");
@@ -166,15 +163,14 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
               {division.name} — {division.bnName}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
       <label className="block">
         <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
           District<span className="text-store-danger"> *</span>
         </span>
-        <select
-          className={inputClass}
-          name={prefix + "district"}
+        <Select
+            name={prefix + "district"}
           value={values.district}
           onChange={(event) => {
             onChange("district", event.target.value);
@@ -192,7 +188,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
               {district.name} — {district.bnName}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
       <SearchableLocationField
         label="Area / Thana"
@@ -206,8 +202,8 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
         <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">
           Street address <span className="text-store-danger">*</span>
         </span>
-        <textarea
-          className="min-h-[88px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
+        <Textarea
+          className="min-h-[88px]"
           name={prefix + "address"}
           value={values.address || ""}
           onChange={(event) => onChange("address", event.target.value)}
@@ -423,12 +419,12 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
         action={formAction}
         className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]"
       >
-        <input type="hidden" name="cartItems" value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity, expectedPrice: item.price })))} />
-        <input type="hidden" name="shippingAddress" value={JSON.stringify(shipping)} />
-        <input type="hidden" name="billingAddress" value={JSON.stringify(sameAsShipping ? shipping : billing)} />
-        <input type="hidden" name="paymentMethod" value={payment} />
-        <input type="hidden" name="notes" value={notes} />
-        <input type="hidden" name="checkoutToken" value={checkoutToken} />
+        <Input type="hidden" name="cartItems" value={JSON.stringify(items.map((item) => ({ productId: item.productId, quantity: item.quantity, expectedPrice: item.price })))} />
+        <Input type="hidden" name="shippingAddress" value={JSON.stringify(shipping)} />
+        <Input type="hidden" name="billingAddress" value={JSON.stringify(sameAsShipping ? shipping : billing)} />
+        <Input type="hidden" name="paymentMethod" value={payment} />
+        <Input type="hidden" name="notes" value={notes} />
+        <Input type="hidden" name="checkoutToken" value={checkoutToken} />
         <div className="min-w-0 space-y-5">
           <section className="rounded-md border border-border bg-white">
             <div className="flex items-center justify-between border-b border-border-muted px-4 py-4 sm:px-5">
@@ -508,20 +504,19 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             {savedAddresses.length ? (
               <label className="mb-4 block">
                 <span className="mb-1.5 block text-xs font-medium text-store-text-secondary">Use a saved address</span>
-                <select
+                <Select
                   defaultValue={defaultAddress?._id || ""}
                   onChange={(event) => {
                     const address = savedAddresses.find((item) => item._id === event.target.value);
                     if (address) setShipping({ ...emptyAddress, ...address });
                     else setShipping({ ...emptyAddress, name: currentUser?.name || "", email: currentUser?.email || "", phone: currentUser?.phone || "" });
                   }}
-                  className={inputClass}
-                >
+                          >
                   <option value="">Enter a new address</option>
                   {savedAddresses.map((address) => (
                     <option key={address._id} value={address._id}>{address.label} — {address.name}, {address.district}</option>
                   ))}
-                </select>
+                </Select>
               </label>
             ) : null}
             <AddressFields
@@ -531,11 +526,10 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               }
             />
             <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-xs text-store-text-secondary">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={sameAsShipping}
                 onChange={(event) => { setSameAsShipping(event.target.checked); if (!event.target.checked) setBillingOpen(true); }}
-                className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                className="mt-0.5"
               />
               Billing address is the same as shipping address
             </label>
@@ -569,14 +563,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             {billingOpen ? (
               <div className="border-t border-border-muted p-4 sm:p-5">
                 <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-xs text-store-text-secondary">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={sameAsShipping}
                     onChange={(event) => {
                       setSameAsShipping(event.target.checked);
                       if (!event.target.checked) setBillingOpen(true);
                     }}
-                    className="size-4 cursor-pointer accent-store-primary"
+                    
                   />
                   Same as shipping address
                 </label>
@@ -598,13 +591,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               Order note{" "}
               <span className="font-normal text-store-muted">(optional)</span>
             </h2>
-            <textarea
+            <Textarea
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               maxLength={500}
               rows={3}
               placeholder="Any delivery instructions? (e.g. landmark, preferred time)"
-              className="mt-3 min-h-[82px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
+              className="mt-3 min-h-[82px]"
             />
           </section>
         </div>
@@ -628,13 +621,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               <label
                 className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "cod" ? "border-primary bg-store-primary/[0.04]" : "border-border hover:border-primary/40"}`}
               >
-                <input
+                <Input
                   type="radio"
                   name="payment"
                   value="cod"
                   checked={payment === "cod"}
                   onChange={() => setPayment("cod")}
-                  className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                  className="mt-0.5"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">
@@ -648,13 +641,13 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               </label>
             
               <label className={`flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors ${payment === "online" ? "border-primary bg-store-primary/[0.04]" : "border-border hover:border-primary/40"}`}>
-                <input
+                <Input
                   type="radio"
                   name="payment"
                   value="online"
                   checked={payment === "online"}
                   onChange={() => setPayment("online")}
-                  className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                  className="mt-0.5"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">Online payment</span>

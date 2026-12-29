@@ -1,6 +1,7 @@
 "use server";
 
 import { headers, cookies } from "next/headers";
+import { validateLoginInput, validateRegistrationInput } from "@/validation/auth";
 import { redirect } from "next/navigation";
 import connectDB from "@/lib/db";
 import User from "@/models/User";
@@ -71,18 +72,19 @@ export async function registerAction(_previousState, formData) {
   const password = String(formData.get("password") || "");
   const confirmPassword = String(formData.get("confirmPassword") || "");
 
-  const errors = {};
-  if (name.length < 2 || name.length > 80)
-    errors.name = "Enter your name (2–80 characters).";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
-    errors.email = "Enter a valid email address.";
-  if (password.length < 10 || password.length > 128)
-    errors.password = "Password must be 10–128 characters.";
-  if (password !== confirmPassword)
-    errors.confirmPassword = "Passwords do not match.";
+  const validation = validateRegistrationInput({
+    name,
+    email,
+    password,
+    confirmPassword,
+  });
 
-  if (Object.keys(errors).length) {
-    return { success: false, errors, values: { name, email } };
+  if (!validation.isValid) {
+    return {
+      success: false,
+      errors: validation.errors,
+      values: { name: validation.value.name, email: validation.value.email },
+    };
   }
 
   const allowed = await checkAuthRateLimit(email);
@@ -140,15 +142,14 @@ export async function loginAction(_previousState, formData) {
     .trim()
     .toLowerCase();
   const password = String(formData.get("password") || "");
-  const errors = {};
+  const validation = validateLoginInput({ email, password });
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
-    errors.email = "Enter a valid email address.";
-  if (!password || password.length > 128)
-    errors.password = "Enter your password.";
-
-  if (Object.keys(errors).length) {
-    return { success: false, errors, values: { email } };
+  if (!validation.isValid) {
+    return {
+      success: false,
+      errors: validation.errors,
+      values: { email: validation.value.email },
+    };
   }
 
   const allowed = await checkAuthRateLimit(email);

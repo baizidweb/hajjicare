@@ -1,5 +1,7 @@
 "use client";
 
+import { Input, Select, Textarea } from "@/components/shared/form";
+
 import { useActionState } from "react";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Boxes, Package, RefreshCw } from "lucide-react";
 import { adjustInventoryAction } from "@/actions/inventory-actions";
@@ -73,14 +75,14 @@ export default function InventoryManager({ products, transactions, stats }) {
           <h2 className="text-sm font-semibold text-foreground">Adjust stock</h2>
           <p className="mt-1 text-small leading-5 text-muted">Use a positive number to add stock or a negative number to correct stock. Reserved units cannot be removed.</p>
           <label className="mt-4 block text-small font-medium text-secondary">Product</label>
-          <select name="productId" required defaultValue="" className="mt-1.5 h-10 w-full rounded-md border border-border bg-surface px-3 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary/10">
+          <Select name="productId" required defaultValue="" className="mt-1.5 h-10 w-full rounded-md border border-border bg-surface px-3 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle">
             <option value="" disabled>Select product</option>
             {products.map((product) => <option key={product._id} value={product._id}>{product.name} · Available {product.availableStock}</option>)}
-          </select>
+          </Select>
           <label className="mt-3 block text-small font-medium text-secondary">Quantity change</label>
-          <input name="quantityDelta" type="number" step="1" min="-1000000" max="1000000" required placeholder="e.g. 25 or -2" className="mt-1.5 h-10 w-full rounded-md border border-border bg-surface px-3 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary/10" />
+          <Input name="quantityDelta" type="number" step="1" min="-1000000" max="1000000" required placeholder="e.g. 25 or -2" className="mt-1.5 h-10 w-full rounded-md border border-border bg-surface px-3 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
           <label className="mt-3 block text-small font-medium text-secondary">Reason</label>
-          <textarea name="note" rows="3" required minLength="3" maxLength="300" placeholder="Purchase received, stock count correction..." className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary/10" />
+          <Textarea name="note" rows="3" required minLength="3" maxLength="300" placeholder="Purchase received, stock count correction..." className="mt-1.5 w-full rounded-md border border-border bg-surface px-3 py-2 text-small outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
           {state.message && <p role={state.success ? "status" : "alert"} className={"mt-3 rounded-md p-2.5 text-small " + (state.success ? "bg-success/10 text-success" : "bg-danger/10 text-danger")}>{state.message}</p>}
           <button type="submit" disabled={pending || !products.length} className="mt-4 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-small font-semibold text-inverse hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50">
             <ArrowUpRight size={14} /> {pending ? "Saving adjustment..." : "Save stock adjustment"}

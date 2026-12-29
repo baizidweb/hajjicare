@@ -1,5 +1,7 @@
 "use client";
 
+import { Input } from "@/components/shared/form";
+
 import { useActionState } from "react";
 import Link from "next/link";
 import { loginAction } from "@/actions/auth/auth-actions";
@@ -24,7 +26,7 @@ export default function LoginForm({
 
   return (
     <form action={action} className="space-y-4">
-      <input type="hidden" name="redirect" value={redirectTo} />
+      <Input type="hidden" name="redirect" value={redirectTo} />
       {(state.message || googleMessage) && (
         <p
           role="alert"
@@ -40,7 +42,7 @@ export default function LoginForm({
         >
           Email address
         </label>
-        <input
+        <Input
           id="login-email"
           name="email"
           type="email"
@@ -48,7 +50,7 @@ export default function LoginForm({
           required
           maxLength={254}
           defaultValue={state.values?.email || ""}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
         />
         {state.errors?.email && (
           <p className="mt-1 text-sm text-danger">{state.errors.email}</p>
@@ -61,14 +63,14 @@ export default function LoginForm({
         >
           Password
         </label>
-        <input
+        <Input
           id="login-password"
           name="password"
           type="password"
           autoComplete="current-password"
           required
           maxLength={128}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
         />
         {state.errors?.password && (
           <p className="mt-1 text-sm text-danger">{state.errors.password}</p>

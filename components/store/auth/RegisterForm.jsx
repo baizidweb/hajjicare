@@ -1,5 +1,7 @@
 "use client";
 
+import { Input } from "@/components/shared/form";
+
 import { useActionState } from "react";
 import Link from "next/link";
 import { registerAction } from "@/actions/auth/auth-actions";
@@ -42,7 +44,7 @@ export default function RegisterForm() {
           >
             Full name
           </label>
-          <input
+          <Input
             id="register-name"
             name="name"
             type="text"
@@ -54,7 +56,7 @@ export default function RegisterForm() {
             defaultValue={state.values?.name || ""}
             aria-invalid={Boolean(state.errors?.name)}
             aria-describedby={state.errors?.name ? "register-name-error" : undefined}
-            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
           />
           {state.errors?.name && (
             <p id="register-name-error" className="mt-1.5 text-sm text-danger">
@@ -70,7 +72,7 @@ export default function RegisterForm() {
           >
             Email address
           </label>
-          <input
+          <Input
             id="register-email"
             name="email"
             type="email"
@@ -80,7 +82,7 @@ export default function RegisterForm() {
             defaultValue={state.values?.email || ""}
             aria-invalid={Boolean(state.errors?.email)}
             aria-describedby={state.errors?.email ? "register-email-error" : undefined}
-            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
           />
           {state.errors?.email && (
             <p id="register-email-error" className="mt-1.5 text-sm text-danger">
@@ -96,7 +98,7 @@ export default function RegisterForm() {
           >
             Password
           </label>
-          <input
+          <Input
             id="register-password"
             name="password"
             type="password"
@@ -107,7 +109,7 @@ export default function RegisterForm() {
             maxLength={128}
             aria-invalid={Boolean(state.errors?.password)}
             aria-describedby={state.errors?.password ? "register-password-error" : undefined}
-            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
           />
           {state.errors?.password && (
             <p id="register-password-error" className="mt-1.5 text-sm text-danger">
@@ -123,7 +125,7 @@ export default function RegisterForm() {
           >
             Confirm password
           </label>
-          <input
+          <Input
             id="register-confirm-password"
             name="confirmPassword"
             type="password"
@@ -134,7 +136,7 @@ export default function RegisterForm() {
             maxLength={128}
             aria-invalid={Boolean(state.errors?.confirmPassword)}
             aria-describedby={state.errors?.confirmPassword ? "register-confirm-password-error" : undefined}
-            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-12 w-full rounded-md border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle"
           />
           {state.errors?.confirmPassword && (
             <p id="register-confirm-password-error" className="mt-1.5 text-sm text-danger">

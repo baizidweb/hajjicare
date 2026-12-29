@@ -1,5 +1,7 @@
 "use client";
 
+import { Input, Select, Textarea } from "@/components/shared/form";
+
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -42,7 +44,7 @@ export default function CategoryForm({ category = null, roots = [] }) {
       </header>
 
       <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_290px]">
-        <input type="hidden" name="categoryId" value={category?._id || ""} />
+        <Input type="hidden" name="categoryId" value={category?._id || ""} />
 
         <div className="space-y-4">
           <section className="rounded-md border border-border bg-surface p-4 sm:p-5">
@@ -54,20 +56,20 @@ export default function CategoryForm({ category = null, roots = [] }) {
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="category-name">Category name <span className="text-rose-500">*</span></FieldLabel>
-                <input id="category-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={100} placeholder="e.g. Ihram & Hajj Essentials" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="category-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={100} placeholder="e.g. Ihram & Hajj Essentials" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
 
               <SlugField id="category-slug" value={slug} onChange={setSlug} sourceValue={name} helperText="Used in the category URL. Edit the generated slug or regenerate it from the category name." placeholder="ihram-hajj-essentials" />
 
               <div>
                 <FieldLabel htmlFor="category-description">Description <span className="font-normal text-muted">(optional)</span></FieldLabel>
-                <textarea id="category-description" name="description" rows={4} maxLength={500} defaultValue={category?.description || ""} placeholder="Write a short introduction to help customers understand this category." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Textarea id="category-description" name="description" rows={4} maxLength={500} defaultValue={category?.description || ""} placeholder="Write a short introduction to help customers understand this category." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Up to 500 characters.</p>
               </div>
 
               <div>
                 <FieldLabel htmlFor="category-image">Category image URL <span className="font-normal text-muted">(optional)</span></FieldLabel>
-                <input id="category-image" name="image" type="url" defaultValue={category?.image || ""} placeholder="https://" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="category-image" name="image" type="url" defaultValue={category?.image || ""} placeholder="https://" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
             </div>
           </section>
@@ -82,17 +84,17 @@ export default function CategoryForm({ category = null, roots = [] }) {
               <div>
                 <FieldLabel htmlFor="category-parent">Parent category</FieldLabel>
                 <div className="relative">
-                  <select id="category-parent" name="parent" defaultValue={category?.parent || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15">
+                  <Select id="category-parent" name="parent" defaultValue={category?.parent || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle">
                     <option value="">Top-level category</option>
                     {roots.filter((item) => item._id !== category?._id).map((item) => <option key={item._id} value={item._id}>{item.name}</option>)}
-                  </select>
+                  </Select>
                   <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
                 </div>
                 <p className="mt-1 text-small text-muted">Only top-level categories can be selected as parents.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="category-sort">Display order</FieldLabel>
-                <input id="category-sort" name="sortOrder" type="number" min="0" max="9999" step="1" defaultValue={category?.sortOrder ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="category-sort" name="sortOrder" type="number" min="0" max="9999" step="1" defaultValue={category?.sortOrder ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Lower numbers appear first.</p>
               </div>
             </div>
@@ -106,11 +108,11 @@ export default function CategoryForm({ category = null, roots = [] }) {
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="category-seo-title">SEO title <span className="font-normal text-muted">(max 70 characters)</span></FieldLabel>
-                <input id="category-seo-title" name="seoTitle" maxLength={70} defaultValue={category?.seoTitle || ""} placeholder="Category name | HajjiCare" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="category-seo-title" name="seoTitle" maxLength={70} defaultValue={category?.seoTitle || ""} placeholder="Category name | HajjiCare" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
               <div>
                 <FieldLabel htmlFor="category-seo-description">SEO description <span className="font-normal text-muted">(max 160 characters)</span></FieldLabel>
-                <textarea id="category-seo-description" name="seoDescription" rows={3} maxLength={160} defaultValue={category?.seoDescription || ""} placeholder="A concise description for search result snippets." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Textarea id="category-seo-description" name="seoDescription" rows={3} maxLength={160} defaultValue={category?.seoDescription || ""} placeholder="A concise description for search result snippets." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
             </div>
           </section>
