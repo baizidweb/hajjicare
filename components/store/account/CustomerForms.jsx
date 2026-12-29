@@ -219,12 +219,12 @@ export function AddressManager({ addresses }) {
               defaultValue={current.address}
               rows={3}
               placeholder="House, road, block, landmark..."
-              className="min-h-24 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
+              className="min-h-24"
             />
           </label>
         </div>
         <label className="mt-5 flex cursor-pointer items-center gap-3 text-small text-secondary">
-          <Checkbox name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} className="size-4 cursor-pointer accent-primary" />
+          <Checkbox name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} />
           Set as my default delivery address
         </label>
         <FormMessage state={state} />
