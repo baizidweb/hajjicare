@@ -203,7 +203,7 @@ function AddressFields({ prefix = "shipping", values, onChange }) {
           Street address <span className="text-store-danger">*</span>
         </span>
         <Textarea
-          className="min-h-[88px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
+          className="min-h-[88px]"
           name={prefix + "address"}
           value={values.address || ""}
           onChange={(event) => onChange("address", event.target.value)}
@@ -526,8 +526,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               }
             />
             <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-xs text-store-text-secondary">
-              <Input
-                type="checkbox"
+              <Checkbox
                 checked={sameAsShipping}
                 onChange={(event) => { setSameAsShipping(event.target.checked); if (!event.target.checked) setBillingOpen(true); }}
                 className="mt-0.5"
@@ -564,8 +563,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
             {billingOpen ? (
               <div className="border-t border-border-muted p-4 sm:p-5">
                 <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-xs text-store-text-secondary">
-                  <Input
-                    type="checkbox"
+                  <Checkbox
                     checked={sameAsShipping}
                     onChange={(event) => {
                       setSameAsShipping(event.target.checked);
@@ -599,7 +597,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
               maxLength={500}
               rows={3}
               placeholder="Any delivery instructions? (e.g. landmark, preferred time)"
-              className="mt-3 min-h-[82px] w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm text-store-foreground outline-none transition-colors placeholder:text-store-muted/70 focus:border-primary focus:ring-2 focus:ring-store-primary/10"
+              className="mt-3 min-h-[82px]"
             />
           </section>
         </div>
@@ -629,7 +627,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                   value="cod"
                   checked={payment === "cod"}
                   onChange={() => setPayment("cod")}
-                  className="mt-0.5 size-4 cursor-pointer accent-primary"
+                  className="mt-0.5"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">
@@ -649,7 +647,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                   value="online"
                   checked={payment === "online"}
                   onChange={() => setPayment("online")}
-                  className="mt-0.5 size-4 cursor-pointer accent-primary"
+                  className="mt-0.5"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">Online payment</span>
