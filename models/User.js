@@ -18,9 +18,9 @@ const addressSchema = new mongoose.Schema(
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, trim: true, maxlength: 80 },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
     password: { type: String, select: false },
-    phone: { type: String, trim: true, default: null },
+    phone: { type: String, trim: true, default: null, match: /^(?:\+?88)?01[3-9]\d{8}$/ },
     addresses: { type: [addressSchema], default: [] },
     wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
     googleId: { type: String, unique: true, sparse: true, select: false },
