@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import Input from "@/components/shared/form/Input";
 import { registerAction } from "@/actions/auth/auth-actions";
 
 const initialState = { success: false, errors: {}, values: {} };
@@ -42,7 +43,7 @@ export default function RegisterForm() {
           >
             Full name
           </label>
-          <input
+          <Input
             id="register-name"
             name="name"
             type="text"
@@ -70,7 +71,7 @@ export default function RegisterForm() {
           >
             Email address
           </label>
-          <input
+          <Input
             id="register-email"
             name="email"
             type="email"
@@ -96,7 +97,7 @@ export default function RegisterForm() {
           >
             Password
           </label>
-          <input
+          <Input
             id="register-password"
             name="password"
             type="password"
@@ -123,7 +124,7 @@ export default function RegisterForm() {
           >
             Confirm password
           </label>
-          <input
+          <Input
             id="register-confirm-password"
             name="confirmPassword"
             type="password"
