@@ -28,14 +28,15 @@ Location: `components/shared/form/`
 - `Select` — native select; supports the same sizes.
 - `Textarea` — native multi-line input.
 - `Checkbox` — small checkbox convenience component built on `Input`.
-- `RadioGroup` — options rendered with the shared `Input`.
 
 Shared controls own only reusable markup, accessibility defaults, and common styling. They must not know about products, categories, authentication, APIs, Server Actions, or MongoDB.
 
 Prefer the defaults:
 
 ```jsx
-import { Input, Select, Textarea } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
+import Select from "@/components/shared/form/Select";
+import Textarea from "@/components/shared/form/Textarea";
 
 <Input name="name" required placeholder="Product name" />
 <Input name="price" type="number" min="0" size="lg" />

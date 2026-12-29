@@ -2,7 +2,7 @@
 
 import { forwardRef } from "react";
 
-const Textarea = forwardRef(function Textarea(
+export default forwardRef(function Textarea(
   {
     className = "",
     error = false,
@@ -21,4 +21,3 @@ const Textarea = forwardRef(function Textarea(
   );
 });
 
-export default Textarea;

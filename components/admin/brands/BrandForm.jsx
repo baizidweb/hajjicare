@@ -1,6 +1,7 @@
 "use client";
 
-import { Input, Textarea } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
+import Textarea from "@/components/shared/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import { AlertCircle, Check, Image as ImageIcon, LoaderCircle, Tag } from "lucide-react";

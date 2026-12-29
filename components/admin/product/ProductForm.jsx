@@ -1,6 +1,8 @@
 "use client";
 
-import { Input, Select, Textarea } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
+import Select from "@/components/shared/form/Select";
+import Textarea from "@/components/shared/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";

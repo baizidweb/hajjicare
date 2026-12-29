@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
 
 import { useActionState } from "react";
 import Link from "next/link";
