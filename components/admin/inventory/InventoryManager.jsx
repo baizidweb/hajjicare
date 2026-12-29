@@ -1,11 +1,10 @@
 "use client";
 
+import { Input, Select, Textarea } from "@/components/shared/form";
+
 import { useActionState } from "react";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Boxes, Package, RefreshCw } from "lucide-react";
 import { adjustInventoryAction } from "@/actions/inventory-actions";
-import Input from "@/components/shared/form/Input";
-import Select from "@/components/shared/form/Select";
-import Textarea from "@/components/shared/form/Textarea";
 
 const initialState = { success: false, message: "" };
 
