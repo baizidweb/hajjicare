@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { getPath } from "@/components/admin/layout/Sidebar";
-import SharedBreadcrumb from "@/components/shared/Breadcrumb";
+import SharedBreadcrumb from "@/components/ui/Breadcrumb";
 
 function formatSegment(segment) {
   return decodeURIComponent(segment)
