@@ -35,7 +35,9 @@ Shared controls own only reusable markup, accessibility defaults, and common sty
 Prefer the defaults:
 
 ```jsx
-import { Input, Select, Textarea } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
+import Select from "@/components/shared/form/Select";
+import Textarea from "@/components/shared/form/Textarea";
 
 <Input name="name" required placeholder="Product name" />
 <Input name="price" type="number" min="0" size="lg" />
