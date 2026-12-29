@@ -15,7 +15,7 @@ import {
 } from "@/actions/customer-actions";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 
-const inputClass = "min-h-11 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10";
+const inputClass = "min-h-11 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle";
 
 function Field({ label, name, defaultValue = "", required = false, type = "text", maxLength }) {
   return (
@@ -224,7 +224,7 @@ export function AddressManager({ addresses }) {
               defaultValue={current.address}
               rows={3}
               placeholder="House, road, block, landmark..."
-              className="min-h-24 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/10"
+              className="min-h-24 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
             />
           </label>
         </div>
