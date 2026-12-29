@@ -3,7 +3,7 @@ import { validateObjectId } from "@/validation/common";
 
 export const productStatuses = ["draft", "active", "archived"];
 
-function normalizeProductInput(input = {}) {
+export function normalizeProductInput(input = {}) {
   const name = String(input.name ?? "").trim();
   const slug = createSlug(input.slug || name);
   const description = String(input.description ?? "").trim();
