@@ -54,14 +54,14 @@ export async function updateBrand(brandId, input, actorId = null) {
   if (!await Brand.exists({ _id: brandId, deletedAt: null })) throw new Error("Brand not found.");
   const data = normalizeBrandInput(input);
   if (await Brand.exists({ slug: data.slug, _id: { $ne: brandId } })) throw new Error("That brand slug is already in use.");
-  await Brand.updateOne({ _id: brandId, deletedAt: null }, { $set: { ...data, updatedBy: actorId || null } });
+  await Brand.updateOne({ _id: brandId, deletedAt: null }, { $set: { ...data, updatedBy: actorId || null } }, { runValidators: true });
 }
 
 export async function setBrandStatus(brandId, isActive, actorId = null) {
   await requireAdmin();
   await connectDB();
   if (!validateObjectId(brandId)) throw new Error("Invalid brand.");
-  const result = await Brand.updateOne({ _id: brandId, deletedAt: null }, { $set: { isActive: Boolean(isActive), updatedBy: actorId || null } });
+  const result = await Brand.updateOne({ _id: brandId, deletedAt: null }, { $set: { isActive: Boolean(isActive), updatedBy: actorId || null } }, { runValidators: true });
   if (!result.matchedCount) throw new Error("Brand not found.");
 }
 
