@@ -19,7 +19,7 @@ export default function CategorySection({ section }) {
       />
       <SectionCarousel
         ariaLabel={section.title || category.name + " products"}
-        itemClassName="home-product-carousel-item"
+        itemClassName="w-[clamp(9.5rem,43vw,13rem)] pr-3 sm:w-60 sm:pr-4"
       >
         {products.map((product) => (
           <ProductCard
