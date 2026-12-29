@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createSlug } from "@/utils/slug";
-import { Input } from "@/components/shared/form";
+import Input from "@/components/shared/form/Input";
 
 export default function SlugField({
   id,
@@ -32,7 +32,6 @@ export default function SlugField({
         }}
         maxLength={120}
         placeholder={placeholder}
-        
       />
       <p className="mt-1 text-small leading-5 text-muted">{helperText}</p>
     </div>
