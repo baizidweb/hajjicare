@@ -49,7 +49,7 @@ export default function LoginForm({
           required
           maxLength={254}
           defaultValue={state.values?.email || ""}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
         />
         {state.errors?.email && (
           <p className="mt-1 text-sm text-danger">{state.errors.email}</p>
@@ -69,7 +69,7 @@ export default function LoginForm({
           autoComplete="current-password"
           required
           maxLength={128}
-          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-subtle"
         />
         {state.errors?.password && (
           <p className="mt-1 text-sm text-danger">{state.errors.password}</p>
