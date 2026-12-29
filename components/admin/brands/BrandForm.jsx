@@ -43,7 +43,7 @@ export default function BrandForm({ brand = null, onClose }) {
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_176px]">
           <div className="min-w-0 space-y-3.5">
             <div>
-              <label htmlFor="brand-name" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">
+              <label htmlFor="brand-name" className="mb-1.5 block text-xs font-semibold text-secondary">
                 Brand name <span className="text-rose-500">*</span>
               </label>
               <input
@@ -55,9 +55,9 @@ export default function BrandForm({ brand = null, onClose }) {
                 minLength={2}
                 maxLength={100}
                 placeholder="e.g. HajjiCare Essentials"
-                className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+                className="h-10 w-full rounded-md border border-border bg-surface px-3 text-xs text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
-              <p className="mt-1 text-[10px] text-store-muted">Use the official brand or manufacturer name.</p>
+              <p className="mt-1 text-[10px] text-muted">Use the official brand or manufacturer name.</p>
             </div>
 
             <SlugField
@@ -70,8 +70,8 @@ export default function BrandForm({ brand = null, onClose }) {
             />
 
             <div>
-              <label htmlFor="brand-logo" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">
-                Logo image URL <span className="font-normal text-store-muted">(optional)</span>
+              <label htmlFor="brand-logo" className="mb-1.5 block text-xs font-semibold text-secondary">
+                Logo image URL <span className="font-normal text-muted">(optional)</span>
               </label>
               <input
                 id="brand-logo"
@@ -80,18 +80,18 @@ export default function BrandForm({ brand = null, onClose }) {
                 value={logo}
                 onChange={(event) => setLogo(event.target.value)}
                 placeholder="https://example.com/logo.webp"
-                className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+                className="h-10 w-full rounded-md border border-border bg-surface px-3 text-xs text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
-              <p className="mt-1 text-[10px] leading-4 text-store-muted">A square PNG, WebP, or transparent logo works best.</p>
+              <p className="mt-1 text-[10px] leading-4 text-muted">A square PNG, WebP, or transparent logo works best.</p>
             </div>
           </div>
 
-          <aside className="flex flex-col rounded-md border border-store-border bg-store-surface-muted p-3">
+          <aside className="flex flex-col rounded-md border border-border bg-surface-muted p-3">
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold text-store-foreground">Logo preview</p>
-              <ImageIcon size={14} className="text-store-muted" />
+              <p className="text-[11px] font-semibold text-foreground">Logo preview</p>
+              <ImageIcon size={14} className="text-muted" />
             </div>
-            <div className="mt-2 flex min-h-[132px] flex-1 items-center justify-center rounded-md border border-dashed border-store-border bg-white p-3">
+            <div className="mt-2 flex min-h-[132px] flex-1 items-center justify-center rounded-md border border-dashed border-border bg-surface p-3">
               {logo && !logoFailed ? (
                 <img
                   src={logo}
@@ -100,25 +100,25 @@ export default function BrandForm({ brand = null, onClose }) {
                   onError={() => setLogoFailed(true)}
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 text-store-muted">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-store-primary/10 text-store-primary">
+                <div className="flex flex-col items-center gap-2 text-muted">
+                  <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Tag size={21} />
                   </span>
                   <span className="text-[10px] font-medium">{logoFailed ? "Unable to load logo" : "No logo added"}</span>
                 </div>
               )}
             </div>
-            <p className="mt-2 text-center text-[10px] leading-4 text-store-muted">This image represents the brand in your catalog.</p>
+            <p className="mt-2 text-center text-[10px] leading-4 text-muted">This image represents the brand in your store.</p>
           </aside>
 
           <div className="sm:col-span-2">
-            <label htmlFor="brand-banner" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">Brand banner URL <span className="font-normal text-store-muted">(optional)</span></label>
-            <input id="brand-banner" name="banner" type="url" value={banner} onChange={(event) => setBanner(event.target.value)} placeholder="https://example.com/brand-banner.webp" className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+            <label htmlFor="brand-banner" className="mb-1.5 block text-xs font-semibold text-secondary">Brand banner URL <span className="font-normal text-muted">(optional)</span></label>
+            <input id="brand-banner" name="banner" type="url" value={banner} onChange={(event) => setBanner(event.target.value)} placeholder="https://example.com/brand-banner.webp" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-xs text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="brand-description" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">
-              Description <span className="font-normal text-store-muted">(optional)</span>
+            <label htmlFor="brand-description" className="mb-1.5 block text-xs font-semibold text-secondary">
+              Description <span className="font-normal text-muted">(optional)</span>
             </label>
             <textarea
               id="brand-description"
@@ -127,23 +127,23 @@ export default function BrandForm({ brand = null, onClose }) {
               maxLength={500}
               defaultValue={brand?.description || ""}
               placeholder="Write a short introduction about this brand..."
-              className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-xs leading-5 text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+              className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-xs leading-5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="brand-seo-title" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO title <span className="font-normal text-store-muted">(optional)</span></label>
-              <input id="brand-seo-title" name="seoTitle" maxLength={70} defaultValue={brand?.seoTitle || ""} placeholder="Brand name | HajjiCare" className="h-10 w-full rounded-md border border-store-border bg-white px-3 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+              <label htmlFor="brand-seo-title" className="mb-1.5 block text-xs font-semibold text-secondary">SEO title <span className="font-normal text-muted">(optional)</span></label>
+              <input id="brand-seo-title" name="seoTitle" maxLength={70} defaultValue={brand?.seoTitle || ""} placeholder="Brand name | HajjiCare" className="h-10 w-full rounded-md border border-border bg-surface px-3 text-xs text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
             </div>
             <div>
-              <label htmlFor="brand-seo-description" className="mb-1.5 block text-xs font-semibold text-store-text-secondary">SEO description <span className="font-normal text-store-muted">(optional)</span></label>
-              <textarea id="brand-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={brand?.seoDescription || ""} placeholder="Short brand page summary..." className="w-full resize-y rounded-md border border-store-border bg-white px-3 py-2.5 text-xs text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15" />
+              <label htmlFor="brand-seo-description" className="mb-1.5 block text-xs font-semibold text-secondary">SEO description <span className="font-normal text-muted">(optional)</span></label>
+              <textarea id="brand-seo-description" name="seoDescription" rows={2} maxLength={160} defaultValue={brand?.seoDescription || ""} placeholder="Short brand page summary..." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-xs text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
             </div>
           </div>
         </div>
 
         {state.message && !state.success && (
-          <p role="alert" className="mt-4 flex items-start gap-2 rounded-md border border-rose-100 bg-rose-50 px-3 py-2.5 text-xs leading-5 text-rose-700">
+          <p role="alert" className="mt-4 flex items-start gap-2 rounded-md border border-danger/20 bg-danger/10 px-3 py-2.5 text-xs leading-5 text-danger">
             <AlertCircle size={15} className="mt-0.5 shrink-0" />
             {state.message}
           </p>
@@ -154,14 +154,14 @@ export default function BrandForm({ brand = null, onClose }) {
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="h-9 cursor-pointer rounded-md border border-store-border px-4 text-xs font-semibold text-store-text-secondary transition-colors hover:bg-store-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 cursor-pointer rounded-md border border-border px-4 text-xs font-semibold text-secondary transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-store-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-xs font-semibold text-inverse transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? <LoaderCircle size={14} className="animate-spin" /> : <Check size={14} />}
             {pending ? "Saving..." : brand ? "Save changes" : "Create brand"}

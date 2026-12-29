@@ -185,14 +185,14 @@ function Brand({ collapsed }) {
   return (
     <Link
       href="/admin"
-      className={`relative flex h-[76px] shrink-0 items-center rounded-b-none bg-brand-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
+      className={`relative flex h-[76px] shrink-0 items-center rounded-b-none bg-deep-green ${collapsed ? "justify-center gap-0 px-0" : "justify-start gap-3 px-5"}`}
       aria-label="HajjiCare admin home"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-[#C8A96B]/45 bg-[#C8A96B]/10 text-lg font-bold text-[#E7D6B2]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-accent/45 bg-accent/10 text-lg font-bold text-accent">
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
-        <span className="block text-[15px] font-semibold tracking-wide text-white">HajjiCare</span>
+        <span className="block text-[15px] font-semibold tracking-wide text-inverse">HajjiCare</span>
       </span>
     </Link>
   );
@@ -233,14 +233,14 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
           type="button"
           onClick={onNavigate}
           aria-label="Close navigation menu"
-          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#08452F] text-white transition-colors hover:bg-[#073B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] md:hidden"
+          className="fixed right-4 top-4 z-[60] flex size-10 cursor-pointer items-center justify-center rounded-md border border-inverse/20 bg-deep-green text-inverse transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
         >
           <X className="size-5" strokeWidth={2} />
         </button>
       ) : null}
 
       <nav
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-brand-deep-green px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-deep-green px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="Admin navigation"
       >
         {navigation.map((group) => {
@@ -271,7 +271,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, group.label)}
                 onBlur={() => setTooltip(null)}
-                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C8A96B] ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-transparent text-white" : "bg-transparent text-white hover:bg-white/[0.06]"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-transparent text-inverse" : "bg-transparent text-inverse hover:bg-inverse/[0.06]"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex w-6 shrink-0 items-center justify-center">
@@ -297,7 +297,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                   className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-6 border-l border-white/25">
+                    <div className="ml-6 border-l border-inverse/25">
                       {group.items.map((item) => {
                         const active = isNavItemActive(item.href, pathname, searchParams);
 
@@ -307,7 +307,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80 ${active ? "border-l-white bg-transparent text-white" : "border-l-transparent bg-transparent text-white/70 hover:border-l-white hover:text-white"}`}
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-inverse/80 ${active ? "border-l-inverse bg-transparent text-inverse" : "border-l-transparent bg-transparent text-inverse/70 hover:border-l-inverse hover:text-inverse"}`}
                           >
                             <span className="min-w-0">{item.label}</span>
                           </Link>
@@ -325,22 +325,22 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
       {collapsed && tooltip ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-md border border-white bg-brand-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-white opacity-100 transition-[opacity,transform] duration-150 ease-out"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-md border border-inverse bg-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-inverse opacity-100 transition-[opacity,transform] duration-150 ease-out"
           style={{ left: 84, top: tooltip.top }}
         >
           <span
-            className="absolute -left-[8px] top-1/2 size-0 -translate-y-1/2 border-y-[7px] border-r-[8px] border-y-transparent border-r-white"
+            className="absolute -left-[8px] top-1/2 size-0 -translate-y-1/2 border-y-[7px] border-r-[8px] border-y-transparent border-r-inverse"
             aria-hidden="true"
           />
           <span
-            className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-brand-deep-green"
+            className="absolute -left-[6px] top-1/2 size-0 -translate-y-1/2 border-y-[5px] border-r-[6px] border-y-transparent border-r-deep-green"
             aria-hidden="true"
           />
           {tooltip.label}
         </div>
       ) : null}
 
-      <div className="shrink-0 bg-brand-deep-green p-3">
+      <div className="shrink-0 bg-deep-green p-3">
         <Link
           href="/"
           target="_blank"
@@ -349,7 +349,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
           onMouseLeave={() => setTooltip(null)}
           onFocus={(event) => showTooltip(event, "View storefront")}
           onBlur={() => setTooltip(null)}
-          className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-semibold text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white ${collapsed ? "justify-center" : ""}`}
+          className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-semibold text-inverse/75 transition-colors hover:bg-inverse/[0.06] hover:text-inverse ${collapsed ? "justify-center" : ""}`}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
           <span className={`overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>

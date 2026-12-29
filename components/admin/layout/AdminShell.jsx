@@ -84,7 +84,7 @@ export default function AdminShell({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-store-background text-store-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Topbar
         pageTitle={pageTitle}
         collapsed={collapsed}
@@ -94,7 +94,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-desktop-sidebar"
-        className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-brand-deep-green text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-20 hidden flex-col bg-deep-green text-white transition-[width] duration-300 ease-in-out md:flex ${collapsed ? "w-[76px]" : "w-[264px]"}`}
         aria-label="Admin navigation"
       >
         <Sidebar
@@ -111,7 +111,7 @@ export default function AdminShell({ children }) {
 
       <aside
         id="admin-mobile-sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-brand-deep-green text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] flex-col bg-deep-green text-white transition-transform duration-300 ease-out md:hidden ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
         aria-label="Admin navigation"
         aria-hidden={!mobileOpen}
       >
@@ -123,7 +123,7 @@ export default function AdminShell({ children }) {
       <div
         className={`min-h-screen min-w-0 pt-[84px] transition-[margin] duration-300 ease-in-out ${collapsed ? "md:ml-[76px]" : "md:ml-[264px]"}`}
       >
-        <main className="admin-content min-h-[calc(100vh-84px)] bg-store-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+        <main className="admin-content min-h-[calc(100vh-84px)] bg-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
           <Breadcrumb navigation={navigation} />
           {children}
         </main>

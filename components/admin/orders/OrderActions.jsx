@@ -33,7 +33,7 @@ export default function OrderActions({ orderId, status }) {
           <form action={statusAction}>
             <input type="hidden" name="orderId" value={orderId} />
             <input type="hidden" name="status" value={next.status} />
-            <button type="submit" disabled={statusPending || cancelPending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md bg-store-primary px-2.5 text-[10px] font-semibold text-white hover:bg-brand-deep-green disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={statusPending || cancelPending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md bg-primary px-2.5 text-[10px] font-semibold text-white hover:bg-deep-green disabled:cursor-not-allowed disabled:opacity-50">
               {statusPending ? <LoaderCircle size={12} className="animate-spin" /> : <Check size={12} />}
               {next.label}
             </button>
@@ -42,14 +42,14 @@ export default function OrderActions({ orderId, status }) {
         {["pending", "confirmed", "processing"].includes(status) && (
           <form action={cancelAction}>
             <input type="hidden" name="orderId" value={orderId} />
-            <button type="submit" disabled={statusPending || cancelPending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-rose-200 px-2.5 text-[10px] font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={statusPending || cancelPending} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-danger/25 px-2.5 text-[10px] font-semibold text-danger hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-50">
               {cancelPending ? <LoaderCircle size={12} className="animate-spin" /> : <X size={12} />}
               Cancel
             </button>
           </form>
         )}
       </div>
-      {message && <p role="alert" className="max-w-[220px] text-right text-[10px] text-rose-600">{message}</p>}
+      {message && <p role="alert" className="max-w-[220px] text-right text-[10px] text-danger">{message}</p>}
     </div>
   );
 }
