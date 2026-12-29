@@ -83,12 +83,12 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="product-name">Product name <span className="text-rose-500">*</span></FieldLabel>
-                <Input id="product-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={160} placeholder="e.g. Premium Ihram Towel Set" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-name" name="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={160} placeholder="e.g. Premium Ihram Towel Set" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
               <SlugField id="product-slug" value={slug} onChange={setSlug} sourceValue={name} helperText="Used in the product URL. Keep it short, readable and unique." placeholder="premium-ihram-towel-set" />
               <div>
                 <FieldLabel htmlFor="product-description">Product description</FieldLabel>
-                <Textarea id="product-description" name="description" rows={6} maxLength={10000} defaultValue={product?.description || ""} placeholder="Describe the product, its materials, benefits and what is included..." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Textarea id="product-description" name="description" rows={6} maxLength={10000} defaultValue={product?.description || ""} placeholder="Describe the product, its materials, benefits and what is included..." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Up to 10,000 characters.</p>
               </div>
             </div>
@@ -102,25 +102,25 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <FieldLabel htmlFor="product-price">Selling price (৳) <span className="text-rose-500">*</span></FieldLabel>
-                <Input id="product-price" name="price" type="number" min="0.01" step="0.01" required defaultValue={product?.price ?? ""} placeholder="0.00" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-price" name="price" type="number" min="0.01" step="0.01" required defaultValue={product?.price ?? ""} placeholder="0.00" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
               <div>
                 <FieldLabel htmlFor="product-compare-price">Compare-at price (৳)</FieldLabel>
-                <Input id="product-compare-price" name="compareAtPrice" type="number" min="0" step="0.01" defaultValue={product?.compareAtPrice ?? ""} placeholder="Optional original price" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-compare-price" name="compareAtPrice" type="number" min="0" step="0.01" defaultValue={product?.compareAtPrice ?? ""} placeholder="Optional original price" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Must be equal to or higher than selling price.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="product-sku">SKU <span className="font-normal text-muted">(optional)</span></FieldLabel>
-                <Input id="product-sku" name="sku" maxLength={64} defaultValue={product?.sku || ""} placeholder="e.g. HC-IHR-001" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm uppercase text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-sku" name="sku" maxLength={64} defaultValue={product?.sku || ""} placeholder="e.g. HC-IHR-001" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm uppercase text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
               </div>
               <div>
                 <FieldLabel htmlFor="product-stock">{product ? "On-hand stock" : "Initial stock"} <span className="text-rose-500">*</span></FieldLabel>
-                <Input id="product-stock" name="stock" type="number" min="0" max="10000000" step="1" required readOnly={Boolean(product)} defaultValue={product?.stock ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none read-only:bg-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-stock" name="stock" type="number" min="0" max="10000000" step="1" required readOnly={Boolean(product)} defaultValue={product?.stock ?? 0} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none read-only:bg-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 {product && <p className="mt-1 text-small text-muted">For stock changes, use Inventory so each adjustment is recorded in the movement history.</p>}
               </div>
               <div>
                 <FieldLabel htmlFor="product-low-stock">Low-stock alert threshold</FieldLabel>
-                <Input id="product-low-stock" name="lowStockThreshold" type="number" min="0" max="10000000" step="1" defaultValue={product?.lowStockThreshold ?? 5} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-low-stock" name="lowStockThreshold" type="number" min="0" max="10000000" step="1" defaultValue={product?.lowStockThreshold ?? 5} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Show a warning when available stock reaches this quantity.</p>
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
               <div>
                 <FieldLabel htmlFor="product-category">Category <span className="text-rose-500">*</span></FieldLabel>
                 <div className="relative">
-                  <Select id="product-category" name="category" required defaultValue={product?.category || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15">
+                  <Select id="product-category" name="category" required defaultValue={product?.category || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle">
                     <option value="" disabled>Select a category</option>
                     {categories.map((category) => <option key={category._id} value={category._id}>{category.name}{category.isActive ? "" : " (Inactive)"}</option>)}
                   </Select>
@@ -146,7 +146,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
               <div>
                 <FieldLabel htmlFor="product-brand">Brand <span className="font-normal text-muted">(optional)</span></FieldLabel>
                 <div className="relative">
-                  <Select id="product-brand" name="brand" defaultValue={product?.brand || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15">
+                  <Select id="product-brand" name="brand" defaultValue={product?.brand || ""} className="h-11 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface px-3 pr-9 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle">
                     <option value="">No brand</option>
                     {brands.map((brand) => <option key={brand._id} value={brand._id}>{brand.name}{brand.isActive ? "" : " (Inactive)"}</option>)}
                   </Select>
@@ -164,12 +164,12 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="product-tags">Product tags</FieldLabel>
-                <Input id="product-tags" name="tags" defaultValue={(product?.tags || []).join(", ")} maxLength={1000} placeholder="ihram, cotton, hajj essentials" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-tags" name="tags" defaultValue={(product?.tags || []).join(", ")} maxLength={1000} placeholder="ihram, cotton, hajj essentials" className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Separate tags with commas. Add up to 20 tags.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="product-specifications">Specifications</FieldLabel>
-                <Textarea id="product-specifications" name="specifications" rows={5} defaultValue={(product?.specifications || []).map((item) => item.name + ": " + item.value).join("\n")} placeholder={"Material: 100% cotton\nSize: 110 × 210 cm\nPackage: 2 pieces"} className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Textarea id="product-specifications" name="specifications" rows={5} defaultValue={(product?.specifications || []).map((item) => item.name + ": " + item.value).join("\n")} placeholder={"Material: 100% cotton\nSize: 110 × 210 cm\nPackage: 2 pieces"} className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">One item per line in “Name: Value” format. Up to 30 specifications.</p>
               </div>
             </div>
@@ -183,12 +183,12 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <div className="space-y-4">
               <div>
                 <FieldLabel htmlFor="product-seo-title">Meta title</FieldLabel>
-                <Input id="product-seo-title" name="seoTitle" maxLength={70} defaultValue={product?.seoTitle || ""} placeholder={name || "Product name for search results"} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Input id="product-seo-title" name="seoTitle" maxLength={70} defaultValue={product?.seoTitle || ""} placeholder={name || "Product name for search results"} className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Recommended: up to 60–70 characters.</p>
               </div>
               <div>
                 <FieldLabel htmlFor="product-seo-description">Meta description</FieldLabel>
-                <Textarea id="product-seo-description" name="seoDescription" rows={3} maxLength={160} defaultValue={product?.seoDescription || ""} placeholder="A concise summary to help customers understand this product from search results." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+                <Textarea id="product-seo-description" name="seoDescription" rows={3} maxLength={160} defaultValue={product?.seoDescription || ""} placeholder="A concise summary to help customers understand this product from search results." className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-sm leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
                 <p className="mt-1 text-small text-muted">Keep it clear and within 160 characters.</p>
               </div>
             </div>
@@ -202,7 +202,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <FieldLabel htmlFor="product-status">Product status</FieldLabel>
-                <Select id="product-status" name="status" defaultValue={product?.status || "draft"} className="h-11 w-full cursor-pointer rounded-md border border-border bg-surface px-3 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15">
+                <Select id="product-status" name="status" defaultValue={product?.status || "draft"} className="h-11 w-full cursor-pointer rounded-md border border-border bg-surface px-3 text-sm text-secondary outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle">
                   <option value="draft">Draft · Hidden from storefront</option>
                   <option value="active">Active · Visible in storefront</option>
                   <option value="archived">Archived · Not for sale</option>
@@ -259,7 +259,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
             <label htmlFor="product-images" className="mb-1.5 mt-4 block text-small font-semibold text-secondary">
               Image URLs <span className="font-normal text-muted">(up to 8)</span>
             </label>
-            <Textarea id="product-images" name="images" value={images} onChange={(event) => setImages(event.target.value)} rows={5} placeholder={"https://example.com/product-front.webp\nhttps://example.com/product-back.webp"} className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-small leading-5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15" />
+            <Textarea id="product-images" name="images" value={images} onChange={(event) => setImages(event.target.value)} rows={5} placeholder={"https://example.com/product-front.webp\nhttps://example.com/product-back.webp"} className="w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-small leading-5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-subtle" />
             <div className="mt-2 flex items-center justify-between gap-2"><p className="text-small leading-4 text-muted">One public image URL per line. WebP is recommended.</p><span className="shrink-0 text-small font-semibold tabular-nums text-muted">{images.split("\n").filter((url) => url.trim()).length}/8</span></div>
           </section>
           <section className="rounded-md border border-border bg-surface p-4">
