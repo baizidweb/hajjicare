@@ -12,7 +12,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 function formatSegment(segment) {
   return decodeURIComponent(segment)
     .replace(/[-_]/g, " ")
-    .replace(/\\b\\w/g, (character) => character.toUpperCase());
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
 export default function AdminShell({ children }) {
