@@ -1,6 +1,7 @@
 "use client";
 
 import Input from "@/components/shared/form/Input";
+import Checkbox from "@/components/shared/form/Checkbox";
 import Select from "@/components/shared/form/Select";
 import Textarea from "@/components/shared/form/Textarea";
 
@@ -539,7 +540,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                 type="checkbox"
                 checked={sameAsShipping}
                 onChange={(event) => { setSameAsShipping(event.target.checked); if (!event.target.checked) setBillingOpen(true); }}
-                className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                className="mt-0.5 size-4 cursor-pointer accent-primary"
               />
               Billing address is the same as shipping address
             </label>
@@ -580,7 +581,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                       setSameAsShipping(event.target.checked);
                       if (!event.target.checked) setBillingOpen(true);
                     }}
-                    className="size-4 cursor-pointer accent-store-primary"
+                    className="size-4 cursor-pointer accent-primary"
                   />
                   Same as shipping address
                 </label>
@@ -638,7 +639,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                   value="cod"
                   checked={payment === "cod"}
                   onChange={() => setPayment("cod")}
-                  className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                  className="mt-0.5 size-4 cursor-pointer accent-primary"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">
@@ -658,7 +659,7 @@ export default function CheckoutForm({ savedAddresses = [], currentUser = null }
                   value="online"
                   checked={payment === "online"}
                   onChange={() => setPayment("online")}
-                  className="mt-0.5 size-4 cursor-pointer accent-store-primary"
+                  className="mt-0.5 size-4 cursor-pointer accent-primary"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold text-store-foreground">Online payment</span>
