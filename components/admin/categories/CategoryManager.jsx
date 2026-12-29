@@ -35,7 +35,7 @@ function CategoryImage({ image, name, isSubcategory }) {
 function StatusBadge({ active }) {
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted"}`}>
-      <span className={`size-1.5 rounded-full ${active ? "bg-primary" : "bg-store-muted"}`} />
+      <span className={`size-1.5 rounded-full ${active ? "bg-primary" : "bg-muted"}`} />
       {active ? "Active" : "Inactive"}
     </span>
   );
@@ -177,8 +177,8 @@ export default function CategoryManager({ categories }) {
     <div className="mx-auto w-full max-w-[1600px]">
       <AdminPageHeader
         title="Categories"
-        description="Organize products and control how customers browse your catalog."
-        action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"><Plus size={15} /> Add category</Link>}
+        description="Organize products and control how customers browse your store."
+        action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-inverse transition-colors hover:bg-primary-hover"><Plus size={15} /> Add category</Link>}
       />
 
       <CategoryInsights stats={stats} />
@@ -218,7 +218,7 @@ export default function CategoryManager({ categories }) {
                   <th className="px-4 py-3 whitespace-nowrap">Category</th><th className="px-3 py-3 whitespace-nowrap">Parent category</th><th className="px-3 py-3 text-right whitespace-nowrap">Products</th><th className="px-3 py-3 text-center whitespace-nowrap">Sort order</th><th className="px-3 py-3 whitespace-nowrap">Status</th><th className="w-[150px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-store-border-muted">
+              <tbody className="divide-y divide-border-muted">
                 {pageCategories.map((category) => (
                   <tr key={category._id} className="transition-colors hover:bg-surface-muted/70 [&>td]:border-b [&>td]:border-border-muted last:[&>td]:border-b-0">
                     <td className="px-4 py-3 align-middle">
@@ -245,7 +245,7 @@ export default function CategoryManager({ categories }) {
             <span className="flex size-11 items-center justify-center rounded-md bg-surface-muted text-muted"><FolderTree size={20} /></span>
             <h3 className="mt-3 text-sm font-semibold text-secondary">{categories.length ? "No matching categories" : "Your catalog starts here"}</h3>
             <p className="mt-1 max-w-sm text-xs leading-5 text-muted">{categories.length ? "Try another search or status filter." : "Create your first category to organize products and storefront navigation."}</p>
-            {!categories.length && <Link href="/admin/categories/new" className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-white hover:bg-primary-hover"><Plus size={14} /> Create category</Link>}
+            {!categories.length && <Link href="/admin/categories/new" className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-inverse hover:bg-primary-hover"><Plus size={14} /> Create category</Link>}
           </div>
         )}
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-3" />
