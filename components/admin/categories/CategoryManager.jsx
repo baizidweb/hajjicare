@@ -34,7 +34,7 @@ function CategoryImage({ image, name, isSubcategory }) {
 
 function StatusBadge({ active }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold ${active ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted"}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-small font-semibold ${active ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted"}`}>
       <span className={`size-1.5 rounded-full ${active ? "bg-primary" : "bg-muted"}`} />
       {active ? "Active" : "Inactive"}
     </span>
@@ -57,14 +57,14 @@ function CategoryActions({ category }) {
 
   return (
     <div className="flex items-center justify-end gap-1.5">
-      {message && <span role="status" className="max-w-[220px] text-right text-[10px] leading-4 text-danger">{message}</span>}
+      {message && <span role="status" className="max-w-[220px] text-right text-small leading-4 text-danger">{message}</span>}
       {!category.isDeleted ? (
         <>
           <Link href={`/admin/categories/${category._id}/edit`} aria-label={`Edit ${category.name}`} className="flex size-8 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-primary/10 hover:text-primary"><Pencil size={14} /></Link>
           <form action={statusAction}>
             <input type="hidden" name="categoryId" value={category._id} />
             <input type="hidden" name="isActive" value={String(!category.isActive)} />
-            <button type="submit" disabled={changing} aria-label={category.isActive ? "Deactivate category" : "Activate category"} className="h-8 cursor-pointer rounded-md border border-border px-2 text-[10px] font-semibold text-secondary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={changing} aria-label={category.isActive ? "Deactivate category" : "Activate category"} className="h-8 cursor-pointer rounded-md border border-border px-2 text-small font-semibold text-secondary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50">
               {changing ? <LoaderCircle size={13} className="animate-spin" /> : category.isActive ? "Deactivate" : "Activate"}
             </button>
           </form>
@@ -77,7 +77,7 @@ function CategoryActions({ category }) {
         <>
           <form action={restoreAction}>
             <input type="hidden" name="categoryId" value={category._id} />
-            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold text-primary disabled:opacity-50">{restoring ? <LoaderCircle size={13} className="animate-spin" /> : <RotateCcw size={13} />} Restore</button>
+            <button type="submit" disabled={restoring} className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-border px-2 text-small font-semibold text-primary disabled:opacity-50">{restoring ? <LoaderCircle size={13} className="animate-spin" /> : <RotateCcw size={13} />} Restore</button>
           </form>
           <form action={permanentAction} onSubmit={(event) => { if (!window.confirm(`Permanently delete "${category.name}"? This cannot be undone.`)) event.preventDefault(); }}>
             <input type="hidden" name="categoryId" value={category._id} />
@@ -107,13 +107,13 @@ function CategoryStatCard({ label, value, note, icon: Icon, iconClass, color, fi
             <Icon size={19} strokeWidth={2.1} />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-xs font-medium text-secondary">{label}</p>
-            <p className="mt-1 text-[23px] font-semibold leading-none tracking-tight tabular-nums text-foreground">{value.toLocaleString()}</p>
+            <p className="truncate text-small font-medium text-secondary">{label}</p>
+            <p className="mt-1 text-section-title font-semibold leading-none tracking-tight tabular-nums text-foreground">{value.toLocaleString()}</p>
           </div>
         </div>
       </div>
       <div className="mt-2 flex items-end justify-between gap-2">
-        <p className="max-w-[65%] truncate text-[10px] text-muted">{note}</p>
+        <p className="max-w-[65%] truncate text-small text-muted">{note}</p>
         <StatSparkline color={color} fill={fill} path={path} />
       </div>
     </article>
@@ -178,7 +178,7 @@ export default function CategoryManager({ categories }) {
       <AdminPageHeader
         title="Categories"
         description="Organize products and control how customers browse your store."
-        action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-inverse transition-colors hover:bg-primary-hover"><Plus size={15} /> Add category</Link>}
+        action={<Link href="/admin/categories/new" className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3.5 text-small font-semibold text-inverse transition-colors hover:bg-primary-hover"><Plus size={15} /> Add category</Link>}
       />
 
       <CategoryInsights stats={stats} />
@@ -187,22 +187,22 @@ export default function CategoryManager({ categories }) {
         <div className="flex flex-col gap-3 border-b border-border-muted p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4">
           <div>
             <h2 className="text-sm font-semibold text-foreground">All categories</h2>
-            <p className="mt-0.5 text-[10px] text-muted">{visibleCategories.length} results · {stats.active} active</p>
+            <p className="mt-0.5 text-small text-muted">{visibleCategories.length} results · {stats.active} active</p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <label className="flex h-9 min-w-0 items-center gap-2 rounded-md border border-border bg-surface px-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 sm:w-64">
               <Search size={14} className="shrink-0 text-muted" />
-              <input type="search" aria-label="Search categories" value={query} onChange={(event) => { setQuery(event.target.value); resetPagination(); }} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-xs text-secondary outline-none placeholder:text-muted" />
+              <input type="search" aria-label="Search categories" value={query} onChange={(event) => { setQuery(event.target.value); resetPagination(); }} placeholder="Search categories..." className="min-w-0 flex-1 bg-transparent text-small text-secondary outline-none placeholder:text-muted" />
               {query && <button type="button" onClick={() => { setQuery(""); resetPagination(); }} aria-label="Clear search" className="cursor-pointer text-muted hover:text-secondary"><X size={13} /></button>}
             </label>
             <div className="relative">
-              <select value={filter} onChange={(event) => { setFilter(event.target.value); resetPagination(); }} aria-label="Filter categories" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface pl-3 pr-8 text-xs font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 sm:w-36">
+              <select value={filter} onChange={(event) => { setFilter(event.target.value); resetPagination(); }} aria-label="Filter categories" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface pl-3 pr-8 text-small font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 sm:w-36">
                 <option value="all">All status</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="trash">Trash</option>
               </select>
               <ChevronDown size={13} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" />
             </div>
             <div className="relative">
-              <select value={levelFilter} onChange={(event) => { setLevelFilter(event.target.value); resetPagination(); }} aria-label="Filter category level" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface pl-3 pr-8 text-xs font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 sm:w-40">
+              <select value={levelFilter} onChange={(event) => { setLevelFilter(event.target.value); resetPagination(); }} aria-label="Filter category level" className="h-9 w-full cursor-pointer appearance-none rounded-md border border-border bg-surface pl-3 pr-8 text-small font-medium text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 sm:w-40">
                 <option value="all">All levels</option><option value="parent">Parent only</option><option value="child">Subcategories</option>
               </select>
               <ChevronDown size={13} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -214,7 +214,7 @@ export default function CategoryManager({ categories }) {
           <div className="overflow-x-auto">
             <table aria-label="Category list" className="w-full min-w-[960px] table-auto border-separate border-spacing-0 text-left">
               <thead className="bg-surface-muted">
-                <tr className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                <tr className="text-small font-semibold uppercase tracking-wider text-muted">
                   <th className="px-4 py-3 whitespace-nowrap">Category</th><th className="px-3 py-3 whitespace-nowrap">Parent category</th><th className="px-3 py-3 text-right whitespace-nowrap">Products</th><th className="px-3 py-3 text-center whitespace-nowrap">Sort order</th><th className="px-3 py-3 whitespace-nowrap">Status</th><th className="w-[150px] px-4 py-3 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
@@ -225,15 +225,15 @@ export default function CategoryManager({ categories }) {
                       <div className="flex items-center gap-2.5">
                         <CategoryImage image={category.image} name={category.name} isSubcategory={Boolean(category.parent)} />
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-foreground">{category.parent && <span className="mr-1.5 text-muted">↳</span>}{category.name}</p>
-                          <p className="mt-0.5 truncate text-[10px] text-muted">/{category.slug}</p>
+                          <p className="truncate text-small font-semibold text-foreground">{category.parent && <span className="mr-1.5 text-muted">↳</span>}{category.name}</p>
+                          <p className="mt-0.5 truncate text-small text-muted">/{category.slug}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3 align-middle text-[11px] text-muted">{category.parent ? parentNames.get(category.parent) || "—" : "Top level"}</td>
-                    <td className="px-3 py-3 align-middle text-right text-xs font-medium tabular-nums text-secondary">{(category.productCount || 0).toLocaleString()}</td>
-                    <td className="px-3 py-3 align-middle text-center text-xs tabular-nums text-muted">{category.sortOrder}</td>
-                    <td className="px-3 py-3 align-middle">{category.isDeleted ? <span className="rounded-md bg-danger/10 px-2 py-1 text-[10px] font-semibold text-danger">Trash</span> : <StatusBadge active={category.isActive} />}</td>
+                    <td className="px-3 py-3 align-middle text-small text-muted">{category.parent ? parentNames.get(category.parent) || "—" : "Top level"}</td>
+                    <td className="px-3 py-3 align-middle text-right text-small font-medium tabular-nums text-secondary">{(category.productCount || 0).toLocaleString()}</td>
+                    <td className="px-3 py-3 align-middle text-center text-small tabular-nums text-muted">{category.sortOrder}</td>
+                    <td className="px-3 py-3 align-middle">{category.isDeleted ? <span className="rounded-md bg-danger/10 px-2 py-1 text-small font-semibold text-danger">Trash</span> : <StatusBadge active={category.isActive} />}</td>
                     <td className="px-4 py-3 align-middle"><CategoryActions category={category} /></td>
                   </tr>
                 ))}
@@ -244,14 +244,14 @@ export default function CategoryManager({ categories }) {
           <div className="flex min-h-[220px] flex-col items-center justify-center px-5 py-9 text-center">
             <span className="flex size-11 items-center justify-center rounded-md bg-surface-muted text-muted"><FolderTree size={20} /></span>
             <h3 className="mt-3 text-sm font-semibold text-secondary">{categories.length ? "No matching categories" : "Your catalog starts here"}</h3>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-muted">{categories.length ? "Try another search or status filter." : "Create your first category to organize products and storefront navigation."}</p>
-            {!categories.length && <Link href="/admin/categories/new" className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-primary px-3.5 text-xs font-semibold text-inverse hover:bg-primary-hover"><Plus size={14} /> Create category</Link>}
+            <p className="mt-1 max-w-sm text-small leading-5 text-muted">{categories.length ? "Try another search or status filter." : "Create your first category to organize products and storefront navigation."}</p>
+            {!categories.length && <Link href="/admin/categories/new" className="mt-3 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-primary px-3.5 text-small font-semibold text-inverse hover:bg-primary-hover"><Plus size={14} /> Create category</Link>}
           </div>
         )}
         <Pagination page={activePage} totalPages={pageCount} className="px-4 py-3" />
       </section>
 
-      <p className="mt-2 text-[10px] leading-4 text-muted">Deactivate a category to hide it without deleting its history. Categories with products or child categories cannot be moved to trash.</p>
+      <p className="mt-2 text-small leading-4 text-muted">Deactivate a category to hide it without deleting its history. Categories with products or child categories cannot be moved to trash.</p>
 
     </div>
   );

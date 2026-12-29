@@ -192,7 +192,7 @@ function Brand({ collapsed }) {
         H
       </span>
       <span className={`min-w-0 overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
-        <span className="block text-[15px] font-semibold tracking-wide text-inverse">HajjiCare</span>
+        <span className="block text-body font-semibold tracking-wide text-inverse">HajjiCare</span>
       </span>
     </Link>
   );
@@ -271,7 +271,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                 onMouseLeave={() => setTooltip(null)}
                 onFocus={(event) => showTooltip(event, group.label)}
                 onBlur={() => setTooltip(null)}
-                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-transparent text-inverse" : "bg-transparent text-inverse hover:bg-inverse/[0.06]"}`}
+                className={`group relative flex h-11 w-full cursor-pointer items-center rounded-md border-0 text-left text-small font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${collapsed ? "justify-center px-0" : "justify-between px-3"} ${groupActive ? "bg-transparent text-inverse" : "bg-transparent text-inverse hover:bg-inverse/[0.06]"}`}
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <span className="flex w-6 shrink-0 items-center justify-center">
@@ -307,7 +307,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
                             href={item.href}
                             onClick={onNavigate}
                             aria-current={active ? "page" : undefined}
-                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-[12px] font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-inverse/80 ${active ? "border-l-inverse bg-transparent text-inverse" : "border-l-transparent bg-transparent text-inverse/70 hover:border-l-inverse hover:text-inverse"}`}
+                            className={`relative -ml-px flex min-h-9 items-center rounded-none border-l-[3px] px-3 py-2 text-small font-semibold tracking-[0.005em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-inverse/80 ${active ? "border-l-inverse bg-transparent text-inverse" : "border-l-transparent bg-transparent text-inverse/70 hover:border-l-inverse hover:text-inverse"}`}
                           >
                             <span className="min-w-0">{item.label}</span>
                           </Link>
@@ -325,7 +325,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
       {collapsed && tooltip ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-md border border-inverse bg-deep-green px-2 py-1 text-[12px] font-semibold tracking-wide text-inverse opacity-100 transition-[opacity,transform] duration-150 ease-out"
+          className="pointer-events-none fixed z-[100] flex -translate-y-1/2 translate-x-0 scale-100 items-center rounded-md border border-inverse bg-deep-green px-2 py-1 text-small font-semibold tracking-wide text-inverse opacity-100 transition-[opacity,transform] duration-150 ease-out"
           style={{ left: 84, top: tooltip.top }}
         >
           <span
@@ -349,7 +349,7 @@ export default function Sidebar({ collapsed, onNavigate, onExpand }) {
           onMouseLeave={() => setTooltip(null)}
           onFocus={(event) => showTooltip(event, "View storefront")}
           onBlur={() => setTooltip(null)}
-          className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-[13px] font-semibold text-inverse/75 transition-colors hover:bg-inverse/[0.06] hover:text-inverse ${collapsed ? "justify-center" : ""}`}
+          className={`group relative flex h-11 items-center gap-3 rounded-md px-3 text-small font-semibold text-inverse/75 transition-colors hover:bg-inverse/[0.06] hover:text-inverse ${collapsed ? "justify-center" : ""}`}
         >
           <Globe className="size-[18px] shrink-0" strokeWidth={1.8} />
           <span className={`overflow-hidden whitespace-nowrap transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}`}>

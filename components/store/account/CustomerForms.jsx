@@ -1,5 +1,8 @@
 "use client";
 
+import { Input, Checkbox, Select, Textarea } from "@/components/shared/form";
+
+
 import { useActionState, useState } from "react";
 import {
   saveCustomerAddressAction,
@@ -10,17 +13,14 @@ import {
 } from "@/actions/customer-actions";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 
-const inputClass = "min-h-11 w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10";
-
 function Field({ label, name, defaultValue = "", required = false, type = "text", maxLength }) {
   return (
     <label className="block">
       <span className="mb-2 block text-small font-medium text-secondary">
         {label}{required ? <span className="text-danger"> *</span> : null}
       </span>
-      <input
-        className={inputClass}
-        name={name}
+      <Input
+                name={name}
         type={type}
         defaultValue={defaultValue}
         required={required}
@@ -79,7 +79,7 @@ export function ProfileForm({ profile }) {
         <Field label="Mobile number" name="phone" defaultValue={profile.phone} type="tel" maxLength={20} />
         <label className="block sm:col-span-2">
           <span className="mb-2 block text-small font-medium text-secondary">Email address</span>
-          <input className={inputClass + " cursor-not-allowed bg-background text-muted"} value={profile.email} readOnly />
+          <Input className="cursor-not-allowed bg-background text-muted" value={profile.email} readOnly />
           <span className="mt-2 block text-small text-muted">Email is your account identity and cannot be edited here.</span>
         </label>
       </div>
@@ -160,12 +160,12 @@ export function AddressManager({ addresses }) {
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   {!address.isDefault ? (
                     <form action={setDefaultCustomerAddressAction}>
-                      <input type="hidden" name="addressId" value={address._id} />
+                      <Input type="hidden" name="addressId" value={address._id} />
                       <button className="cursor-pointer text-small font-semibold text-primary hover:underline">Make default</button>
                     </form>
                   ) : null}
                   <form action={deleteCustomerAddressAction}>
-                    <input type="hidden" name="addressId" value={address._id} />
+                    <Input type="hidden" name="addressId" value={address._id} />
                     <button className="inline-flex cursor-pointer items-center gap-2 text-small font-medium text-danger hover:underline">
                       <Trash2 size={15} /> Remove
                     </button>
@@ -200,7 +200,7 @@ export function AddressManager({ addresses }) {
             </button>
           ) : null}
         </div>
-        <input type="hidden" name="addressId" value={editing?._id || ""} />
+        <Input type="hidden" name="addressId" value={editing?._id || ""} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Address label" name="label" defaultValue={current.label} required maxLength={30} />
           <Field label="Recipient name" name="name" defaultValue={current.name} required maxLength={80} />
@@ -211,7 +211,7 @@ export function AddressManager({ addresses }) {
           <Field label="Area / Upazila" name="area" defaultValue={current.area} required maxLength={100} />
           <label className="block sm:col-span-2">
             <span className="mb-2 block text-small font-medium text-secondary">Full street address <span className="text-danger">*</span></span>
-            <textarea
+            <Textarea
               name="address"
               required
               minLength={5}
@@ -219,12 +219,12 @@ export function AddressManager({ addresses }) {
               defaultValue={current.address}
               rows={3}
               placeholder="House, road, block, landmark..."
-              className="min-h-24 w-full resize-y rounded-md border border-border bg-surface px-3 py-3 text-small text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/10"
+              className="min-h-24"
             />
           </label>
         </div>
         <label className="mt-5 flex cursor-pointer items-center gap-3 text-small text-secondary">
-          <input type="checkbox" name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} className="size-4 cursor-pointer accent-primary" />
+          <Checkbox name="isDefault" value="true" defaultChecked={Boolean(current.isDefault)} />
           Set as my default delivery address
         </label>
         <FormMessage state={state} />

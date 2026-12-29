@@ -8,7 +8,7 @@ export default function AdminPageHeader({ title, description, action }) {
           {title}
         </h1>
         {description ? (
-          <p className="mt-1 text-xs leading-5 text-muted sm:text-[13px]">
+          <p className="mt-1 text-small leading-5 text-muted sm:text-small">
             {description}
           </p>
         ) : null}

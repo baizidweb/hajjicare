@@ -38,20 +38,20 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
           <p className="truncate text-sm font-semibold text-foreground sm:text-base">
             {pageTitle}
           </p>
-          <p className="hidden text-xs text-muted sm:block">HajjiCare Admin</p>
+          <p className="hidden text-small text-muted sm:block">HajjiCare Admin</p>
         </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <label className="hidden h-10 w-52 items-center gap-2 rounded-md border border-border bg-background/80 px-3 transition-colors duration-200 focus-within:border-accent focus-within:bg-white lg:flex xl:w-64">
+        <label className="hidden h-10 w-52 items-center gap-2 rounded-md border border-border bg-background/80 px-3 transition-colors duration-200 focus-within:border-accent focus-within:bg-surface lg:flex xl:w-64">
           <Search className="size-4 shrink-0 text-muted" strokeWidth={1.8} />
           <input
             type="search"
             placeholder="Search anything..."
-            className="min-w-0 flex-1 border-0 bg-transparent text-xs text-foreground outline-none placeholder:text-muted"
+            className="min-w-0 flex-1 border-0 bg-transparent text-small text-foreground outline-none placeholder:text-muted"
             aria-label="Search admin"
           />
-          <kbd className="rounded border border-border bg-white px-1.5 py-0.5 text-[10px] font-medium text-muted">
+          <kbd className="rounded border border-border bg-surface px-1.5 py-0.5 text-small font-medium text-muted">
             ⌘ K
           </kbd>
         </label>
@@ -71,12 +71,12 @@ export default function Topbar({ pageTitle, collapsed, mobileOpen, onToggle }) {
             aria-label="Admin profile"
             className="group flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-200 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-accent/35 bg-primary text-[11px] font-bold tracking-wide text-white">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-accent/35 bg-primary text-small font-bold tracking-wide text-inverse">
               AD
             </span>
             <span className="hidden min-w-0 text-left sm:block">
-              <span className="block text-xs font-semibold leading-4 text-foreground">Admin</span>
-              <span className="mt-0.5 block text-[10px] leading-3 text-muted">Administrator</span>
+              <span className="block text-small font-semibold leading-4 text-foreground">Admin</span>
+              <span className="mt-0.5 block text-small leading-3 text-muted">Administrator</span>
             </span>
             <ChevronDown className="hidden size-3.5 text-muted transition-transform duration-200 group-hover:text-primary sm:block" />
           </button>

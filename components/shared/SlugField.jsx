@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createSlug } from "@/utils/slug";
+import { Input } from "@/components/shared/form";
 
 export default function SlugField({
   id,
@@ -20,8 +21,8 @@ export default function SlugField({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-store-text-secondary">{label}</label>
-      <input
+      <label htmlFor={id} className="mb-1.5 block text-small font-semibold text-secondary">{label}</label>
+      <Input
         id={id}
         name="slug"
         value={value}
@@ -31,9 +32,9 @@ export default function SlugField({
         }}
         maxLength={120}
         placeholder={placeholder}
-        className="h-11 w-full rounded-md border border-store-border bg-white px-3 text-sm text-store-foreground outline-none transition focus:border-store-primary focus:ring-2 focus:ring-store-primary/15"
+        
       />
-      <p className="mt-1 text-[10px] leading-4 text-store-muted">{helperText}</p>
+      <p className="mt-1 text-small leading-5 text-muted">{helperText}</p>
     </div>
   );
 }
