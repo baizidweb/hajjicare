@@ -2,7 +2,7 @@
 
 import Input from "@/components/ui/form/Input";
 import Select from "@/components/ui/form/Select";
-import Textarea from "@/components/ui/form/Textarea";
+import Textarea from "@/components/ui/form/TextArea";
 
 import { useActionState } from "react";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Boxes, Package, RefreshCw } from "lucide-react";

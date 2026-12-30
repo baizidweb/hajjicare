@@ -1,26 +1,38 @@
-"use client";
-
-const sizes = {
-  sm: "h-10",
-  md: "h-11",
-  lg: "h-12",
-};
+// components/ui/form/Select.jsx
+import Field from "./Field";
+import { fieldClasses } from "../variants";
 
 export default function Select({
+  label,
+  id,
+  error,
+  options = [], // [{ value, label }] — প্রতিটা ব্যবহারের জায়গায় আলাদা <option> লেখা লাগে না
+  placeholder,
   className = "",
-  size = "md",
-  error = false,
-  "aria-invalid": ariaInvalid,
-  children,
+  ref,
   ...props
 }) {
   return (
-    <select
-      aria-invalid={ariaInvalid ?? (error ? true : undefined)}
-      className={`${sizes[size] || sizes.md} w-full cursor-pointer rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70 ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`}
-      {...props}
-    >
-      {children}
-    </select>
+    <Field label={label} id={id} error={error}>
+      <select
+        id={id}
+        ref={ref}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`${fieldClasses.base} bg-white ${error ? fieldClasses.error : fieldClasses.normal} ${className}`}
+        {...props}
+      >
+        {placeholder && (
+          <option value="" disabled>
+            {placeholder}
+          </option>
+        )}
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+    </Field>
   );
 }

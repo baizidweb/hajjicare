@@ -3,7 +3,7 @@
 import Input from "@/components/ui/form/Input";
 import Checkbox from "@/components/ui/form/Checkbox";
 import Select from "@/components/ui/form/Select";
-import Textarea from "@/components/ui/form/Textarea";
+import Textarea from "@/components/ui/form/TextArea";
 
 import { useActionState, useEffect, useState } from "react";
 import { placeOrderAction } from "@/actions/checkoutActions";

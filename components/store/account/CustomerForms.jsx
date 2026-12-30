@@ -2,7 +2,7 @@
 
 import Input from "@/components/ui/form/Input";
 import Checkbox from "@/components/ui/form/Checkbox";
-import Textarea from "@/components/ui/form/Textarea";
+import Textarea from "@/components/ui/form/TextArea";
 
 import { useActionState, useState } from "react";
 import {
