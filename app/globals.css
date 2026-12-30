@@ -2,18 +2,18 @@
 
 /* ============================================================
    LAYER 1 — PRIMITIVES
-   (raw values — rebrand হলে শুধু এই ব্লক বদলাবেন)
+   Raw values shared by Store and Admin.
    ============================================================ */
 :root {
   color-scheme: light;
 
-  /* Brand — Default preset (Store + Admin দুটোই override না থাকলে এটাই পায়) */
+  /* Brand — default preset */
   --primary: #0b5b3b;
   --primary-hover: #0a3f2d;
   --primary-subtle: #e8f2ed;
   --primary-foreground: #ffffff;
 
-  /* Brand supporting — shared, কখনো override হয় না */
+  /* Brand supporting */
   --accent: #c8a96b;
   --bronze: #6b4a2b;
   --deep-green: #0a3f2d;
@@ -30,43 +30,54 @@
   --muted: #68736c;
   --inverse: #ffffff;
 
-  /* Border */
+  /* Border / Focus */
   --border: #d7ded8;
   --border-muted: #e8ede8;
   --border-accent: #c8a96b;
+  --ring: var(--primary);
 
-  /* Status */
-  --success: #16834a;
-  --warning: #b7791f;
-  --danger: #c0392b;
-  --info: #1683b8;
+  /* Status — darker foreground colors for readable text on light surfaces */
+  --success: #166534;
+  --success-foreground: #ffffff;
+  --success-subtle: #eaf5ee;
+
+  --warning: #92400e;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fbf3e5;
+
+  --danger: #b42318;
+  --danger-foreground: #ffffff;
+  --danger-subtle: #fbeeed;
+
+  --info: #075985;
+  --info-foreground: #ffffff;
+  --info-subtle: #eaf4f9;
 }
 
 /* ============================================================
    LAYER 2 — STORE PRESET OVERRIDES
-   data-store-theme attribute (store) scope-এ কাজ করবে
    ============================================================ */
 [data-store-theme="gold"] {
-  --primary: #b7791f;
-  --primary-hover: #8a5a17;
+  --primary: #94600f;
+  --primary-hover: #7a4d0b;
   --primary-subtle: #fdf6e8;
 }
+
 [data-store-theme="rose"] {
   --primary: #a3324a;
   --primary-hover: #7d2638;
   --primary-subtle: #faeef1;
 }
-/* "default" preset-এর জন্য আলাদা ব্লক লাগবে না — :root value-ই পড়বে */
 
 /* ============================================================
    LAYER 2 — ADMIN PRESET OVERRIDES
-   data-admin-theme attribute (dashboard) scope-এ কাজ করবে
    ============================================================ */
 [data-admin-theme="teal"] {
-  --primary: #0d9488;
-  --primary-hover: #0f766e;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
   --primary-subtle: #ecfeff;
 }
+
 [data-admin-theme="violet"] {
   --primary: #7c3aed;
   --primary-hover: #6d28d9;
@@ -104,23 +115,40 @@
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-inverse: var(--inverse);
+  --color-muted-foreground: var(--muted);
+  --color-secondary-foreground: var(--foreground);
 
-  /* ---------- Border ---------- */
+  /* ---------- Border / Focus ---------- */
   --color-border: var(--border);
   --color-border-muted: var(--border-muted);
   --color-border-accent: var(--border-accent);
+  --color-ring: var(--ring);
+  --color-input: var(--border);
 
   /* ---------- Status ---------- */
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
   --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--danger-foreground);
   --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
 
-  /* ============================================================
-     TYPOGRAPHY — একক semantic system, font-size + line-height pinned
-     ============================================================ */
-  --text-caption: 12px;
-  --text-caption--line-height: 16px;
+  /* ---------- Semantic spacing ---------- */
+  --spacing-element: 0.75rem;
+  --spacing-component: 1.5rem;
+  --spacing-section: 3rem;
+
+  /* ---------- Typography ---------- */
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
 
   --text-small: 14px;
   --text-small--line-height: 20px;
@@ -146,30 +174,29 @@
   --text-display--letter-spacing: -0.03em;
 
   /* ---------- Radius ---------- */
-  
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 }
 
 /* ============================================================
    Store Container
+   Fluid width progression from 320px to 2560px+.
    ============================================================ */
 @utility store-container {
   width: 100%;
   margin-inline: auto;
-  padding-inline: 12px;
+  padding-inline: clamp(12px, 2vw, 32px);
 
   @media (min-width: 1200px) {
     max-width: 1240px;
   }
+
   @media (min-width: 1400px) {
     max-width: 1320px;
   }
+
   @media (min-width: 1600px) {
-    max-width: 1480px;
-  }
-  @media (min-width: 1920px) {
-    max-width: 1500px;
-  }
-  @media (min-width: 2560px) {
-    max-width: 2000px;
+    max-width: clamp(1480px, calc(100vw - 320px), 2000px);
   }
 }
