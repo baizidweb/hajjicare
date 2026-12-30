@@ -6,7 +6,7 @@ import connectDB from "@/lib/db";
 import Review from "@/models/Review";
 import Product from "@/models/Product";
 import Order from "@/models/Order";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 
 export async function submitProductReviewAction(_previousState, formData) {
   const user = await getCurrentUser();

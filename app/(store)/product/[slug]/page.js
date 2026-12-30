@@ -6,7 +6,7 @@ import ProductTabs from "@/components/store/pdp/ProductTabs";
 import ProductPurchaseActions from "@/components/store/pdp/ProductPurchaseActions";
 import RelatedProducts from "@/components/store/pdp/RelatedProducts";
 import WishlistButton from "@/components/store/account/WishlistButton";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { isProductWishlisted } from "@/services/customer/account";
 import {
   getProductBySlug,

@@ -6,7 +6,7 @@ import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState } from "react";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Boxes, Package, RefreshCw } from "lucide-react";
-import { adjustInventoryAction } from "@/actions/inventory-actions";
+import { adjustInventoryAction } from "@/actions/inventoryActions";
 
 const initialState = { success: false, message: "" };
 

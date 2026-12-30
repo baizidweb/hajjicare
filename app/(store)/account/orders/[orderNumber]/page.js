@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, PackageCheck } from "lucide-react";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { getCustomerOrderDetails } from "@/services/customer/account";
 import OrderSuccessCleanup from "@/components/store/cart/OrderSuccessCleanup";
 
