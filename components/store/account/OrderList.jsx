@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { ArrowRight, Package, XCircle } from "lucide-react";
-import { cancelCustomerOrderAction } from "@/actions/customer-actions";
+import { cancelCustomerOrderAction } from "@/actions/customerActions";
 
 function formatPrice(value) {
   return new Intl.NumberFormat("en-BD", {

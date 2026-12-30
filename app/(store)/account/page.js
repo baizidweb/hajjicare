@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Heart, MapPin, Star } from "lucide-react";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { getCustomerOverview } from "@/services/customer/account";
 import AccountStats from "@/components/store/account/AccountStats";
 import { OrderList } from "@/components/store/account/OrderList";

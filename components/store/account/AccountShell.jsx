@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, ShoppingBag, X } from "lucide-react";
-import { logoutAction } from "@/actions/auth/auth-actions";
+import { logoutAction } from "@/actions/auth/authActions";
 import AccountNavigation from "@/components/store/account/AccountNavigation";
 
 export default function AccountShell({ children, customer }) {

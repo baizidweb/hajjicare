@@ -6,7 +6,7 @@ import Textarea from "@/components/ui/form/Textarea";
 import { useActionState, useEffect, useState } from "react";
 import { AlertCircle, Check, Image as ImageIcon, LoaderCircle, Tag } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { saveBrandAction } from "@/actions/brand-actions";
+import { saveBrandAction } from "@/actions/brandActions";
 import AdminFormModal from "@/components/ui/AdminFormModal";
 import SlugField from "@/components/ui/SlugField";
 

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { Heart, Trash2 } from "lucide-react";
-import { updateWishlistAction } from "@/actions/customer-actions";
+import { updateWishlistAction } from "@/actions/customerActions";
 
 export default function WishlistButton({ productId, isWishlisted = false }) {
   const [state, formAction, pending] = useActionState(updateWishlistAction, {

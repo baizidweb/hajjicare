@@ -11,7 +11,7 @@ import {
   deleteCustomerAddressAction,
   setDefaultCustomerAddressAction,
   changeCustomerPasswordAction,
-} from "@/actions/customer-actions";
+} from "@/actions/customerActions";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 
 function Field({

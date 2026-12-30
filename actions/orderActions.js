@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/requireAdmin";
 import { cancelOrder, setOrderStatus } from "@/services/order/operations";
 
 export async function cancelOrderAction(_previousState, formData) {

@@ -10,7 +10,7 @@ import {
   Star,
   ThumbsUp,
 } from "lucide-react";
-import { submitProductReviewAction } from "@/actions/review-actions";
+import { submitProductReviewAction } from "@/actions/reviewActions";
 
 const initialReviewState = {
   success: false,
