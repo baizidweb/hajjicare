@@ -1,16 +1,28 @@
-"use client";
+// components/ui/form/TextArea.jsx
+import Field from "./Field";
+import { fieldClasses } from "../variants";
 
-export default function Textarea({
+export default function TextArea({
+  label,
+  id,
+  error,
+  rows = 4,
   className = "",
-  error = false,
-  "aria-invalid": ariaInvalid,
+  ref,
   ...props
 }) {
   return (
-    <textarea
-      aria-invalid={ariaInvalid ?? (error ? true : undefined)}
-      className={`w-full resize-y rounded-md border border-border bg-surface px-3 py-2.5 text-small leading-5 text-foreground outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70 ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`}
-      {...props}
-    />
+    <Field label={label} id={id} error={error}>
+      <textarea
+        id={id}
+        ref={ref}
+        rows={rows}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        // resize-none রাখা হলো যাতে user drag করে layout ভেঙে না ফেলতে পারে
+        className={`${fieldClasses.base} resize-none ${error ? fieldClasses.error : fieldClasses.normal} ${className}`}
+        {...props}
+      />
+    </Field>
   );
 }

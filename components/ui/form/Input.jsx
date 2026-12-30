@@ -1,37 +1,29 @@
-"use client";
+// components/ui/form/Input.jsx
+import { fieldClasses } from "../variants";
+import Field from "./Field"; 
 
-const sizes = {
-  sm: "h-10",
-  md: "h-11",
-  lg: "h-12",
-};
 
-const inputClassName =
-  "w-full rounded-md border border-border bg-surface px-3 text-small text-foreground outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary-subtle disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-70";
-
-const choiceClassName =
-  "size-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed";
 
 export default function Input({
+  label='label',
+  id,
+  error,
   className = "",
-  size = "md",
-  type = "text",
-  error = false,
-  "aria-invalid": ariaInvalid,
-  ...props
+  ref,
+  ...props // type, placeholder, name, required, disabled ইত্যাদি সব এখান থেকেই যাবে
 }) {
-  const isHidden = type === "hidden";
-  const isChoice = type === "checkbox" || type === "radio";
-
-  const classes = isHidden
-    ? className : isChoice  ? `${choiceClassName} ${className}` : `${inputClassName} ${sizes[size] || sizes.md} ${error ? "border-danger focus:border-danger focus:ring-danger/15" : ""} ${className}`;
-
   return (
-    <input
-      type={type}
-      aria-invalid={ariaInvalid ?? (error ? true : undefined)}
-      className={classes}
-      {...props}
-    />
+    <Field label={label} id={id} error={error}>
+      <input
+        id={id}
+        ref={ref}
+        placeholder="name"
+        // error থাকলে screen reader-কে signal দেয় যে এই field invalid
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`${fieldClasses.base} ${error ? fieldClasses.error : fieldClasses.normal} ${className}`}
+        {...props}
+      />
+    </Field>
   );
 }
