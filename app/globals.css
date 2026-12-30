@@ -116,7 +116,7 @@
   --color-muted: var(--muted);
   --color-inverse: var(--inverse);
   --color-muted-foreground: var(--muted);
-  --color-secondary-foreground: var(--foreground);
+  --color-secondary-foreground: var(--inverse);
 
   /* ---------- Border / Focus ---------- */
   --color-border: var(--border);
