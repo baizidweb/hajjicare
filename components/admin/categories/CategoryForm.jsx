@@ -8,7 +8,7 @@ import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, Check, ChevronDown, LoaderCircle } from "lucide-react";
-import { saveCategoryAction } from "@/actions/category-actions";
+import { saveCategoryAction } from "@/actions/categoryActions";
 import SlugField from "@/components/ui/SlugField";
 
 const initialActionState = { success: false, message: "" };

@@ -6,7 +6,7 @@ import Select from "@/components/ui/form/Select";
 import Textarea from "@/components/ui/form/Textarea";
 
 import { useActionState, useEffect, useState } from "react";
-import { placeOrderAction } from "@/actions/checkout-actions";
+import { placeOrderAction } from "@/actions/checkoutActions";
 import bangladeshLocations from "@/data/bangladesh-locations.json";
 import Image from "next/image";
 import Link from "next/link";

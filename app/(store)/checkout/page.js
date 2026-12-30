@@ -1,5 +1,5 @@
 import CheckoutForm from "@/components/store/checkout/CheckoutForm";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { getCustomerAddresses } from "@/services/customer/account";
 
 export const metadata = { title: "Checkout | HajjiCare" };

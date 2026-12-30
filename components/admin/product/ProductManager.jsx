@@ -21,7 +21,7 @@ import {
   permanentlyDeleteProductAction,
   restoreProductAction,
   setProductStatusAction,
-} from "@/actions/product-actions";
+} from "@/actions/productActions";
 import Pagination from "@/components/ui/Pagination";
 
 const initialState = { success: false, message: "" };

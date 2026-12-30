@@ -16,7 +16,7 @@ import {
   SESSION_COOKIE_NAME,
   sessionCookieOptions,
   verifySessionToken,
-} from "@/lib/auth/session-token";
+} from "@/lib/auth/sessionToken";
 
 function getSafeRedirect(value) {
   if (

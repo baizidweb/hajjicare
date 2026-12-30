@@ -17,7 +17,7 @@ import {
   Package,
   Star,
 } from "lucide-react";
-import { saveProductAction } from "@/actions/product-actions";
+import { saveProductAction } from "@/actions/productActions";
 import SlugField from "@/components/ui/SlugField";
 
 const initialState = { success: false, message: "" };
