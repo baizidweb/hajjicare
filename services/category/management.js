@@ -3,7 +3,7 @@ import "server-only";
 import connectDB from "@/lib/db";
 import Category from "@/models/Category";
 import Product from "@/models/Product";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/requireAdmin";
 import { normalizeCategoryInput } from "@/validation/category";
 import { validateObjectId } from "@/validation/common";
 

@@ -3,7 +3,7 @@ import "server-only";
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import InventoryTransaction from "@/models/InventoryTransaction";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/requireAdmin";
 
 export async function getAdminInventoryData() {
   await requireAdmin();

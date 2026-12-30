@@ -6,7 +6,7 @@ import {
   createSessionToken,
   SESSION_COOKIE_NAME,
   sessionCookieOptions,
-} from "@/lib/auth/session-token";
+} from "@/lib/auth/sessionToken";
 
 export const runtime = "nodejs";
 

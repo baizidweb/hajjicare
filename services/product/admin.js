@@ -10,7 +10,7 @@ import Review from "@/models/Review";
 import InventoryTransaction from "@/models/InventoryTransaction";
 import { validateObjectId } from "@/validation/common";
 import { getPagination } from "@/utils/pagination";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/requireAdmin";
 
 import { normalizeProductInput, productStatuses } from "@/validation/product";
 
