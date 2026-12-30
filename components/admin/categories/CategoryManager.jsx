@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/ui/Pagination";
-import { deleteCategoryAction, permanentlyDeleteCategoryAction, restoreCategoryAction, toggleCategoryStatusAction } from "@/actions/category-actions";
+import { deleteCategoryAction, permanentlyDeleteCategoryAction, restoreCategoryAction, toggleCategoryStatusAction } from "@/actions/categoryActions";
 
 const initialState = { success: false, message: "" };
 

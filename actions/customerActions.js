@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { cookies } from "next/headers";
 import User from "@/models/User";
 import { findUserByEmail, hashPassword, verifyPassword } from "@/services/auth/authentication";
-import { createSessionToken, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth/session-token";
+import { createSessionToken, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth/sessionToken";
 import {
   cancelCustomerOrder,
   deleteCustomerAddress,

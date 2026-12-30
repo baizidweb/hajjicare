@@ -6,7 +6,7 @@ import { CheckCircle2, Eye, LoaderCircle, Package, Pencil, Plus, RotateCcw, Sear
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Pagination from "@/components/ui/Pagination";
 import BrandForm from "@/components/admin/brands/BrandForm";
-import { deleteBrandAction, permanentlyDeleteBrandAction, restoreBrandAction, toggleBrandStatusAction } from "@/actions/brand-actions";
+import { deleteBrandAction, permanentlyDeleteBrandAction, restoreBrandAction, toggleBrandStatusAction } from "@/actions/brandActions";
 
 const initialState = { success: false, message: "" };
 

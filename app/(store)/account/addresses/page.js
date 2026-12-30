@@ -1,4 +1,4 @@
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { getCustomerAddresses } from "@/services/customer/account";
 import { AddressManager } from "@/components/store/account/CustomerForms";
 

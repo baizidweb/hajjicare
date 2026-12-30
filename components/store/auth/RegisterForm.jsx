@@ -4,7 +4,7 @@ import Input from "@/components/shared/form/Input";
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { registerAction } from "@/actions/auth/auth-actions";
+import { registerAction } from "@/actions/auth/authActions";
 
 const initialState = { success: false, errors: {}, values: {} };
 

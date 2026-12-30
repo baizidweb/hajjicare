@@ -3,7 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Check, LoaderCircle, X } from "lucide-react";
-import { cancelOrderAction, setOrderStatusAction } from "@/actions/order-actions";
+import { cancelOrderAction, setOrderStatusAction } from "@/actions/orderActions";
 
 const initialState = { success: false, message: "" };
 
