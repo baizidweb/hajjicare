@@ -174,6 +174,7 @@
   --text-display--letter-spacing: -0.03em;
 
   /* ---------- Radius ---------- */
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
