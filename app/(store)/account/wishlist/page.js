@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser } from "@/lib/auth/getCurrentUser";
 import { getCustomerWishlist } from "@/services/customer/account";
 import ProductGrid from "@/components/ui/ProductGrid";
 import Pagination from "@/components/ui/Pagination";

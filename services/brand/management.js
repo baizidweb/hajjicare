@@ -3,7 +3,7 @@ import "server-only";
 import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
 import Product from "@/models/Product";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/requireAdmin";
 import { normalizeBrandInput } from "@/validation/brand";
 import { validateObjectId } from "@/validation/common";
 
