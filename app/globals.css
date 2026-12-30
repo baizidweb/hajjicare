@@ -147,33 +147,54 @@
   --spacing-section: 3rem;
 
   /* ---------- Typography ---------- */
-  --text-caption: 14px;
-  --text-caption--line-height: 20px;
-  --text-caption--font-weight: 400;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-sm--font-weight: 400;
 
-  --text-small: 14px;
-  --text-small--line-height: 20px;
-  --text-small--font-weight: 400;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-base--font-weight: 400;
 
-  --text-body: 16px;
-  --text-body--line-height: 24px;
-  --text-body--font-weight: 400;
+  --text-lg: 18px;
+  --text-lg--line-height: 26px;
+  --text-lg--font-weight: 500;
 
-  --text-subtitle: 18px;
-  --text-subtitle--line-height: 26px;
-  --text-subtitle--font-weight: 500;
+  --text-section: clamp(20px, 1.5vw, 24px);
+  --text-section--line-height: 1.35;
+  --text-section--font-weight: 600;
 
-  --text-section-title: clamp(20px, 1.5vw, 24px);
-  --text-section-title--line-height: 1.35;
-  --text-section-title--font-weight: 600;
-
-  --text-page-title: clamp(28px, 2.25vw, 36px);
-  --text-page-title--line-height: 1.25;
-  --text-page-title--font-weight: 700;
+  --text-page: clamp(28px, 2.25vw, 36px);
+  --text-page--line-height: 1.25;
+  --text-page--font-weight: 700;
 
   --text-display: clamp(36px, 3vw, 48px);
   --text-display--line-height: 1.17;
   --text-display--font-weight: 700;
+
+  /* Backward-compatible aliases */
+  --text-caption: var(--text-sm);
+  --text-caption--line-height: var(--text-sm--line-height);
+  --text-caption--font-weight: var(--text-sm--font-weight);
+
+  --text-small: var(--text-sm);
+  --text-small--line-height: var(--text-sm--line-height);
+  --text-small--font-weight: var(--text-sm--font-weight);
+
+  --text-body: var(--text-base);
+  --text-body--line-height: var(--text-base--line-height);
+  --text-body--font-weight: var(--text-base--font-weight);
+
+  --text-subtitle: var(--text-lg);
+  --text-subtitle--line-height: var(--text-lg--line-height);
+  --text-subtitle--font-weight: var(--text-lg--font-weight);
+
+  --text-section-title: var(--text-section);
+  --text-section-title--line-height: var(--text-section--line-height);
+  --text-section-title--font-weight: var(--text-section--font-weight);
+
+  --text-page-title: var(--text-page);
+  --text-page-title--line-height: var(--text-page--line-height);
+  --text-page-title--font-weight: var(--text-page--font-weight);
 
   /* ---------- Radius ---------- */
   --radius-xs: 2px;
