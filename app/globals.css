@@ -149,29 +149,31 @@
   /* ---------- Typography ---------- */
   --text-caption: 14px;
   --text-caption--line-height: 20px;
+  --text-caption--font-weight: 400;
 
   --text-small: 14px;
   --text-small--line-height: 20px;
+  --text-small--font-weight: 400;
 
   --text-body: 16px;
   --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
 
   --text-subtitle: 18px;
   --text-subtitle--line-height: 26px;
+  --text-subtitle--font-weight: 500;
 
-  --text-section-title: 24px;
-  --text-section-title--line-height: 32px;
+  --text-section-title: clamp(20px, 1.5vw, 24px);
+  --text-section-title--line-height: 1.35;
   --text-section-title--font-weight: 600;
 
-  --text-page-title: 36px;
-  --text-page-title--line-height: 44px;
+  --text-page-title: clamp(28px, 2.25vw, 36px);
+  --text-page-title--line-height: 1.25;
   --text-page-title--font-weight: 700;
-  --text-page-title--letter-spacing: -0.02em;
 
-  --text-display: 48px;
-  --text-display--line-height: 56px;
+  --text-display: clamp(36px, 3vw, 48px);
+  --text-display--line-height: 1.17;
   --text-display--font-weight: 700;
-  --text-display--letter-spacing: -0.03em;
 
   /* ---------- Radius ---------- */
   --radius-xs: 2px;
